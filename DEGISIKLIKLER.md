@@ -4,6 +4,19 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 6 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-06.md`):
+  - 6.1: vtable/`vptr` yaygın gerçekleme olarak çerçevelendi; standardın hükmü son geçersiz
+    kılan; boyut ve satır içi yerleştirme iddiaları gerçekleme.
+  - 6.2: kurucu/sonlandırıcı içindeki sanal çağrı [class.cdtor]/4'e göre ve gerekçesiyle.
+  - 6.4: covariance koşulları; 6.5: kurucu belirleyicileri; 6.6: geçersiz kılma erişimden
+    bağımsızdır.
+  - 6.7: `private` tabana dönüşüm türemişin içinde geçerli; 6.9: `protected` erişim statik
+    türe bağlı.
+  - 6.8: boş taban alt nesnesi koşullarıyla sıfır boyutlu; `sizeof` değerleri ve kütüphane
+    iddiası gerçekleme; yeni Standart Notu — C++20 (`[[no_unique_address]]`).
+  - 6.10: `struct` varsayılanı, kurulma sırası, yerleşim sırası belirtilmemiş.
+  - 6.11: `sizeof` çıktısı ve derleyici tanı metinleri çıktı; silinmiş kurucu kuralı.
+  - 6.13: CRTP cümlesi, atıflar. Standart Notu sayısı 29. Sözlüğe dört kayıt.
 - Cilt II Kısım 5 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-05.md`):
   - 5.2: tag dispatching C++17 öncesindeki yollardan biri (kapalı sayım kalktı).
   - 5.3: `std::decay` `volatile`'ı da düşürür; çürüyen tür.

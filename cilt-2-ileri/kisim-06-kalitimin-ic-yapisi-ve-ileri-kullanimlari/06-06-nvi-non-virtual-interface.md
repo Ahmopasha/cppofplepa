@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.6 NVI — Non-Virtual Interface"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 6.6 NVI — Non-Virtual Interface
@@ -31,5 +31,10 @@ Türemiş sınıf `govde`'yi geçersiz kılar ama `yazdir`'ın akışını deği
 sınıf, özelleştirmeden önce ve sonra kod çalıştırma hakkını elinde tutar; ön koşul ve
 son koşul denetimi, kilitleme, günlükleme buraya konur.
 
-`private` bir sanal işlevin türemiş sınıfta geçersiz kılınabilmesi, Kısım 6.3'teki
-"erişim kontrolü statik türe bakar" kuralının sonucudur.
+`private` bir sanal işlevin türemiş sınıfta geçersiz kılınabilmesi, geçersiz kılmanın
+erişimden bağımsız olmasındandır: geçersiz kılma yalnızca ad, parametre listesi,
+`const`/`volatile` ve referans niteleyicisine bakar; erişime bakmaz. `yazdir`'ın içindeki
+`govde()` çağrısının çalışması ise Kısım 6.3'teki kuralın sonucudur: erişim kuralları
+işlevin bildirimine göre belirlenir, onu geçersiz kılan işlevden etkilenmez; erişim,
+geçersiz kılan işleve göre değil, çağrının yapıldığı yerdeki statik türün (`Rapor`)
+bildirimine göre denetlenir.

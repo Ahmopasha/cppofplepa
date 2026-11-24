@@ -142,7 +142,7 @@ yerlerinde bırakılıp bölüme atıf verildi.
 
 **Çakışmaların çözülmesi.** İki not farklı şey söylediğinde kaynağı araştırıldı. Dilin
 davranışının gerçekten değiştiği yerlerde eski ve yeni anlatım birlikte korundu; kitapta
-yirmi sekiz **Standart Notu** kutusu var.
+yirmi dokuz **Standart Notu** kutusu var.
 
 ---
 

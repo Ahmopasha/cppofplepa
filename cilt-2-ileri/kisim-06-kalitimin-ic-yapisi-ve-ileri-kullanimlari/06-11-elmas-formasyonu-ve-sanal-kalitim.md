@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.11 Elmas formasyonu ve sanal kalıtım"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 6.11 Elmas formasyonu ve sanal kalıtım
@@ -29,15 +29,6 @@ kalıtımla türetilen bir dördüncü sınıf. Bu şekle *diamond formation* de
 **İkincisi mantıksaldır:** iki `Device` alt nesnesinden birinde yaptığınız değişiklik
 diğerine yansımaz. Problem alanında tek bir cihaz varken bellekte iki tane vardır.
 
-Boyut farkı doğrudan gözlenebilir:
-
-```
-sizeof Device    : 4
-sizeof Fax       : 8
-sizeof Modem     : 8
-sizeof FaxModem  : 16      // iki adet Device
-```
-
 Çözüm **sanal kalıtımdır**. Ara sınıflar taban sınıftan `virtual` olarak türetilirse, en
 alttaki sınıfta yalnızca bir adet taban sınıf alt nesnesi bulunur.
 
@@ -54,19 +45,11 @@ tabanlarını çağırır. Sanal kalıtımda bu zincir çalışmaz: paylaşılan
 işlevini çağırmak **en alttaki sınıfın sorumluluğudur.** Ara sınıfların ilk değer verme
 listesindeki çağrılar yok sayılır.
 
-Paylaşılan taban sınıfın varsayılan kurucu işlevi yoksa ve en alttaki sınıf listesinde
-onu çağırmazsa, derleyici o sınıfın varsayılan kurucu işlevini `delete` eder. Alınan
-hata mesajı sebebi doğrudan göstermez:
-
-```
-error: use of deleted function 'FaxModem::FaxModem()'
-```
-
-Kendiniz kurucu işlev yazarsanız mesaj daha açıklayıcı olur:
-
-```
-error: no matching function for call to 'Device::Device()'
-```
+Paylaşılan taban sınıfın varsayılan kurucu işlevi yoksa en alttaki sınıfın örtülü
+varsayılan kurucu işlevi silinmiş tanımlanır ve o sınıftan nesne oluşturmak sentaks
+hatasıdır. Bu durumda kurucu işlevi kendiniz yazarsanız, devreden kurucu işlev (Cilt I
+Kısım 12.12) olmayan her kurucu işlev paylaşılan tabanı ilk değer verme listesinde
+çağırmalıdır; çağırmayan kurucu işlev sentaks hatasıdır.
 
 Çözüm, paylaşılan taban sınıfı en alttaki sınıfın listesinde açıkça çağırmaktır:
 

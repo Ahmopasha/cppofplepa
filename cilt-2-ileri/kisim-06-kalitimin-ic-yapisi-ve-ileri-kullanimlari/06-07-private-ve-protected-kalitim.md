@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.7 `private` ve `protected` kalıtım"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 6.7 `private` ve `protected` kalıtım
@@ -15,7 +15,9 @@ son_kontrol: "2026-09 (C++23)"
 
 - Taban sınıfın `public` ve `protected` öğeleri türemiş sınıfta `private` olur.
 - Dışarıdan bakan kod ilişkiyi göremez.
-- Türemiş sınıf türünden nesne, taban sınıf türüne örtülü olarak dönüşmez.
+- Türemiş sınıf göstericisi ya da referansı, taban sınıf göstericisine ya da referansına
+  yalnızca tabanın erişilebilir olduğu yerde, yani türemiş sınıfın üyelerinde ve
+  `friend`lerinde örtülü olarak dönüşür; dışarıda dönüşmez.
 
 Bu, composition'ın yaptığı işin aynısıdır. Dolayısıyla varsayılan tercih composition
 olmalıdır. `private` kalıtımın composition'a üstün geldiği iki durum vardır: taban

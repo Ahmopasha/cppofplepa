@@ -115,6 +115,10 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | diamond formation | elmas formasyonu | Cilt II 6.11 |
 | virtual inheritance | sanal kalıtım | Cilt II 6.11 |
 | covariant return type | çevrilmedi | Cilt II 6.4 |
+| final overrider | son geçersiz kılan | Cilt II 6.1 |
+| vtable, vptr | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
+| empty base optimization | çevrilmedi | Cilt II 6.8 |
+| standard-layout class | standart düzenli sınıf | Cilt II 6.8 |
 | aggregate | bileşik tür | Cilt I 3.10 |
 | narrowing conversion | daraltıcı dönüşüm | Cilt I 3.7 |
 | most vexing parse | en can sıkıcı ayrıştırma | Cilt I 3.8 |
