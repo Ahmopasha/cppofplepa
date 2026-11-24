@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.6 `static_assert`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 5.6 `static_assert`
@@ -24,8 +24,9 @@ Mesajsız biçimi C++17'den beri geçerlidir:
 static_assert(sizeof(int) == 4);
 ```
 
-Kazancı, hatanın **erken ve okunabilir** olmasıdır. Şablon kodunda kısıt ihlali edilince
-oluşan hata mesajları genellikle onlarca satırdır ve asıl sebebi göstermez;
-`static_assert` yazdığınız mesajı gösterir.
+Kazancı, hatanın **erken** ve **sizin seçtiğiniz bir mesajla** bildirilmesidir: koşul
+sağlanmazsa program sentaks hatasıdır ve standart, tanı mesajının yazdığınız metni
+içermesini önerir. Şablonun derinlerinde oluşan bir hatanın tanısının biçimini ise
+standart belirtmez; asıl sebebi göstermeyebilir.
 
 Bunun daha ileri ve daha okunabilir hâli C++20'nin kavramlarıdır: **Kısım 7.**

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.5 `std::declval`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 5.5 `std::declval`
@@ -12,11 +12,12 @@ Bir türden nesne **oluşturmadan**, o türden bir ifadeye sahipmiş gibi davran
 
 ```cpp
 template<typename T>
-std::add_rvalue_reference_t<T> declval() noexcept;     // tanımı YOKTUR
+std::add_rvalue_reference_t<T> declval() noexcept;  // değerlendirilmeyen operand olarak
 ```
 
-Tanımı yoktur ve çağrılamaz; yalnızca **değerlendirilmeyen bağlamlarda** kullanılır.
-`decltype` ve `sizeof` operandları böyle bağlamlardır.
+Yalnızca **değerlendirilmeyen bağlamlarda** kullanılır; `decltype` ve `sizeof` operandları
+böyle bağlamlardır. Değerlendirilmeyen bir bağlam dışında kullanılırsa program sentaks
+hatasıdır; bu yüzden tanımına ihtiyaç duyulmaz.
 
 Çözdüğü problem şudur: bir işlevin geri dönüş türünü sormak istiyorsunuz ama o işlevi
 çağırabilmek için bir nesneye ihtiyacınız var; nesneyi oluşturmak için de kurucu işleve.
@@ -27,9 +28,11 @@ template<typename T>
 using SonucTuru = decltype(std::declval<T>().func());
 ```
 
-`std::declval<T>()` gerçekte hiçbir nesne üretmez; derleyiciye "farz et ki elimde `T&&`
-türünden bir ifade var" der.
+`std::declval<T>()` gerçekte hiçbir nesne üretmez; `T` referans değilse derleyiciye "farz
+et ki elimde `T` türünden bir ifade var" der. `T` bir nesne türüyse ifade bir X-Value'dur
+(Kısım 1.1.3).
 
-Geri dönüş türünün `T&&` olması kasıtlıdır: `T` bir referans türü değilse bile ifade
-oluşturulabilir, ve referans çökmesi sayesinde `T` referanssa da doğru sonuç verir
-(bkz. Kısım 1.2.2).
+Dönüş türünün değer değil referans olması kasıtlıdır: diziler ve işlevler değerle
+döndürülemez. `std::add_rvalue_reference_t`, `T` sol taraf referansıysa referans
+çökmesiyle (Kısım 1.2.2) sol taraf referansı, `void` ise `void` verir; böylece
+`std::declval<int&>()` bir L-Value olur, `std::declval<void>()` da yazılabilir.

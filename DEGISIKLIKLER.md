@@ -4,6 +4,17 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 5 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-05.md`):
+  - 5.2: tag dispatching C++17 öncesindeki yollardan biri (kapalı sayım kalktı).
+  - 5.3: `std::decay` `volatile`'ı da düşürür; çürüyen tür.
+  - 5.4: "`static if` adıyla da anılır" çıktı; seçilmeyen dal yalnızca şablon örneklenirken
+    örneklenmez, şablon dışında iki dal da denetlenir; bağımsız isimler seçilmeyen dalda da
+    aranır; kutunun "Neden değişti" satırı P0128R1'e göre.
+  - 5.5: `std::declval` için "tanımı yoktur" yerine ODR kuralı; ifadenin türü referans
+    değil (Kısım 1.1.2); referans dönüş türünün gerekçesi.
+  - 5.6: hata mesajının uzunluğu derleyici davranışı; standart yalnızca mesajı önerir.
+  - 5.7: çıkarıma katılmayan işlev parametresidir; `T` başka nereden gelir.
+  - Terim tanıtımları, atıf biçimi, `std::` önekleri. Sözlüğe iki terim.
 - Cilt II Kısım 4 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-04.md`):
   - 4.1: "dört grup" yerine üç biçim (her biri paket olabilir); başlık değişti. Tür olmayan
     parametre türleri yapısal tür tanımına göre.

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.2 `std::integral_constant`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 5.2 `std::integral_constant`
@@ -29,9 +29,10 @@ using true_type  = std::integral_constant<bool, true>;
 using false_type = std::integral_constant<bool, false>;
 ```
 
-Önemi şudur: `true` ile `false` **değerlerdir**, yükleme çözümlemesine katılamazlar.
-`true_type` ile `false_type` ise **türlerdir**; birbirinden ayrı yüklemeler seçebilirler.
-Derleme zamanında dallanmanın C++17 öncesindeki yolu buydu.
+Önemi şudur: `true` ile `false` aynı türden **değerlerdir**; yükleme çözümlemesi onları
+ayırt edemez. `std::true_type` ile `std::false_type` ise ayrı **türlerdir**; birbirinden
+ayrı yüklemeler seçebilirler. Derleme zamanında dallanmanın C++17 öncesindeki yollarından
+biri buydu.
 
 ```cpp
 void islem(std::true_type)  { /* tamsayı yolu */ }

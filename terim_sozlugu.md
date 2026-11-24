@@ -162,6 +162,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | stream iterator | akım iteratörü | Cilt II 4.12 |
 | insert iterator | ekleme iteratörü | Cilt II 4.12 |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
+| metafunction | meta işlev | Cilt II 5.1 |
+| tag dispatching | çevrilmedi | Cilt II 5.2 |
 | concept | kavram | Cilt II 7.1 |
 | subsumption | kısıt sıralaması | Cilt II 7.7 |
 

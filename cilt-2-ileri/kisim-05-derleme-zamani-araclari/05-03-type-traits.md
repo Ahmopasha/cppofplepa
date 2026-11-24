@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.3 `type_traits`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 5.3 `type_traits`
@@ -33,7 +33,7 @@ std::conditional<kosul, A, B>::type
 ```
 
 **Kısaltmalar.** Her sorgunun `_v` ekli değişken şablonu, her dönüşümün `_t` ekli eş isim
-şablonu vardır (bkz. 4.10).
+şablonu vardır (bkz. Kısım 4.10).
 
 <!-- kod: atla -->
 ```cpp
@@ -43,6 +43,7 @@ std::remove_reference_t<T>     // ::type yerine
 
 Yeni kodda kısaltmaları kullanın. Uzun biçimler C++11 dönemine aittir.
 
-`std::decay`, argümanın değerle geçirilmesi hâlinde oluşacak türü verir: referanslık ve
-üst düzey `const`luk düşer, dizi ve işlev isimleri çürür. Cilt I Kısım 4.2'deki
-`auto x = expr;` kalıbının meta işlev karşılığıdır.
+`std::decay`, argümanın değerle geçirilmesi hâlinde oluşacak türü verir: referanslık ile
+üst düzey `const` ve `volatile` düşer; dizi türü öğe göstericisine, işlev türü işlev
+göstericisine **çürür** (Cilt I Kısım 4.3). Cilt I Kısım 4.2'deki `auto x = expr;`
+kalıbının meta işlev karşılığıdır.
