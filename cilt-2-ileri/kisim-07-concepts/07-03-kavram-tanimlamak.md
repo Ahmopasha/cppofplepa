@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.3 Kavram tanımlamak"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 7.3 Kavram tanımlamak

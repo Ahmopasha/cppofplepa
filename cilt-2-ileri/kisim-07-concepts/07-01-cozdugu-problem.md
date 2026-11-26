@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.1 Çözdüğü problem"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 7.1 Çözdüğü problem
@@ -21,8 +21,9 @@ void func(T t);
 Yazılan şey bir kısıt değil, kısıt oluşturmak için kullanılan bir hile. Fazladan bir
 şablon parametresi, kullanılmayan bir varsayılan argüman ve dolaylı bir tür ifadesi.
 
-**Hata mesajları kullanılamaz.** Kısıt ihlal edildiğinde derleyici, şablon örnekleme
-zincirinin tamamını döker; asıl sebep onlarca satırın içinde kaybolur.
+**Elenmenin nedeni adlandırılamaz.** `std::enable_if` ile yazılan koşul, şablon
+argümanları yerleştirilirken oluşan bir hatanın yan etkisiyle adayı eler (Kısım 4.8).
+Ortada adı konmuş bir kısıt değil, yalnızca geçersiz bir tür vardır.
 
 C++20'nin **kavramları** *(concepts)*, kısıtı doğrudan yazılabilir ve derleyicinin
 adlandırabileceği bir şey hâline getirdi.
@@ -32,4 +33,6 @@ template<std::integral T>
 void func(T t);
 ```
 
-Kısıt ihlal edildiğinde derleyici artık "`T`, `std::integral` kısıtını sağlamıyor" diyebilir.
+Kısıt sağlanmadığında aday, bildirimde yazılmış bir kısıt yüzünden elenir. Tanının
+içeriğini standart belirtmez; ama kısıt artık bildirimin parçası olduğundan
+gösterilebilir.

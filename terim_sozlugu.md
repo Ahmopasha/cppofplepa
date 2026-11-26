@@ -169,7 +169,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | metafunction | meta işlev | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |
 | concept | kavram | Cilt II 7.1 |
-| subsumption | kısıt sıralaması | Cilt II 7.7 |
+| requires-clause | `requires` cümlesi | Cilt II 7.2 |
+| templated | şablonlu | Cilt II 7.2 |
+| requires-expression | `requires` ifadesi | Cilt II 7.4 |
+| subsumption | kapsama | Cilt II 7.7 |
+| partial ordering by constraints | kısıt sıralaması | Cilt II 7.7 |
 
 ### Kaynak yönetimi ve hata yönetimi
 

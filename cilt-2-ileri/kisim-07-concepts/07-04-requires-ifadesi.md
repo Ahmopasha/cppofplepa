@@ -3,13 +3,14 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.4 `requires` ifadesi"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 7.4 `requires` ifadesi
 
-Kısıtın kendisini yazmanın aracıdır. `requires` cümlesiyle karıştırılmamalıdır: cümle
-kısıt **uygular**, ifade kısıt **oluşturur.**
+**`requires` ifadesi** *(requires-expression)*, kısıtın kendisini yazmanın aracıdır.
+`requires` cümlesiyle karıştırılmamalıdır: cümle kısıt **uygular**, ifade kısıt
+**oluşturur.**
 
 ```cpp
 template<typename T>
@@ -46,8 +47,10 @@ concept Ornek =
 requires { typename T::value_type; };
 ```
 
-**Bileşik gereklilik.** İfade geçerli olmalı, ayrıca sonucunun türü bir kısıtı
-sağlamalıdır.
+**Bileşik gereklilik.** İfade geçerli olmalıdır; `->` yazılmışsa ifadenin
+`decltype((ifade))` türü (Kısım 1.1.4; ifade sol değerse bu bir referans türüdür) `->`
+sağındaki kavramı, bu tür ilk argüman olarak eklenmiş hâliyle sağlamalı, `noexcept`
+yazılmışsa ifade hata gönderebilecek bir ifade olmamalıdır.
 
 <!-- kod-baglam
 template<typename T>
@@ -77,6 +80,5 @@ requires(T a) {
 };
 ```
 
-İçerideki `requires` olmadan yazarsanız, `std::integral<T>` yalnızca "bu ifade geçerli mi"
-diye sorgulanır ve **her zaman doğru çıkar**; değeri denetlenmez. Bu, kavram yazarken en
-sık yapılan hatadır.
+İçerideki `requires` olmadan yazarsanız, gereklilik, `std::integral<T>` için yalnızca "bu
+ifade geçerli mi" diye sorar ve **her zaman sağlanır**; değeri denetlenmez.

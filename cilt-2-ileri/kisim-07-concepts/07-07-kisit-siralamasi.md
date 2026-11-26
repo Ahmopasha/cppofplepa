@@ -3,27 +3,34 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.7 Kısıt sıralaması"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 7.7 Kısıt sıralaması
 
-İki yükleme de uygunsa, **daha kısıtlı olan** seçilir. Buna *subsumption* denir.
+İki yükleme öteki bütün ölçütlerde eşitse ve şablon parametre listeleri ile işlev
+parametre türleri eşdeğerse, **daha kısıtlı olan** seçilir. Bir kısıtın ötekini içermesine
+**kapsama** *(subsumption)* denir.
 
 ```cpp
 template<std::integral T>          void func(T);     // 1
 template<std::signed_integral T>   void func(T);     // 2
 
-func(5);        // 2 seçilir — signed_integral daha kısıtlı
+func(5);        // 2 seçilir — std::signed_integral daha kısıtlı
 ```
 
 Derleyici, kısıtları atomik parçalara ayırıp birinin diğerini kapsayıp kapsamadığına
-bakar. `signed_integral`, tanımı gereği `integral`'i içerdiği için daha kısıtlıdır.
+bakar. `std::signed_integral`, tanımı gereği `std::integral`'i içerdiği için daha
+kısıtlıdır.
 
-Bu, C++20 öncesinde `enable_if` ile yapılan "en özel olanı seç" düzenlerinin yerini alır
-ve onlardan farklı olarak derleyici tarafından anlaşılır.
+Bu, C++20 öncesinde `std::enable_if` ile yapılan "en özel olanı seç" düzenlerinin yerini
+alır ve onlardan farklı olarak derleyici tarafından anlaşılır.
 
-**Sıralamanın çalışması için kısıtların sözdizimsel olarak ilişkili olması gerekir.**
-Aynı anlama gelen ama farklı yazılmış iki kısıt birbirini kapsamaz; `std::is_integral_v<T>`
-yazan bir kısıt ile `std::integral<T>` yazan bir kısıt arasında sıralama kurulamaz ve
-çift anlamlılık hatası alırsınız.
+**Sıralama, kısıtların aynı kaynaktan gelmesine dayanır.** Kısıtlar atomik parçalara
+ayrıldığında, iki atomik kısıt ancak kaynak kodda aynı yerde yazılmış aynı ifadeden
+doğuyor ve eşdeğer şablon argümanlarına eşleniyorsa özdeş sayılır; bu yüzden ortak kısıt
+bir kavram olarak adlandırılır. `std::is_integral_v<T>` yazan bir kısıt ile
+`std::integral<T>` yazan bir kısıt arasında sıralama kurulamaz.
+`requires std::is_integral_v<T>` yazan bir şablon ile
+`requires std::is_integral_v<T> && std::is_signed_v<T>` yazan bir şablon arasında bile
+ikincisi daha kısıtlı sayılmaz; `int` argümanlı bir çağrı çift anlamlıdır.

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.6 Standart kavramlar"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 7.6 Standart kavramlar
@@ -12,16 +12,24 @@ son_kontrol: "2026-09 (C++23)"
 
 | Grup | Örnekler |
 |---|---|
-| Tür ilişkileri | `same_as`, `derived_from`, `convertible_to`, `common_with` |
-| Aritmetik | `integral`, `signed_integral`, `floating_point` |
-| Karşılaştırma | `equality_comparable`, `totally_ordered` |
-| Nesne | `movable`, `copyable`, `semiregular`, `regular` |
-| Çağrılabilir | `invocable`, `regular_invocable`, `predicate` |
+| Tür ilişkileri | `std::same_as`, `std::derived_from`, `std::convertible_to`, `std::common_with` |
+| Aritmetik | `std::integral`, `std::signed_integral`, `std::floating_point` |
+| Karşılaştırma | `std::equality_comparable`, `std::totally_ordered` |
+| Nesne | `std::movable`, `std::copyable`, `std::semiregular`, `std::regular` |
+| Çağrılabilir | `std::invocable`, `std::regular_invocable`, `std::predicate` |
 
-`<iterator>` başlığı iteratör kavramlarını sunar: `input_iterator`, `forward_iterator`,
-`bidirectional_iterator`, `random_access_iterator`, `contiguous_iterator`. Bunlar, Cilt I
-Kısım 23.2'deki iteratör kategorilerinin kavram karşılığıdır; artık etiket türü yerine
-doğrudan kısıt olarak kullanılabilirler.
+`<iterator>` başlığı iteratör kavramlarını sunar: `std::input_iterator`,
+`std::output_iterator` (yazılacak değerin türünü de argüman olarak alır),
+`std::forward_iterator`, `std::bidirectional_iterator`, `std::random_access_iterator`,
+`std::contiguous_iterator`. Bunlar Cilt I Kısım 23.2'deki iteratör kategorilerine karşılık
+gelir ama onlarla birebir aynı değildir: örneğin `std::input_iterator` eşitlik
+karşılaştırması istemez. Etiket türüne göre yükleme seçmek (Kısım 5.2) yerine doğrudan
+kısıt olarak kullanılırlar; `std::output_iterator` dışındakiler etiketi de denetler
+(örneğin `std::input_iterator`, bildirilen etiketin en az `std::input_iterator_tag`
+olmasını ister; etiket önce `iterator_concept`, o yoksa `iterator_category` üyesinden
+alınır (`std::iterator_traits` özelleştirilmişse onunkinden, değilse iteratörünkinden);
+etiket bildirilmemişse ve `std::iterator_traits` (Kısım 4.11) özelleştirilmemişse
+`std::random_access_iterator_tag` varsayılır).
 
 `std::regular`, bir türün "sıradan bir değer gibi" davrandığını söyler: varsayılan
 kurucu işlevi, kopyalaması ve `==` operatörü vardır. Kendi türlerinizi tasarlarken

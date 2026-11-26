@@ -4,6 +4,16 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 7 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-07.md`):
+  - 7.1, 7.8: derleyici tanısına dayanan anlatım standardın söylediğine getirildi; kutudaki
+    doğrulanamayan "Neden değişti" satırı kaldırıldı.
+  - 7.2: `requires` cümlesinin dilbilgisi sınırı ve tam `bool` koşulu; sondaki biçim ve
+    şablonlu işlev.
+  - 7.4: bileşik gereklilikte `decltype((ifade))` ve `noexcept`; sıklık iddiası çıktı.
+  - 7.5: kısıtsız `f4` eşdeğer biçimlerden çıkarıldı; atıf düzeltildi.
+  - 7.6: iteratör kavramları C++17 kategorileriyle birebir aynı değil; etiket denetimi.
+  - 7.7: kısıt sıralamasının koşulları; *subsumption* = kapsama; atomik kısıtların özdeşliği.
+  - `std::` önekleri, `requires` cümlesi/ifadesi terim tanıtımları; sözlüğe dört kayıt.
 - Cilt II Kısım 6 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-06.md`):
   - 6.1: vtable/`vptr` yaygın gerçekleme olarak çerçevelendi; standardın hükmü son geçersiz
     kılan; boyut ve satır içi yerleştirme iddiaları gerçekleme.
