@@ -3,16 +3,18 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.4 Kendi türünüz için biçimlendirici"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 10.4 Kendi türünüz için biçimlendirici
 
 Kullanıcı tanımlı bir türü `std::format` ile kullanmak için `std::formatter` şablonunun o
-tür için özelleştirilmesi gerekir. Bu, Cilt II Kısım 14.7'deki `std::hash`
-özelleştirmesiyle aynı mekanizmadır.
+tür için özelleştirilmesi gerekir. Bu, Kısım 14.7'deki `std::hash` özelleştirmesiyle aynı
+mekanizmadır.
 
-İki üye işlev yazılır: `parse` biçim belirtecini okur, `format` çıktıyı üretir.
+İki üye işlev gerekir: `parse` biçim belirtecini okur, `format` çıktıyı üretir; bunlar bir
+taban sınıftan da gelebilir. `format`, `const` bir biçimlendirici (`std::formatter`
+nesnesi) üzerinde de çağrılabilmelidir; yani `const` üye işlev olarak yazılır.
 
 ```cpp
 struct Kesir { int pay, payda; };

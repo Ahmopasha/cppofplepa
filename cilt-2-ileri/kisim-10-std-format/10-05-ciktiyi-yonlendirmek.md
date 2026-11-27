@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.5 Çıktıyı yönlendirmek"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 10.5 Çıktıyı yönlendirmek

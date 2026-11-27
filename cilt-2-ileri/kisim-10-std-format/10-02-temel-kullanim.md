@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.2 Temel kullanım"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 10.2 Temel kullanım
@@ -27,14 +27,21 @@ Süslü parantezin kendisini yazdırmak için ikilenir:
 std::format("{{}}");      // "{}"
 ```
 
-**Biçim dizgisi derleme zamanında denetlenir.** Argüman sayısı veya türü uymuyorsa
-sentaks hatası alırsınız; bu, `printf`'e göre en belirgin kazançtır.
+**Biçim dizgisi derleme zamanında denetlenir.** Biçim dizgisi geçersizse (ör. otomatik ve
+elle indisleme karıştırılmışsa), bir yer tutucunun karşılığı olan argüman yoksa ya da
+biçim belirteci argümanın türüne uymuyorsa sentaks hatası alırsınız; bu, `std::printf`'e
+göre en belirgin kazançtır. Fazla argüman ise sentaks hatası değildir; kod geçerlidir ve
+kullanılmayan argüman biçimlendirilmez. Ama kullanılmayan argümanın türü de
+biçimlendirilebilir bir tür olmalıdır.
 
 ```cpp
 std::format("{} {}", 1);          // sentaks hatası — argüman eksik
 std::format("{:d}", "yazi");      // sentaks hatası — tür uyumsuz
+std::format("{}", 1, 2);          // geçerli — "1"
 ```
 
-Denetim, biçim dizgisinin `consteval` bir sarmalayıcıdan geçirilmesiyle yapılır
-(bkz. Kısım 18.3). Çalışma zamanında belirlenen bir biçim dizgisi kullanmanız gerekiyorsa
-`std::vformat` çağrılır; orada denetim yoktur ve hata `std::format_error` olarak gelir.
+Denetim, biçim dizgisinin, kurucusu `consteval` olan `std::format_string` türüne
+dönüştürülmesiyle yapılır (bkz. Kısım 18.3); bu yüzden bu dönüşüme verilen dizgi bir sabit
+ifade olmalıdır. Çalışma zamanında belirlenen bir biçim dizgisi kullanmanız gerekiyorsa
+`std::vformat` çağrılır; orada denetim çalışma zamanında yapılır ve dizgi geçersizse ya da
+argümanlara uymuyorsa `std::format_error` gönderilir.

@@ -4,6 +4,18 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 10 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-10.md`):
+  - 10.1: kod yorumundaki derleyici davranışı çıktı; akımlarda alan genişliği istisnası;
+    `std::printf` kullanıcı tanımlı türler için genişletilemez.
+  - 10.2: yalnızca geçersiz dizgi ve eksik argüman sentaks hatasıdır, fazla argüman
+    geçerlidir; `consteval` olan `std::format_string`'in kurucusu; `std::vformat`'ta
+    çalışma zamanı denetimi.
+  - 10.3: genel yapıda dolgu hizalamaya bağlı, `L` seçeneği; işaret ve duyarlık satırları.
+  - 10.4: atıf "Kısım 14.7"; `format` `const` üye işlev.
+  - 10.6: hız iddiası çıktı; Unicode çıktısının koşulları.
+  - 10.7: `std::getline`, `std::FILE*` ve `std::ostream&` biçimleri; kutunun "Neden
+    değişti" satırı P0645R10'a dayandırıldı.
+  - Terim tanıtımları ve sözlüğe dört kayıt.
 - Cilt II Kısım 9 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-09.md`):
   - 9.1, 9.4: çağrı yığını ve dinamik bellek gerçekleme ayrıntısı olarak çerçevelendi;
     *HALO* çıkarıldı, yerine eşyordam durumu ve [dcl.fct.def.coroutine]/9 geldi.

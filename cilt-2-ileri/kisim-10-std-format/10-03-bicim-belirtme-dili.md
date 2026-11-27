@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.3 Biçim belirtme dili"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 10.3 Biçim belirtme dili
@@ -11,17 +11,18 @@ son_kontrol: "2026-09 (C++23)"
 Yer tutucunun içine iki nokta üst üsteden sonra biçim belirtilir. Genel yapısı şudur:
 
 ```
-{: [dolgu][hizalama][işaret][#][0][genişlik][.duyarlık][tür] }
+{:[[dolgu]hizalama][işaret][#][0][genişlik][.duyarlık][L][tür]}
 ```
 
 | Alan | Değerler | Anlamı |
 |---|---|---|
-| Hizalama | `<` `>` `^` | Sola, sağa, ortaya |
-| İşaret | `+` `-` ` ` | Pozitif sayılarda işaret gösterimi |
-| `#` | — | Alternatif biçim (`0x`, `0b` ön ekleri) |
+| Dolgu ve hizalama | `<` `>` `^` | Sola, sağa, ortaya; dolgu karakteri isteğe bağlıdır ve yalnızca hizalamadan önce, onunla birlikte yazılabilir |
+| İşaret | `+` `-` (boşluk) | `+`: negatif olmayan sayılarda da işaret; `-`: yalnızca negatifte (varsayılan); boşluk: negatif olmayan sayıların önüne boşluk |
+| `#` | — | Alternatif biçim (ör. `0x`, `0b` ön ekleri) |
 | `0` | — | Sıfırla doldur |
 | Genişlik | sayı | En az kaç karakter |
-| Duyarlık | `.sayı` | Ondalık basamak veya yazı uzunluğu |
+| Duyarlık | `.sayı` | Kayan noktada: `f` ve `e`'de ondalık basamak, `g`'de ve tür verilmediğinde anlamlı basamak sayısı; yazıda en çok kaç karakter alınacağı |
+| `L` | — | **Yerel ayara özgü biçim** *(locale-specific form)*; yerel ayar *(locale)*, sayı yazımı gibi bölgesel kurallardır (ör. basamak ayırıcıları) |
 | Tür | `d` `x` `b` `o` `f` `e` `g` `s` | Gösterim biçimi |
 
 ```cpp
