@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.2 Üç anahtar sözcük"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 9.2 Üç anahtar sözcük
@@ -13,16 +13,20 @@ anahtar sözcükten biri geçiyorsa, derleyici o işlevi eşyordam olarak ele al
 
 | Anahtar sözcük | Ne yapar |
 |---|---|
-| `co_await` | Akışı askıya alır; bir sonuç bekler |
-| `co_yield` | Akışı askıya alır **ve** bir değer üretir |
-| `co_return` | Eşyordamı bitirir |
+| `co_await` | Bir sonucu bekler; sonuç hazır değilse akışı askıya alır |
+| `co_yield` | Bir değer üretir; genellikle akışı da askıya alır |
+| `co_return` | Gövdeyi bitirir; ardından `final_suspend` (Kısım 9.3) çalışır |
 
-`co_yield`, `co_await`'in bir kısaltmasıdır; ürettiği değeri çağırana ilettikten sonra
-askıya alır.
+`co_yield ifade`, `co_await p.yield_value(ifade)` ifadesine eşdeğerdir; `p`, eşyordamın
+`promise_type` nesnesidir (Kısım 9.3). Değerin nerede saklanacağına `yield_value`, akışın
+askıya alınıp alınmayacağına onun döndürdüğü nesne karar verir (Kısım 9.5).
 
 Bunun bir sonucu, eşyordam olup olmamanın **arayüzden görünmemesidir.** İşlevin
 bildirimine bakarak anlayamazsınız; tanımını görmeniz gerekir. Notlarda bu durum
 *opaque* olarak nitelendirilmiş.
 
-İkinci sonucu, eşyordamların bazı şeyleri yapamamasıdır: `main` işlevi, kurucu işlevler,
-sonlandırıcı işlevler ve `constexpr` işlevler eşyordam olamaz.
+Ayrıca bazı işlevler eşyordam olamaz: `main`, kurucu ve sonlandırıcı işlevler, dönüş türü
+`auto` ya da `decltype(auto)` ile çıkarılan işlevler ve C tarzı değişken sayıda argüman
+alan (`...`) işlevler. Şablonlu olmayan (bkz. Kısım 7.2) bir `constexpr` ya da `consteval`
+işlev de eşyordam olamaz. Eşyordamın gövdesinde `return` deyimi bulunamaz; dönüş
+`co_return` ile yapılır.

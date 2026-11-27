@@ -4,7 +4,7 @@ kisim: "9 — Coroutines"
 baslik: "9.7 C++20'de eksik olan"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20", "Standart Notu — C++23"]
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 9.7 C++20'de eksik olan
@@ -12,8 +12,8 @@ son_kontrol: "2026-10 (C++23)"
 C++20 eşyordam **mekanizmasını** dile ekledi ama kullanıma hazır **tür** eklemedi.
 Yani `promise_type` sözleşmesini sağlayan sınıfları kendiniz yazmanız gerekir.
 
-Bu, dilin en çok eleştirilen kararlarından biridir; eşyordam yazmak, dilin geri
-kalanına göre orantısız miktarda altyapı kodu gerektirir.
+Bu yüzden C++20'de eşyordam yazmak, en basit durumda bile Kısım 9.3'teki gibi bir altyapı
+kodu gerektirir.
 
 C++23 bir üreteç türü ekledi:
 
@@ -42,8 +42,11 @@ kütüphanelerden alınır.
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Askıya alınabilen işlev yoktu. Üreteç yazmak için ya bütün değerleri
 > önceden bir kaba doldurmak, ya durumu elle taşıyan bir iteratör sınıfı yazmak
-> gerekiyordu. Eşzamansız kod, geri çağırma zincirleriyle yazılıyordu.
+> gerekiyordu. Eşzamansız işlemler, kütüphane düzeyinde birbirine bağlanan devam
+> işlevleriyle birleştiriliyordu.
 > **C++20 ile:** `co_await`, `co_yield` ve `co_return` ile akış bölünebilir; eşzamansız
 > kod, sıradan sıralı kod gibi yazılabilir.
-> **Neden değişti:** Geri çağırma zincirleri okunabilirliği bozuyordu; kontrol akışı
-> kaynak kodunda görünmez hâle geliyordu.
+> **Neden değişti:** Eşzamansız işlemleri yalnızca kütüphaneyle, devam işlevleri
+> zinciriyle birleştirmek, döngü ve koşul gibi alışılmış denetim akışı araçlarının
+> kullanılmasını engelliyordu; bir devam işlevinde hata ayıklarken oraya nasıl
+> gelindiğine dair pek az bilgi bulunuyordu.

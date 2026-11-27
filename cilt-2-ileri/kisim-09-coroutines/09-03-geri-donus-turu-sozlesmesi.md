@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.3 Geri dönüş türü sözleşmesi"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 9.3 Geri dönüş türü sözleşmesi
@@ -11,8 +11,16 @@ son_kontrol: "2026-09 (C++23)"
 Eşyordamın geri dönüş türü sıradan bir tür olamaz. Derleyicinin makineyi kurabilmesi
 için, o türün **belirli bir sözleşmeyi** sağlaması gerekir.
 
-Geri dönüş türü, `promise_type` adında içsel bir tür barındırmalıdır. Derleyici bütün
-işlemleri o tür üzerinden yürütür.
+Eşyordamın davranışını `promise_type` adlı bir tür belirler. Bu tür
+`std::coroutine_traits<R, P...>::promise_type` ile bulunur (`R` dönüş türü, `P...`
+parametre türleridir; statik olmayan üye işlevlerde `P...` listesinin başına, işlevin
+`const`, `volatile` ve referans niteleyicisine göre `Myclass&`, `const Myclass&` ya da
+`Myclass&&` gibi bir tür gelir; ilk parametresi `this` ile bildirilmiş işlevlerde ise o
+parametrenin türü gelir ve listede ikinci kez yer almaz (bkz. Kısım 16.3)).
+`std::coroutine_traits`'in birincil şablonu `R::promise_type`'ı kullandığından en yaygın
+yol, dönüş türünün içinde `promise_type` tanımlamaktır; sözleşme dönüş türünün içinde
+olmak zorunda değildir; `std::coroutine_traits` özelleştirilerek `promise_type` dışarıdan
+da verilebilir (özelleştirme en az bir program tanımlı türe bağlı olmalıdır).
 
 ```cpp
 struct Generator {
@@ -35,12 +43,16 @@ Her üyenin bir görevi vardır:
 
 | Üye | Ne zaman çağrılır |
 |---|---|
-| `get_return_object` | Eşyordam nesnesi çağırana döndürülürken |
+| `get_return_object` | Eşyordam çağrıldığında, çağırana dönecek nesneyi oluşturmak için; `initial_suspend`'den önce ve en çok bir kez |
 | `initial_suspend` | Gövde çalışmaya başlamadan önce |
 | `final_suspend` | Gövde bittikten sonra |
 | `unhandled_exception` | Gövdede yakalanmamış hata oluştuğunda |
 | `yield_value` | `co_yield` kullanıldığında |
-| `return_value` / `return_void` | `co_return` kullanıldığında |
+| `return_value` / `return_void` | `co_return` kullanıldığında; `return_void` varsa gövdenin sonuna ulaşmak da `co_return;` sayılır |
+
+`return_value` ile `return_void`'in ikisi birden `promise_type` kapsamında bulunursa
+sentaks hatasıdır. `return_void` yoksa akışın gövdenin sonuna ulaşması tanımsız
+davranıştır.
 
 `initial_suspend`'ın `std::suspend_always` döndürmesi, eşyordamın **tembel** çalışacağı
 anlamına gelir; ilk `resume` çağrısına kadar gövde işlemez. `std::suspend_never`

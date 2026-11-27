@@ -3,13 +3,17 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.5 `co_await` ve beklenebilir nesneler"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 9.5 `co_await` ve beklenebilir nesneler
 
-`co_await` operatörünün operandı bir **beklenebilir** *(awaitable)* nesne olmalıdır.
-Beklenebilir bir nesne, üç üye işlev sunar:
+`co_await` operatörünün operandı bir **beklenebilir** *(awaitable)* ifadedir. Açıkça
+yazılmış bir `co_await`'te operand önce, `promise_type` kapsamında `await_transform`
+bulunursa ona verilir (`co_yield`'in ve `initial_suspend`/`final_suspend`'in örtük
+`co_await`'lerinde bu adım atlanır); ortaya çıkan nesne için uygulanabilir bir
+`operator co_await` varsa onun sonucu, yoksa nesnenin kendisi kullanılır. Elde edilen
+nesne üç üye işlev sunmalıdır:
 
 ```cpp
 struct Bekleyici {
@@ -19,10 +23,16 @@ struct Bekleyici {
 };
 ```
 
-Sıra şudur. `await_ready` doğru dönerse askıya alma hiç olmaz; sonuç hazırdır.
-Yanlış dönerse `await_suspend` çağrılır ve eşyordam askıya alınır; tutamak o işleve
-verilir, böylece istediğiniz zaman devam ettirebilirsiniz. Devam edildiğinde
-`await_resume` çağrılır ve döndürdüğü değer `co_await` ifadesinin değeri olur.
+Sıra şudur. Önce `await_ready` çağrılır; doğru dönerse askıya alma hiç olmaz. Yanlış
+dönerse eşyordam askıya alınmış sayılır ve ardından `await_suspend` çağrılır; tutamak bu
+işleve verilir, eşyordam askıda kaldığı sürece daha sonra bu tutamakla devam
+ettirilebilir; son askıya alma noktasındaki bir eşyordamı devam ettirmek tanımsız
+davranıştır. `await_suspend` `void`, `bool` ya da bir `std::coroutine_handle`
+döndürebilir: `void` döndürürse ya da `bool` olarak `true` verirse denetim eşyordamı
+çağırana ya da devam ettirene döner; `bool` döndürür ve `false` verirse eşyordam hemen
+devam eder; tutamak döndürürse o tutamağın gösterdiği eşyordam devam ettirilir. Eşyordam
+devam ettiğinde (ya da hiç askıya alınmadıysa hemen) `await_resume` çağrılır ve döndürdüğü
+değer `co_await` ifadesinin değeri olur.
 
 C++20 iki hazır beklenebilir sunar: `std::suspend_always` her zaman askıya alır,
 `std::suspend_never` hiç almaz.

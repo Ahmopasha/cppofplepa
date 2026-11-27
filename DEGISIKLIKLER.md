@@ -4,6 +4,20 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 9 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-09.md`):
+  - 9.1, 9.4: çağrı yığını ve dinamik bellek gerçekleme ayrıntısı olarak çerçevelendi;
+    *HALO* çıkarıldı, yerine eşyordam durumu ve [dcl.fct.def.coroutine]/9 geldi.
+  - 9.2: `co_yield` eşdeğerliği ve askıya alma kararı; tablo koşullu askıya almaya göre
+    düzeltildi; eşyordam olamayan işlevlerin listesi tamamlandı.
+  - 9.3: `std::coroutine_traits` ve özelleştirme koşulu; nesne parametresinin türü;
+    `get_return_object` sırası; `return_value`/`return_void` kuralları.
+  - 9.4: kendiliğinden yok etme, `destroy()` önkoşulu, `operator delete` araması.
+  - 9.5: `await_transform` ve `operator co_await` sırası; askıya almanın `await_suspend`'den
+    önce olması; `await_suspend`'in dönüş türleri.
+  - 9.6: başka iş parçacığında devam ettirmenin standart güvencesi; görünmeyen yumuşak tire.
+  - 9.7: doğrulanamayan "en çok eleştirilen" yargısı çıktı; kutunun "Neden değişti"
+    satırı N3858'e dayandırıldı.
+  - Terim tanıtımları ve sözlüğe üç kayıt.
 - Cilt II Kısım 7 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-07.md`):
   - 7.1, 7.8: derleyici tanısına dayanan anlatım standardın söylediğine getirildi; kutudaki
     doğrulanamayan "Neden değişti" satırı kaldırıldı.

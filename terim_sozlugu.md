@@ -292,6 +292,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | interface dependency | arayüz bağımlılığı | Cilt II 17.5 |
 | extended alignment | genişletilmiş hizalama | Cilt II 17.8 |
 | coroutine | eşyordam | Cilt II 9.1 |
+| coroutine state | eşyordam durumu | Cilt II 9.4 |
+| coroutine frame | eşyordam çerçevesi | Cilt II 9.4 |
+| final suspend point | son askıya alma noktası | Cilt II 9.4 |
 | awaitable | beklenebilir | Cilt II 9.5 |
 | immediate function | ivedi işlev | Cilt II 18.3 |
 | immediate function context | ivedi işlev bağlamı | Cilt II 18.3 |
