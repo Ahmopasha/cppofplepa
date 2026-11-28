@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.7 `std::byte`"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 11.7 `std::byte`
@@ -39,8 +39,10 @@ b * 2;          // sentaks hatası
 std::cout << b; // sentaks hatası — akım operatörü tanımlı değil
 ```
 
-Yalnızca bit işlemleri tanımlıdır: `&`, `|`, `^`, `~`, `<<`, `>>` ve bunların bileşik
-atama biçimleri.
+Kütüphane işleç olarak yalnızca bit işleçlerini tanımlar: `&`, `|`, `^`, `<<`, `>>` ve
+bunların bileşik atama biçimleri ile tekli `~`; kaydırmada sağ operand bir tamsayıdır.
+Bunların yanında, her `enum` gibi, eşitlik ve sıralama karşılaştırmaları da
+kullanılabilir.
 
 ```cpp
 std::byte a{0b1100}, c{0b1010};
@@ -55,8 +57,12 @@ hatadır; tür, o hatayı derleme zamanında yakalar.
 
 ### İlk değer verme ve dönüştürme
 
-Küme parantezi kullanılır; kapsamlandırılmış `enum` türlerine tamsayı sabitinden doğrudan
-ilk değer verme C++17 ile mümkün oldu.
+Küme parantezi kullanılır. C++17'den beri, **temel türü belli** *(fixed underlying type)*
+bir `enum`'a (temel türü yazılmış ya da kapsamlandırılmış) tek bir değerle doğrudan küme
+parantezli ilk değer verilebilir (*direct-list-initialization*, Cilt I Kısım 3.6); değer
+temel türe örtülü ve daraltma olmadan dönüşebilmelidir. `int n = 7;` iken
+`std::byte b{n};` bu yüzden sentaks hatasıdır; `42` gibi, değeri temel türe sığan tamsayı
+türünden bir sabit ifade (Cilt I Kısım 6.5) ise daraltma sayılmaz.
 
 ```cpp
 std::byte b{42};        // geçerli

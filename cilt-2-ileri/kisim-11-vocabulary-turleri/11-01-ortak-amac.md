@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.1 Ortak amaç"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 11.1 Ortak amaç
@@ -15,5 +15,6 @@ Her proje kendi "isteğe bağlı değer" veya "şu türlerden biri" sınıfını
 kütüphane bir araya geldiğinde birbirine dönüştürme kodu gerekir. Standart kütüphanenin
 bu türleri sunması, arayüzlerin ortak bir dilde konuşmasını sağlar.
 
-İki gruba ayrılırlar. **Görünüm türleri** (`string_view`, `span`) sahiplenmeden gösterir.
-**Sarmalayıcı türler** (`optional`, `variant`, `any`) değeri içlerinde tutar.
+İki gruba ayrılırlar. **Görünüm türleri** (`std::string_view`, `std::span`) sahiplenmeden
+gösterir. **Sarmalayıcı türler** (`std::optional`, `std::variant`, `std::any`) değeri
+içlerinde tutar.

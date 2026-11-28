@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.4 `std::optional`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 11.4 `std::optional`
@@ -29,7 +29,7 @@ std::optional<int> o;              // boş
 o = 42;                            // değer aldı
 o.has_value();                     // true
 o.value();                         // değer yoksa std::bad_optional_access gönderir
-*o;                                // denetimsiz erişim
+*o;                                // denetimsiz; değer yoksa tanımsız davranış
 o.value_or(0);                     // yoksa varsayılan
 o.reset();                         // boşalt
 o = std::nullopt;                  // aynı şey

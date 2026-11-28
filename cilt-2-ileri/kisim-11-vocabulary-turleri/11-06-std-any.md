@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.6 `std::any`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 11.6 `std::any`
 
-Kopyalanabilir **herhangi bir türü** tutar. `variant`'tan farkı, tür kümesinin önceden
-belirtilmemesidir.
+Kopyalanabilir **herhangi bir türü** tutar. `std::variant`'tan farkı, tür kümesinin
+önceden belirtilmemesidir.
 
 ```cpp
 #include <any>
@@ -25,10 +25,12 @@ a.has_value();
 Tür bilgisi çalışma zamanında taşınır; bu, RTTI'ye dayanır (bkz. Cilt I Kısım 19) ve
 dinamik bellek ayırabilir.
 
-`variant` ile karşılaştırması: `variant` kapalı küme, derleme zamanında denetimli, daha
-hızlı. `any` açık küme, çalışma zamanında denetimli, daha esnek. Hangi türlerin
-geleceğini biliyorsanız `variant` kullanın.
+`std::variant` ile karşılaştırması: `std::variant` kapalı bir tür kümesinden bir değer
+tutar; olası türler derleme zamanında bilinir ve `std::visit` hepsinin ele alınmasını
+zorunlu kılar. `std::any`'de tür kümesi açıktır; doğru türle erişilip erişilmediği
+yalnızca çalışma zamanında anlaşılır. İkisinin hızını standart belirtmez. Hangi türlerin
+geleceğini biliyorsanız `std::variant` kullanın.
 
-`any` en çok eklenti mimarilerinde ve tür bilgisinin gerçekten önceden bilinemediği
+`std::any` en çok eklenti mimarilerinde ve tür bilgisinin gerçekten önceden bilinemediği
 yerlerde yararlıdır. İhtiyacınız olmadığı hâlde kullanmak, tür sistemini devre dışı
 bırakmak demektir.

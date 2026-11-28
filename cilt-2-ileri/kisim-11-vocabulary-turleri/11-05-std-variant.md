@@ -3,12 +3,15 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.5 `std::variant`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 11.5 `std::variant`
 
-Belirtilen türlerden **tam olarak birini** tutar. Tür güvenli `union`'dır.
+Belirtilen türlerden **tam olarak birini** tutar. Tür güvenli `union`'dır. İstisnası
+şudur: tür değiştiren bir atama ya da `emplace` sırasında hata gönderilirse `std::variant`
+hiçbir değer tutmayabilir; o durumda `valueless_by_exception()` doğru, `index()`
+`std::variant_npos` döndürür.
 
 ```cpp
 #include <variant>
@@ -30,11 +33,14 @@ Erişimin asıl yolu `std::visit`'tir; bütün olasılıkları kapsamaya zorlar:
 std::visit([](const auto& deger) { std::cout << deger; }, v);
 ```
 
-Ziyaretçi, her tür için çağrılabilir olmalıdır. Genelleştirilmiş lambda (bkz. Kısım 12)
-bunu tek satırda sağlar; türlere göre farklı davranmak isterseniz aşırı yüklenmiş bir
-çağrılabilir gerekir.
+Dönüş türü belirtilmeden çağrılan `std::visit`'te ziyaretçi her tür için çağrılabilir
+olmalı ve her türde aynı dönüş türünü vermelidir; değilse sentaks hatasıdır.
+Genelleştirilmiş lambda (bkz. Kısım 12.4) bütün türleri tek satırda karşılar; gövdesinin
+her türde geçerli olması ve aynı dönüş türünü vermesi ise gerekir. Türlere göre farklı
+davranmak isterseniz aşırı yüklenmiş bir çağrılabilir kullanılabilir.
 
-Cilt II Kısım 6.13'te, `variant`'ın kalıtıma alternatif olduğu söylenmişti. Tür kümesi
-kapalı ve önceden biliniyorsa, sanal gönderim yerine `visit` kullanılabilir; `vptr`
-maliyeti ve dinamik bellek ortadan kalkar. Bedeli, yeni tür eklemenin `variant`
-bildirimine dokunmayı gerektirmesidir.
+Kısım 6.13'te, `std::variant`'ın kalıtıma alternatif olduğu söylenmişti. Tür kümesi kapalı
+ve önceden biliniyorsa, sanal gönderim yerine `std::visit` kullanılabilir. Değer
+`std::variant` nesnesinin içinde tutulur, `std::variant` onun için dinamik bellek ayırmaz;
+sınıflar sanal işlev taşımadığı için yaygın gerçeklemedeki `vptr` maliyeti de ortadan
+kalkar. Bedeli, yeni tür eklemenin `std::variant` bildirimine dokunmayı gerektirmesidir.

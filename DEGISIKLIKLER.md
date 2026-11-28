@@ -4,6 +4,18 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 11 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-11.md`):
+  - 11.2: bellek ayrılıp ayrılmadığını standart belirtmez; geçici nesnenin tam ifadenin
+    sonuna kadar yaşaması.
+  - 11.3: sabit uzunluklu `std::span`'in uzunluğu saklayıp saklamadığını standart
+    belirtmez.
+  - 11.4: değer yokken `*o` tanımsız davranıştır.
+  - 11.5: `std::variant`'ın değersiz kalabilmesi; `std::visit`'te aynı dönüş türü
+    zorunluluğu; atıflar "Kısım 12.4" ve "Kısım 6.13"; `vptr` yaygın gerçekleme.
+  - 11.6: hız iddiası çıktı; derleme zamanında bilinen, olası türlerin kümesidir.
+  - 11.7: kaydırmada sağ operand tamsayı, karşılaştırmalar; temel türü belli `enum`'a
+    doğrudan küme parantezli ilk değer verme kuralı.
+  - Metinde `std::` önekleri; sözlüğe bir kayıt.
 - Cilt II Kısım 10 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-10.md`):
   - 10.1: kod yorumundaki derleyici davranışı çıktı; akımlarda alan genişliği istisnası;
     `std::printf` kullanıcı tanımlı türler için genişletilemez.

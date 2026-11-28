@@ -300,6 +300,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | locale | yerel ayar | Cilt II 10.3 |
 | locale-specific form | yerel ayara özgü biçim | Cilt II 10.3 |
 | ordinary literal encoding | sıradan yazı sabiti kodlaması | Cilt II 10.6 |
+| fixed underlying type | temel türü belli | Cilt II 11.7 |
 | immediate function | ivedi işlev | Cilt II 18.3 |
 | immediate function context | ivedi işlev bağlamı | Cilt II 18.3 |
 
