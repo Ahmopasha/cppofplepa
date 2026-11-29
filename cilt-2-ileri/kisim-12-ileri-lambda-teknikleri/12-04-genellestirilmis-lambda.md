@@ -3,12 +3,13 @@ cilt: "II — İleri"
 kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.4 Genelleştirilmiş lambda"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 12.4 Genelleştirilmiş lambda
 
-C++14, parametre türü olarak `auto` yazmayı mümkün kıldı.
+C++14, lambda parametresinin türü olarak `auto` yazmayı mümkün kıldı. Böyle bir lambdaya
+**genelleştirilmiş lambda** *(generic lambda)* denir.
 
 ```cpp
 auto topla = [](auto a, auto b) { return a + b; };
@@ -43,4 +44,7 @@ C++20, şablon parametre listesini açıkça yazmayı da mümkün kıldı:
 auto f = []<typename T>(const std::vector<T>& v) { return v.size(); };
 ```
 
-Bu yazım, `auto` ile ulaşılamayan tür bilgisine erişim sağlar.
+Bu da genelleştirilmiş bir lambdadır. `T`'ye adıyla erişilir ve argümanın bir
+`std::vector` olması şart koşulur; `[](const auto& c)` gibi bir `auto` parametrede öğe
+türüne ise örneğin `decltype` ile (`typename std::decay_t<decltype(c)>::value_type`)
+ulaşılır; `std::vector` şartı kendiliğinden konmaz.

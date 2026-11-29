@@ -3,19 +3,19 @@ cilt: "II — İleri"
 kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.2 `mutable` ve çağrı operatörünün `const`luğu"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 12.2 `mutable` ve çağrı operatörünün `const`luğu
 
-Cilt I Kısım 24.4'te verilen kuralın gerekçesi 12.1'deki anatomiden doğrudan okunur:
+Cilt I Kısım 24.4'te verilen kuralın gerekçesi Kısım 12.1'deki anatomiden doğrudan okunur:
 derleyicinin ürettiği `operator()` işlevi **`const`'tur.**
 
 ```cpp
-class __Kapanis {
+class Kapanis {
     int a;
 public:
-    int operator()() const { return ++a; }      // const üye işlevde değiştirme: hata
+    int operator()() const { return ++a; }      // sentaks hatası: const üye işlev
 };
 ```
 
@@ -33,7 +33,7 @@ auto f = [a]() mutable { return ++a; };
 ```
 
 ```cpp
-class __Kapanis {
+class Kapanis {
     int a;
 public:
     int operator()() { return ++a; }            // artık const değil
@@ -42,8 +42,9 @@ public:
 
 Üç sonuç çıkar.
 
-**Değişiklik kapanış nesnesinde kalıcıdır.** Aynı lambda ikinci kez çağrıldığında,
-birinci çağrının bıraktığı değerden devam eder. Kapanış nesnesi durum taşır.
+**Değişiklik kapanış nesnesinde kalıcıdır.** Aynı kapanış nesnesi ikinci kez
+çağrıldığında, birinci çağrının bıraktığı değerden devam eder. Kapanış nesnesi durum
+taşır. Aşağıdaki `[n = 0]` yazımı ilk değerli yakalamadır (Kısım 12.3).
 
 ```cpp
 auto f = [n = 0]() mutable { return ++n; };
@@ -51,17 +52,23 @@ f();    // 1
 f();    // 2
 ```
 
-**Dışarıdaki değişken etkilenmez.** Yakalama kopyalama olduğu için, değişen şey kapanış
-nesnesinin veri elemanıdır.
+**Dışarıdaki değişken etkilenmez.** Yukarıdaki `[a]() mutable` örneğinde yakalama
+kopyalama olduğu için değişen şey kapanış nesnesinin veri elemanıdır; dışarıdaki `a` aynı
+kalır.
 
-**Referansla yakalamada `mutable` gerekmez.** `const` üye işlev, referans türünden veri
-elemanının *kendisini* değiştirmenizi engeller; gösterdiği nesneyi değiştirmenizi
-engellemez (bkz. Cilt I Kısım 6.3).
+**Referansla yakalamada `mutable` gerekmez.** Gövdedeki ad bir veri elemanını değil,
+dışarıdaki değişkenin kendisini gösterir (Kısım 12.1, Cilt I Kısım 24.4); çağrı
+operatörünün `const` olması onu etkilemez.
 
 ```cpp
 int a = 10;
-auto f = [&a] { ++a; };      // mutable gerekmez, a gerçekten değişir
+auto f = [&a] { ++a; };      // mutable gerekmez
+f();                         // a artık 11
 ```
 
-`mutable` bir lambda, `const` bir bağlamda çağrılamaz; algoritmalara yüklem olarak
-geçirirken buna dikkat edin. Standart kütüphane, yüklemlerin durum taşımamasını bekler.
+Yakalama listesi boş olmayan `mutable` bir lambda, `const` bir kapanış nesnesi üzerinden
+çağrılamaz; liste boş ve lambda genelleştirilmemişse çağrı, işlev göstericisine dönüşüm
+(Kısım 12.1) üzerinden yapılabilir. Genelleştirilmiş lambdada bu yol yoktur, çünkü dönüşüm
+işlevi bir şablondur. Durum taşıyan bir lambdayı algoritmalara geçirirken de dikkat edin:
+standart algoritmalar, aksi belirtilmedikçe işlev nesnelerini serbestçe kopyalayabilir;
+kopyalanırsa her kopya kendi durumunu taşır.

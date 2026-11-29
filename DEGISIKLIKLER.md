@@ -4,6 +4,19 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 12 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-12.md`):
+  - 12.1: kapanış türü modelinde ayrılmış `__` adı yerine `Kapanis`; referansla
+    yakalamada veri elemanının belirtilmemiş olması; `const` istisnası (`this` ile
+    bildirilen parametre); `decltype`; işlev göstericisine dönüşüm koşulu (yakalama
+    listesi boş, genelleştirilmiş lambda, `[=]`).
+  - 12.2: referansla yakalamada `mutable` gerekmemesinin gerekçesi; `const` kapanış
+    nesnesinde çağrı; algoritmaların işlev nesnelerini kopyalayabilmesi.
+  - 12.3: ilk değerli yakalama terim olarak tanıtıldı; sahipliği taşımanın yolu;
+    `size_t` yorumu çıktı.
+  - 12.4: C++14 iddiası lambdayla sınırlandı; `auto` parametrede `decltype` yolu.
+  - 12.5: örnek birden çok deyimli hesaplamayla değişti; `const` ikilemi düzeltildi.
+  - 12.6: `auto f = ...` ilk değer ifadesindeki ad kuralı; `std::function` için maliyet
+    iddiası çıktı; özyinelemeli açık nesne parametreli lambdaya `-> int`.
 - Cilt II Kısım 11 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-11.md`):
   - 11.2: bellek ayrılıp ayrılmadığını standart belirtmez; geçici nesnenin tam ifadenin
     sonuna kadar yaşaması.
