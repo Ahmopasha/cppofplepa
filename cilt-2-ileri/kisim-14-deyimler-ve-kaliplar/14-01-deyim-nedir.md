@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.1 Deyim nedir"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.1 Deyim nedir

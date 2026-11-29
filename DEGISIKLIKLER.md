@@ -4,6 +4,20 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 14 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-14.md`):
+  - 14.2: Pimpl'de kurucu işlevin tanımı da kaynak dosyada; ikili uyumluluk standardın
+    konusu değil; Hidden Friend'in sıradan aramada bulunmaması ve kazancı; `friend`
+    `private` ve `protected` üyeleri açar; Thread-Safe Interface'in gerekçesi
+    (`std::mutex`'i yeniden kilitlemek tanımsız davranış).
+  - 14.3: `throw h;` dilimler, `throw;` dilimlemez; "maliyetsiz" çıktı.
+  - 14.4: C++20'den beri bileşik türlerde deduction guide gerekmez.
+  - 14.5: Scope Guard örneğinde boş gösterici denetimi ve `std::FILE`; Nifty Counter'da
+    ortak sayaç ile yardımcı nesne ayrıldı, atıf Kısım 17.5; `std::ios_base::Init` tarifi.
+  - 14.6: parametresiz `throw;` sözdizimsel olarak `catch` bloğuyla sınırlı değil.
+  - 14.7: kendi karma türü; [namespace.std]/2 kuralı; yeni Standart Notu — C++20 (işlev
+    şablonlarını özelleştirme yasağı, P0551R3).
+  - 14.8: boş taban kuralının mixin zincirindeki yeri; `[[no_unique_address]]`.
+  - Sözlüğe üç kayıt; README'de kutu sayısı otuz.
 - Cilt II Kısım 13 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-13.md`):
   - 13.1: hata göndermeme garantisi `noexcept` belirtecinden ayrıldı; `std::vector`
     paragrafı Kısım 2.6'ya getirildi; atıflar.

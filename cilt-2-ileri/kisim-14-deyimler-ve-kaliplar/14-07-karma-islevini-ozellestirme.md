@@ -3,16 +3,18 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.7 Karma işlevini özelleştirme"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+kutular: ["Standart Notu — C++20"]
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.7 Karma işlevini özelleştirme
 
-Kendi türünüzü `std::unordered_map` anahtarı yapmak için `std::hash` şablonunun o tür
-için özelleştirilmesi gerekir (bkz. Cilt I Kısım 23.4).
+Kendi türünüzü `std::unordered_map` (bkz. Cilt I Kısım 23.4) anahtarı yapmanın iki yolu
+vardır: `std::hash` şablonunu o tür için özelleştirmek ya da kabın şablon argümanı olarak
+kendi karma türünüzü vermek. Kap, karma türü verilmezse `std::hash`'i kullanır.
 
 ```cpp
-struct Nokta { int x, y; };
+struct Nokta { int x, y; bool operator==(const Nokta&) const = default; };
 
 template<>
 struct std::hash<Nokta> {
@@ -23,8 +25,25 @@ struct std::hash<Nokta> {
 };
 ```
 
-Bu, standart kütüphane şablonlarının tam özelleştirilmesine izin verilen az sayıdaki
-durumdan biridir; kendi türünüz için yapmanız şarttır.
+Standart kütüphanenin bir sınıf şablonunu özelleştirmek, açıkça yasaklanmadıkça
+serbesttir; yeter ki özelleştirme bir **program tanımlı türe** *(program-defined type)*,
+yani standart kütüphanenin ya da gerçeklemenin tanımlamadığı bir sınıf ya da
+numaralandırma türüne bağlı olsun ve asıl şablonun gereklerini karşılasın.
+`std::hash<Nokta>` bu koşulları sağlar. İzin sınıf şablonları içindir; standart
+kütüphanenin işlev şablonlarını özelleştirmek tanımsız davranıştır; örneğin `std::swap`'i
+özelleştirmek yerine türün kendi isim alanında bir `swap` aşırı yüklemesi yazılır ve
+`swap` nitelenmeden çağrılır (bkz. Kısım 14.4).
 
-İkinci gereklilik `operator==`'dır; sırasız kaplar çarpışma durumunda eşitliğe bakar.
-Kısım 16.4'teki `= default` yazımı bunu tek satırda sağlar.
+> **Standart Notu — C++20**
+> **C++20 öncesi:** Koşulları sağlayan her standart kütüphane şablonu, işlev şablonları
+> da (ör. `std::swap`) dahil, kullanıcı tanımlı bir türe bağlı olarak
+> özelleştirilebilirdi.
+> **C++20 ile:** İzin yalnızca sınıf şablonları içindir; standart kütüphanenin işlev
+> şablonlarını özelleştirmek tanımsız davranıştır.
+> **Neden değişti:** İşlev şablonlarını, özellikle `std` içinde, özelleştirmenin
+> pratikte sorunlu olduğu görüldü (P0551R3).
+
+İkinci gereklilik anahtarların eşitliğidir. Kap, iki anahtarın eşdeğer olup olmadığına
+eşitlik karşılaştırıcısıyla karar verir; varsayılanı `std::equal_to`, yani `operator==`.
+Eşdeğer anahtarların karma değerleri de eşit olmalıdır. Örnekteki `= default` yazımı (bkz.
+Kısım 16.4) `operator==`'ı tek satırda sağlar.

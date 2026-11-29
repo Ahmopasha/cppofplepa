@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.2 Kapsülleme deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.2 Kapsülleme deyimleri
@@ -19,30 +19,35 @@ class Myclass {
     class Impl;                          // tamamlanmamış tür
     std::unique_ptr<Impl> pimpl;
 public:
-    Myclass();
-    ~Myclass();                          // tanımı kaynak dosyada olmak ZORUNDA
+    Myclass();                           // tanımı kaynak dosyada olmalı
+    ~Myclass();                          // tanımı kaynak dosyada olmalı
     void func();
 };
 ```
 
 İki kazancı vardır. **Derleme bağımlılığı kırılır**: gerçeklemede yapılan değişiklik,
-başlığı dahil eden dosyaların yeniden derlenmesini gerektirmez. Ve **ikili uyumluluk**
-korunur: sınıfın boyutu değişmediği için kütüphane güncellenirken kullanıcı kodu yeniden
-derlenmeyebilir.
+başlığı dahil eden dosyaların yeniden derlenmesini gerektirmez. Ayrıca sınıfın veri
+elemanları gerçeklemeden bağımsız kalır: `Impl`'e veri elemanı eklense de `Myclass`'ın
+tanımı değişmez. Kütüphaneler bunu, güncellenen kütüphanenin yeniden derlenmemiş kullanıcı
+koduyla çalışabilmesi, yani **ikili uyumluluk** *(binary compatibility)* için kullanır;
+ama ikili uyumluluk standardın konusu değildir, ne zaman sağlandığını standart belirtmez.
 
-Sonlandırıcı işlevin tanımı kaynak dosyada olmalıdır; başlıkta `= default` yazarsanız
-`unique_ptr` tamamlanmamış türü yok etmeye çalışır ve derlenmez. Bu, Cilt I Kısım
-2.6'daki tamamlanmamış tür kısıtının en sık karşılaşılan sonucudur.
+Sonlandırıcı işlevin tanımı kaynak dosyada, `Impl`'in tanımından sonra olmalıdır; başlıkta
+`= default` yazarsanız, sınıfı kullanan ve `Impl`'in tamamlanmamış olduğu kodda
+`std::unique_ptr` tamamlanmamış türü yok etmeye çalışır; bu bir sentaks hatasıdır. Aynısı
+kurucu işlev için de geçerlidir: kurucu işlev, bir hata durumunda hayata gelmiş veri
+elemanlarını yok edebilmek için onların sonlandırıcı işlevlerini de kullanır. Bu, Cilt I
+Kısım 2.6'daki tamamlanmamış tür kısıtının en sık karşılaşılan sonucudur.
 
-Bedeli, her erişimde bir dolaylılık ve bir dinamik bellek ayırmadır. **Fast Pimpl**,
-ayırma maliyetini ortadan kaldırmak için gerçeklemeyi sınıfın içindeki hizalanmış bir
-tamponda tutar; `placement new` ile oluşturulur (bkz. Kısım 17.3). Karşılığında
-gerçeklemenin boyutunu başlıkta bildirmek zorunda kalırsınız.
+Bedeli, her erişimde bir dolaylılık ve her nesne için bir dinamik bellek ayırmadır.
+**Fast Pimpl**, bu ayırmayı ortadan kaldırmak için gerçeklemeyi sınıfın içindeki
+hizalanmış bir tamponda tutar; `placement new` ile oluşturulur (bkz. Kısım 17.3).
+Karşılığında gerçeklemenin boyutunu ve hizalamasını başlıkta bildirmek zorunda kalırsınız.
 
 ### Attorney-Client
 
-`friend` bildirimi, Cilt I Kısım 12.16'da belirtildiği gibi sınıfın **bütün** `private`
-bölümünü açar. Attorney-Client, bu erişimi daraltır.
+`friend` bildirimi, Cilt I Kısım 12.16'da belirtildiği gibi sınıfın **bütün** `private` ve
+`protected` üyelerini açar. Attorney-Client, bu erişimi daraltır.
 
 Araya bir vekil sınıf konur; asıl sınıf yalnızca ona `friend` verir, vekil sınıf da
 yalnızca gerekli üyeleri kendi `private` bölümünden seçilmiş taraflara açar.
@@ -62,16 +67,20 @@ class Vekil {
 
 ### Hidden Friend
 
-Bir işlevi sınıf içinde `friend` olarak **tanımlamak**, onu yalnızca ADL yoluyla
-bulunabilir hâle getirir (bkz. Cilt I Kısım 14.4).
+Sınıf içinde `friend` olarak **tanımlanan** ve başka hiçbir yerde bildirilmeyen bir işlev,
+sıradan isim aramada bulunmaz; yalnızca ADL yoluyla, argümanlarından biri o sınıfla
+ilişkili olduğunda bulunur (bkz. Cilt I Kısım 14.4).
 
-Kazancı, işlevin isim aramaya hiç katılmamasıdır. Aday listesine girmediği için derleme
-hızlanır ve istenmeyen örtülü dönüşümlerle seçilme ihtimali ortadan kalkar.
+Kazancı, işlevin yalnızca gerektiği yerde aday olmasıdır. Çağrıdaki argümanlardan hiçbiri
+o sınıfla ilişkili değilse işlev aday listesine girmez; başka türden argümanlarla, örtülü
+bir dönüşüm üzerinden seçilme ihtimali de böylece ortadan kalkar.
 
 ### Thread-Safe Interface
 
-Sınıfın `public` işlevleri kilidi alır, `private` işlevleri almaz. Böylece bir `public`
-işlev diğerini çağırdığında aynı kilit iki kez alınmaya çalışılmaz.
+Sınıfın `public` işlevleri kilidi alır (bkz. Kısım 15.3), `private` işlevleri almaz.
+`public` işlevler işi birbirini değil `private` işlevleri çağırarak yaptırır; böylece aynı
+kilit iki kez alınmaya çalışılmaz. Bir `std::mutex`'i zaten kilitlemiş bir iş parçacığının
+onu yeniden kilitlemesi tanımsız davranıştır.
 
 ```cpp
 class Guvenli {
@@ -86,5 +95,6 @@ public:
 };
 ```
 
-`mutex` nesnesinin `mutable` olması gerekir; `const` üye işlevlerde de kilitlenebilmesi
-için (bkz. Cilt I Kısım 12.15).
+`std::lock_guard` kilidi oluşturulurken alır, kapsam bitince bırakır. `std::mutex`
+nesnesinin `mutable` olması gerekir; `const` üye işlevlerde de kilitlenebilmesi için (bkz.
+Cilt I Kısım 12.15).

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.6 Hata yönetimi deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.6 Hata yönetimi deyimleri
@@ -30,5 +30,7 @@ try { riskli(); }
 catch (...) { isle(); }
 ```
 
-Parametresiz `throw;` yalnızca `catch` bloğu içinde geçerlidir, ama o blok tarafından
-**çağrılan** bir işlevin içinde de çalışır. Deyimin dayandığı nokta budur.
+Parametresiz `throw;` işlenmekte olan hatayı yeniden gönderir; yazıldığı yerin bir `catch`
+bloğu olması gerekmez. Bu yüzden bir `catch` bloğundan **çağrılan** bir işlevin içinde de
+çalışır; deyimin dayandığı nokta budur. İşlenmekte olan bir hata yokken çalışırsa
+`std::terminate` çağrılır.

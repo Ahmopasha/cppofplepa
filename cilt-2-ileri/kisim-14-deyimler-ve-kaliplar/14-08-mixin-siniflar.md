@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.8 Mixin sınıflar"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.8 Mixin sınıflar
@@ -76,13 +76,19 @@ eklemektir; çok biçimlilik hedeflenmez.
 
 ### Boş taban sınıf optimizasyonu
 
-Mixin'lerin çoğu **durumsuzdur**; yalnızca işlev ekler, veri elemanı eklemez. Durumsuz
-bir sınıfın boyutu sıfır olamaz, ama taban sınıf olarak kullanıldığında derleyicinin ona
-yer ayırmama izni vardır (bkz. Kısım 6.8).
+Mixin'lerin çoğu **durumsuzdur**; yalnızca işlev ekler, veri elemanı eklemez. Böyle bir
+katman nesneye kendi verisini katmaz. Zincirdeki bütün katmanlar böyleyse ve `Cekirdek` de
+boşsa, en dıştaki katman dışında zincirdeki her sınıf boş bir taban sınıf olur; boş ve
+standart düzenli bir taban sınıfın alt nesnesi sıfır boyutludur, en dıştaki katmandan
+oluşturulan tam nesnenin boyutu ise sıfırdan büyüktür (bkz. Kısım 6.8). Boş ama standart
+düzenli olmayan bir katmanın alt nesnesinin sıfır boyutlu olup olmadığı gerçeklemeye
+bağlıdır (Kısım 6.8); sanal işlevli ya da sanal taban sınıflı bir katmanın boyutu ise
+sıfırdan büyüktür. `Cekirdek` veri taşıyorsa katmanlar boş taban sınıf değildir; boyutun
+artmayacağını standart güvence altına almaz.
 
-Bu, mixin tekniğinin maliyetsiz olmasının sebebidir. Beş katmanlı bir zincir kurabilir ve
-nesnenin boyutunu hiç artırmayabilirsiniz. Aynı davranışları composition ile eklemek —
-her katmanı veri elemanı yapmak — her katman için en az bir bayt maliyet getirirdi.
+Aynı davranışları composition ile eklemek — her katmanı veri elemanı yapmak — her katman
+için en az bir bayt getirir. C++20'den itibaren `[[no_unique_address]]` ile veri elemanı
+da sıfır boyutlu olabilir, ama bu gerçeklemeye bağlıdır (Kısım 6.8).
 
 ### İlke sınıflarıyla karşılaştırma
 
@@ -98,8 +104,8 @@ class Nesne {
 ```
 
 Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** Mixin'de eklenen işlevler
-nesnenin `public` arayüzünde görünür; ilke sınıflarında görünmez, sınıf onları içeride
-kullanır.
+nesnenin `public` arayüzünde görünür; yukarıdaki gibi veri elemanı olarak tutulan ilke
+sınıflarının işlevleri görünmez, sınıf onları içeride kullanır.
 
 Seçim kuralı şudur: eklenen davranışı kullanıcının **doğrudan çağırması** gerekiyorsa
 mixin, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı.

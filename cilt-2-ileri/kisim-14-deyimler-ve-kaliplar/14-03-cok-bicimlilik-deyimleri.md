@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.3 Çok biçimlilik deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.3 Çok biçimlilik deyimleri
@@ -59,14 +59,17 @@ public:
 };
 ```
 
-Şablon parametresiyle kurulan biçim derleme zamanında çözülür ve maliyetsizdir; STL
-kaplarının karşılaştırıcı ve ayırıcı parametreleri bu biçimdedir.
+Şablon parametresiyle kurulan biçim derleme zamanında çözülür; çağrı için sanal işlev ya
+da `std::function` gibi bir sarmalayıcı gerekmez. STL kaplarının karşılaştırıcı ve ayırıcı
+(bkz. Kısım 17.7) parametreleri bu biçimdedir.
 
 ### Polymorphic Exception
 
-Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu yeniden göndermek
-dilimlenmeye yol açabilir (bkz. Cilt I Kısım 18.3). Çözüm, hata sınıfına sanal bir
-`raise()` işlevi eklemektir:
+Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu `throw h;` ile
+göndermek dilimlenmeye yol açar: yeni hata nesnesinin türü referansın statik türünden
+alınır (bkz. Cilt I Kısım 18.3). Parametresiz `throw;` dilimlemez, ama yalnızca işlenmekte
+olan hatayı yeniden gönderir (Kısım 14.6). Elinizdeki nesne işlenmekte olan hata değilse
+çözüm, hata sınıfına sanal bir `raise()` işlevi eklemektir:
 
 ```cpp
 struct Hata {

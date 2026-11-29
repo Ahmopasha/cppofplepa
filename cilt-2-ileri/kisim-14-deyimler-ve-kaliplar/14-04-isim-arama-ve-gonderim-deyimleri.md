@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.4 İsim arama ve gönderim deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 14.4 İsim arama ve gönderim deyimleri
@@ -31,8 +31,16 @@ std::visit(Overloader{
 }, v);
 ```
 
-Deyim üç mekanizmayı bir arada kullanır: değişken sayıda parametreli kalıtım,
-`using` bildirimiyle paket açma (bkz. Kısım 4.5), ve deduction guide (bkz. Kısım 4.7).
+Deyim, değişken sayıda parametreli kalıtımı ve `using` bildirimiyle paket açmayı (bkz.
+Kısım 4.5) birlikte kullanır. C++17'de bunlara bir deduction guide eklemek gerekir (bkz.
+Kısım 4.7). `Overloader` lambdalardan kurulduğunda kurucu işlev bildirmez ya da devralmaz,
+sanal işlevi yoktur, tabanları `public`'tir ve sanal değildir; bu yüzden bir
+**bileşik türdür** (Cilt I Kısım 3.10). C++17'den itibaren taban sınıfları olan sınıflar
+da bu koşullarla bileşik tür olabilir; küme parantezindeki değerler önce taban alt
+nesnelerine verilir. C++20'den itibaren, deduction guide yazılmamışsa, bileşik bir sınıf
+şablonu için boş olmayan bir ilk değer listesinden çıkarım yapan ek bir aday kullanılır;
+yukarıdaki örnekteki deduction guide satırı silinirse lambda türleri bu adayla çıkarılır;
+yani C++20'de o satır gerekmez.
 
 ### ADL Fallback
 

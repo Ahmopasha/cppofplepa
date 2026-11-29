@@ -313,6 +313,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 |---|---|---|
 | idiom | deyim | Cilt II 14.1 |
 | policy class | ilke sınıfı | Cilt II 14.8 |
+| program-defined type | program tanımlı tür | Cilt II 14.7 |
+| user-defined type | kullanıcı tanımlı tür | Cilt I 14.2 |
+| binary compatibility | ikili uyumluluk | Cilt II 14.2 |
 | mixin | çevrilmedi | Cilt II 14.8 |
 | type erasure | çevrilmedi | Cilt II 14.3 |
 | RAII | çevrilmedi, açılımı verilir | Cilt I 18.6 |
