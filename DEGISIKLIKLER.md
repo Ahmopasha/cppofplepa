@@ -4,6 +4,20 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 13 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-13.md`):
+  - 13.1: hata göndermeme garantisi `noexcept` belirtecinden ayrıldı; `std::vector`
+    paragrafı Kısım 2.6'ya getirildi; atıflar.
+  - 13.2: belirteç işlevin dışına hata ile çıkılmamasıyla tanımlandı; koşullu biçim
+    örneği değişti; operatörün cevabı bildirimlere göre; `std::terminate` öncesinde
+    yığının geri sarılması gerçeklemeye bağlı.
+  - 13.3: gerekçe Kısım 6.3'teki statik/dinamik tür ayrımına bağlandı; C++17 Standart
+    Notu kutusu düzeltildi (C++14'te de gösterici ataması ve geçersiz kılma denetleniyordu;
+    "Neden değişti" P0012R1'e dayandırıldı).
+  - 13.4: `std::current_exception` ve `std::rethrow_exception` hatayı ya da kopyasını
+    gösterir; boş değerle `std::rethrow_exception` tanımsız davranış; `std::terminate`
+    kuralı `std::thread`/`std::jthread` ile sınırlandı; atıf Kısım 15.5.
+  - 13.5: işlev `try` bloğunun kapsamı alt nesnelerin ilk değer almasının tamamı.
+  - Sözlüğe üç kayıt.
 - Cilt II Kısım 12 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-12.md`):
   - 12.1: kapanış türü modelinde ayrılmış `__` adı yerine `Kapanis`; referansla
     yakalamada veri elemanının belirtilmemiş olması; `const` istisnası (`this` ile

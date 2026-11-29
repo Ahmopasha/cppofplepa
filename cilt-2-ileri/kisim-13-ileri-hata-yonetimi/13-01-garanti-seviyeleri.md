@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.1 Garanti seviyeleri"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 13.1 Garanti seviyeleri
@@ -23,15 +23,18 @@ geçerlidir. Ama hangi duruma geçildiği belirtilmemiştir; nesne değişmiş o
 oluşursa program, işlem hiç başlamamış gibi **eski durumuna döner.** İşlem ya tamamen
 yapılır ya hiç yapılmaz.
 
-**`noexcept` garantisi.** İşlev hiç hata göndermez.
+**Hata göndermeme garantisi** *(nothrow guarantee)*. İşlevden hata ile çıkılmaz. Dilde
+bunu bildirmenin yolu `noexcept` belirtecidir (Kısım 13.2); ama garanti belirtece bağlı
+değildir, belirteç taşımayan bir işlev de bu garantiyi verebilir.
 
-Cilt II Kısım 2.6'daki `vector` örneği bu sıralamanın somut uygulamasıydı: `vector`,
-yeniden yer ayırırken güçlü garanti vermek zorunda olduğu için, taşıyan kurucu işlevi
-yalnızca `noexcept` ise kullanır.
+Kısım 2.6'daki `std::vector` örneği bu sıralamanın somut uygulamasıydı: `reserve` ve sona
+tek öğe ekleme gibi işlemlerde `std::vector` güçlü garanti verir; tek istisna aşağıdadır.
+Bu yüzden yer değiştirirken, tür kopyalanabiliyorsa taşıyan kurucu işlevi yalnızca
+`noexcept` ise kullanır, değilse kopyalar; tür kopyalanamıyorsa hata gönderebilen taşıyan
+kurucu işlevi de kullanır, ama o durumda güçlü garanti yoktur.
 
-Güçlü garanti bedava değildir; genellikle geçici bir kopya oluşturup başarı hâlinde
-takas etmeyi gerektirir. Cilt II Kısım 2.8'deki copy-and-swap deyimi tam olarak bu
-düzeni kurar.
+Güçlü garanti bedava değildir; genellikle geçici bir kopya oluşturup başarı hâlinde takas
+etmeyi gerektirir. Kısım 2.8'deki copy-and-swap deyimi tam olarak bu düzeni kurar.
 
 > Her işlev için **hangi garantiyi verdiğinizi belgeleyin.** Belgelenmemiş bir garanti,
 > çağıran kod tarafından varsayılamaz.

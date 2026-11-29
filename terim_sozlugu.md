@@ -208,6 +208,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | static type | statik tür | Cilt I 19.1 |
 | small string optimization | küçük yazı optimizasyonu | Cilt I 20.6 |
 | basic / strong guarantee | temel / güçlü garanti | Cilt II 13.1 |
+| nothrow guarantee | hata göndermeme garantisi | Cilt II 13.1 |
+| potentially-throwing expression | hata gönderebilen ifade | Cilt II 13.2 |
+| function-try-block | işlev `try` bloğu | Cilt II 13.5 |
 | moved-from state | kaynağı devralınmış nesne durumu | Cilt I 2.4.7 |
 | copy elision | kopyalama eliminasyonu | Cilt II 3.1 |
 | pessimistic move | çevrilmedi | Cilt II 2.7 |

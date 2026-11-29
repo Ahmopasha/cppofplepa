@@ -4,7 +4,7 @@ kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.3 `noexcept` ve geçersiz kılma"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 13.3 `noexcept` ve geçersiz kılma
@@ -19,14 +19,19 @@ class Base2               { public: virtual void f(int) noexcept; };
 class Der2 : public Base2 { public: void f(int) override;         };   // sentaks hatası
 ```
 
-Sebep, Cilt II Kısım 6.3'teki ilkeyle aynıdır: çağıran kod taban sınıfın sözleşmesine
-güvenir. Taban sınıf "hata göndermem" demişse, türemiş sınıf bu vaadi bozamaz; tersi
-serbesttir çünkü daha güçlü bir vaat vermek sözleşmeyi ihlal etmez.
+Sebep şudur: taban sınıf göstericisi üzerinden yapılan bir çağrıda `noexcept` sorusu taban
+sınıftaki bildirime, yani statik türe göre cevaplanır; çalışan gövde ise dinamik türe göre
+seçilir (Kısım 6.3). Taban sınıf "hata göndermem" demişse çağıran kod buna güvenir;
+türemiş sınıf bu vaadi bozamaz. Tersi serbesttir: daha güçlü bir vaat, çağıranın güvendiği
+vaadi bozmaz.
 
 > **Standart Notu — C++17**
-> **C++17 öncesi:** `noexcept` bir işlevin türünün parçası değildi; yalnızca bir
-> belirteçti. İşlev göstericilerine atamada denetlenmezdi.
+> **C++17 öncesi:** `noexcept` bir işlevin türünün parçası değildi. Geçersiz kılmadaki
+> kural ve işlev göstericisine atamadaki benzer denetim yine vardı: `noexcept` bir
+> göstericiye `noexcept` olmayan bir işlev atanamazdı. Ama göstericiyi gösteren
+> gösterici gibi dolaylı durumlar denetlenmiyordu.
 > **C++17 ile:** `noexcept` işlev türünün parçası oldu. `void(*)() noexcept` ile
-> `void(*)()` artık farklı türlerdir ve geçersiz kılmada yukarıdaki kural uygulanır.
-> **Neden değişti:** Taşıma semantiğinin `noexcept`e bağımlı hâle gelmesi (bkz. Kısım
-> 2.6), belirtecin tür sistemine dahil edilmesini gerekli kıldı.
+> `void(*)()` artık farklı türlerdir; `noexcept` işlevin göstericisi `noexcept` olmayan
+> göstericiye dönüşür, tersi olmaz.
+> **Neden değişti:** Belirtecin türün parçası olmaması tür sisteminde boşluklar
+> bırakıyordu; önerge (P0012R1) bunları kapatmak için belirteci türe kattı.

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.4 `std::exception_ptr`"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 13.4 `std::exception_ptr`
@@ -30,11 +30,17 @@ if (tutulan)
     std::rethrow_exception(tutulan);        // yeniden gönder
 ```
 
-Üç işlev birlikte çalışır. `std::current_exception`, `catch` bloğu içinde çağrılır ve
-işlenmekte olan hatayı bir nesnede tutar. `std::rethrow_exception` onu yeniden gönderir.
-`std::make_exception_ptr` ise bir fabrika işlevidir; elinizdeki hata nesnesinden
-doğrudan `exception_ptr` üretir.
+Üç işlev birlikte çalışır. `std::current_exception` genellikle bir `catch` bloğu içinde
+çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir
+`std::exception_ptr` döndürür; hangisinin döndüğü belirtilmemiştir. İşlenmekte olan bir
+hata yoksa boş bir değer döndürür. `std::rethrow_exception` gösterilen hatayı ya da onun
+bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. Boş bir
+`std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız davranıştır.
+`std::make_exception_ptr` ise bir fabrika işlevidir; elinizdeki hata nesnesinin kopyasını
+gösteren bir `std::exception_ptr` üretir.
 
-Asıl kullanım alanı **iş parçacıkları arasıdır.** Bir iş parçacığında oluşan hata,
-diğerine sıçramaz; `std::future` mekanizması hatayı `exception_ptr` olarak taşır ve
-`get()` çağrıldığında yeniden gönderir (bkz. Kısım 15).
+Asıl kullanım alanı **iş parçacıkları arasıdır.** Bir iş parçacığında oluşan hata diğerine
+kendiliğinden geçmez; `std::thread` ya da `std::jthread`'e verilen işlevden yakalanmadan
+çıkan hatada `std::terminate` çağrılır. `std::future` hatayı başka bir iş parçacığına
+taşıyabilir: `std::promise::set_exception` hatayı `std::exception_ptr` olarak alır,
+`std::future::get` çağrıldığında saklanan hata yeniden gönderilir (bkz. Kısım 15.5).

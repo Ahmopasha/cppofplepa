@@ -3,35 +3,52 @@ cilt: "II — İleri"
 kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.2 `noexcept` belirteci ve operatörü"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-11 (C++23)"
 ---
 
 ## 13.2 `noexcept` belirteci ve operatörü
 
 İkisi ayrı şeylerdir ve aynı anahtar sözcükle yazılırlar.
 
-**Belirteç**, işlevin hata göndermeyeceğini bildirir:
+**Belirteç**, işlevin dışına hata ile çıkılmayacağını bildirir. İşlevin içinde gönderilip
+yine içinde yakalanan hata bu taahhüdü bozmaz.
 
 ```cpp
 void f() noexcept;
 ```
 
-Koşullu biçimi, başka bir ifadenin `noexcept`liğine bağlar:
+Koşullu biçimi, `bool` türüne dönüşen bir sabit ifade alır; ifade `true` ise işlev
+`noexcept`'tir. Koşul çoğu zaman aşağıdaki operatörle yazılır; operanda gövdedeki ifade
+elle konur: bu ifade bir **hata gönderebilen ifade** *(potentially-throwing expression)*
+değilse işlev de `noexcept` olur. Koşulun gövdeyle uyumu denetlenmez.
 
 ```cpp
 template<typename T>
-void g(T t) noexcept(std::is_nothrow_copy_constructible_v<T>);
+void takas(T& a, T& b) noexcept(noexcept(a.swap(b)))
+{
+    a.swap(b);
+}
 ```
 
-**Operatör**, bir ifadenin hata gönderip göndermeyeceğini derleme zamanında sorgular ve
-`bool` üretir:
+**Operatör**, bir ifadenin hata gönderebilen bir ifade olup olmadığını derleme zamanında
+sorgular: ifade hata gönderebilen bir ifade değilse `true`, öyleyse `false` üretir. Cevap
+gövdelere bakılarak değil bildirimlere göre verilir: `noexcept` bildirilmemiş sıradan bir
+işlevin çağrısı, işlev gerçekte hiç hata göndermese de `false` verir. Operanddaki bir
+`throw` ifadesi de sonucu `false` yapar.
 
+<!-- kod-baglam
+void f() noexcept;
+-->
 ```cpp
+void g();
 static_assert(noexcept(f()));
+static_assert(!noexcept(g()));     // g, noexcept bildirilmemiş
 ```
 
-Operatör ifadeyi **çalıştırmaz**; `sizeof` gibi değerlendirilmeyen bağlamdır
-(bkz. Kısım 5.5).
+Operatör ifadeyi **çalıştırmaz**; operandı, `sizeof`'unki gibi, değerlendirilmeyen bir
+bağlamdır (bkz. Kısım 5.5).
 
-`noexcept` bildirilmiş bir işlev yine de hata gönderirse, yakalanmaz;
-`std::terminate` çağrılır. Belirteç bir dilek değil, bir taahhüttür.
+`noexcept` bildirilmiş bir işlevden yine de hata ile çıkılmaya çalışılırsa, yani uygun
+`catch` bloğu aranırken işlevin en dış bloğuna ulaşılırsa, `std::terminate` çağrılır;
+`std::terminate` çağrılmadan önce yığının tamamen mi, kısmen mi geri sarıldığı, yoksa hiç
+mi geri sarılmadığı gerçeklemeye bağlıdır. Belirteç bir dilek değil, bir taahhüttür.
