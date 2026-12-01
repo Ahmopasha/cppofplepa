@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.1 `new` ifadesi ile `operator new` farkı"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 17.1 `new` ifadesi ile `operator new` farkı
@@ -18,7 +18,7 @@ konusudur.
 | `operator new` | Yalnızca ham bellek ayırır; kurucu işlev çağırmaz |
 
 `operator new`, imzası `void* operator new(std::size_t)` olan sıradan bir işlevdir.
-`new` ifadesi arka planda onu çağırır. `malloc`'a benzer, ama ondan başlıca üç farkı
+`new` ifadesi arka planda onu çağırır. `std::malloc`'a benzer, ama ondan başlıca üç farkı
 vardır: ayırma başarısız olursa, kurulu bir *new handler* varsa onu çağırıp yeniden dener;
 new handler yoksa boş gösterici döndürmez, `std::bad_alloc` gönderir (bkz. Kısım 17.4);
 program da kendi tanımıyla onun yerini alabilir.

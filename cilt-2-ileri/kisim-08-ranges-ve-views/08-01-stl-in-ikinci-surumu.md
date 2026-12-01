@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.1 STL'in ikinci sürümü"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 8.1 STL'in ikinci sürümü
@@ -31,7 +31,7 @@ kopyalama ve bellek ayırma olur.
 
 C++20'nin **ranges** kütüphanesi üçünü de ele alır. Standart kütüphanenin eski
 algoritmaları yerinde durur; çoğunun ranges sürümü `std::ranges` isim alanında bulunur.
-`accumulate` ve `reduce` gibi sayısal algoritmaların ise ranges sürümü yoktur.
+`std::accumulate` ve `std::reduce` gibi sayısal algoritmaların ise ranges sürümü yoktur.
 
 ```cpp
 #include <ranges>

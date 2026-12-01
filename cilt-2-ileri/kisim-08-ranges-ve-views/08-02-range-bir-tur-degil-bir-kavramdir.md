@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.2 `range` bir tür değil, bir kavramdır"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 8.2 `range` bir tür değil, bir kavramdır
@@ -24,12 +24,14 @@ concept range = requires(T& t) {
 
 Bunun sonucu, **STL kaplarının zaten birer aralık olmasıdır.** Yeni bir tür öğrenmiyor,
 mevcut türlere yeni bir arayüzden bakıyorsunuz. Ham diziler de aralıktır. Kap
-uyumlandırıcılarından `stack`, `queue` ve `priority_queue`, `begin()` ve `end()` sunmadığı
-için aralık değildir.
+uyumlandırıcılarından `std::stack`, `std::queue` ve `std::priority_queue`, `begin()` ve
+`end()` sunmadığı için aralık değildir.
 
-Kavram hiyerarşisi vardır. Başlıcaları `input_range`, `forward_range`,
-`bidirectional_range`, `random_access_range` ve `contiguous_range`'dir; bunlar Cilt I,
-Kısım 23.2'deki iteratör kategorilerinin aralık düzeyindeki karşılığıdır. `sized_range`
-ise bu zincirin dışında, ayrı bir özelliktir: eleman sayısı `std::ranges::size` ile
-**amortize sabit zamanda** *(amortized constant time)* alınabilen aralık demektir. Örneğin
-`std::forward_list` ileri yönlü bir aralıktır, ama `sized_range` değildir.
+Kavram hiyerarşisi vardır. Başlıcaları `std::ranges::input_range`,
+`std::ranges::forward_range`, `std::ranges::bidirectional_range`,
+`std::ranges::random_access_range` ve `std::ranges::contiguous_range`'dir; bunlar Cilt I,
+Kısım 23.2'deki iteratör kategorilerinin aralık düzeyindeki karşılığıdır.
+`std::ranges::sized_range` ise bu zincirin dışında, ayrı bir özelliktir: eleman sayısı
+`std::ranges::size` ile **amortize sabit zamanda** *(amortized constant time)* alınabilen
+aralık demektir. Örneğin `std::forward_list` ileri yönlü bir aralıktır, ama
+`std::ranges::sized_range` değildir.

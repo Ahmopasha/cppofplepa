@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "2.3 Kopyalanabilirlik ve taşınabilirlik tasarımı"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-10 (C++23)"
 ---
 
 ## 2.3 Kopyalanabilirlik ve taşınabilirlik tasarımı

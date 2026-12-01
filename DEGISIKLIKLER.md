@@ -4,6 +4,12 @@
 
 ### Düzeltmeler
 
+- Tarama sonu biçim işleri:
+  - Kural öncesi işlenen on kısma `std::` öneki (Cilt I 6, 8, 27; Cilt II 1, 2, 3, 8, 15,
+    17, 18): kütüphane adları, iç isim alanları tam nitelenerek (`std::ranges::`,
+    `std::views::`, `std::execution::`, `std::memory_order::`); üye adları öneksiz.
+  - "İşleç" → "operatör": Cilt II 11.7 ve 15.8.
+  - Klasör taramasında değişmeyen 22 dosyanın `son_kontrol` alanı tarama ayına getirildi.
 - Cilt II Kısım 16 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-16.md`):
   - 16.1: tür dönüştürme işlevinde C++23 açık nesne parametresi; `bool`'a bağlamsal
     dönüşüm ve `explicit` dönüşüm işlevi.
@@ -599,6 +605,9 @@
 
 ### Bakım
 
+- BAKIM.md'deki `std::` öneki kuralı ayrıntılandırıldı (tablo hücreleri, kod yorumları,
+  iç isim alanları, üye adları); README "Depo düzeni"ne `tarama/`, `YOL_HARITASI.md` ve
+  `CLAUDE.md` eklendi.
 - Kod denetiminin başarı sinyali sıkılaştırıldı (Kimi ve ChatGPT incelemeleri):
   - `derle.py --kod`, kod denetimi çalışamazsa (ör. derleyici yok) başarısız döner ve
     `--kati`'yi kod denetimine de aktarır; önceden sonuç ne olursa olsun 0 dönüyordu.

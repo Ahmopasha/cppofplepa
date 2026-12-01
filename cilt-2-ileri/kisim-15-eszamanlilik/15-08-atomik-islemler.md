@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Eşzamanlılık"
 baslik: "15.8 Atomik işlemler"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 15.8 Atomik işlemler
@@ -31,27 +31,27 @@ atomik tür de data race'i önler; standart performans hakkında bir şey söyle
 C++20'ye kadar **her zaman kilitsiz olma garantisi veren** tek tür `std::atomic_flag`'ti.
 C++20'den beri **barındırılan** *(hosted)* gerçeklemelerde `std::atomic_signed_lock_free`
 ve `std::atomic_unsigned_lock_free` tür eş adları da her zaman kilitsizdir.
-`atomic_flag`'in işlemleri `test_and_set` ve `clear`'dı; C++20 `test`, `wait`,
+`std::atomic_flag`'in işlemleri `test_and_set` ve `clear`'dı; C++20 `test`, `wait`,
 `notify_one` ve `notify_all`'ı ekledi. İlkel bir kilit kurmaya yeter.
 
 ### Bellek sıralaması
 
-Atomik işlemlerin üye işlev biçimleri bir `std::memory_order` değeri alabilir; işleç
+Atomik işlemlerin üye işlev biçimleri bir `std::memory_order` değeri alabilir; operatör
 biçimleri (`=`, `++`, `T`'ye dönüşüm) her zaman varsayılanı kullanır. Varsayılan
 `std::memory_order::seq_cst`'dir (Kısım 15.1).
 
 | Sıralama | Ne garantiler |
 |---|---|
-| `seq_cst` | Bütün `seq_cst` işlemleri için tek bir toplam sıra; en güçlü |
-| `acquire` / `release` / `acq_rel` | `release` işlemiyle, onun yazdığı değeri okuyan `acquire` işlemi arasında sıralama; `acq_rel` okuyup yazan işlemlerde ikisini birden yapar; yaygın ve yeterli |
-| `relaxed` | Yalnızca atomiklik; başka verilere sıralama getirmez, ama aynı atomik nesne üzerindeki değişikliklerin tek bir sırası yine vardır |
+| `std::memory_order::seq_cst` | Bütün `std::memory_order::seq_cst` işlemleri için tek bir toplam sıra; en güçlü |
+| `std::memory_order::acquire` / `std::memory_order::release` / `std::memory_order::acq_rel` | `std::memory_order::release` işlemiyle, onun yazdığı değeri okuyan `std::memory_order::acquire` işlemi arasında sıralama; `std::memory_order::acq_rel` okuyup yazan işlemlerde ikisini birden yapar; yaygın ve yeterli |
+| `std::memory_order::relaxed` | Yalnızca atomiklik; başka verilere sıralama getirmez, ama aynı atomik nesne üzerindeki değişikliklerin tek bir sırası yine vardır |
 
-Altıncı değer `consume`'dur; standart bir notta onun yerine `acquire` kullanılmasını
-önerir.
+Altıncı değer `std::memory_order::consume`'dur; standart bir notta onun yerine
+`std::memory_order::acquire` kullanılmasını önerir.
 
 > **Varsayılanı değiştirmeyin.** Gevşetilmiş sıralamalar yalnızca ölçümle kanıtlanmış bir
 > darboğaz varsa ve modelin tamamı anlaşılmışsa kullanılır. Yanlış kullanımı, test
 > ortamında hiç ortaya çıkmayan hatalar üretir.
 
-Sayaç artırma gibi bağımsız işlemlerde `relaxed` güvenlidir; bayrak ve kilit kurulumunda
-`acquire`/`release` gerekir.
+Sayaç artırma gibi bağımsız işlemlerde `std::memory_order::relaxed` güvenlidir; bayrak ve
+kilit kurulumunda `std::memory_order::acquire`/`std::memory_order::release` gerekir.

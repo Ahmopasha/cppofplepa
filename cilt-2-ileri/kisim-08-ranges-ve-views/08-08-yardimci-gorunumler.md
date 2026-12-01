@@ -3,21 +3,21 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.8 Yardımcı görünümler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 8.8 Yardımcı görünümler
 
-**`views::all`**, bir aralığı görünüme çevirir. Boru hattının başında örtülü olarak
+**`std::views::all`**, bir aralığı görünüme çevirir. Boru hattının başında örtülü olarak
 uygulanır.
 
-**`views::counted`**, bir iteratör ve sayı alıp aralık üretir; C'den gelen
+**`std::views::counted`**, bir iteratör ve sayı alıp aralık üretir; C'den gelen
 `(gösterici, uzunluk)` ikilisini ranges dünyasına taşır.
 
 **`std::ranges::subrange`**, bir aralığın içindeki başka bir aralıktır. Bir iteratörü ve
 bir sentineli tek nesnede paketler; eski STL arayüzlerinden ranges'e köprü kurar.
 
-**`views::common`**, `begin()` ve `end()` türleri farklı olan bir aralığı, ikisi aynı
+**`std::views::common`**, `begin()` ve `end()` türleri farklı olan bir aralığı, ikisi aynı
 olan bir aralığa çevirir. Sentinel kullanan bir görünümü eski STL algoritmalarına
 geçirmek için gerekir:
 

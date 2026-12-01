@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Eşzamanlılık"
 baslik: "15.3 Kilit türleri"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 15.3 Kilit türleri
@@ -34,9 +34,9 @@ Kilit sarmalayıcıları da dörde ayrılır:
 | Sarmalayıcı | Özelliği |
 |---|---|
 | `std::lock_guard` | En basit; taşınamaz, ertelenemez |
-| `std::unique_lock` | Taşınabilir, ertelenebilir, `condition_variable` ile çalışır |
+| `std::unique_lock` | Taşınabilir, ertelenebilir, `std::condition_variable` ile çalışır |
 | `std::scoped_lock` | **Birden fazla** kilidi kilitlenme riski olmadan alır (C++17) |
-| `std::shared_lock` | `shared_mutex` ile paylaşımlı erişim (C++14) |
+| `std::shared_lock` | `std::shared_mutex` ile paylaşımlı erişim (C++14) |
 
 İki kilidi ayrı ayrı almak **ölümcül kilitlenmeye** *(deadlock)* yol açabilir: iki iş
 parçacığı ikisini ters sırada alırsa ikisi de bekler. `std::scoped_lock` bunu, kilitleri

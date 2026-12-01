@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.7 `std::byte`"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 11.7 `std::byte`
@@ -39,8 +39,8 @@ b * 2;          // sentaks hatası
 std::cout << b; // sentaks hatası — akım operatörü tanımlı değil
 ```
 
-Kütüphane işleç olarak yalnızca bit işleçlerini tanımlar: `&`, `|`, `^`, `<<`, `>>` ve
-bunların bileşik atama biçimleri ile tekli `~`; kaydırmada sağ operand bir tamsayıdır.
+Kütüphane operatör olarak yalnızca bit operatörlerini tanımlar: `&`, `|`, `^`, `<<`, `>>`
+ve bunların bileşik atama biçimleri ile tekli `~`; kaydırmada sağ operand bir tamsayıdır.
 Bunların yanında, her `enum` gibi, eşitlik ve sıralama karşılaştırmaları da
 kullanılabilir.
 

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.2 Sınıf düzeyinde yükleme"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 17.2 Sınıf düzeyinde yükleme
@@ -36,8 +36,8 @@ public:
 
 **İkisi eşleştirilmelidir.** Yalnızca `operator new` yükleyip `operator delete`
 yüklemezseniz, hem `delete` ifadesi hem de kurucu işlev hata gönderdiğinde yapılan
-temizlik global `operator delete`'i çağırır. Örnekteki gibi bellek `malloc` ile ayrılmışsa
-bu, eşleşmeyen ayırma ve bırakmadır; tanımsız davranıştır.
+temizlik global `operator delete`'i çağırır. Örnekteki gibi bellek `std::malloc` ile
+ayrılmışsa bu, eşleşmeyen ayırma ve bırakmadır; tanımsız davranıştır.
 
 **Dizi biçimleri ayrıdır.** `operator new[]` ve `operator delete[]` ayrıca yüklenmelidir.
 

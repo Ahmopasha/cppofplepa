@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Eşzamanlılık"
 baslik: "15.9 Paralel algoritmalar"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 15.9 Paralel algoritmalar
@@ -18,18 +18,19 @@ ekledi. İş parçacığı ve bölme işini kütüphane üstlenir.
 std::sort(std::execution::par, v.begin(), v.end());
 ```
 
-Standart dört ilke tanımlar: `seq` (sıralı), `par` (paralel), `par_unseq` (paralel ve
-vektörleşmiş), `unseq` (yalnızca vektörleşmiş, C++20). `seq` dışındaki ilkeler birer
-izindir, zorunluluk değildir: `par` paralel yürütmeye izin verir, ama gerçekleme işi
-çağıran iş parçacığında da yapabilir.
+Standart dört ilke tanımlar: `std::execution::seq` (sıralı), `std::execution::par`
+(paralel), `std::execution::par_unseq` (paralel ve vektörleşmiş), `std::execution::unseq`
+(yalnızca vektörleşmiş, C++20). `std::execution::seq` dışındaki ilkeler birer izindir,
+zorunluluk değildir: `std::execution::par` paralel yürütmeye izin verir, ama gerçekleme
+işi çağıran iş parçacığında da yapabilir.
 
 Kullanım koşulları katıdır. Geçirdiğiniz çağrılabilir nesneler **data race üretmemeli**.
-`par_unseq` ve `unseq` durumunda kilit almak gibi **vektörleşmeye uygun olmayan**
-*(vectorization-unsafe)* kütüphane işlevleri de çağrılmamalıdır; çağrılırsa davranış
-tanımsızdır, çünkü vektörleşme işlemlerin birbirine geçmesine yol açar. Standart ilkelerin
-dördünde de algoritmanın çağırdığı bir **öğe erişim işlevinden**
-*(element access function)*, örneğin geçirdiğiniz karşılaştırıcıdan, hata kaçarsa
-`std::terminate` çağrılır; bu hata, ilkesiz çağrıdaki gibi çağırana ulaşmaz.
+`std::execution::par_unseq` ve `std::execution::unseq` durumunda kilit almak gibi
+**vektörleşmeye uygun olmayan** *(vectorization-unsafe)* kütüphane işlevleri de
+çağrılmamalıdır; çağrılırsa davranış tanımsızdır, çünkü vektörleşme işlemlerin birbirine
+geçmesine yol açar. Standart ilkelerin dördünde de algoritmanın çağırdığı bir **öğe erişim
+işlevinden** *(element access function)*, örneğin geçirdiğiniz karşılaştırıcıdan, hata
+kaçarsa `std::terminate` çağrılır; bu hata, ilkesiz çağrıdaki gibi çağırana ulaşmaz.
 
 Kazanç her zaman oluşmaz. Standart bir iş parçacığı kurulmasını bile garanti etmez; küçük
 kaplarda paralel yürütmenin ek maliyeti kazancı aşabilir. Ölçmeden kullanmayın.

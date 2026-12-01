@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.2.6 Her `&&` forwarding reference değildir"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ### 1.2.6 Her `&&` forwarding reference değildir
@@ -18,7 +18,7 @@ template<typename T>
 void f1(const T&& arg);          // const var: çıkarım kuralı bozuldu
 
 template<typename T>
-void f2(std::vector<T>&& arg);   // T çıkarılır, ama biçim T&& değil: vector<T>&&
+void f2(std::vector<T>&& arg);   // T çıkarılır, ama biçim T&& değil: std::vector<T>&&
 
 template<typename T>
 class Myclass {

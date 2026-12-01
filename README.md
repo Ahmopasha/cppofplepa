@@ -61,9 +61,13 @@ gecisler/                            kısımlar ve ciltler arasındaki geçiş p
 araclar/derle.py                     derleme betiği
 araclar/kod_denetimi.py              kod örneklerinin denetimi
 araclar/pdf/baslik.tex               PDF biçimlendirmesi
+tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
+                                     sonuçları
 terim_sozlugu.md                     Türkçe karşılıkların dizini
 BAKIM.md                             güncellik kontrolü ve yazım kuralları
 DEGISIKLIKLER.md                     sürümler arası değişiklikler
+YOL_HARITASI.md                      bakım ve geliştirme için sıradaki işler
+CLAUDE.md                            depoda çalışan yapay zekâ oturumlarına ek kurallar
 ```
 
 **Dosya adındaki sayılar sırayı belirler**, ardından gelen metin yalnızca okuyana

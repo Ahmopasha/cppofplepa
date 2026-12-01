@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.6 Ömrün uzatılmasının iki istisnası"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 17.6 Ömrün uzatılmasının iki istisnası
@@ -64,5 +64,5 @@ bağlamda çalışır. İşlev sınırını veya nesne sınırını aştığınd
 yaşaması gerektiğini belirleyemez.
 
 > **Referans türünden veri elemanı tutmaktan kaçının.** Kaçınamıyorsanız, bağlanan
-> nesnenin sınıf nesnesinden uzun yaşadığını belgeleyin. Aynı uyarı `string_view` ve
-> `span` için de geçerlidir (bkz. Kısım 11.2).
+> nesnenin sınıf nesnesinden uzun yaşadığını belgeleyin. Aynı uyarı `std::string_view` ve
+> `std::span` için de geçerlidir (bkz. Kısım 11.2).

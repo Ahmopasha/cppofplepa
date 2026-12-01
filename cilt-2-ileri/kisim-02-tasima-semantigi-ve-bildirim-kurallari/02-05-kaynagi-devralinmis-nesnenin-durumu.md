@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "2.5 Kaynağı devralınmış nesnenin durumu"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 2.5 Kaynağı devralınmış nesnenin durumu
@@ -14,9 +14,9 @@ nesneye taşınmış `std::unique_ptr` boştur.
 
 Geçerli ama belirtilmemiş durumun pratik karşılığı üç maddedir. Nesnenin sonlandırıcı
 işlevi güvenle çalışır. Tür atamayı destekliyorsa nesneye yeni bir değer atayabilirsiniz.
-Ön koşulu olmayan işlemler (bir `vector` için `size()`, `empty()`, `clear()`) çağrılabilir
-ve türü için belirtildiği gibi davranır; ön koşulu nesnenin değerine bağlı işlemlerden
-(`front()`, `pop_back()`) önce ise bu koşul denetlenmelidir.
+Ön koşulu olmayan işlemler (bir `std::vector` için `size()`, `empty()`, `clear()`)
+çağrılabilir ve türü için belirtildiği gibi davranır; ön koşulu nesnenin değerine bağlı
+işlemlerden (`front()`, `pop_back()`) önce ise bu koşul denetlenmelidir.
 
 ```cpp
 std::string s(10000, 'A');

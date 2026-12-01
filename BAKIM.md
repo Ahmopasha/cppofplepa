@@ -177,7 +177,10 @@ Cilt I'deki bir cümle, Cilt II'nin ufkunda da doğru kalmalıdır.
 kaynağıdır.
 
 **Kütüphane adları.** Metinde standart kütüphane adı her zaman `std::` önekiyle yazılır;
-başlıklar ve tablo sütun başlıkları bunun dışındadır.
+başlıklar ve tablo sütun başlıkları bunun dışındadır. Tablo hücreleri ve kod yorumları
+da öneklidir. İç isim alanındaki adlar tam nitelenir (`std::ranges::forward_range`,
+`std::views::filter`, `std::execution::par`, `std::memory_order::acquire`). Bir sınıfın
+üyeleri (`size()`, `join`, `value_type`) öneksiz yazılır.
 
 **Terimler.** Yeni bir terim ilk geçtiği yerde `**Türkçe karşılık** *(İngilizce terim)*`
 biçiminde tanıtılır ve `terim_sozlugu.md`'ye eklenir. Sözlüğün sonundaki üç soru,

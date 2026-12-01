@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "Kısım 2 — Taşıma Semantiği ve Bildirim Kuralları"
 kaynak: "derleyen"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-10 (C++23)"
 ---
 
 # Kısım 2 — Taşıma Semantiği ve Bildirim Kuralları

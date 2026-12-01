@@ -3,12 +3,12 @@ cilt: "II — İleri"
 kisim: "15 — Eşzamanlılık"
 baslik: "15.6 `std::async`"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 15.6 `std::async`
 
-`promise` ve `future` nesneleriyle uğraşmadan aynı işi yapar.
+`std::promise` ve `std::future` nesneleriyle uğraşmadan aynı işi yapar.
 
 ```cpp
 std::future<int> f = std::async(std::launch::async, [] { return 42; });
@@ -29,12 +29,12 @@ yazılmalıdır**:
 çalışmayabilir.
 
 Bir tuzağı daha vardır: `std::launch::async` ile (ya da birden çok ilke verildiğinde veya
-ilke yazılmadığında gerçeklemenin `async`'i seçmesiyle) başlatılmış ve henüz bitmemiş bir
-işin son `future` nesnesi yok edilirken **sonlandırıcı işlev işin bitmesini bekler.**
-(`std::launch::deferred` ile başlatılan işi sonlandırıcı işlev çalıştırmaz; daha önce
-`get()` ya da `wait()` çağrılmadıysa iş hiç çalışmaz.) `std::launch::async` ile yapılan
-bir `std::async` çağrısının döndürdüğü `future`'ı bir değişkende tutmazsanız geçici
-`future` hemen yok olur ve satır, iş bitene kadar bekler:
+ilke yazılmadığında gerçeklemenin `std::async`'i seçmesiyle) başlatılmış ve henüz bitmemiş
+bir işin son `std::future` nesnesi yok edilirken **sonlandırıcı işlev işin bitmesini
+bekler.** (`std::launch::deferred` ile başlatılan işi sonlandırıcı işlev çalıştırmaz; daha
+önce `get()` ya da `wait()` çağrılmadıysa iş hiç çalışmaz.) `std::launch::async` ile
+yapılan bir `std::async` çağrısının döndürdüğü `std::future`'ı bir değişkende tutmazsanız
+geçici `std::future` hemen yok olur ve satır, iş bitene kadar bekler:
 
 <!-- kod-baglam
 void is();

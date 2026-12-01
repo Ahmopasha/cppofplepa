@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Eşzamanlılık"
 baslik: "15.4 `std::condition_variable`"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 15.4 `std::condition_variable`
@@ -34,8 +34,8 @@ void bildiren()
 
 Üç nokta önemlidir.
 
-**`std::unique_lock` gerekir**, `lock_guard` yetmez; `wait` çağrısı kilidi geçici olarak
-bırakır ve uyandığında yeniden alır.
+**`std::unique_lock` gerekir**, `std::lock_guard` yetmez; `wait` çağrısı kilidi geçici
+olarak bırakır ve uyandığında yeniden alır.
 
 **Koşul yüklemi yazılmalıdır.** Yüklemsiz `wait`, bir bildirim gelmeden de uyanıp
 dönebilir: buna **yalancı uyanma** *(spurious wakeup)* denir. Ayrıca bildirim, bekleme

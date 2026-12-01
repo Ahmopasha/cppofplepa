@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "27 — Eşzamanlılığa Giriş"
 baslik: "27.2 Data race"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 27.2 Data race
@@ -44,8 +44,8 @@ garanti etmez.
 
 Derleyici, data race olmadığını **varsayarak** optimizasyon yapma hakkına sahiptir.
 Değişkeni bir yazmaca alıp döngü boyunca belleğe hiç yazmayabilir; bu durumda bir iş
-parçacığının yaptığı artışların hiçbiri diğerine görünmez. Programın davranışı derleyiciye,
-optimizasyon seviyesine ve işlemci mimarisine göre değişir.
+parçacığının yaptığı artışların hiçbiri diğerine görünmez. Programın davranışı
+derleyiciye, optimizasyon seviyesine ve işlemci mimarisine göre değişir.
 
 > **Data race içeren bir program "çoğu zaman çalışıyor" olamaz.** Test ortamında doğru
 > sonuç vermesi, kodun doğru olduğunu göstermez.
@@ -108,7 +108,7 @@ veriyi kaç iş parçacığının okuduğunun önemi yoktur. Aksi belirtilmedik�
 kütüphane işlevleri, başka iş parçacıklarının erişebildiği nesnelerden yalnızca `const`
 olmayan argümanları (üye işlevlerde `this` dahil) üzerinden eriştiklerini değiştirebilir.
 
-**Senkronize edin.** Paylaşım da değişiklik de kaçınılmazsa, erişimleri `mutex` (bkz.
+**Senkronize edin.** Paylaşım da değişiklik de kaçınılmazsa, erişimleri `std::mutex` (bkz.
 Kısım 27.3) ile sıralayın ya da atomik işlemler kullanın.
 
 Sıralama bilinçli olarak bu şekildedir: kilit, ilk iki strateji uygulanamadığında
