@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.5 Kullanıcı tanımlı literal operatörleri"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.5 Kullanıcı tanımlı literal operatörleri
@@ -16,8 +16,10 @@ constexpr long double operator""_km(long double d) { return d * 1000.0; }
 auto mesafe = 2.5_km;      // 2500.0
 ```
 
-**Son ek alt çizgiyle başlamalıdır.** Alt çizgisiz son ekler standart kütüphaneye
-ayrılmıştır; `1s`, `2h`, `"abc"s` gibi kullanımlar oradan gelir.
+**Son ek alt çizgiyle başlamalıdır.** Alt çizgiyle başlamayan son ekler gelecekteki
+standartlaştırmaya ayrılmıştır; böyle bir son ek bildirmek derleyicinin bildirmek zorunda
+olmadığı hatadır. Standart kütüphanenin `1s`, `2h`, `"abc"s` gibi literallerdeki `s` ve
+`h` son ekleri bu ayrılmış alandan gelir.
 
 Şablon olmayan bir literal operatörde parametre listesi yalnızca aşağıdaki biçimlerden biri
 olabilir; başkası sentaks hatasıdır ve parametreye varsayılan argüman verilemez. Geri dönüş

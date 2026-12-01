@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.1 Tür dönüştürme operatör işlevleri"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.1 Tür dönüştürme operatör işlevleri
@@ -24,8 +24,9 @@ Kesir k{1, 2};
 double d = k;          // 0.5
 ```
 
-Yazımın üç özelliği vardır: geri dönüş türü **yazılmaz** (isimden anlaşılır), parametre
-almaz, ve `static` olamaz. Neredeyse her zaman `const` olmalıdır.
+Yazımın üç özelliği vardır: geri dönüş türü **yazılmaz** (isimden anlaşılır), nesne
+parametresi dışında parametre almaz, ve `static` olamaz. Neredeyse her zaman `const`
+olmalıdır. C++23'ten itibaren nesne parametresi açıkça da yazılabilir (Kısım 16.3).
 
 Bu işlevler örtülü dönüşüm zinciri oluşturur ve beklenmedik yerlerde devreye girer:
 
@@ -45,7 +46,11 @@ double d = k;                          // sentaks hatası
 double d = static_cast<double>(k);     // açık çağrı
 ```
 
-`explicit operator bool()` özel bir durumdur: `if`, `while` ve mantık operatörlerinin
-koşul konumunda **açık çağrı olmadan** devreye girer. Buna *bağlamsal dönüşüm*
-*(contextual conversion)* denir. Akıllı göstericiler ve akım sınıfları bu mekanizmayı
-kullanır; `if (p)` ve `while (std::cin >> x)` böyle çalışır.
+`explicit operator bool()` özel bir durumdur: örneğin `if` ve `while` koşullarında,
+yerleşik `!`, `&&` ve `||` operatörlerinin operandlarında **açık çağrı olmadan** devreye
+girer. Bu konumlardaki ifade, `bool t(e);` bildirimindeki gibi doğrudan ilk değer
+verilerek `bool`'a dönüştürülür; buna **`bool`'a bağlamsal dönüşüm**
+*(contextual conversion to bool)* denir. Bu dönüşümde `explicit` bir dönüşüm işlevi de
+kullanılabilir, ama yalnızca `bool`'a dönüştürüyorsa; `explicit operator double()` bu
+yoldan da devreye girmez. Akıllı göstericiler ve akım sınıfları bu mekanizmayı kullanır;
+`if (p)` ve `while (std::cin >> x)` böyle çalışır.

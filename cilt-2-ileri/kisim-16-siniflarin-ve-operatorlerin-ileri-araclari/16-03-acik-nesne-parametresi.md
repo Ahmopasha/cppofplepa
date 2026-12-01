@@ -4,7 +4,7 @@ kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.3 Açık nesne parametresi"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.3 Açık nesne parametresi
@@ -19,11 +19,15 @@ public:
 };
 ```
 
-İlk parametre `this` anahtar sözcüğüyle başlarsa, o parametre nesnenin kendisidir. Gövdede
-`this` göstericisi yoktur; `self` kullanılır.
+Parametre listesinin ilk parametresi `this` ile bildirilirse o parametre, üye işlevin
+çağrıldığı nesneyle sıradan bir parametre gibi ilk değer alır: türü referanssa nesnenin
+kendisine bağlanır, değer türündense nesneden ilk değer alan ayrı bir nesnedir: L-Value
+nesneden kopyalanır, R-Value nesneden taşınabilir (Kısım 2). Gövdede `this` göstericisi
+kullanılamaz; üyelere bu parametre üzerinden erişilir (`self` yalnızca örneklerde seçilen
+addır).
 
-Çözdüğü problem, 16.2'deki dört sürüm tekrarıdır. `const` olan ve olmayan, L-Value ve
-R-Value sürümlerini ayrı ayrı yazmak yerine tek şablon yazılır:
+Çözdüğü problemlerden biri, Kısım 16.2'deki sürüm tekrarıdır. `const` olan ve olmayan,
+L-Value ve R-Value nesneler için ayrı sürümler yazmak yerine tek şablon yazılır:
 
 ```cpp
 class Sarmal {
@@ -35,10 +39,17 @@ public:
 ```
 
 `Self`, nesnenin kategorisini ve `const`luğunu taşır; bu, Kısım 1.2'deki forwarding
-reference mekanizmasının üye işlevlere uygulanmış hâlidir.
+reference mekanizmasının üye işlevlere uygulanmış hâlidir. Bu şablon Kısım 16.2'deki iki
+sürümle aynı şeyi yapmaz: `const` olmayan L-Value nesnede `const std::vector<int>&` yerine
+`std::vector<int>&` döndürür, yani `veri` değiştirilebilir. `const` olmayan R-Value
+nesnede `veri`'yi değer olarak değil `std::vector<int>&&` olarak döndürür (`const` R-Value
+nesnede `const std::vector<int>&&`). Dönen referans nesnenin `veri` elemanını gösterir;
+nesne geçiciyse `veri` de onunla birlikte ömrünü yitirir; `auto&& r = Sarmal{}.al();`
+satırından sonra `r` ömrü bitmiş bir nesneyi gösterir ve onu kullanmak tanımsız
+davranıştır.
 
-İkinci kullanımı, özyinelemeli lambda ifadeleridir (bkz. Kısım 12). Üçüncüsü, CRTP
-deyimini `static_cast` yazmadan kurabilmektir (bkz. Kısım 6.13 ve 14).
+İkinci kullanımı, özyinelemeli lambda ifadeleridir (bkz. Kısım 12.6). Üçüncüsü, CRTP
+deyimini `static_cast` yazmadan kurabilmektir (bkz. Kısım 6.13).
 
 > **Standart Notu — C++23**
 > **C++23 öncesi:** Açık nesne parametresi yoktur; `const` ve referans nitelikli sürümler

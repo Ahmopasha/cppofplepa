@@ -3,14 +3,18 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.2 Referans niteleyicili üye işlevler"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.2 Referans niteleyicili üye işlevler
 
-Cilt I Kısım 12.7'de `const` üye işlevler anlatılmıştı. `const`luk, `this`'in
-gösterdiği nesnenin `const` olup olmadığını belirler. **Referans niteleyicisi** ise
-nesnenin **değer kategorisini** belirler.
+Cilt I Kısım 12.7'de `const` üye işlevler anlatılmıştı. `const`luk, `this`'in türünü
+(`const Myclass*`) ve dolayısıyla işlevin `const` nesneler için seçilip seçilemeyeceğini
+belirler. **Referans niteleyicisi** *(ref-qualifier)* ise üye işlevin hangi
+**değer kategorisindeki** nesne ifadeleri için seçilebileceğini belirler: `const` olmayan
+`&` sürümü yalnızca L-Value, `&&` sürümü yalnızca R-Value nesneler için seçilir. `const&`
+sürümü R-Value nesnelere de bağlanabilir; `&&` sürümü de varsa `const` olmayan R-Value
+nesnede o tercih edilir.
 
 ```cpp
 class Myclass {

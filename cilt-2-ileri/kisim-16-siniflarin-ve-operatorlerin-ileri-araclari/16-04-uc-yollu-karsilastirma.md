@@ -4,7 +4,7 @@ kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.4 Üç yollu karşılaştırma"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.4 Üç yollu karşılaştırma
@@ -21,8 +21,9 @@ public:
 };
 ```
 
-Bu tek satır, altı karşılaştırma operatörünü birden sağlar. Derleyici veri elemanlarını
-bildirim sırasına göre sırayla karşılaştırır.
+Bu tek satır, altı karşılaştırma operatörünü birden sağlar. Derleyici önce doğrudan taban
+sınıf alt nesnelerini, sonra `static` olmayan veri elemanlarını bildirim sırasına göre
+sırayla karşılaştırır.
 
 `<=>` operatörü `bool` değil, bir **sıralama kategorisi** *(comparison category)* döndürür:
 
@@ -32,10 +33,12 @@ bildirim sırasına göre sırayla karşılaştırır.
 | `std::weak_ordering` | Eşdeğer ama ayırt edilebilir (büyük/küçük harf duyarsız yazı gibi) |
 | `std::partial_ordering` | Bazı çiftler karşılaştırılamaz (`double` ve `NaN` gibi) |
 
-Derleyici, `a < b` gibi ifadeleri `(a <=> b) < 0` biçimine yeniden yazar; `operator<=>`
-burada bir **yeniden yazılmış aday** *(rewritten candidate)* olarak değerlendirilir.
-Böylece `<=>` dört ilişkisel operatörü karşılar; `!=` ise `!(a == b)` biçiminde `==` ile
-yeniden yazılır.
+Derleyici, `a < b` gibi ifadeleri `(a <=> b) < 0` biçimine yeniden yazar; argümanların
+yeri değiştirilerek `0 < (b <=> a)` biçimi de aday olur. `operator<=>` burada bir
+**yeniden yazılmış aday** *(rewritten candidate)* olarak değerlendirilir. Aynı biçimde
+`a == b` için `b == a`, `a <=> b` için de `0 <=> (b <=> a)` ters çevrilmiş aday olur.
+Böylece `<=>` dört ilişkisel operatörü karşılar; `!=` ise `!(a == b)` ya da `!(b == a)`
+biçiminde `==` ile yeniden yazılır.
 
 `==` operatörü ayrıdır ve `<=>`'den türetilmez; eşitlik denetimi çoğu zaman sıralamadan
 ucuzdur. **Ancak `<=>` operatörü `= default` ile bildirilmişse ve sınıf üye ya da friend
@@ -65,9 +68,10 @@ bildirilmez, gerekiyorsa `<=>` ile aynı ölçütle ayrıca yazılır.**
 > yazmak veya `boost::operators` gibi yardımcı kütüphanelere başvurmak gerekirdi.
 > Operatörlerin birbiriyle tutarlı olması programcının sorumluluğundaydı.
 > **C++20 ile:** Derleyici `<`, `>`, `<=` ve `>=` ifadelerini `<=>` ile, `!=` ifadesini
-> `==` ile yeniden yazar; `<=>`'den türetilen dört işlem kendi aralarında, `!=` de `==` ile
-> tutarlıdır; `==` ile `<=>`'nin tutarlılığı programcıya kalır. `<=>` `= default` ile
-> bildirilirse ve sınıf hiçbir `operator==` bildirmemişse `==` operatörü de örtülü
+> `==` ile yeniden yazar; `<=>`'den türetilen dört işlem kendi aralarında, `!=` de `==`
+> ile tutarlıdır; `==` ile `<=>`'nin tutarlılığı programcıya kalır. `<=>` `= default`
+> ile bildirilirse ve sınıf hiçbir `operator==` bildirmemişse `==` operatörü de örtülü
 > olarak bildirilir ve tek satır altısını birden sağlar.
-> **Neden değişti:** Altı operatörü elle yazmak hem tekrar hem hata kaynağıydı; özellikle
-> `<` ile `<=` arasındaki tutarsızlıklar sessizce yanlış çalışan koda yol açıyordu.
+> **Neden değişti:** Önergenin (P0515R0) amacı, tür yazarının tek bir işlev yazarak
+> bütün karşılaştırmaları elde etmesi; varsayılanların doğru, sonucun da elle yazılmış
+> kadar verimli olmasıydı.

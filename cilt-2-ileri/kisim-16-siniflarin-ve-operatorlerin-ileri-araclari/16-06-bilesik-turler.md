@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.6 Bileşik türler"
 kaynak: "ders notları"
-son_kontrol: "2026-09 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 16.6 Bileşik türler
@@ -11,12 +11,13 @@ son_kontrol: "2026-09 (C++23)"
 Cilt I Kısım 3.10'da, sade yapıların küme parantezi içinde eleman eleman ilk değer
 alabildiği söylenmiş ve tam koşullar buraya bırakılmıştı.
 
-Bir sınıfın **bileşik tür** *(aggregate)* sayılması için:
+Bir sınıfın bileşik tür sayılması için (C++20'den itibaren):
 
-- Kullanıcı tanımlı, `explicit` veya kalıtılmış **kurucu işlevi olmamalı**
-- `private` veya `protected` **static olmayan veri elemanı olmamalı**
-- **Sanal işlevi olmamalı**
-- **Sanal, `private` veya `protected` taban sınıfı olmamalı**
+- Kullanıcının **bildirdiği** ya da devralınan **kurucu işlevi olmamalı**; `= default` ya
+  da `= delete` ile bildirilen kurucu işlev de sayılır
+- Doğrudan `private` veya `protected` **static olmayan veri elemanı olmamalı**
+- **Sanal işlevi** ve **sanal taban sınıfı olmamalı**
+- Doğrudan `private` veya `protected` **taban sınıfı olmamalı**
 
 ```cpp
 struct A { int x; int y; };                 // bileşik
@@ -33,9 +34,12 @@ kısmı ilk sırada yazılır hâle geldi:
 D d{{1, 2}, 3};       // A kısmı {1,2}, z ise 3
 ```
 
-C++20 ise iki değişiklik getirdi. Kullanıcı tanımlı kurucu işlev **bildirilmiş** olması
-bile yeter hâle geldi (önceden yalnızca "sağlanmış" olması bakılıyordu), ve **belirteçli
-ilk değer verme** *(designated initializers)* eklendi:
+C++20 bileşik türlere başlıca üç değişiklik getirdi (şablon argümanı çıkarımı için bkz.
+Kısım 14.4). İlki koşulu bu kez sıkılaştırdı: kullanıcının bildirdiği bir kurucu işlev,
+`= default` ya da `= delete` ile bildirilse bile, sınıfı bileşik tür olmaktan çıkarır hâle
+geldi (C++17'de yalnızca **kullanıcının sağladığı** *(user-provided)*, `explicit` ya da
+devralınan kurucu işlev sınıfı bileşik tür olmaktan çıkarıyordu).
+**Belirteçli ilk değer verme** *(designated initializers)* eklendi:
 
 ```cpp
 struct Nokta { int x; int y; };
@@ -43,3 +47,5 @@ Nokta n{.x = 3, .y = 5};      // C++20
 ```
 
 Belirteçler bildirim sırasına uymak zorundadır; C dilindeki karşılığı bu kısıtı taşımaz.
+Üçüncü olarak bileşik türlere parantezle de ilk değer verilebilir oldu: `Nokta m(3, 5);`
+geçerlidir.

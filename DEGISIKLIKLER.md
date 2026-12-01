@@ -4,6 +4,18 @@
 
 ### Düzeltmeler
 
+- Cilt II Kısım 16 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-16.md`):
+  - 16.1: tür dönüştürme işlevinde C++23 açık nesne parametresi; `bool`'a bağlamsal
+    dönüşüm ve `explicit` dönüşüm işlevi.
+  - 16.2: referans niteleyicisinin işlevin seçimini belirlemesi; `const&` sürümü.
+  - 16.3: açık nesne parametresinin ilk değer alması; şablonun 16.2'deki sürümlerden
+    farkı ve sarkan referans; atıflar Kısım 12.6 ve 6.13.
+  - 16.4: taban sınıflar önce karşılaştırılır; ters çevrilmiş adaylar; Standart Notu
+    kutusunun "Neden değişti" satırı P0515R0'a dayandırıldı.
+  - 16.5: alt çizgisiz son ekler gelecekteki standartlaştırmaya ayrılmıştır.
+  - 16.6: bileşik tür koşulları C++20/23 metnine getirildi; C++17 kuralı; C++20'nin
+    sıkılaştırması ve parantezli ilk değer verme.
+  - Sözlüğe üç kayıt.
 - Cilt II Kısım 14 (klasör klasör tarama; iddia tablosu `tarama/2026-11/cilt-2-kisim-14.md`):
   - 14.2: Pimpl'de kurucu işlevin tanımı da kaynak dosyada; ikili uyumluluk standardın
     konusu değil; Hidden Friend'in sıradan aramada bulunmaması ve kazancı; `friend`
