@@ -51,10 +51,9 @@ türüne de girer. Taşıyarak atama silici türlerinin birbirine atanabilmesine
 yakalamasız lambda işlev göstericisine dönüştüğü için `d1 = std::move(d2);` derlenir,
 `DosyaKapat` ile işlev göstericisi arasında böyle bir dönüşüm olmadığı için `d1 =
 std::move(dosya);` derlenmez. İkincisi, silici `std::unique_ptr` nesnesinin içinde
-saklanır. Durumsuz bir işlev nesnesi ya da yakalamasız bir lambda, yaygın gerçeklemelerde
-`std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8); işlev göstericisi ise
-`std::unique_ptr`'ın boyutunu bir gösterici kadar büyütür; Cilt I Kısım 25.5'teki maliyet
-eşitliği varsayılan ve durumsuz siliciler içindir.
+saklanır. Yaygın gerçeklemelerde durumsuz bir işlev nesnesi ya da yakalamasız bir lambda
+`std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8), işlev göstericisi ise bir
+gösterici kadar büyütür.
 
 `std::shared_ptr`'da silici **türün parçası değildir**; şablon argümanı olarak değil,
 kurucu işleve argüman olarak verilir:
@@ -76,35 +75,43 @@ hatanın kullanıcıya iletilmesi gerekiyorsa ayrıca açık bir kapatma işlevi
 
 ### Kontrol bloğu
 
-Cilt I Kısım 25.3'te `std::shared_ptr`'ın sayacını ayrı bir kontrol bloğunda tuttuğu
-söylenmişti. Blokta iki sayaç vardır: nesneye kaç `std::shared_ptr`'ın sahip olduğu
-(`use_count`) ve nesneyi kaç `std::weak_ptr`'ın gözlediği. Silinecek gösterici, silici ve
-varsa ayırıcı da bu blokta durur; `std::make_shared` ile kurulmuşsa blok, gösterici yerine
-nesnenin kendisini içerir. Blok silinecek göstericiyi özgün türüyle tuttuğu için
-`std::shared_ptr<Base> p{new Derived}` nesneyi `Derived` olarak yok eder.
-`std::unique_ptr<Derived>`'dan `std::unique_ptr<Base>`'e dönüşümde ise silici
-`std::default_delete<Base>` olur; dönüşüm derlenir, ama `Base`'in sonlandırıcı işlevi
-sanal değilse nesnenin `Base*` üzerinden silinmesi tanımsız davranıştır (bkz. Cilt I Kısım
-17.7).
+Cilt I Kısım 25.3'te, `std::shared_ptr`'ın sayacı ve öteki yönetim bilgilerini tuttuğu
+yapıya kontrol bloğu dendiği ve standardın bu bilgilerin nerede tutulacağını belirtmediği
+söylenmişti. Standart davranışı belirler: sahipliği kaç `std::shared_ptr`'ın paylaştığı
+`use_count` ile sorulabilir, son sahip yok olunca silici çağrılır (göstericiden silici
+verilmeden kurulmuşsa `delete`; `std::make_shared`'de nesne yok edilir), bir
+`std::weak_ptr` ise sahipliğin sona erip ermediğini `expired()` ile sorabilir (Cilt I
+Kısım 25.4). Bu yüzden yaygın gerçeklemelerde blokta iki sayaç bulunur: bu sahipliği
+paylaşan `std::shared_ptr`'ların ve onu gözleyen `std::weak_ptr`'ların sayısı.
+Göstericiden kurulan bir `std::shared_ptr`'da silinecek gösterici ve (verilmişse) silici
+de bu blokta tutulur; `std::make_shared` ise nesneyi genellikle kontrol bloğuyla aynı
+bellek ayırmasında kurar (aşağıya bakın). Son sahip yok olduktan sonra kontrol bloğu,
+son `std::weak_ptr` da yok olana kadar yaşar.
 
-İki sayacın ayrı olmasının sonucu şudur: son `std::shared_ptr` yok olunca **nesne** yok
-edilir; son `std::weak_ptr` da yok olunca **kontrol bloğu** geri verilir.
-`std::weak_ptr`'ın nesnenin hâlâ yaşayıp yaşamadığını sorabilmesi (Cilt I Kısım 25.4) bu
-sayede mümkündür.
+Yalnızca gösterici alan kurucu, verilen göstericiyi statik türüyle sahiplenir ve son
+sahip yok olurken `delete` bu gösterici üzerinden yapılır. Bu yüzden
+`std::shared_ptr<Base> p{new Derived}`, `Base`'in sonlandırıcı işlevi sanal olmasa da
+nesneyi `Derived` olarak yok eder. Kurucuya önceden `Base*`'a dönüştürülmüş bir adres
+verilirse silme `Base*` üzerinden yapılır. `std::unique_ptr<Derived>`'dan
+`std::unique_ptr<Base>`'e dönüşümde de silici `std::default_delete<Base>` olur; dönüşüm
+derlenir, ama `Base`'in sonlandırıcı işlevi sanal değilse nesnenin `Base*` üzerinden
+silinmesi tanımsız davranıştır (bkz. Cilt I Kısım 17.7).
 
-Kontrol bloğu, nesneye sahip olan ilk `std::shared_ptr` kurulurken oluşur. Aynı çıplak
-adresten iki ayrı `std::shared_ptr` kurmak, Cilt I Kısım 25.5'teki çifte yıkımın
-nedenidir: iki ayrı kontrol bloğu oluşur ve ikisi de kendi sayacı sıfıra inince nesneyi
-yok etmeye çalışır.
+Göstericiden kurulan bir `std::shared_ptr` yeni bir kontrol bloğu oluşturur ve sahipliği
+o anda var olan hiçbir `std::shared_ptr` ile paylaşmaz; `use_count` değeri 1'dir. Aynı
+çıplak adresten iki ayrı `std::shared_ptr` kurmak bu yüzden Cilt I Kısım 25.5'teki
+çifte yıkıma yol açar: ikisi de kendini tek sahip sayar ve ikisi de nesneyi siler; ikinci
+silme tanımsız davranıştır.
 
-`std::make_shared`, nesneyi ve kontrol bloğunu tek bir bellek bloğunda ayırır (Cilt I
-Kısım 25.3). Bunun bir bedeli vardır: nesne son `std::shared_ptr` ile yok edilir, ama
-ortak bellek bloğu son `std::weak_ptr` da yok olana kadar geri verilemez. `sizeof`'u büyük
-bir nesne uzun yaşayan `std::weak_ptr`'larla gözleniyorsa, `std::shared_ptr`'ı `new` ile
-ayrıca kurmak nesnenin belleğinin daha erken geri verilmesini sağlar; geç geri verilen
-yalnızca nesnenin kendi belleğidir, nesnenin sonlandırıcı işlevinde geri verdiği kaynaklar
-(ör. bir `std::vector` üyesinin elemanları) son `std::shared_ptr` ile birlikte geri
-verilir.
+Standart, `std::make_shared`'in en fazla bir bellek ayırması yapmasını önerir (Cilt I
+Kısım 25.3); yaygın gerçeklemeler nesneyi ve kontrol bloğunu tek bir bellek bloğunda
+ayırır. Bunun bir bedeli vardır: nesne son `std::shared_ptr` ile yok edilir, ama ortak
+bellek bloğu son `std::weak_ptr` da yok olana kadar geri verilemez. `sizeof`'u büyük bir
+nesne uzun yaşayan `std::weak_ptr`'larla gözleniyorsa, `std::shared_ptr`'ı `new` ile
+oluşturulan nesneden kurmak nesnenin belleğinin daha erken geri verilmesini sağlar;
+geç geri verilen yalnızca nesnenin kendi belleğidir, nesnenin sonlandırıcı işlevinde
+geri verdiği kaynaklar (ör. bir `std::vector` üyesinin elemanları) son `std::shared_ptr`
+ile birlikte geri verilir.
 
 ### `enable_shared_from_this`
 

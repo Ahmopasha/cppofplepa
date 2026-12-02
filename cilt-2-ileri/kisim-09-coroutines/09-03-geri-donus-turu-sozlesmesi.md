@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.3 Geri dönüş türü sözleşmesi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 9.3 Geri dönüş türü sözleşmesi
@@ -18,9 +18,11 @@ parametre türleridir; statik olmayan üye işlevlerde `P...` listesinin başın
 `Myclass&&` gibi bir tür gelir; ilk parametresi `this` ile bildirilmiş işlevlerde ise o
 parametrenin türü gelir ve listede ikinci kez yer almaz (bkz. Kısım 16.3)).
 `std::coroutine_traits`'in birincil şablonu `R::promise_type`'ı kullandığından en yaygın
-yol, dönüş türünün içinde `promise_type` tanımlamaktır; sözleşme dönüş türünün içinde
-olmak zorunda değildir; `std::coroutine_traits` özelleştirilerek `promise_type` dışarıdan
-da verilebilir (özelleştirme en az bir program tanımlı türe bağlı olmalıdır).
+yol, dönüş türünün içinde `promise_type` tanımlamaktır; `promise_type`'ın dönüş türünün
+içinde tanımlanması zorunlu değildir; `std::coroutine_traits` özelleştirilerek
+`promise_type` dışarıdan da verilebilir. Özelleştirme, standart kütüphanenin ya da
+gerçeklemenin değil programın tanımladığı en az bir türe bağlı olmalıdır (böyle türlere
+program tanımlı tür denir; bkz. Kısım 14.7).
 
 ```cpp
 struct Generator {

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.5 Statik ömürlü nesnelerin hayata gelme sırası"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 17.5 Statik ömürlü nesnelerin hayata gelme sırası
@@ -76,7 +76,8 @@ güvenlidir**: ilk değer verme sürerken başka bir iş parçacığı bildirime
 değer verme bitene kadar bekler.
 
 **Nifty Counter deyimini kullanın.** Nesnenin gerçekten global olması gerekiyorsa,
-Kısım 14.5'teki deyim uygulanır. `std::cout` ve diğer akım nesneleri böyle kurulmuştur.
+Kısım 14.5'teki deyim uygulanır. Standart, `std::cout` ve öteki akım nesneleri için de
+benzer bir davranış ister; ayrıntısı Kısım 14.5'tedir.
 
 Hayatın sonlanma sırası, hayata gelme sırasının tersidir. Aynı belirsizlik orada da
 geçerlidir; bir sonlandırıcı işlev, çoktan yok edilmiş bir global nesneye erişebilir.

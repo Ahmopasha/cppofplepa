@@ -4,6 +4,21 @@
 
 ### Düzeltmeler
 
+- Tarama sonu normatif düzeltmeler (iddia tablosu `tarama/2026-12/tarama-sonu.md`; AI
+  hakem panelinden geçti):
+  - Cilt II 1.1.3: nesne türüne R-Value referans döndüren çağrı X-Value, işlev türüne
+    R-Value referans döndüren çağrı L-Value üretir ([expr.call]/13).
+  - Cilt II 17.5: `std::cout`'un Nifty Counter ile kurulduğu iddiası kalktı; standart
+    yalnızca davranışı ister.
+  - Cilt II 17.9: kontrol bloğu bir gerçekleme ayrıntısı olarak anlatıldı; standardın
+    belirlediği davranış (`use_count`, silici, `expired()`) ayrıldı. `Base*`'a önceden
+    dönüştürülmüş adres; göstericiden kurulumun yeni kontrol bloğu oluşturması; ikinci
+    silmenin tanımsız davranış olması; `std::make_shared`'in tek ayırması bir öneri.
+    `std::unique_ptr` silicisinin boyutu yaygın gerçeklemelere bağlandı; Cilt I 25.5'e
+    yanlış atıf kalktı.
+  - Cilt I 17.4: kod yorumlarında "OK" → "geçerli".
+  - Cilt II 6.13: CRTP atfı düzeltildi (14.8 yalnızca mixin karşılaştırması).
+  - Cilt II 9.3: "program tanımlı tür" tanıtıldı, atıf Kısım 14.7.
 - Tarama sonu biçim işleri:
   - Kural öncesi işlenen on kısma `std::` öneki (Cilt I 6, 8, 27; Cilt II 1, 2, 3, 8, 15,
     17, 18): kütüphane adları, iç isim alanları tam nitelenerek (`std::ranges::`,

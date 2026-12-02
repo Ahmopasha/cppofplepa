@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.13 Çalışma zamanı çok biçimliliğine alternatifler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 6.13 Çalışma zamanı çok biçimliliğine alternatifler
@@ -38,5 +38,5 @@ kullanılmaz.
 **Type erasure.** Ortak bir taban sınıf gerektirmeden çok biçimli davranış elde etmenin
 yoludur; `std::function` bunun standart kütüphanedeki örneğidir.
 
-CRTP Kısım 14.8'de, `std::variant` Kısım 11.5'te, type erasure Kısım 14.3'te ayrıntılı
-olarak ele alınıyor.
+`std::variant` Kısım 11.5'te, type erasure Kısım 14.3'te ayrıntılı olarak ele alınıyor.
+CRTP'nin mixin sınıflarla karşılaştırması Kısım 14.8'dedir.

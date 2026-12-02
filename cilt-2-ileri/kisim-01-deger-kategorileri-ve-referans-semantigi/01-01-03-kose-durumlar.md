@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.3 Köşe durumlar"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ### 1.1.3 Köşe durumlar
@@ -28,8 +28,8 @@ olduğu durum dışında) başvuran ifade L-Value değildir. Nesne üzerinden er
 PR-Value'dur ve yalnızca bir çağrının sol tarafında kullanılabilir. Statik üye işleve
 nesne üzerinden erişilse bile ifade L-Value'dur.
 
-**Geri dönüş türü `T&&` olan (`T` referans olmayan bir tür) işlev çağrısı X-Value
-üretir:**
+**Geri dönüş türü bir nesne türüne R-Value referans olan (`T&&`, `T` bir nesne türü)
+işlev çağrısı X-Value üretir:**
 
 <!-- kod-baglam
 int&& baz();
@@ -38,9 +38,8 @@ int&& baz();
 baz()   // X-Value
 ```
 
-Bunun istisnası: **`T` bir işlev türüyse, işleve R-Value referans döndüren çağrı L-Value
-üretir.** **İşleve L-Value ya da R-Value referans türüne dönüştürülen bir işlev de L-Value
-kalır:**
+**Geri dönüş türü bir işlev türüne R-Value referans olan çağrı ise L-Value üretir.**
+**İşleve L-Value ya da R-Value referans türüne dönüştürülen bir işlev de L-Value kalır:**
 
 <!-- kod-baglam
 void moo();
