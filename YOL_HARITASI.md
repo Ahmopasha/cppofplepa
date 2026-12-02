@@ -77,12 +77,13 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 - [ ] **Ritim.** Her ay, `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; 46
   kısım altı ayda bir dolaşılır. İlk turda riskli konulardan başlanır: nesne ömrü,
   referanslar, taşıma, `constexpr`, ranges, eşzamanlılık.
-- [ ] **Klasör klasör tarama (kullanıcı kararı, 2026-11).** İlk turun on kısmından sonra Cilt I
+- [x] **Klasör klasör tarama (kullanıcı kararı, 2026-11).** İlk turun on kısmından sonra Cilt I
   Kısım 0'dan başlanır, Cilt II'ye geçilir, işlenmiş kısımlar atlanır. Tek geçiştir: açık nokta
   bırakılmaz, tarama için geri dönülmez. Her klasörde normatif iddialar, atıflar, terimler ve
   biçim taranır. Anlatım yalnızca üç durumda düzeltilir: okurun bilmediği kavrama açıklamasız
   dayanma, tanıtılmamış terim, anlatılanı göstermeyen örnek. Taranan dosyaların `son_kontrol`'ü
-  değişmeseler de güncellenir.
+  değişmeseler de güncellenir. Tamamlandı (2026-12-02): 46 kısım tarandı, tarama sonu işleri
+  `tarama/2026-12/tarama-sonu.md`'de.
 - [ ] **Yöntem.** Yapay zekâya "bu bölüm doğru mu?" diye sorulmaz; dosyadaki her normatif
   iddia ("tanımsız davranıştır", "geçersizdir", "C++17'den beri") bir tabloya dökülür,
   her birine standarttaki bölüm adı ve iddiayı sınayan kısa bir kod eklenir. Kodlar
