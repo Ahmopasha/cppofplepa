@@ -74,8 +74,9 @@ yaygınsa açılır. Bir istisna vardır: Cilt I'in ufku C++20 olduğu için, C+
 > **C++17 öncesi:** Derleme zamanında dallanmak için tag dispatching, `enable_if` ile
 > SFINAE, veya sınıf şablonu özelleştirmesi kullanılırdı.
 > **C++17 ile:** `if constexpr` ile doğrudan yazılır.
-> **Neden değişti:** Derleme zamanı dallanma, şablon kodunun en yaygın ihtiyacıydı ve
-> mevcut çözümlerin hiçbiri okunabilir değildi.
+> **Neden değişti:** Derleme zamanı kararını birden çok yükleme yazmadan, yükleme
+> çözümlemesine ve SFINAE'ye başvurmadan tek bir işlev şablonunda verebilmek için
+> (P0128R1; bugünkü söz dizimi P0292R2).
 ```
 
 ### Kod yorumları

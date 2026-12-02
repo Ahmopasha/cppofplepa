@@ -620,6 +620,9 @@
 
 ### Bakım
 
+- BAKIM.md'deki Standart Notu örneğinin "Neden değişti" satırı önergeye dayandırıldı
+  (P0128R1, P0292R2).
+- README, Provenans: doğrulama ve hakem paneli süreci eklendi.
 - BAKIM.md'deki `std::` öneki kuralı ayrıntılandırıldı (tablo hücreleri, kod yorumları,
   iç isim alanları, üye adları); README "Depo düzeni"ne `tarama/`, `YOL_HARITASI.md` ve
   `CLAUDE.md` eklendi.

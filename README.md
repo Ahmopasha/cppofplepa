@@ -170,6 +170,9 @@ Notların yeniden yapılandırılması ve metnin yazımı Claude ile birlikte y�
 kurulması, cilt ayrımının ölçütü ve hangi notun nereye gideceği kararları çalışmanın
 sahibine aittir.
 
+Normatif iddialar standart metniyle doğrulanır. Esaslı metin değişiklikleri birden çok
+yapay zekâ hakeminin gözden geçirmesinden geçer; kararları çalışmanın sahibi verir.
+
 ---
 
 ## Hata bildirimi
