@@ -126,6 +126,12 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   Bu tablo terim aramasıyla çıkarıldı; `kapsam.md` notlar → kitap yönünde, yazım varyantlarıyla
   yeniden doğrulanır. Taramada görülen ek konular: koşullu derleme (Cilt I'de anlatılmıyor).
   Bilerek dışarıda bırakılan konu varsa tabloda öyle işaretlenir.
+- [ ] **Kitapta kısmen anlatılan konular.** `kapsam.md`'de "kısmen" çıkan konular da bu
+  aşamaya girer (kullanıcı kararı, 2026-12-03): ders notlarındaki konu kitapta eksik
+  kalmaz, notlardakiyle aynı ya da yakın derinlikte anlatılır. En büyük grup STL'dir
+  (kaplar, algoritmalar, iteratörler; Cilt I Kısım 23 şu an genel bakış düzeyinde).
+  BAKIM.md'deki türüyle bu bir derinlik farkıdır: kutu açılmaz, eksik ayrıntı ilgili
+  cilde eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`, çok
   boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve
