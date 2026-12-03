@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 306 | 41 | 42 |
+| C++ | 389 | 309 | 41 | 39 |
 | İleri C++ | 253 | 162 | 20 | 71 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -81,10 +81,10 @@ Konu konu:
   grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), iteratör işlevleri
   (`std::next`, `std::advance`, `std::distance`…), `std::begin`/`std::end`, ters
   iteratörler, taşıyan algoritmalar, `std::views::slide`.
-- **Dil:** yapısal bağlama, ilk değer vermeli `if`/`switch`, attribute'lar,
-  `decltype(auto)` ve *perfect returning*, üye göstericileri, `final`, koşullu
-  `explicit`, `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu
-  belirtilmemiş diziler, dizilerin şablonlarla kullanımı).
+- **Dil:** yapısal bağlama, attribute'lar, `decltype(auto)` ve *perfect returning*,
+  üye göstericileri, `final`, koşullu `explicit`, `thread_local`, dizilerle ilgili
+  konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin şablonlarla
+  kullanımı).
 - **Şablonlar:** varsayılan şablon argümanları, işlev şablonlarının yüklenmesi, üye
   şablonlar, `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
@@ -113,7 +113,7 @@ argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca örnek
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 306 anlatılıyor · 41 kısmen · 42 yok.
+**Özet (389 madde):** 309 anlatılıyor · 41 kısmen · 39 yok.
 
 ### Doğrulanan adaylar
 
@@ -138,8 +138,8 @@ doğrulandı:
   `std::pair`; iteratör işlevleri (`std::next`, `std::prev`, `std::advance`,
   `std::distance`, `std::iter_swap`), `std::begin`/`std::end`, ters iteratörler;
   `std::this_thread`.
-- **Dil:** yapısal bağlama, ilk değer vermeli `if`/`switch`, attribute'lar,
-  `decltype(auto)`, veri elemanı ve üye işlev göstericileri, `final`.
+- **Dil:** yapısal bağlama, attribute'lar, `decltype(auto)`, veri elemanı ve üye işlev
+  göstericileri, `final`.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma, varsayılan şablon argümanları, işlev şablonlarının yüklenmesi,
   üye şablonlar.
@@ -550,7 +550,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::apply | İleri 14137 (d. 13) (metin) | II 4.13 | anlatılıyor |  |
 | **Tamamlayıcı Araçlar ve Sentaks Öğeleri** | | | | |
 | aralık tabanlı for döngüleri (range based for loops) | C++ 26591 (d. 25) | I 23.3 | anlatılıyor |  |
-| ilk değer vermeli if ve switch deyimleri (if/switch with initializers) | C++ 12945 (d. 16) | — | yok | İlk değer vermeli `if`/`switch` |
+| ilk değer vermeli if ve switch deyimleri (if/switch with initializers) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | static_assert | C++ 18600 (d. 20) (metin) | II 5.6 | anlatılıyor |  |
 | decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | I 0.2 (tablo) | yok | Satır 35 ile aynı konu |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
@@ -559,8 +559,8 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ham string sabitleri (raw string literals) | İleri 6182 (d. 7) | I 2.8 | anlatılıyor |  |
 | ikilik sayı sisteminde yazılan sabitler (binary literals) | C++ 7975 (d. 12) (metin) | I 2.8 | anlatılıyor |  |
 | basamak ayırıcısı (digit seperator) | C++ 30227 (d. 28) | I 2.8 | anlatılıyor |  |
-| ilk değer vermeli if deyimi (C++17) (if with initializer) | C++ 12945 (d. 16) | — | yok | Satır 376 ile aynı konu |
-| ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | — | — | yok | Satır 376 ile aynı konu |
+| ilk değer vermeli if deyimi (C++17) (if with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu |
+| ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu; notlardaki örnekte `switch` de var |
 | alignas belirteci (alignas specifier) | — | II 17.8 | anlatılıyor |  |
 | alignof operatörü (alignof operator) | İleri 37395 (d. 34) (metin) | II 17.8 | anlatılıyor |  |
 | yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 0.2 (tablo) | yok | Yapısal bağlama |
@@ -611,10 +611,10 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 ### Programda olup notlarda olmayan konular
 
 Şu program maddeleri notlarda geniş aramayla da bulunamadı: C++ dilinin tarihçesi,
-derleyici eklentileri, `std::regex_error`, `std::byte`, `alignas`, ilk değer vermeli
-`switch`, "görev tabanlı programlama" ve "data race" terimleri. Son ikisinin araçları
-(`std::async`, `std::packaged_task`; eşzamanlı erişim) notlarda işleniyor, terimin
-kendisi geçmiyor. Kitaptaki durumları yukarıdaki tabloda.
+derleyici eklentileri, `std::regex_error`, `std::byte`, `alignas`, "görev tabanlı
+programlama" ve "data race" terimleri. Son ikisinin araçları (`std::async`,
+`std::packaged_task`; eşzamanlı erişim) notlarda işleniyor, terimin kendisi geçmiyor.
+Kitaptaki durumları yukarıdaki tabloda.
 
 ---
 

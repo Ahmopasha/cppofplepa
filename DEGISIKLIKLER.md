@@ -2,6 +2,14 @@
 
 ## Yayımlanmamış
 
+### Eklemeler
+
+- Aşama 3 (ders notlarında olup kitapta olmayan konular; envanter `kapsam.md`):
+  - Cilt I 2.2: "İlk değer vermeli `if` ve `switch`" bölümü. Başlangıç deyimi, fazladan
+    blokla tek farkla eşdeğerlik ([stmt.if]/3, [stmt.switch]/7), `else` dalında
+    görünürlük, koşulda bildirimle fark; Standart Notu — C++17 (P0305R1). AI hakem
+    panelinden geçti. Sözlüğe bir kayıt (başlangıç deyimi).
+
 ### Düzeltmeler
 
 - Tarama sonu normatif düzeltmeler (iddia tablosu `tarama/2026-12/tarama-sonu.md`; AI

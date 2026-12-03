@@ -43,6 +43,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | declaration | bildirim | Cilt I 2.1 |
 | definition | tanım | Cilt I 2.1 |
 | scope | kapsam | Cilt I 2.2 |
+| init-statement | başlangıç deyimi | Cilt I 2.2 |
 | name lookup | isim arama | Cilt I 2.3 |
 | name hiding (shadowing) | gölgelenme | Cilt I 2.2 |
 | undefined behavior | tanımsız davranış | Cilt I 2.5 |
