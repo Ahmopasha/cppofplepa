@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 309 | 41 | 39 |
+| C++ | 389 | 309 | 42 | 38 |
 | İleri C++ | 253 | 162 | 20 | 71 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -81,10 +81,10 @@ Konu konu:
   grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), iteratör işlevleri
   (`std::next`, `std::advance`, `std::distance`…), `std::begin`/`std::end`, ters
   iteratörler, taşıyan algoritmalar, `std::views::slide`.
-- **Dil:** yapısal bağlama, attribute'lar, `decltype(auto)` ve *perfect returning*,
-  üye göstericileri, `final`, koşullu `explicit`, `thread_local`, dizilerle ilgili
-  konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin şablonlarla
-  kullanımı).
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
+  `decltype(auto)` ve *perfect returning*, üye göstericileri, `final`, koşullu
+  `explicit`, `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu
+  belirtilmemiş diziler, dizilerin şablonlarla kullanımı).
 - **Şablonlar:** varsayılan şablon argümanları, işlev şablonlarının yüklenmesi, üye
   şablonlar, `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
@@ -113,7 +113,7 @@ argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca örnek
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 309 anlatılıyor · 41 kısmen · 39 yok.
+**Özet (389 madde):** 309 anlatılıyor · 42 kısmen · 38 yok.
 
 ### Doğrulanan adaylar
 
@@ -138,8 +138,8 @@ doğrulandı:
   `std::pair`; iteratör işlevleri (`std::next`, `std::prev`, `std::advance`,
   `std::distance`, `std::iter_swap`), `std::begin`/`std::end`, ters iteratörler;
   `std::this_thread`.
-- **Dil:** yapısal bağlama, attribute'lar, `decltype(auto)`, veri elemanı ve üye işlev
-  göstericileri, `final`.
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
+  `decltype(auto)`, veri elemanı ve üye işlev göstericileri, `final`.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma, varsayılan şablon argümanları, işlev şablonlarının yüklenmesi,
   üye şablonlar.
@@ -563,7 +563,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu; notlardaki örnekte `switch` de var |
 | alignas belirteci (alignas specifier) | — | II 17.8 | anlatılıyor |  |
 | alignof operatörü (alignof operator) | İleri 37395 (d. 34) (metin) | II 17.8 | anlatılıyor |  |
-| yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 0.2 (tablo) | yok | Yapısal bağlama |
+| yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 0.2 (tablo), I 4.7 | kısmen | Temel kullanım I 4.7'de (Aşama 3, 2026-12). Mekanizma Cilt II'de: arayüz (`std::tuple_size`/`std::tuple_element`/`get`), `get`'in değer döndürdüğü türler (ör. `std::ranges::subrange`), I 4.7'ye karşılıklı atıf |
 | attribute’lar (attributes) | C++ 51654 (d. 42) | II 6.8 (`[[no_unique_address]]`) | yok | Attribute'lar |
 | **Concurrency** | | | | |
 | memory model | İleri 42526 (d. 44) (metin) | II 15.1 | anlatılıyor |  |

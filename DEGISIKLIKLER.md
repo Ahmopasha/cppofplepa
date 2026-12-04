@@ -9,6 +9,11 @@
     blokla tek farkla eşdeğerlik ([stmt.if]/3, [stmt.switch]/7), `else` dalında
     görünürlük, koşulda bildirimle fark; Standart Notu — C++17 (P0305R1). AI hakem
     panelinden geçti. Sözlüğe bir kayıt (başlangıç deyimi).
+  - Cilt I 4.7: "Yapısal bağlama" bölümü (yeni). Dizi ve sınıf nesnesinin ayrıştırılması,
+    üç ilk değer biçimi, gizli değişken ve `auto`/`auto&`/`const auto&`, isim sayısı ve
+    `_`, veri elemanlarına bağlanma sırası ve ismin türü ([dcl.struct.bind]/1, /5;
+    CWG2312), erişim koşulu; `std::pair`/`std::tuple` arayüzü adıyla anılıyor, mekanizması
+    Cilt II'ye kaldı. AI hakem panelinden geçti. Sözlüğe bir kayıt (yapısal bağlama).
 
 ### Düzeltmeler
 
