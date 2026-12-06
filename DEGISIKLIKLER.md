@@ -14,6 +14,10 @@
     `_`, veri elemanlarına bağlanma sırası ve ismin türü ([dcl.struct.bind]/1, /5;
     CWG2312), erişim koşulu; `std::pair`/`std::tuple` arayüzü adıyla anılıyor, mekanizması
     Cilt II'ye kaldı. AI hakem panelinden geçti. Sözlüğe bir kayıt (yapısal bağlama).
+  - Cilt I 17.6: `final` (sanal işlevde ve sınıf tanımında; [class.virtual]/4,
+    [class.pre]/5), `override` ile birlikte yazımı, yalnızca sanal işlevin sınıf içindeki
+    bildiriminde yazılması ([class.mem]/14), özel anlamlı isimler ([lex.name]/2). AI hakem
+    panelinden geçti. Sözlüğe bir kayıt (özel anlamlı isim).
 
 ### Düzeltmeler
 

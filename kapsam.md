@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 309 | 42 | 38 |
+| C++ | 389 | 312 | 42 | 35 |
 | İleri C++ | 253 | 162 | 20 | 71 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -82,9 +82,9 @@ Konu konu:
   (`std::next`, `std::advance`, `std::distance`…), `std::begin`/`std::end`, ters
   iteratörler, taşıyan algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
-  `decltype(auto)` ve *perfect returning*, üye göstericileri, `final`, koşullu
-  `explicit`, `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu
-  belirtilmemiş diziler, dizilerin şablonlarla kullanımı).
+  `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
+  `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
+  diziler, dizilerin şablonlarla kullanımı).
 - **Şablonlar:** varsayılan şablon argümanları, işlev şablonlarının yüklenmesi, üye
   şablonlar, `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
@@ -113,7 +113,7 @@ argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca örnek
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 309 anlatılıyor · 42 kısmen · 38 yok.
+**Özet (389 madde):** 312 anlatılıyor · 42 kısmen · 35 yok.
 
 ### Doğrulanan adaylar
 
@@ -139,7 +139,7 @@ doğrulandı:
   `std::distance`, `std::iter_swap`), `std::begin`/`std::end`, ters iteratörler;
   `std::this_thread`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
-  `decltype(auto)`, veri elemanı ve üye işlev göstericileri, `final`.
+  `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma, varsayılan şablon argümanları, işlev şablonlarının yüklenmesi,
   üye şablonlar.
@@ -333,9 +333,9 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ sanal gönderim mekanizmasının implementasyonu (implementation of virtual dispatch mechanism) | C++ 73 (d. 2) (metin) | II 6.1 | anlatılıyor |  |
 | ↳ nesne dilimlenmesi (object slicing) | C++ 13216 (d. 17); İleri 34158 (d. 25) | I 17.9 | anlatılıyor |  |
 | ↳ sanal olmayan arayüz idiyomu (non-virtual interface idiom) | C++ 17522 (d. 19); İleri 25334 (d. 25) | II 6.6 | anlatılıyor |  |
-| final bağlamsal anahtar sözcüğü (final contextual keyword) | C++ 16835 (d. 18) | — | yok | `final` bağlamsal anahtar sözcüğü anlatılmıyor; yalnızca II 6.8'de geçiyor |
-| ↳ final sınıflar (final classes) | C++ 16840 (d. 18) (metin) | — | yok |  |
-| ↳ final override | C++ 16854 (d. 18) (metin) | — | yok |  |
+| final bağlamsal anahtar sözcüğü (final contextual keyword) | C++ 16835 (d. 18) | I 17.6 | anlatılıyor | Aşama 3'te eklendi (2026-12); özel anlamlı isim |
+| ↳ final sınıflar (final classes) | C++ 16840 (d. 18) (metin) | I 17.6 | anlatılıyor |  |
+| ↳ final override | C++ 16854 (d. 18) (metin) | I 17.6 | anlatılıyor |  |
 | çoklu kalıtım multiple inheritance) | C++ 17865 (d. 19); İleri 9382 (d. 9) | II 6.10 | anlatılıyor |  |
 | ↳ çoklu kalıtımda kapsam ve isim arama(multiple inheritance & name lookup) | C++ 18064 (d. 19); İleri 9382 (d. 9) | II 6.10 | anlatılıyor |  |
 | ↳ çoklu kalıtımda sınıfın özel işlevleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | II 6.10 | anlatılıyor |  |

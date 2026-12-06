@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "17 — Kalıtım"
 baslik: "17.6 Çalışma zamanı çok biçimliliği"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 17.6 Çalışma zamanı çok biçimliliği
@@ -51,3 +51,47 @@ Türemiş sınıfta `virtual` anahtar sözcüğünü tekrar yazmak gerekmez; san
 geçersiz kılan işlev de sanaldır ve hiyerarşinin geri kalanında öyle kalır. Aynı isimli
 ama parametre listesi ya da `const` niteleyicisi farklı bir işlev ise geçersiz kılmaz,
 Kısım 17.5'teki gibi tabandaki ismi gölgeler.
+
+**`final` ile geçersiz kılmayı ya da türetmeyi kapatabilirsiniz.** Sanal bir işlevin
+bildiriminde `final` yazılırsa, o işlevi bu sınıftan türemiş sınıflarda geçersiz kılmak
+sentaks hatasıdır. Sınıf tanımında sınıf adından sonra `final` yazılırsa o sınıf taban
+sınıf olarak kullanılamaz; ondan sınıf türetmek sentaks hatasıdır. Böylece bir sanal
+işlevin artık geçersiz kılınmayacağını ya da bir sınıfın türetilmek için tasarlanmadığını
+derleyiciye denetletirsiniz:
+
+<!-- kod-baglam
+class Sekil {
+public:
+    virtual void ciz() const;
+    virtual ~Sekil();
+};
+-->
+```cpp
+class Kare : public Sekil {
+public:
+    void ciz() const override final;     // Kare'den türeyenler ciz'i geçersiz kılamaz
+};
+
+class KoseliKare : public Kare {
+public:
+    void ciz() const override;           // sentaks hatası: ciz Kare'de final
+};
+
+class Ucgen final : public Sekil {       // Ucgen'den sınıf türetilemez
+public:
+    void ciz() const override;
+};
+
+class DikUcgen : public Ucgen {};        // sentaks hatası: Ucgen final
+
+class Ayar final {};                     // taban sınıfı olmayan sınıf da final olabilir
+```
+
+`override` ile `final` birlikte yazılabilir; sıraları önemli değildir. Üye işlevlerde
+ikisi de yalnızca sanal bir işlevin sınıf içindeki bildiriminde yazılır: sanal olmayan
+bir işleve yazmak da, sınıf dışındaki tanımda (Kısım 12.5) yazmak da sentaks hatasıdır.
+`override` ve `final` aslında anahtar sözcük değil, birer **özel anlamlı isim**
+*(identifier with special meaning)* sayılır: yalnızca üye işlev bildiriminde parametre
+listesi ve niteleyicilerden sonra (`final` ayrıca sınıf tanımında sınıf adından hemen
+sonra) özel anlam taşırlar, başka yerde sıradan isimdir; örneğin `int final = 0;`
+geçerlidir.

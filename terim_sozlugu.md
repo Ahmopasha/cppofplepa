@@ -202,6 +202,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | virtual function | sanal işlev | Cilt I 17.6 |
 | overriding | geçersiz kılma | Cilt I 17.6 |
 | polymorphic class | çok biçimli sınıf | Cilt I 17.6 |
+| identifier with special meaning | özel anlamlı isim | Cilt I 17.6 |
 | pure virtual function | saf sanal işlev | Cilt I 17.8 |
 | abstract class | soyut sınıf | Cilt I 17.8 |
 | concrete class | somut sınıf | Cilt I 17.8 |
