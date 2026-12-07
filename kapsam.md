@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 312 | 42 | 35 |
+| C++ | 389 | 319 | 40 | 30 |
 | İleri C++ | 253 | 162 | 20 | 71 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -75,8 +75,7 @@ Konu konu:
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>` (`std::discrete_distribution`
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
-  `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`;
-  `std::system_error` ve diğer hata sınıfları.
+  `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
 - **STL derinliği:** kapların ayrıntılı arayüzleri, kap uyumlandırıcıları, algoritma
   grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), iteratör işlevleri
   (`std::next`, `std::advance`, `std::distance`…), `std::begin`/`std::end`, ters
@@ -105,15 +104,16 @@ parameter*, *propagate const*, *proxy*, *virtual friend*, *local buffer optimiza
 *lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi çoklu görev,
 `std::sub_match`, `std::regex_error`.
 
-**C. Kapsam kararı gereken konular.** C++17'de kaldırılan dinamik hata belirtimi ve
-`std::unexpected`; SOLID ilkeleri; `<cstdarg>` ile `printf` benzeri işlev; komut satırı
-argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca örneklerde).
+**C. Kapsam kararı gereken konular.** SOLID ilkeleri; `<cstdarg>` ile `printf` benzeri
+işlev; komut satırı argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca
+örneklerde). C++17'de kaldırılan dinamik hata belirtimi ve `std::unexpected` için karar
+verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ---
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 312 anlatılıyor · 42 kısmen · 35 yok.
+**Özet (389 madde):** 319 anlatılıyor · 40 kısmen · 30 yok.
 
 ### Doğrulanan adaylar
 
@@ -143,9 +143,8 @@ doğrulandı:
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma, varsayılan şablon argümanları, işlev şablonlarının yüklenmesi,
   üye şablonlar.
-- **Hata yönetimi:** `std::system_error`, `std::bad_typeid`, `std::bad_exception`,
-  `std::bad_function_call`, `std::regex_error`; dinamik hata belirtimi ve
-  `std::unexpected` (C++17'de kaldırıldı).
+- **Hata yönetimi:** `std::regex_error`; dinamik hata belirtimi ve `std::unexpected`
+  (C++17'de kaldırıldı; Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
 
 `kısmen` satırlarının en büyük grubu STL'dir. Notlar kapları, algoritmaları ve
@@ -358,8 +357,8 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | try blokları | C++ 18931 (d. 20); İleri 24627 (d. 24) | I 18.2 | anlatılıyor |  |
 | catch blokları | C++ 18931 (d. 20); İleri 44987 (d. 49) | I 18.2, I 18.3 | anlatılıyor |  |
 | ↳ catch all | C++ 19469 (d. 20) (metin) | I 18.2 | anlatılıyor |  |
-| yakalanamayan hata nesnesi (uncaught exception) | C++ 19541 (d. 20) | I 18.5, I 18.8 | kısmen | Yalnızca `std::terminate` çağrısı olarak |
-| std::terminate ve std::set_terminate işlevleri | C++ 18686 (d. 20); İleri 2382 (d. 3) | I 18.8 | kısmen | `std::set_terminate` kitapta yok |
+| yakalanamayan hata nesnesi (uncaught exception) | C++ 19541 (d. 20) | I 18.5, I 18.8, I 18.10 | anlatılıyor | Aşama 3'te eklendi (2026-12): kaynakların bırakılmayabileceği |
+| std::terminate ve std::set_terminate işlevleri | C++ 18686 (d. 20); İleri 2382 (d. 3) | I 18.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | hata nesnesinin yeniden gönderilmesi (rethrow statement) | C++ 19539 (d. 20); İleri 35798 (d. 32) | I 18.7 | anlatılıyor |  |
 | yığının geri sarımı (stack unwinding) | C++ 19644 (d. 20) (metin) | I 18.5 | anlatılıyor |  |
 | kurucu işlevlerden exception gönderimi (exceptions in constructors) | C++ 15639 (d. 18) | I 18.9 | anlatılıyor |  |
@@ -369,20 +368,20 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | exception  güvenliği için akıllı göstericilerin kullanımı (exception handling & smart pointers) | C++ 1129 (d. 3) | I 18.6; I 25 | anlatılıyor |  |
 | işlev try blokları (function try block) | C++ 21055 (d. 21) (metin) | II 13.5 | anlatılıyor |  |
 | noexcept belirleyicisi (noexcept specifier) | C++ 20843 (d. 21); İleri 997 (d. 2) | II 13.2; I 18.8 | anlatılıyor |  |
-| beklenmeyen hata nesnesi (unexpected excetion) | C++ 20957 (d. 21) | — | yok | Dinamik hata belirtimi (C++17'de kaldırıldı); notlarda C++ 20957 "Exception Specification (Deprecated)" |
-| std::unexpected_exception | C++ 20967 (d. 21) (metin) | — | yok | `std::unexpected` C++17'de kaldırıldı; Cilt I ufku dışında kalabilir — karar kullanıcıda |
+| beklenmeyen hata nesnesi (unexpected excetion) | C++ 20957 (d. 21) | — | yok | Dinamik hata belirtimi (C++17'de kaldırıldı); notlarda C++ 20957 "Exception Specification (Deprecated)". Kullanıcı kararı (2026-12-07): Cilt II 13.2'ye Standart Notu |
+| std::unexpected_exception | C++ 20967 (d. 21) (metin) | — | yok | `std::unexpected` C++17'de kaldırıldı. Kullanıcı kararı (2026-12-07): Cilt II 13.2'ye Standart Notu |
 | std::exception sınıfı ve hiyerarşisi | C++ 19136 (d. 20); İleri 35642 (d. 32) | I 18.4 | anlatılıyor |  |
 | ↳ std::exception sınıfı ve what sanal fonksiyonu | C++ 11925 (d. 16) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::logic_error | C++ 19141 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::runtime_error | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
-| ↳ std::system_error | C++ 20099 (d. 21) (metin) | — | yok |  |
+| ↳ std::system_error | C++ 20099 (d. 21) (metin) | I 18.4 | anlatılıyor | Ağaçta ve tek cümleyle; hata kodu mekanizması anlatılmıyor |
 | ↳ std::regex_error | — | — | yok | `std::regex` de kitapta yok |
 | ↳ std::bad_alloc | C++ 7147 (d. 12) (metin) | I 15.4 | anlatılıyor |  |
-| ↳ std::bad_typeid | C++ 20097 (d. 21) (metin) | — | yok |  |
+| ↳ std::bad_typeid | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::bad_cast | C++ 20097 (d. 21) (metin) | I 19.2 | anlatılıyor |  |
-| ↳ std::bad_exception | C++ 20097 (d. 21) (metin) | — | yok |  |
+| ↳ std::bad_exception | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::bad_weak_ptr | C++ 20097 (d. 21) (metin) | II 17.9 | anlatılıyor |  |
-| ↳ std::bad_function_call | C++ 20097 (d. 21) (metin) | — | yok |  |
+| ↳ std::bad_function_call | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | kendi hata sınıflarımızı oluşturmak (custom exception classes) | C++ 19500 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
 | exception garantileri (eception guarantees) | C++ 20791 (d. 21); İleri 2360 (d. 3) | II 13.1 | anlatılıyor |  |
 | ↳ basic exception guarantee | C++ 20791 (d. 21); İleri 2360 (d. 3) | II 13.1 | anlatılıyor |  |
@@ -395,7 +394,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | dynamic_cast operatörü | C++ 2323 (d. 5) | I 19.2 | anlatılıyor |  |
 | typeid operatörü | C++ 21640 (d. 21) | I 19.3 | anlatılıyor |  |
 | std::typeinfo sınıfı | C++ 21640 (d. 21) | I 19.3 | anlatılıyor |  |
-| std::bad_typeid | C++ 20097 (d. 21) (metin) | — | yok |  |
+| std::bad_typeid | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | **std::string sınıfı** | | | | |
 | genel kavramlar | C++ 11118 (d. 15); İleri 6326 (d. 7) | I 20.1, I 20.2 | anlatılıyor |  |
 | string::size_type | C++ 11259 (d. 15) | I 20.3 | kısmen | Yalnızca geçiyor |

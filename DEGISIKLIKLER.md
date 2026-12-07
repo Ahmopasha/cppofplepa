@@ -18,6 +18,13 @@
     [class.pre]/5), `override` ile birlikte yazımı, yalnızca sanal işlevin sınıf içindeki
     bildiriminde yazılması ([class.mem]/14), özel anlamlı isimler ([lex.name]/2). AI hakem
     panelinden geçti. Sözlüğe bir kayıt (özel anlamlı isim).
+  - Cilt I 18.4: standart hata sınıfları ağacı notlardaki derinliğe genişletildi
+    (`std::domain_error`, `std::future_error`, `std::underflow_error`, `std::system_error`
+    ve `std::ios_base::failure`, `std::bad_*` sınıfları); sınıfların ne zaman gönderildiği
+    ve kitaptaki yerleri. Cilt I 18.10 (yeni): `std::terminate`'in çağrıldığı durumlar,
+    varsayılan *terminate handler* ve `std::abort`, `std::set_terminate`, handler'ın geri
+    dönmemesi, yakalanmayan hatada kaynakların bırakılmayabileceği. AI hakem panelinden
+    geçti.
 
 ### Düzeltmeler
 
