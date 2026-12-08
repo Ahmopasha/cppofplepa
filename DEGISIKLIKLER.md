@@ -25,6 +25,16 @@
     varsayılan *terminate handler* ve `std::abort`, `std::set_terminate`, handler'ın geri
     dönmemesi, yakalanmayan hatada kaynakların bırakılmayabileceği. AI hakem panelinden
     geçti.
+  - Cilt I 22.2: işlev şablonlarının yüklenmesi. Şablon ile şablon olmayan işlevin
+    yüklenmesi ve dönüşümler eşitse şablon olmayanın seçilmesi ([over.match.best]/2.4),
+    silinmiş şablonla `int` dışındaki türle çağrılamayan işlev, kısmi sıralama ve daha
+    özel şablon ([temp.func.order], [temp.deduct.partial]; `T`/`T*`/`T**`/diziye
+    referans), dizi argümanında çift anlamlılık, şablon başlığının imzaya girmesi
+    ([defns.signature.templ]). Cilt I 22.3: varsayılan şablon argümanları (sınıf ve işlev
+    şablonlarında; [temp.param]/12, /14, /15, [temp.arg]/4, [temp.deduct]/5), `<>` ve
+    sınıf şablonu argüman çıkarımı, önceki parametreleri kullanan varsayılanlar. AI hakem
+    panelinden geçti. Sözlüğe üç kayıt (varsayılan şablon argümanı, kısmi sıralama, daha
+    özel).
 
 ### Düzeltmeler
 

@@ -156,6 +156,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | non-type template parameter | tür olmayan parametre | Cilt I 22.3 |
 | template template parameter | şablon şablon parametresi | Cilt I 22.3 |
 | parameter pack | parametre paketi | Cilt I 22.3 (ayrıntısı Cilt II 4.5) |
+| default template argument | varsayılan şablon argümanı | Cilt I 22.3 |
+| partial ordering (of function templates) | kısmi sıralama | Cilt I 22.2 |
+| more specialized | daha özel | Cilt I 22.2 |
 | pack expansion | paket açma | Cilt II 4.5 |
 | fold expression | katlama ifadesi | Cilt II 4.6 |
 | deduction guide | çevrilmedi | Cilt II 4.7 |

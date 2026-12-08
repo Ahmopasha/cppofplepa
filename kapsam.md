@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 319 | 40 | 30 |
-| İleri C++ | 253 | 162 | 20 | 71 |
+| C++ | 389 | 321 | 40 | 28 |
+| İleri C++ | 253 | 163 | 20 | 70 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -84,8 +84,7 @@ Konu konu:
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
   diziler, dizilerin şablonlarla kullanımı).
-- **Şablonlar:** varsayılan şablon argümanları, işlev şablonlarının yüklenmesi, üye
-  şablonlar, `template<auto>`, şablonlar ve `friend`.
+- **Şablonlar:** üye şablonlar, `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
   kurulması, *positive lambda*.
@@ -113,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 319 anlatılıyor · 40 kısmen · 30 yok.
+**Özet (389 madde):** 321 anlatılıyor · 40 kısmen · 28 yok.
 
 ### Doğrulanan adaylar
 
@@ -141,8 +140,7 @@ doğrulandı:
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
-  kopyalama ve taşıma, varsayılan şablon argümanları, işlev şablonlarının yüklenmesi,
-  üye şablonlar.
+  kopyalama ve taşıma, üye şablonlar.
 - **Hata yönetimi:** `std::regex_error`; dinamik hata belirtimi ve `std::unexpected`
   (C++17'de kaldırıldı; Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
@@ -421,11 +419,11 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | şablon şablon parametreleri (template template parameters) | İleri 26402 (d. 25) | I 22.3; II 4.1 | anlatılıyor |  |
 | şablon argümanları (template arguments) | C++ 22106 (d. 22); İleri 10922 (d. 10) | I 22.2, I 22.5 | anlatılıyor |  |
 | ↳ belirtilmiş template argümanları (explicit template arguments) | C++ 22106 (d. 22) | I 22.2 | anlatılıyor |  |
-| ↳ varsayılan template argümanları (default template arguments) | C++ 24614 (d. 24) | — | yok | Varsayılan şablon argümanları anlatılmıyor |
+| ↳ varsayılan template argümanları (default template arguments) | C++ 24614 (d. 24) | I 22.3 | anlatılıyor |  |
 | şablonlardan kod üretimi (template instantiation) | C++ 24823 (d. 24); İleri 3381 (d. 4) | I 22.5; II 4.2 | anlatılıyor |  |
 | fonksiyon şablonları (function templates) | C++ 1341 (d. 4); İleri 26730 (d. 25) | I 22.2 | anlatılıyor |  |
 | ↳ fonksiyon şablonlarında tür çıkarımı (function template argument deduction) | C++ 830 (d. 3); İleri 3687 (d. 5) | I 22.2 | anlatılıyor |  |
-| ↳ fonksiyon şablonlarının yüklenmesi (function template overloading) | C++ 23281 (d. 23) | — | yok | İşlev şablonlarının yüklenmesi ve kısmi sıralama anlatılmıyor |
+| ↳ fonksiyon şablonlarının yüklenmesi (function template overloading) | C++ 23281 (d. 23) | I 22.2 | anlatılıyor |  |
 | sınıf şablonları (class templates) | C++ 11118 (d. 15); İleri 7078 (d. 7) | I 22.4 | anlatılıyor |  |
 | kurucu işlev ile tür çıkarımı (CTAD) (C++17) | C++ 31633 (d. 29); İleri 9681 (d. 10) | II 4.7 | anlatılıyor |  |
 | üye şablonlar (member templates) | C++ 24324 (d. 23) | II 4.9 (geçiyor) | yok | Üye şablonlar anlatılmıyor |
@@ -619,8 +617,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 162 anlatılıyor · 20 kısmen · 71 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 40'ı notlarda var.
+**Özet (253 madde):** 163 anlatılıyor · 20 kısmen · 70 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 39'u notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -735,7 +733,7 @@ notlarda karşılık bulunamadı; 40'ı notlarda var.
 | ↳ non-type parameters | İleri 25901 (d. 25); C++ 22091 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ auto non-type parameters | İleri 16116 (d. 16) (metin) | — | yok | `template<auto>` anlatılmıyor |
 | ↳ template template parameters | İleri 26402 (d. 25) | I 22.3; II 4.1 | anlatılıyor |  |
-| function templates & overloading | İleri 27141 (d. 25) (metin) | — | yok | İşlev şablonlarının yüklenmesi anlatılmıyor |
+| function templates & overloading | İleri 27141 (d. 25) (metin) | I 22.2 | anlatılıyor |  |
 | explicit specialization | C++ 24830 (d. 24) | II 4.3 | anlatılıyor |  |
 | partial specialization | İleri 27132 (d. 25); C++ 25014 (d. 24) | II 4.4 | anlatılıyor |  |
 | template instantiation | İleri 3381 (d. 4); C++ 24823 (d. 24) | I 22.5; II 4.2 | anlatılıyor |  |
