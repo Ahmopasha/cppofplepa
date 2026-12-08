@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 321 | 40 | 28 |
-| İleri C++ | 253 | 163 | 20 | 70 |
+| C++ | 389 | 322 | 40 | 27 |
+| İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -84,7 +84,7 @@ Konu konu:
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
   diziler, dizilerin şablonlarla kullanımı).
-- **Şablonlar:** üye şablonlar, `template<auto>`, şablonlar ve `friend`.
+- **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
   kurulması, *positive lambda*.
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 321 anlatılıyor · 40 kısmen · 28 yok.
+**Özet (389 madde):** 322 anlatılıyor · 40 kısmen · 27 yok.
 
 ### Doğrulanan adaylar
 
@@ -140,7 +140,7 @@ doğrulandı:
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
-  kopyalama ve taşıma, üye şablonlar.
+  kopyalama ve taşıma.
 - **Hata yönetimi:** `std::regex_error`; dinamik hata belirtimi ve `std::unexpected`
   (C++17'de kaldırıldı; Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
@@ -426,7 +426,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ fonksiyon şablonlarının yüklenmesi (function template overloading) | C++ 23281 (d. 23) | I 22.2 | anlatılıyor |  |
 | sınıf şablonları (class templates) | C++ 11118 (d. 15); İleri 7078 (d. 7) | I 22.4 | anlatılıyor |  |
 | kurucu işlev ile tür çıkarımı (CTAD) (C++17) | C++ 31633 (d. 29); İleri 9681 (d. 10) | II 4.7 | anlatılıyor |  |
-| üye şablonlar (member templates) | C++ 24324 (d. 23) | II 4.9 (geçiyor) | yok | Üye şablonlar anlatılmıyor |
+| üye şablonlar (member templates) | C++ 24324 (d. 23) | I 22.4 | anlatılıyor |  |
 | şablonların özelleştirilmesi (template specialization) | C++ 24830 (d. 24); İleri 3381 (d. 4) | II 4.3, II 4.4 | anlatılıyor |  |
 | ↳ tam özelleştirme (explicit/full specialization) | C++ 24830 (d. 24) | II 4.3 | anlatılıyor |  |
 | ↳ kısmi özelleştirme (partial specialization) | C++ 25014 (d. 24); İleri 27132 (d. 25) | II 4.4 | anlatılıyor |  |
@@ -617,8 +617,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 163 anlatılıyor · 20 kısmen · 70 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 39'u notlarda var.
+**Özet (253 madde):** 164 anlatılıyor · 20 kısmen · 69 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 38'i notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -727,7 +727,7 @@ notlarda karşılık bulunamadı; 39'u notlarda var.
 | class templates | İleri 25574 (d. 25) (metin) | I 22.4 | anlatılıyor |  |
 | variable templates | İleri 26730 (d. 25) | II 4.10 | anlatılıyor |  |
 | alias templates | İleri 19775 (d. 19); C++ 25330 (d. 24) | II 4.10 | anlatılıyor |  |
-| member templates | C++ 24523 (d. 24) | II 4.9 (geçiyor) | yok | Üye şablonlar anlatılmıyor |
+| member templates | C++ 24523 (d. 24) | I 22.4 | anlatılıyor |  |
 | template parameters | İleri 25887 (d. 25); C++ 22146 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ type parameters | İleri 27887 (d. 25); C++ 22072 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ non-type parameters | İleri 25901 (d. 25); C++ 22091 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |

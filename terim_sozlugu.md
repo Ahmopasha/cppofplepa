@@ -159,6 +159,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | default template argument | varsayılan şablon argümanı | Cilt I 22.3 |
 | partial ordering (of function templates) | kısmi sıralama | Cilt I 22.2 |
 | more specialized | daha özel | Cilt I 22.2 |
+| member template | üye şablon | Cilt I 22.4 |
 | pack expansion | paket açma | Cilt II 4.5 |
 | fold expression | katlama ifadesi | Cilt II 4.6 |
 | deduction guide | çevrilmedi | Cilt II 4.7 |

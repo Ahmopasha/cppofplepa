@@ -35,6 +35,12 @@
     sınıf şablonu argüman çıkarımı, önceki parametreleri kullanan varsayılanlar. AI hakem
     panelinden geçti. Sözlüğe üç kayıt (varsayılan şablon argümanı, kısmi sıralama, daha
     özel).
+  - Cilt I 22.4: sınıf şablonunun üye işlevlerinin sınıf dışında tanımlanması, sınıf
+    kapsamında yalın şablon adının `Sayac<T>` anlamına gelmesi ([temp.local]/1,
+    [basic.scope.class]/4); üye şablonlar ([temp.mem]/1), farklı şablon argümanlarıyla
+    üretilmiş sınıflar arasında şablon atama işlevi, şablon atama işlevinin kopyalayan
+    atama işlevi sayılmaması ([class.copy.assign]/1). AI hakem panelinden geçti. Sözlüğe
+    bir kayıt (üye şablon).
 
 ### Düzeltmeler
 
