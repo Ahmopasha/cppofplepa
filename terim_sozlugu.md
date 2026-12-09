@@ -247,6 +247,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | unordered associative container | sırasız birleşik kap | Cilt I 23.4 |
 | hash table | karma tablosu | Cilt I 23.4 |
 | container adaptor | kap uyumlandırıcısı | Cilt I 23.4 |
+| allocator | bellek ayırıcı | Cilt I 23.8 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
 | view | görünüm | Cilt II 8.4 |

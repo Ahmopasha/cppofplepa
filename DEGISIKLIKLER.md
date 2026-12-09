@@ -56,6 +56,15 @@
     `std::reverse_iterator` ve `base()`; [container.requirements.general]/10,
     [reverse.iterators]), ters iteratörle bulunan elemanın silinmesi. AI hakem panelinden
     geçti. Sözlüğe bir kayıt (ters iteratör).
+  - Cilt I 23.8 `std::vector` (yeni alt bölüm; kapların arayüzleri Kısım 23'ün sonuna
+    yeni alt bölümler olarak ekleniyor): bellek ayırıcı parametresi ve `bool` istisnası
+    ([vector.overview]); kurucu işlevler, value-initialization ve aralıktan oluşturma
+    ([vector.cons]); `capacity`, `reserve`, `shrink_to_fit`, `max_size`, `resize` ve
+    yeniden yer ayırma ([vector.capacity]); `[]`/`at`, `data()` ([vector.data]);
+    `insert`/`erase` yüklemeleri, dönüş değerleri ve aynı vektörden aralık önkoşulu
+    ([sequence.reqmts]); atama, `assign`, `swap`; karşılaştırma
+    ([container.requirements.general]). AI hakem panelinden geçti (beş tur). Sözlüğe bir
+    kayıt (bellek ayırıcı).
 
 ### Düzeltmeler
 
