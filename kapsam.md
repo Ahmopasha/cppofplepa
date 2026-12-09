@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 324 | 38 | 27 |
+| C++ | 389 | 332 | 38 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -77,9 +77,8 @@ Konu konu:
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
 - **STL derinliği:** kapların ayrıntılı arayüzleri, kap uyumlandırıcıları, algoritma
-  grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), iteratör işlevleri
-  (`std::next`, `std::advance`, `std::distance`…), `std::begin`/`std::end`, ters
-  iteratörler, taşıyan algoritmalar, `std::views::slide`.
+  grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan
+  algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -112,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 324 anlatılıyor · 38 kısmen · 27 yok.
+**Özet (389 madde):** 332 anlatılıyor · 38 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -134,9 +133,7 @@ doğrulandı:
 `yok` satırları konu konu:
 
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>`, `std::regex`, `std::bitset`,
-  `std::pair`; iteratör işlevleri (`std::next`, `std::prev`, `std::advance`,
-  `std::distance`, `std::iter_swap`), `std::begin`/`std::end`, ters iteratörler;
-  `std::this_thread`.
+  `std::pair`, `std::this_thread`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
@@ -446,16 +443,16 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ bidirectional iterator | C++ 25647 (d. 25) | I 23.2 | anlatılıyor |  |
 | ↳ random access iterator | C++ 25652 (d. 25) | I 23.2 | anlatılıyor |  |
 | kapların begin ve end işlevleri | C++ 26523 (d. 25) | I 23.2 | anlatılıyor |  |
-| std::begin ve std::end işlevleri | C++ 26552 (d. 25) | — | yok | `std::begin`/`std::end` anlatılmıyor |
-| iteratorler üstünde çalışan işlevler | C++ 26613 (d. 26) | — | yok | `std::next`, `std::prev`, `std::advance`, `std::distance`, `std::iter_swap` kitapta hiç geçmiyor |
-| ↳ std::next | C++ 28609 (d. 27) (metin) | — | yok |  |
-| ↳ std::prev | C++ 29587 (d. 28) (metin) | — | yok |  |
-| ↳ std::iter_swap | C++ 26948 (d. 26) | — | yok |  |
-| ↳ std::advance | C++ 26635 (d. 26); İleri 12144 (d. 12) | — | yok |  |
-| ↳ std::distance | C++ 26774 (d. 26) | — | yok |  |
+| std::begin ve std::end işlevleri | C++ 26552 (d. 25) | I 23.2 | anlatılıyor |  |
+| iteratorler üstünde çalışan işlevler | C++ 26613 (d. 26) | I 23.2 | anlatılıyor |  |
+| ↳ std::next | C++ 28609 (d. 27) (metin) | I 23.2 | anlatılıyor |  |
+| ↳ std::prev | C++ 29587 (d. 28) (metin) | I 23.2 | anlatılıyor |  |
+| ↳ std::iter_swap | C++ 26948 (d. 26) | I 23.2 | anlatılıyor |  |
+| ↳ std::advance | C++ 26635 (d. 26); İleri 12144 (d. 12) | I 23.2 | anlatılıyor |  |
+| ↳ std::distance | C++ 26774 (d. 26) | I 23.2 | anlatılıyor |  |
 | iterator uyumlandırıcıları (iterator adaptors) | İleri 5063 (d. 6) | II 4.12 | anlatılıyor |  |
 | ↳ akım iteratörleri (stream iterators) | C++ 27706 (d. 26) | II 4.12 | kısmen | Yalnızca örnekte |
-| ↳ reverse iterators | C++ 29566 (d. 28); İleri 5063 (d. 6) | — | yok | `reverse_iterator`/`rbegin` kitapta yok |
+| ↳ reverse iterators | C++ 29566 (d. 28); İleri 5063 (d. 6) | I 23.2 | anlatılıyor |  |
 | ↳ move iterators | İleri 5065 (d. 6) (metin) | II 4.12 | anlatılıyor |  |
 | ↳ insert iterators | İleri 5063 (d. 6) | II 4.12 | anlatılıyor |  |
 | iterator traits | C++ 44767 (d. 37) (metin) | II 4.11 | anlatılıyor |  |

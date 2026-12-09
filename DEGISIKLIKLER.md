@@ -48,6 +48,14 @@
     karakterle karşılaştırma işlevi yoktur; `compare` üye işlevi ve bölüm karşılaştıran
     yüklemelerde `std::out_of_range` ([string.compare]). AI hakem panelinden geçti.
     Sözlüğe bir kayıt (C yazısı).
+  - Cilt I 23.2: `std::begin`/`std::end` (kaplar ve C dizileri; [iterator.range]),
+    `iterator`/`const_iterator` ve `cbegin`/`cend`; iteratör işlevleri `std::advance`,
+    `std::next`, `std::prev`, `std::distance`, `std::iter_swap` (kategori koşulları, ön
+    koşulların ihlali; [iterator.operations], [alg.swap], [res.on.expects]/1), `std::find`
+    ile indis bulma; ters iteratörler (`rbegin`/`rend`, `crbegin`/`crend`,
+    `std::reverse_iterator` ve `base()`; [container.requirements.general]/10,
+    [reverse.iterators]), ters iteratörle bulunan elemanın silinmesi. AI hakem panelinden
+    geçti. Sözlüğe bir kayıt (ters iteratör).
 
 ### Düzeltmeler
 
