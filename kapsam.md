@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 322 | 40 | 27 |
+| C++ | 389 | 324 | 38 | 27 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 322 anlatılıyor · 40 kısmen · 27 yok.
+**Özet (389 madde):** 324 anlatılıyor · 38 kısmen · 27 yok.
 
 ### Doğrulanan adaylar
 
@@ -395,12 +395,12 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::bad_typeid | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | **std::string sınıfı** | | | | |
 | genel kavramlar | C++ 11118 (d. 15); İleri 6326 (d. 7) | I 20.1, I 20.2 | anlatılıyor |  |
-| string::size_type | C++ 11259 (d. 15) | I 20.3 | kısmen | Yalnızca geçiyor |
+| string::size_type | C++ 11259 (d. 15) | I 20.2 | anlatılıyor |  |
 | string::npos | C++ 12145 (d. 16) | I 20.3 | anlatılıyor |  |
 | arama işlevleri | C++ 12189 (d. 16) | I 20.3 | anlatılıyor |  |
 | set işlemleri | C++ 12456 (d. 16) | I 20.4 | anlatılıyor |  |
 | erişim işlemleri (a | C++ 11931 (d. 16) | I 20.2, I 20.5 | anlatılıyor |  |
-| karşılaştırma işlevleri (comparision functions) | C++ 12576 (d. 16) | — | kısmen | Karşılaştırma işlevleri ayrıca anlatılmıyor |
+| karşılaştırma işlevleri (comparision functions) | C++ 12576 (d. 16) | I 20.2 | anlatılıyor |  |
 | sayısal dönüşüm işlevleri (numeric conversions) | C++ 15009 (d. 17) | I 20.5 | anlatılıyor |  |
 | küçük string optimizasyonu (small string optimization) | C++ 8910 (d. 13) | I 20.6 | anlatılıyor |  |
 | bir STL kabı olaral string sınıfı (string class as STL container) | — | — | kısmen | `std::string`'in kap arayüzü (iteratör, algoritmalar) ayrıca ele alınmıyor |

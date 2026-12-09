@@ -41,6 +41,13 @@
     üretilmiş sınıflar arasında şablon atama işlevi, şablon atama işlevinin kopyalayan
     atama işlevi sayılmaması ([class.copy.assign]/1). AI hakem panelinden geçti. Sözlüğe
     bir kayıt (üye şablon).
+  - Cilt I 20.2: `std::string::size_type` (tür eş ismi, `std::string` için `std::size_t`;
+    [basic.string], [default.allocator]) ve karşılaştırma işlevleri: C++20'de yalnızca
+    `operator==` ve `operator<=>` bildirilir, `!=`, sıralama operatörleri ve C yazısının
+    solda olduğu karşılaştırmalar yeniden yazılır ([string.cmp], [over.match.oper]/3.4);
+    karakterle karşılaştırma işlevi yoktur; `compare` üye işlevi ve bölüm karşılaştıran
+    yüklemelerde `std::out_of_range` ([string.compare]). AI hakem panelinden geçti.
+    Sözlüğe bir kayıt (C yazısı).
 
 ### Düzeltmeler
 

@@ -259,6 +259,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | formatted / unformatted I/O | biçimli / biçimsiz giriş-çıkış | Cilt I 26.2 |
 | stream | akım | Cilt I 26.1 |
 | buffer | tampon | Cilt I 26.1 |
+| null-terminated string | C yazısı | Cilt I 20.2 |
 | string stream | yazı akımı | Cilt I 26.1 |
 | manipulator | manipülatör | Cilt I 26.4 |
 | field width | alan genişliği | Cilt I 26.4 |
