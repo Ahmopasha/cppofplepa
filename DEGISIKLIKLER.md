@@ -65,6 +65,13 @@
     ([sequence.reqmts]); atama, `assign`, `swap`; karşılaştırma
     ([container.requirements.general]). AI hakem panelinden geçti (beş tur). Sözlüğe bir
     kayıt (bellek ayırıcı).
+  - Cilt I 23.9 `std::deque` (yeni alt bölüm): uçlarda sabit zamanda ekleme ve silme,
+    ortadaki konumun maliyeti ([deque.overview], [deque.modifiers]); `std::vector` ile
+    ortak arayüz 23.8'e atıfla; `push_front`, `emplace_front`, `pop_front`; bitişiklik
+    garantisinin, `data()`, `capacity()` ve `reserve()`'ün olmaması, `shrink_to_fit`
+    ([deque.capacity]); ekleme ve silmede iteratör, referans ve gösterici geçersizleşme
+    kuralları ([deque.modifiers]/1, /4); `std::deque<bool>`'un özelleştirme olmaması
+    ([vector.bool]). AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

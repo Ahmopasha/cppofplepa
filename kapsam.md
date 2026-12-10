@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 333 | 37 | 19 |
+| C++ | 389 | 334 | 36 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,9 +76,9 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** kapların ayrıntılı arayüzleri (`std::vector` dışında; I 23.8), kap
-  uyumlandırıcıları, algoritma grupları (yığın, sıralı aralık, sayısal, `std::min_element`
-  vb.), taşıyan algoritmalar, `std::views::slide`.
+- **STL derinliği:** kapların ayrıntılı arayüzleri (`std::vector` ve `std::deque` dışında;
+  I 23.8–23.9), kap uyumlandırıcıları, algoritma grupları (yığın, sıralı aralık, sayısal,
+  `std::min_element` vb.), taşıyan algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 333 anlatılıyor · 37 kısmen · 19 yok.
+**Özet (389 madde):** 334 anlatılıyor · 36 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -460,7 +460,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | STL kapları ve veri yapıları (STL containers & data structures) | C++ 6772 (d. 11); İleri 5037 (d. 6) | I 23.4 | kısmen | Kısım 23 genel bakış; notlar STL'i ~20 derste işliyor |
 | sıralı kaplar (sequence containers) | C++ 13019 (d. 16) | I 23.4 | kısmen | Tablo düzeyinde |
 | ↳ std::vector | C++ 28428 (d. 27); C++ 29388 (d. 28) | I 23.4, I 23.5, I 23.8 | anlatılıyor |  |
-| ↳ std::deque | C++ 30439 (d. 28) | I 23.4 | kısmen | Tabloda bir satır |
+| ↳ std::deque | C++ 30439 (d. 28) | I 23.4, I 23.9 | anlatılıyor |  |
 | ↳ std::string | C++ 11118 (d. 15); İleri 6326 (d. 7) | I 20 | anlatılıyor |  |
 | ↳ std::array | C++ 33423 (d. 31) | I 23.4 | kısmen | Tabloda bir satır |
 | ↳ std::list | C++ 30502 (d. 28) | I 23.4 | kısmen | Tabloda bir satır |
