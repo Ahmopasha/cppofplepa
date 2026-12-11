@@ -72,6 +72,13 @@
     ([deque.capacity]); ekleme ve silmede iteratör, referans ve gösterici geçersizleşme
     kuralları ([deque.modifiers]/1, /4); `std::deque<bool>`'un özelleştirme olmaması
     ([vector.bool]). AI hakem panelinden geçti (iki tur).
+  - Cilt I 23.10 `std::array` (yeni alt bölüm): sabit eleman sayısının türün parçası
+    olması; bileşik tür olarak ilk değer verme ve standardın güvencesinin sınırı
+    ([array.overview]/2; daraltıcı dönüşüm, yazılmayan elemanlar, fazla değer); C
+    dizisinden farkı (çürümeme, atama, değerle döndürme, taşıma; [dcl.fct]/11);
+    `std::vector` ile ortak arayüz 23.8'e atıfla; `fill` ve doğrusal zamanlı `swap`
+    ([array.members]); sıfır eleman ([array.zero]); yapısal bağlama ve `std::get`
+    ([array.tuple]); iç içe `std::array`. AI hakem panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
