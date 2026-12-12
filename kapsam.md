@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 335 | 35 | 19 |
+| C++ | 389 | 336 | 34 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,9 +76,9 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** kapların ayrıntılı arayüzleri (`std::vector`, `std::deque` ve
-  `std::array` dışında; I 23.8–23.10), kap uyumlandırıcıları, algoritma grupları
-  (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan algoritmalar,
+- **STL derinliği:** kapların ayrıntılı arayüzleri (`std::vector`, `std::deque`,
+  `std::array` ve `std::list` dışında; I 23.8–23.11), kap uyumlandırıcıları, algoritma
+  grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan algoritmalar,
   `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 335 anlatılıyor · 35 kısmen · 19 yok.
+**Özet (389 madde):** 336 anlatılıyor · 34 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -464,7 +464,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ std::deque | C++ 30439 (d. 28) | I 23.4, I 23.9 | anlatılıyor |  |
 | ↳ std::string | C++ 11118 (d. 15); İleri 6326 (d. 7) | I 20 | anlatılıyor |  |
 | ↳ std::array | C++ 33423 (d. 31) | I 23.4, I 23.10 | anlatılıyor |  |
-| ↳ std::list | C++ 30502 (d. 28) | I 23.4 | kısmen | Tabloda bir satır |
+| ↳ std::list | C++ 30502 (d. 28) | I 23.4, I 23.11 | anlatılıyor |  |
 | ↳ std::forward_list | C++ 30502 (d. 28) | I 23.4 | kısmen | Tabloda bir satır |
 | ilişkisel kaplar (associative containers) | C++ 30869 (d. 29) | I 23.4 | kısmen | Tablo düzeyinde |
 | ↳ std::set | C++ 25361 (d. 24) (metin) | I 23.4 | kısmen |  |

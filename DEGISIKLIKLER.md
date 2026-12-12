@@ -79,6 +79,14 @@
     `std::vector` ile ortak arayüz 23.8'e atıfla; `fill` ve doğrusal zamanlı `swap`
     ([array.members]); sıfır eleman ([array.zero]); yapısal bağlama ve `std::get`
     ([array.tuple]); iç içe `std::array`. AI hakem panelinden geçti (beş tur).
+  - Cilt I 23.11 `std::list` (yeni alt bölüm): konumu bilinen yerde sabit zamanda ekleme
+    ve silme, çift yönlü iteratörler, `[]`/`at`/`data`/`capacity`/`reserve` olmaması
+    ([list.overview]); ortak arayüz 23.8 ve 23.9'a atıfla; geçersizleşme kuralları
+    ([list.modifiers]); algoritma yerine üye işlev: `sort`, `reverse`, `remove`,
+    `remove_if`, `unique`, `merge` ve önkoşulları ([list.ops]),
+    `std::erase`/`std::erase_if` ([list.erasure]); `splice`'ın üç biçimi, önkoşulları ve
+    aktarılan elemanı gösteren iteratörün geçerli kalması ([list.ops]). AI hakem
+    panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
