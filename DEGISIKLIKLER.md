@@ -103,6 +103,14 @@
     geçersizleşme; `extract`, düğüm tutamacı, tutamaç alan `insert`'ün dönüşü ve `merge`
     ([container.node.overview], [container.insert.return]); `key_comp`. AI hakem
     panelinden geçti (beş tur).
+  - Cilt I 23.14 `std::map` ve `std::multimap` (yeni alt bölüm): eleman türü
+    `std::pair<const K, T>` ve `const` anahtar ([map.overview]); 23.13'teki ortak
+    işlemlere atıf; tek çift alan `insert` ve `std::make_pair` ([pairs.spec]); `[]` ve
+    önkoşulu, `at` ve `std::out_of_range` ([map.access]); `try_emplace` ve `emplace`
+    farkı ([map.modifiers]); `std::multimap`'te eşdeğerlerin sonuna ekleme ve
+    `equal_range` ile dolaşma ([associative.reqmts]); değere göre sıralama ve [sort]
+    önkoşulu; düğüm tutamacında `key()`/`mapped()` ([container.node.overview]). AI hakem
+    panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
