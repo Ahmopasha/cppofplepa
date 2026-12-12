@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 337 | 33 | 19 |
+| C++ | 389 | 339 | 31 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,9 +76,10 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** kapların ayrıntılı arayüzleri (sıralı kaplar dışında; I 23.8–23.12),
-  kap uyumlandırıcıları, algoritma grupları (yığın, sıralı aralık, sayısal,
-  `std::min_element` vb.), taşıyan algoritmalar, `std::views::slide`.
+- **STL derinliği:** kapların ayrıntılı arayüzleri (sıralı kaplar ile `std::set` ve
+  `std::multiset` dışında; I 23.8–23.13), kap uyumlandırıcıları, algoritma grupları
+  (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan algoritmalar,
+  `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 337 anlatılıyor · 33 kısmen · 19 yok.
+**Özet (389 madde):** 339 anlatılıyor · 31 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -466,8 +467,8 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ std::list | C++ 30502 (d. 28) | I 23.4, I 23.11 | anlatılıyor |  |
 | ↳ std::forward_list | C++ 30502 (d. 28) | I 23.4, I 23.12 | anlatılıyor |  |
 | ilişkisel kaplar (associative containers) | C++ 30869 (d. 29) | I 23.4 | kısmen | Tablo düzeyinde |
-| ↳ std::set | C++ 25361 (d. 24) (metin) | I 23.4 | kısmen |  |
-| ↳ std::multiset | C++ 25426 (d. 24) | I 23.4 | kısmen |  |
+| ↳ std::set | C++ 25361 (d. 24) (metin) | I 23.4, I 23.13 | anlatılıyor |  |
+| ↳ std::multiset | C++ 25426 (d. 24) | I 23.4, I 23.13 | anlatılıyor |  |
 | ↳ std::map | C++ 25428 (d. 24) | I 23.4 | kısmen |  |
 | ↳ std::multimap | C++ 25430 (d. 24) | I 23.4 | kısmen |  |
 | sırasız ilişkisel kaplar (unordered containers) | C++ 32760 (d. 30) | I 23.4 | kısmen | Bir paragraf |
@@ -589,7 +590,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | — | yok |  |
 | Yığın (*heap*) algoritmaları | C++ 30435 (d. 28) | — | yok |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
-| *equality* ve *equivalence* | C++ 31850 (d. 29) | — | yok | İlişkisel kaplarda karşılaştırma ölçütü |
+| *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |
 | Sınıf içi ilk değer verme (*default member initializer*) | C++ 3702 (d. 7) | I 12.11 | anlatılıyor |  |
 | *Singleton* | C++ 5984 (d. 10) | II 17.5 (Meyers singleton) | kısmen |  |

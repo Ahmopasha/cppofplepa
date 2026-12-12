@@ -94,6 +94,15 @@
     [forwardlist.modifiers]); geçersizleşme kuralı; iki uçtan açık aralıklar; öncekini
     bularak silme; `std::list` ile ortak üye işlemler 23.11'e atıfla; `splice_after`'ın
     üç biçimi ve önkoşulları ([forwardlist.ops]). AI hakem panelinden geçti (iki tur).
+  - Cilt I 23.13 `std::set` ve `std::multiset` (yeni alt bölüm): sıralı birleşik kap,
+    elemanlara yalnızca `const` erişim, ölçüt şablon parametresi, `std::less` ve
+    `std::greater` ([set.overview]); eşdeğerlik ile eşitlik farkı, katı zayıf sıralama
+    koşulu ([associative.reqmts], [alg.sorting]); kurucular; `insert`'ün dönüş değeri ve
+    `std::pair`'in kısa tanıtımı, ipucu alan biçimler, `emplace`; `find`, `count`,
+    `contains`, `lower_bound`, `upper_bound`, `equal_range`; `erase` biçimleri ve
+    geçersizleşme; `extract`, düğüm tutamacı, tutamaç alan `insert`'ün dönüşü ve `merge`
+    ([container.node.overview], [container.insert.return]); `key_comp`. AI hakem
+    panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
