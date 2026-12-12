@@ -87,6 +87,13 @@
     `std::erase`/`std::erase_if` ([list.erasure]); `splice`'ın üç biçimi, önkoşulları ve
     aktarılan elemanı gösteren iteratörün geçerli kalması ([list.ops]). AI hakem
     panelinden geçti (beş tur).
+  - Cilt I 23.12 `std::forward_list` (yeni alt bölüm): tek yönlü bağlı liste, ileri
+    iteratörler, `size` ve arka uç işlevlerinin olmaması ([forwardlist.overview]); ortak
+    arayüz 23.5, 23.8 ve 23.9'a atıfla; `insert_after`, `emplace_after`, `erase_after`
+    ve dönüş değerleri, `before_begin()` ve önkoşullar ([forwardlist.iter],
+    [forwardlist.modifiers]); geçersizleşme kuralı; iki uçtan açık aralıklar; öncekini
+    bularak silme; `std::list` ile ortak üye işlemler 23.11'e atıfla; `splice_after`'ın
+    üç biçimi ve önkoşulları ([forwardlist.ops]). AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 
