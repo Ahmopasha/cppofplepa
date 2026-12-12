@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 342 | 28 | 19 |
+| C++ | 389 | 347 | 23 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,9 +76,9 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** sırasız birleşik kapların ayrıntılı arayüzleri (sıralı ve birleşik
-  kaplar I 23.8–23.14'te), kap uyumlandırıcıları, algoritma grupları (yığın, sıralı
-  aralık, sayısal, `std::min_element` vb.), taşıyan algoritmalar, `std::views::slide`.
+- **STL derinliği:** kap uyumlandırıcıları (kapların arayüzleri I 23.8–23.15'te),
+  algoritma grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan
+  algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 342 anlatılıyor · 28 kısmen · 19 yok.
+**Özet (389 madde):** 347 anlatılıyor · 23 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -470,11 +470,11 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ std::multiset | C++ 25426 (d. 24) | I 23.4, I 23.13 | anlatılıyor |  |
 | ↳ std::map | C++ 25428 (d. 24) | I 23.4, I 23.14 | anlatılıyor |  |
 | ↳ std::multimap | C++ 25430 (d. 24) | I 23.4, I 23.14 | anlatılıyor |  |
-| sırasız ilişkisel kaplar (unordered containers) | C++ 32760 (d. 30) | I 23.4 | kısmen | Bir paragraf |
-| ↳ std::unordered_set | C++ 25434 (d. 24) (metin) | I 23.4 | kısmen |  |
-| ↳ std::unordered_multiset | C++ 25434 (d. 24) (metin) | I 23.4 | kısmen |  |
-| ↳ std::unordered_map | C++ 25434 (d. 24) (metin) | I 23.4 | kısmen |  |
-| ↳ std::unordered_multimap | C++ 25434 (d. 24) (metin) | I 23.4 | kısmen |  |
+| sırasız ilişkisel kaplar (unordered containers) | C++ 32760 (d. 30) | I 23.4, I 23.15 | anlatılıyor |  |
+| ↳ std::unordered_set | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
+| ↳ std::unordered_multiset | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
+| ↳ std::unordered_map | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
+| ↳ std::unordered_multimap | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
 | kapların tür öğeleri (type members of containers) | C++ 11259 (d. 15) | II 4.11 | kısmen | Kapların tür öğeleri yalnızca iteratör yazımında |
 | kapların emplace işlevleri | C++ 23751 (d. 23) | I 23.5 | anlatılıyor |  |
 | **Kap Uyumlandırıcıları (Container Adaptors)** | | | | |

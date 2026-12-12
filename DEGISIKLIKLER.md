@@ -111,6 +111,14 @@
     `equal_range` ile dolaşma ([associative.reqmts]); değere göre sıralama ve [sort]
     önkoşulu; düğüm tutamacında `key()`/`mapped()` ([container.node.overview]). AI hakem
     panelinden geçti (üç tur).
+  - Cilt I 23.15 Sırasız birleşik kaplar (yeni alt bölüm): dört sırasız kap, karma
+    işlevi ve eşitlik karşılaştırıcısı, eşdeğerlik ve karma koşulu ([unord.req]);
+    `std::hash`'in hazır özelleştirmeleri ([unord.hash]) ve Cilt II 14.7'ye atıf;
+    kovalar, çakışma, kova arayüzü ve önkoşulları, yük faktörü, `rehash` ve `reserve`;
+    geçersizleşme kuralları ([unord.req]/9, /14–16); 23.13 ve 23.14'teki ortak işlemlere
+    atıf, eksik ve ek üye işlevler, sıraya bakmayan `==`. Terim sözlüğüne kova, çakışma,
+    yük faktörü, kovaların yeniden düzenlenmesi, eşitlik karşılaştırıcısı eklendi. AI
+    hakem panelinden geçti (dört tur).
 
 ### Düzeltmeler
 

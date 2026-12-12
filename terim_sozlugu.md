@@ -246,6 +246,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | associative container | birleşik kap | Cilt I 23.4 |
 | unordered associative container | sırasız birleşik kap | Cilt I 23.4 |
 | hash table | karma tablosu | Cilt I 23.4 |
+| bucket | kova | Cilt I 23.15 |
+| collision (hashing) | çakışma | Cilt I 23.15 |
+| load factor | yük faktörü | Cilt I 23.15 |
+| rehashing | kovaların yeniden düzenlenmesi | Cilt I 23.15 |
+| key equality predicate | eşitlik karşılaştırıcısı | Cilt I 23.15 (Cilt II 14.7) |
 | container adaptor | kap uyumlandırıcısı | Cilt I 23.4 |
 | allocator | bellek ayırıcı | Cilt I 23.8 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
