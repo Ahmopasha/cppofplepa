@@ -253,6 +253,12 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | key equality predicate | eşitlik karşılaştırıcısı | Cilt I 23.15 (Cilt II 14.7) |
 | container adaptor | kap uyumlandırıcısı | Cilt I 23.4 |
 | allocator | bellek ayırıcı | Cilt I 23.8 |
+| swappable | takas edilebilir | Cilt I 23.11 |
+| equivalence (keys) | eşdeğerlik | Cilt I 23.13 |
+| equality | eşitlik | Cilt I 23.13 |
+| strict weak ordering | katı zayıf sıralama | Cilt I 23.13 |
+| hint (insert position) | ipucu | Cilt I 23.13 |
+| node handle | düğüm tutamacı | Cilt I 23.13 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
 | view | görünüm | Cilt II 8.4 |
