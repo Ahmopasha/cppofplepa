@@ -252,6 +252,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | rehashing | kovaların yeniden düzenlenmesi | Cilt I 23.15 |
 | key equality predicate | eşitlik karşılaştırıcısı | Cilt I 23.15 (Cilt II 14.7) |
 | container adaptor | kap uyumlandırıcısı | Cilt I 23.4 |
+| stack (container adaptor) | yığın | Cilt I 23.16 |
+| last in, first out (LIFO) | son giren ilk çıkar | Cilt I 23.16 |
+| first in, first out (FIFO) | ilk giren ilk çıkar | Cilt I 23.16 |
 | allocator | bellek ayırıcı | Cilt I 23.8 |
 | swappable | takas edilebilir | Cilt I 23.11 |
 | equivalence (keys) | eşdeğerlik | Cilt I 23.13 |

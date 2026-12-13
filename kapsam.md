@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 347 | 23 | 19 |
+| C++ | 389 | 350 | 20 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,9 +76,9 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** kap uyumlandırıcıları (kapların arayüzleri I 23.8–23.15'te),
-  algoritma grupları (yığın, sıralı aralık, sayısal, `std::min_element` vb.), taşıyan
-  algoritmalar, `std::views::slide`.
+- **STL derinliği:** algoritma grupları (*heap*, sıralı aralık, sayısal,
+  `std::min_element` vb.; kapların arayüzleri ve uyumlandırıcıları I 23.8–23.16'da),
+  taşıyan algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 347 anlatılıyor · 23 kısmen · 19 yok.
+**Özet (389 madde):** 350 anlatılıyor · 20 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -478,9 +478,9 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | kapların tür öğeleri (type members of containers) | C++ 11259 (d. 15) | II 4.11 | kısmen | Kapların tür öğeleri yalnızca iteratör yazımında |
 | kapların emplace işlevleri | C++ 23751 (d. 23) | I 23.5 | anlatılıyor |  |
 | **Kap Uyumlandırıcıları (Container Adaptors)** | | | | |
-| std::stack | C++ 34887 (d. 31) | I 23.4 | kısmen | Bir cümle |
-| std::queue | İleri 5037 (d. 6) | I 23.4 | kısmen |  |
-| std::priority_queue | C++ 34887 (d. 31); İleri 5037 (d. 6) | I 23.4 | kısmen |  |
+| std::stack | C++ 34887 (d. 31) | I 23.4, I 23.16 | anlatılıyor |  |
+| std::queue | İleri 5037 (d. 6) | I 23.4, I 23.16 | anlatılıyor |  |
+| std::priority_queue | C++ 34887 (d. 31); İleri 5037 (d. 6) | I 23.4, I 23.16 | anlatılıyor |  |
 | **Algoritmalar (Algorithms)** | | | | |
 | algoritmaların temel özellikleri ve genel ilkeler | C++ 6772 (d. 11); İleri 4807 (d. 6) | I 23.1, I 23.7 | anlatılıyor |  |
 | salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7 | kısmen | Sayım düzeyinde |
@@ -587,7 +587,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
 | `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.7 (sayım) | kısmen |  |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | — | yok |  |
-| Yığın (*heap*) algoritmaları | C++ 30435 (d. 28) | — | yok |  |
+| *Heap* algoritmaları | C++ 30435 (d. 28) | — | yok |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
 | *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |

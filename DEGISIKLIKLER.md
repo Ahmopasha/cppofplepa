@@ -119,6 +119,16 @@
     atıf, eksik ve ek üye işlevler, sıraya bakmayan `==`. Terim sözlüğüne kova, çakışma,
     yük faktörü, kovaların yeniden düzenlenmesi, eşitlik karşılaştırıcısı eklendi. AI
     hakem panelinden geçti (dört tur).
+  - Cilt I 23.16 Kap uyumlandırıcıları (yeni alt bölüm): `std::stack`, `std::queue`,
+    `std::priority_queue`; varsayılan kaplar ve kap koşulları ([stack], [queue.defn],
+    [priqueue.overview]), iteratör olmaması, `pop`'un değer döndürmemesi, boş
+    uyumlandırıcıda tanımsız davranış; kaptan kurma, `explicit` kurucu işlevler ve CTAD;
+    ölçüt, katı zayıf sıralama, `std::greater` ile en küçük eleman, önce ölçüt sonra kap
+    alan kurucu işlev; `top`'un dönüş türü örnek türlere bağlı; karşılaştırma
+    operatörleri ([stack.ops], [queue.ops]); `protected` `c` ve `comp`, türemiş sınıfla
+    genişletme ve düzen bozulursa tanımsız davranış ([priqueue.members], [push.heap],
+    [pop.heap]). Terim sözlüğüne yığın, son giren ilk çıkar (LIFO), ilk giren ilk çıkar
+    (FIFO) eklendi. AI hakem panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
