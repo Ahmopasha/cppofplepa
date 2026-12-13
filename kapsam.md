@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 350 | 20 | 19 |
+| C++ | 389 | 351 | 19 | 19 |
 | İleri C++ | 253 | 164 | 20 | 69 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -77,7 +77,7 @@ Konu konu:
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
 - **STL derinliği:** algoritma grupları (*heap*, sıralı aralık, sayısal,
-  `std::min_element` vb.; kapların arayüzleri ve uyumlandırıcıları I 23.8–23.16'da),
+  `std::min_element` vb.; kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de),
   taşıyan algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 350 anlatılıyor · 20 kısmen · 19 yok.
+**Özet (389 madde):** 351 anlatılıyor · 19 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -475,7 +475,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ std::unordered_multiset | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
 | ↳ std::unordered_map | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
 | ↳ std::unordered_multimap | C++ 25434 (d. 24) (metin) | I 23.4, I 23.15 | anlatılıyor |  |
-| kapların tür öğeleri (type members of containers) | C++ 11259 (d. 15) | II 4.11 | kısmen | Kapların tür öğeleri yalnızca iteratör yazımında |
+| kapların tür öğeleri (type members of containers) | C++ 11259 (d. 15) | I 23.17, II 4.11 | anlatılıyor |  |
 | kapların emplace işlevleri | C++ 23751 (d. 23) | I 23.5 | anlatılıyor |  |
 | **Kap Uyumlandırıcıları (Container Adaptors)** | | | | |
 | std::stack | C++ 34887 (d. 31) | I 23.4, I 23.16 | anlatılıyor |  |

@@ -163,7 +163,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | pack expansion | paket açma | Cilt II 4.5 |
 | fold expression | katlama ifadesi | Cilt II 4.6 |
 | deduction guide | çevrilmedi | Cilt II 4.7 |
-| dependent / non-dependent name | bağımlı / bağımsız isim | Cilt II 4.9 |
+| dependent / non-dependent name | bağımlı / bağımsız isim | Cilt I 23.17 (Cilt II 4.9) |
 | alias template | eş isim şablonu | Cilt II 4.10 |
 | variable template | değişken şablonu | Cilt II 4.10 |
 | immediate context | doğrudan bağlam | Cilt II 4.8 |

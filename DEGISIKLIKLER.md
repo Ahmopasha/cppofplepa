@@ -129,6 +129,15 @@
     genişletme ve düzen bozulursa tanımsız davranış ([priqueue.members], [push.heap],
     [pop.heap]). Terim sözlüğüne yığın, son giren ilk çıkar (LIFO), ilk giren ilk çıkar
     (FIFO) eklendi. AI hakem panelinden geçti (beş tur).
+  - Cilt I 23.17 Kapların tür üyeleri (yeni alt bölüm): sıralı, birleşik ve sırasız
+    birleşik kapların ortak tür üyeleri tablosu ([container.requirements.general] Tablo
+    73); `size_type` ve `difference_type`'ın koşulları, `size_type` öğüdü, `auto` ve tür
+    eş ismiyle kullanım; yalnızca bazı kaplarda bulunan tür üyeleri (ters iteratörler,
+    `allocator_type`, birleşik ve sırasız birleşik kaplara özgü olanlar;
+    [associative.reqmts], [unord.req]); `std::stack`, `std::queue`,
+    `std::priority_queue`'nun tür üyeleri; işlev şablonunda `typename` ile kullanım ve
+    bağımlı isim ([temp.res]/2, /5). Terim sözlüğünde bağımlı isim kaydına Cilt I 23.17
+    eklendi. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
