@@ -262,6 +262,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | strict weak ordering | katı zayıf sıralama | Cilt I 23.13 |
 | hint (insert position) | ipucu | Cilt I 23.13 |
 | node handle | düğüm tutamacı | Cilt I 23.13 |
+| predicate | yüklem | Cilt I 23.18 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
 | view | görünüm | Cilt II 8.4 |
@@ -363,6 +364,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | pessimistic move | Kalıbın adı; betimleme değil |
 | vocabulary types | Bir tür ailesinin adı, kavram değil |
 | composition | Yerleşik; "bileşik" aggregate'in karşılığı (Cilt I 3.10), çakışmayı önlemek için çevrilmedi; Cilt I 17.1, 21 (yazar kararı) |
+| heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
 
 ---
 

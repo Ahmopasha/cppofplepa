@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 351 | 19 | 19 |
-| İleri C++ | 253 | 164 | 20 | 69 |
+| C++ | 389 | 352 | 18 | 19 |
+| İleri C++ | 253 | 165 | 20 | 68 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -75,10 +75,10 @@ Konu konu:
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>` (`std::discrete_distribution`
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
-  `std::mem_fn`/`std::not_fn`, `std::clamp`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** algoritma grupları (*heap*, sıralı aralık, sayısal,
-  `std::min_element` vb.; kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de),
-  taşıyan algoritmalar, `std::views::slide`.
+  `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
+- **STL derinliği:** algoritma grupları (değiştiren, sıralayan, sıralı aralık, *heap*,
+  sayısal; kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt
+  okuyan algoritmalar I 23.18'de), taşıyan algoritmalar, `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 351 anlatılıyor · 19 kısmen · 19 yok.
+**Özet (389 madde):** 352 anlatılıyor · 18 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -483,7 +483,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::priority_queue | C++ 34887 (d. 31); İleri 5037 (d. 6) | I 23.4, I 23.16 | anlatılıyor |  |
 | **Algoritmalar (Algorithms)** | | | | |
 | algoritmaların temel özellikleri ve genel ilkeler | C++ 6772 (d. 11); İleri 4807 (d. 6) | I 23.1, I 23.7 | anlatılıyor |  |
-| salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7 | kısmen | Sayım düzeyinde |
+| salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7, I 23.18 | anlatılıyor |  |
 | kap öğelerini değiştiren algoritmalar (modifying algorithms) | C++ 36045 (d. 32); İleri 427 (d. 1) | I 23.7 | kısmen |  |
 | kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7 | kısmen |  |
 | sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7 | kısmen |  |
@@ -586,7 +586,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | — | yok |  |
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
 | `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.7 (sayım) | kısmen |  |
-| `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | — | yok |  |
+| `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |
 | *Heap* algoritmaları | C++ 30435 (d. 28) | — | yok |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
 | *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 164 anlatılıyor · 20 kısmen · 69 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 38'i notlarda var.
+**Özet (253 madde):** 165 anlatılıyor · 20 kısmen · 68 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 37'si notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -796,7 +796,7 @@ notlarda karşılık bulunamadı; 38'i notlarda var.
 | ADL + fallback | İleri 24747 (d. 25) | II 14.4 | anlatılıyor |  |
 | attorney - client | İleri 36208 (d. 32) | II 14.2 | anlatılıyor |  |
 | biased distribution (std::discrete_distribution) | C++ 46703 (d. 39) (metin) | — | yok | `<random>` de kitapta yok |
-| clamp | İleri 34876 (d. 32) | — | yok | `std::clamp` (notlarda kendi başlığı) |
+| clamp | İleri 34876 (d. 32) | I 23.18 | anlatılıyor | `std::clamp` (notlarda kendi başlığı) |
 | construction tracker | — | — | yok |  |
 | copy & swap idiom | İleri 35561 (d. 32) | II 2.8 | anlatılıyor |  |
 | container idioms | — | — | yok |  |

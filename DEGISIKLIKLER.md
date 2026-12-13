@@ -138,6 +138,17 @@
     `std::priority_queue`'nun tür üyeleri; işlev şablonunda `typename` ile kullanım ve
     bağımlı isim ([temp.res]/2, /5). Terim sözlüğünde bağımlı isim kaydına Cilt I 23.17
     eklendi. AI hakem panelinden geçti (üç tur).
+  - Cilt I 23.18 Salt okuyan algoritmalar (yeni alt bölüm): ortak kurallar (aranan
+    bulunamazsa aralığın sonu, `_if` ve yüklem; [algorithms.requirements]/6–7),
+    `std::find`/`std::find_if`, `std::count`/`std::count_if` ve dönüş türü ([alg.find],
+    [alg.count]), boş aralıkta `std::all_of`/`std::any_of`/`std::none_of`,
+    `std::for_each` ([alg.foreach]), `std::lexicographical_compare`
+    ([alg.lex.comparison]), `std::min_element`/`std::max_element`/`std::minmax_element`
+    (boş aralık, eşdeğer elemanlar), `std::min`/`std::max` (referans ve ilk değer
+    listesi biçimi) ve `std::clamp` ([alg.min.max], [alg.clamp]); geçici argümanla
+    sarkan referans öğüdü. Kısım 23.7'ye atıf eklendi. Terim sözlüğüne iki kayıt: yüklem
+    (predicate) ve çevrilmeyen terim *heap* (yazar kararı). AI hakem panelinden geçti
+    (beş tur).
 
 ### Düzeltmeler
 
