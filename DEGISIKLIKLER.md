@@ -160,6 +160,17 @@
     `std::copy_backward`/`std::move_backward` ([alg.copy], [alg.move]). Kısım 23.7'ye
     atıf eklendi. Terim sözlüğünde ekleme iteratörü kaydına Cilt I 23.19 eklendi. AI
     hakem panelinden geçti (dört tur).
+  - Cilt I 23.20 Konumlandıran ve sıralama algoritmaları (yeni alt bölüm): iteratör
+    kategorileri, `std::reverse`/`std::reverse_copy` (çakışma önkoşulu; [alg.reverse]),
+    `std::sort` ve sıralama ölçütü, katı zayıf sıralama koşulu ([alg.sorting]/3,
+    [res.on.functions]/1), `std::stable_sort` ve kararlılık ([algorithm.stable]),
+    `std::partial_sort`/`std::partial_sort_copy`/`std::nth_element` ([partial.sort],
+    [partial.sort.copy], [alg.nth.element]), `std::partition`/`std::stable_partition` ve
+    bölme noktası ([alg.partitions]),
+    `std::is_sorted`/`std::is_sorted_until`/`std::is_partitioned` ([is.sorted]). Kısım
+    23.7'ye atıf eklendi. Terim sözlüğüne üç kayıt: kararlı (stable), bölümleme
+    (partitioning), bölme noktası (partition point). AI hakem panelinden geçti (iki
+    tur).
 
 ### Düzeltmeler
 

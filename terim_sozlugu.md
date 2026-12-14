@@ -174,6 +174,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | function parameter pack | işlev parametre paketi | Cilt II 4.5 |
 | stream iterator | akım iteratörü | Cilt II 4.12 |
 | insert iterator | ekleme iteratörü | Cilt I 23.19 (Cilt II 4.12) |
+| stable (sorting) | kararlı (sıralama) | Cilt I 23.20 |
+| partitioning | bölümleme | Cilt I 23.20 |
+| partition point | bölme noktası | Cilt I 23.20 |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
 | metafunction | meta işlev | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |

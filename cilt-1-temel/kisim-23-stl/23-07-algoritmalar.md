@@ -32,9 +32,10 @@ Sık kullanılan gruplar: arama (`std::find`, `std::find_if`, `std::search`), sa
 (`std::count`, `std::count_if`), dönüştürme (`std::transform`, `std::copy`,
 `std::replace`), sıralama (`std::sort`, `std::stable_sort`, `std::partial_sort`), sıralı
 aralıkta arama (`std::binary_search`, `std::lower_bound`, `std::upper_bound`), sayısal
-işlemler (`std::accumulate`, `std::iota` — `<numeric>` başlığında).
-Arayan, sayan, sınayan ve karşılaştıran algoritmalar Kısım 23.18'de, elemanlara yeni
-değer yazan algoritmalar Kısım 23.19'da ayrıntılı anlatılıyor.
+işlemler (`std::accumulate`, `std::iota` — `<numeric>` başlığında). Arayan, sayan, sınayan
+ve karşılaştıran algoritmalar Kısım 23.18'de, elemanlara yeni değer yazan algoritmalar
+Kısım 23.19'da, elemanları yeniden dizen (ters çeviren, sıralayan, bölümleyen)
+algoritmalar Kısım 23.20'de ayrıntılı anlatılıyor.
 
 **Algoritmalar eleman silmez.** `std::remove`, silinmeyecek elemanları aralığın başına
 doğru kaydırır ve yeni mantıksal sonu, yani korunan son elemandan sonraki konumu gösteren

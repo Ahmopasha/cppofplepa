@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 353 | 17 | 19 |
+| C++ | 389 | 355 | 15 | 19 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,10 +76,10 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** algoritma grupları (sıralayan, sıralı aralık, *heap*, sayısal;
-  kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt okuyan
-  algoritmalar I 23.18'de, değiştiren ve taşıyan algoritmalar I 23.19'da),
-  `std::views::slide`.
+- **STL derinliği:** algoritma grupları (sıralı aralık, *heap*, sayısal; kapların
+  arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt okuyan algoritmalar
+  I 23.18'de, değiştiren ve taşıyan algoritmalar I 23.19'da, konumlandıran ve sıralama
+  algoritmaları I 23.20'de), `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 353 anlatılıyor · 17 kısmen · 19 yok.
+**Özet (389 madde):** 355 anlatılıyor · 15 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -486,8 +486,8 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | algoritmaların temel özellikleri ve genel ilkeler | C++ 6772 (d. 11); İleri 4807 (d. 6) | I 23.1, I 23.7 | anlatılıyor |  |
 | salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7, I 23.18 | anlatılıyor |  |
 | kap öğelerini değiştiren algoritmalar (modifying algorithms) | C++ 36045 (d. 32); İleri 427 (d. 1) | I 23.7, I 23.19 | anlatılıyor |  |
-| kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7 | kısmen |  |
-| sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7 | kısmen |  |
+| kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.20 | anlatılıyor | `std::shuffle` `<random>` ile birlikte bekliyor |
+| sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7, I 23.20 | anlatılıyor |  |
 | sıralanmış aralıklar üzerinde koşturulan algoritmalar (sorted range algorithms) | C++ 30511 (d. 28) | I 23.7 | kısmen |  |
 | nümerik algoritmalar (numeric algorithms) | İleri 20312 (d. 20) | I 23.7 | kısmen |  |
 | algoritmaların lambda ifadelerini kullanması | C++ 7591 (d. 12) (metin) | I 23.7; I 24 | anlatılıyor |  |
