@@ -177,6 +177,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | stable (sorting) | kararlı (sıralama) | Cilt I 23.20 |
 | partitioning | bölümleme | Cilt I 23.20 |
 | partition point | bölme noktası | Cilt I 23.20 |
+| binary search | ikili arama | Cilt I 23.21 |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
 | metafunction | meta işlev | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |

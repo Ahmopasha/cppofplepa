@@ -171,6 +171,16 @@
     23.7'ye atıf eklendi. Terim sözlüğüne üç kayıt: kararlı (stable), bölümleme
     (partitioning), bölme noktası (partition point). AI hakem panelinden geçti (iki
     tur).
+  - Cilt I 23.21 Sıralı aralık algoritmaları (yeni alt bölüm): sıralılık ve
+    bölümlenmişlik koşulu ([lower.bound], [upper.bound], [binary.search]/2,
+    [equal.range]/2), ikili arama, `std::binary_search`,
+    `std::lower_bound`/`std::upper_bound`/`std::equal_range`, sıralı ekleme, ileri
+    iteratör gereksinimi ve üye işlevlerin tercihi ([alg.binary.search]),
+    `std::set_union`, `std::set_intersection`, `std::set_difference`,
+    `std::set_symmetric_difference` (eşdeğer elemanların sayısı, çakışma önkoşulu;
+    [alg.set.operations], [res.on.expects]/1), `std::next_permutation` ve ölçütle
+    başlangıç sırası ([alg.permutation.generators]). Kısım 23.7'ye atıf eklendi. Terim
+    sözlüğüne ikili arama (binary search) eklendi. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
