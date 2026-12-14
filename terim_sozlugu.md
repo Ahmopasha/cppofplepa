@@ -173,7 +173,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | partial specialization | kısmi özelleştirme | Cilt II 4.4 |
 | function parameter pack | işlev parametre paketi | Cilt II 4.5 |
 | stream iterator | akım iteratörü | Cilt II 4.12 |
-| insert iterator | ekleme iteratörü | Cilt II 4.12 |
+| insert iterator | ekleme iteratörü | Cilt I 23.19 (Cilt II 4.12) |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
 | metafunction | meta işlev | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |

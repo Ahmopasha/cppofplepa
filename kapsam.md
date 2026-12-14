@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 352 | 18 | 19 |
-| İleri C++ | 253 | 165 | 20 | 68 |
+| C++ | 389 | 353 | 17 | 19 |
+| İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -76,9 +76,10 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** algoritma grupları (değiştiren, sıralayan, sıralı aralık, *heap*,
-  sayısal; kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt
-  okuyan algoritmalar I 23.18'de), taşıyan algoritmalar, `std::views::slide`.
+- **STL derinliği:** algoritma grupları (sıralayan, sıralı aralık, *heap*, sayısal;
+  kapların arayüzleri, uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt okuyan
+  algoritmalar I 23.18'de, değiştiren ve taşıyan algoritmalar I 23.19'da),
+  `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -111,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 352 anlatılıyor · 18 kısmen · 19 yok.
+**Özet (389 madde):** 353 anlatılıyor · 17 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -484,7 +485,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | **Algoritmalar (Algorithms)** | | | | |
 | algoritmaların temel özellikleri ve genel ilkeler | C++ 6772 (d. 11); İleri 4807 (d. 6) | I 23.1, I 23.7 | anlatılıyor |  |
 | salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7, I 23.18 | anlatılıyor |  |
-| kap öğelerini değiştiren algoritmalar (modifying algorithms) | C++ 36045 (d. 32); İleri 427 (d. 1) | I 23.7 | kısmen |  |
+| kap öğelerini değiştiren algoritmalar (modifying algorithms) | C++ 36045 (d. 32); İleri 427 (d. 1) | I 23.7, I 23.19 | anlatılıyor |  |
 | kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7 | kısmen |  |
 | sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7 | kısmen |  |
 | sıralanmış aralıklar üzerinde koşturulan algoritmalar (sorted range algorithms) | C++ 30511 (d. 28) | I 23.7 | kısmen |  |
@@ -585,7 +586,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::reference_wrapper`, `std::ref` | C++ 33827 (d. 31) | — | yok |  |
 | `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | — | yok |  |
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
-| `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.7 (sayım) | kısmen |  |
+| `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`) | kısmen | `std::iota` I 23.23'te anlatılacak |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |
 | *Heap* algoritmaları | C++ 30435 (d. 28) | — | yok |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
@@ -614,8 +615,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 165 anlatılıyor · 20 kısmen · 68 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 37'si notlarda var.
+**Özet (253 madde):** 166 anlatılıyor · 20 kısmen · 67 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 36'sı notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -653,7 +654,7 @@ notlarda karşılık bulunamadı; 37'si notlarda var.
 | typical mistakes & misconceptions | İleri 884 (d. 2); C++ 84 (d. 2) | I 13.11 | kısmen | Taşımaya özgü yanılgılar ayrıca toplanmamış |
 | move semantics in STL | C++ 43329 (d. 37) | II 4.12 | kısmen | STL'de taşıma yalnızca taşıyan iteratör olarak |
 | ↳ std::move_iterator | İleri 5065 (d. 6) (metin) | II 4.12 | anlatılıyor |  |
-| ↳ STL moving algorithms | İleri 4863 (d. 6) | — | yok | `std::move` (algoritma), `std::move_backward` anlatılmıyor |
+| ↳ STL moving algorithms | İleri 4863 (d. 6) | I 23.19 | anlatılıyor |  |
 | typical mistakes & misconceptions | — | I 13.11 | kısmen | Notlarda bulunamadı |
 | guidelines | — | — | yok | Notlarda bulunamadı |
 | **perfect forwarding** | | | | |
@@ -910,7 +911,7 @@ notlarda karşılık bulunamadı; 37'si notlarda var.
 | Konu | Ders notları | Kitapta | Durum | Not |
 |---|---|---|---|---|
 | Fonksiyon parametresi nasıl seçilir (değerle mi, `const` referansla mı) | İleri 4664 (d. 6) | I 2.4.6 | anlatılıyor |  |
-| `std::copy`, `std::move`, `std::copy_backward`, `std::move_backward` | İleri 4863 (d. 6) | I 23.7 (`std::copy` sayımda) | kısmen | Taşıyan algoritmalar anlatılmıyor (program maddesi 21) |
+| `std::copy`, `std::move`, `std::copy_backward`, `std::move_backward` | İleri 4863 (d. 6) | I 23.19 | anlatılıyor |  |
 | C++20 ile gelen küçük değişiklikler (işaretli tamsayı kaydırma vb.) | İleri 19339 (d. 19) | — | yok |  |
 | `std::iota` | İleri 20312 (d. 20) | I 23.7 (sayım) | kısmen |  |
 | *Exception Tracker* deyimi | İleri 24422 (d. 24) | II 14.6 | anlatılıyor |  |

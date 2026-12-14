@@ -149,6 +149,17 @@
     sarkan referans öğüdü. Kısım 23.7'ye atıf eklendi. Terim sözlüğüne iki kayıt: yüklem
     (predicate) ve çevrilmeyen terim *heap* (yazar kararı). AI hakem panelinden geçti
     (beş tur).
+  - Cilt I 23.19 Değiştiren algoritmalar (yeni alt bölüm): hedefe yazan algoritmaların
+    ortak kuralları (kaynak önce, hedefin başlangıcı, dönüş değeri, yer yetmezse
+    tanımsız davranış; [iterator.requirements.general]/12), ekleme iteratörü
+    (`std::back_inserter`), girdi ve çıktı iteratörü gereksinimi,
+    `std::copy`/`std::copy_if`, `std::transform` (iki biçim, yerinde), `std::replace`,
+    `std::remove_if`/`std::unique` (denklik önkoşulu), `_copy` sürümleri
+    ([algorithms.requirements]/6), `std::swap_ranges`,
+    `std::generate`/`std::generate_n`, üç iteratörlü `std::move`, çakışan aralıklar ve
+    `std::copy_backward`/`std::move_backward` ([alg.copy], [alg.move]). Kısım 23.7'ye
+    atıf eklendi. Terim sözlüğünde ekleme iteratörü kaydına Cilt I 23.19 eklendi. AI
+    hakem panelinden geçti (dört tur).
 
 ### Düzeltmeler
 
