@@ -181,6 +181,14 @@
     [alg.set.operations], [res.on.expects]/1), `std::next_permutation` ve ölçütle
     başlangıç sırası ([alg.permutation.generators]). Kısım 23.7'ye atıf eklendi. Terim
     sözlüğüne ikili arama (binary search) eklendi. AI hakem panelinden geçti (üç tur).
+  - Cilt I 23.22 *Heap* algoritmaları (yeni alt bölüm): *heap* tanımı ve ikili ağaç
+    görünümü ([alg.heap.operations]/1), `std::make_heap` ve standardın belirtmediği
+    düzen ([make.heap]), `std::is_heap` ([is.heap]), `std::push_heap`/`std::pop_heap` ön
+    koşulları ve kaba ekleme/silme ([push.heap], [pop.heap], [res.on.expects]/1),
+    elemanları büyükten küçüğe alma döngüsü, `std::sort_heap` ([sort.heap]), ölçüt ve
+    `std::greater`, `std::priority_queue`'nun davranış tanımı ([priqueue.members],
+    [priqueue.cons]). Kısım 23.7'ye atıf eklendi. Terim sözlüğüne ikili ağaç (binary
+    tree) eklendi. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 

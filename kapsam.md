@@ -76,10 +76,11 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** algoritma grupları (*heap*, sayısal; kapların arayüzleri,
-  uyumlandırıcıları ve tür üyeleri I 23.8–23.17'de, salt okuyan algoritmalar I 23.18'de,
-  değiştiren ve taşıyan algoritmalar I 23.19'da, konumlandıran ve sıralama algoritmaları
-  I 23.20'de, sıralı aralık algoritmaları I 23.21'de), `std::views::slide`.
+- **STL derinliği:** algoritma grupları (sayısal; kapların arayüzleri, uyumlandırıcıları
+  ve tür üyeleri I 23.8–23.17'de, salt okuyan algoritmalar I 23.18'de, değiştiren ve
+  taşıyan algoritmalar I 23.19'da, konumlandıran ve sıralama algoritmaları I 23.20'de,
+  sıralı aralık algoritmaları I 23.21'de, *heap* algoritmaları I 23.22'de),
+  `std::views::slide`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -588,7 +589,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
 | `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`) | kısmen | `std::iota` I 23.23'te anlatılacak |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |
-| *Heap* algoritmaları | C++ 30435 (d. 28) | — | yok |  |
+| *Heap* algoritmaları | C++ 30435 (d. 28) | I 23.7, I 23.22 | anlatılıyor |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
 | *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |
