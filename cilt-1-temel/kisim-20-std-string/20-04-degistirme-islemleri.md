@@ -18,4 +18,5 @@ s.push_back('a');
 s.pop_back();
 ```
 
-`substr` dışındakiler nesnenin kendisini değiştirir.
+`substr` dışındakiler nesnenin kendisini değiştirir. `insert` ve `erase`'in iteratör alan
+biçimleri ve `std::string`'in bir kap olarak kullanımı Kısım 23.24'te anlatılıyor.

@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 357 | 13 | 19 |
+| C++ | 389 | 358 | 12 | 19 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -77,7 +77,8 @@ Konu konu:
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
-  üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te eklendi).
+  üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
+  arayüzü I 23.24'te eklendi).
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -110,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 357 anlatılıyor · 13 kısmen · 19 yok.
+**Özet (389 madde):** 358 anlatılıyor · 12 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -399,7 +400,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | karşılaştırma işlevleri (comparision functions) | C++ 12576 (d. 16) | I 20.2 | anlatılıyor |  |
 | sayısal dönüşüm işlevleri (numeric conversions) | C++ 15009 (d. 17) | I 20.5 | anlatılıyor |  |
 | küçük string optimizasyonu (small string optimization) | C++ 8910 (d. 13) | I 20.6 | anlatılıyor |  |
-| bir STL kabı olaral string sınıfı (string class as STL container) | — | — | kısmen | `std::string`'in kap arayüzü (iteratör, algoritmalar) ayrıca ele alınmıyor |
+| bir STL kabı olaral string sınıfı (string class as STL container) | — | I 23.24 | anlatılıyor |  |
 | **Bileşik Nesneler (Composition)** | | | | |
 | öğe olan nesneler ve özel işlevler, kopyalama kontrolü. | C++ 3673 (d. 7); İleri 5042 (d. 6) | I 21.3 | anlatılıyor |  |
 | öğe olan nesneler ve erişim kontrolü | C++ 8910 (d. 13); İleri 5042 (d. 6) | I 21.1, I 21.4 | anlatılıyor |  |

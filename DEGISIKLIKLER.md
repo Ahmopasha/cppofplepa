@@ -200,6 +200,14 @@
     Notu — C++23 eklendi: `std::ranges::iota` (`<numeric>`'teki tek ranges algoritması)
     ve `std::ranges::fold_left` (`<algorithm>`) ([numeric.ops.overview], [alg.fold]). AI
     hakem panelinden geçti (bir tur).
+  - Cilt I 23.24 Bir kap olarak `std::string` (yeni alt bölüm): bitişik kap, iteratörle,
+    indisle ve aralık tabanlı `for` ile dolaşma, `front`/`back`, kapasite işlevleri ve
+    `std::vector`'den farkı (`reserve` sonrası güvence yok; [string.capacity],
+    [vector.capacity]), Standart Notu — C++20 (`reserve` küçültmez, argümansız
+    `reserve()` artık önerilmiyor; P0966R1), iteratör geçersizleşmesi
+    ([string.require]/4), iteratör alan `insert`/`erase`, algoritmalar ve `std::erase`
+    ([string.erasure]). Kısım 20.4'e atıf; terim sözlüğüne "bitişik kap" eklendi. AI
+    hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

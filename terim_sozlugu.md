@@ -245,6 +245,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | forward iterator | ileri iteratör | Cilt I 23.2 |
 | bidirectional iterator | çift yönlü iteratör | Cilt I 23.2 |
 | random access iterator | rastgele erişimli iteratör | Cilt I 23.2 |
+| contiguous container | bitişik kap | Cilt I 23.24 |
 | contiguous iterator | bitişik iteratör | Cilt I 23.2 |
 | reverse iterator | ters iteratör | Cilt I 23.2 |
 | sequence container | sıralı kap | Cilt I 23.4 |
