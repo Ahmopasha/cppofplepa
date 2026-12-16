@@ -195,6 +195,11 @@
     Standart Notu — C++20 (toplayıcının taşınması, P0616R0), `std::iota` (önek `++`,
     Mandates; [numeric.iota]). Kısım 23.7'ye atıf eklendi. AI hakem panelinden geçti (üç
     tur).
+  - Cilt II 8.1: "sayısal algoritmaların ranges sürümü yoktur" cümlesi C++23 için
+    daraltıldı (`<numeric>` algoritmalarının çoğu; Cilt I Kısım 23.23'e atıf); Standart
+    Notu — C++23 eklendi: `std::ranges::iota` (`<numeric>`'teki tek ranges algoritması)
+    ve `std::ranges::fold_left` (`<algorithm>`) ([numeric.ops.overview], [alg.fold]). AI
+    hakem panelinden geçti (bir tur).
 
 ### Düzeltmeler
 
