@@ -189,6 +189,12 @@
     `std::greater`, `std::priority_queue`'nun davranış tanımı ([priqueue.members],
     [priqueue.cons]). Kısım 23.7'ye atıf eklendi. Terim sözlüğüne ikili ağaç (binary
     tree) eklendi. AI hakem panelinden geçti (üç tur).
+  - Cilt I 23.23 Sayısal algoritmalar (yeni alt bölüm): `<numeric>` başlığı,
+    `std::accumulate` (toplayıcı, boş aralık, sonucun türünün ilk değerin türü olması,
+    `0`/`0.0` ve dizgi sabiti tuzakları, iki parametreli çağrılabilir; [accumulate]),
+    Standart Notu — C++20 (toplayıcının taşınması, P0616R0), `std::iota` (önek `++`,
+    Mandates; [numeric.iota]). Kısım 23.7'ye atıf eklendi. AI hakem panelinden geçti (üç
+    tur).
 
 ### Düzeltmeler
 

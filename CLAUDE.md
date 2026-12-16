@@ -21,8 +21,15 @@ Bu depoda çalışan yapay zekâ oturumları için kurallar. Kitabın bakım ve 
 ## Değişiklik akışı
 
 - Esaslı her metin değişikliği AI hakem panelinden (`~/ai-panel`, `cpp-kitap` ölçütü)
-  geçer; kapı kararlarını kullanıcı verir. Yalnızca tarih alanı, tablo satırı, yazım
-  hatası ve terim sözlüğüne uyum gibi önemsiz değişiklikler panele gitmez.
+  geçer. Yalnızca tarih alanı, tablo satırı, yazım hatası ve terim sözlüğüne uyum gibi
+  önemsiz değişiklikler panele gitmez.
+- Tur kapısı kararlarını oturum verir (kullanıcı kararı, 2026-12-15): her kararın
+  gerekçesi `decisions.yaml`'daki not alanına yazılır. Şu durumlarda oturum durur ve
+  kullanıcıya sorar: editörün önerisinden ayrılınacaksa, karar kitap genelini
+  ilgilendiriyorsa (terim, kapsam, kitap geneli varsayım), bir iddia birincil kaynaktan
+  doğrulanamıyorsa, kayıt kritik derecedeyse.
+- Bölüm sonunda bütün turların kararları gerekçeleriyle özetlenir; commit ve sonraki
+  bölüme başlama kullanıcının onayını bekler.
 - Hakemlerin internet erişimi yoktur: kaynak alıntıları ve derleme sonuçları brief'e
   konur.
 - Metni yazan oturum, aynı metnin bağımsız gözden geçirmesini yapmaz.

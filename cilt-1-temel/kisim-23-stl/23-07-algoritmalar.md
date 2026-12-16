@@ -36,7 +36,7 @@ işlemler (`std::accumulate`, `std::iota` — `<numeric>` başlığında). Araya
 ve karşılaştıran algoritmalar Kısım 23.18'de, elemanlara yeni değer yazan algoritmalar
 Kısım 23.19'da, elemanları yeniden dizen (ters çeviren, sıralayan, bölümleyen)
 algoritmalar Kısım 23.20'de, sıralı aralık algoritmaları Kısım 23.21'de, *heap*
-algoritmaları Kısım 23.22'de ayrıntılı anlatılıyor.
+algoritmaları Kısım 23.22'de, sayısal algoritmalar Kısım 23.23'te ayrıntılı anlatılıyor.
 
 **Algoritmalar eleman silmez.** `std::remove`, silinmeyecek elemanları aralığın başına
 doğru kaydırır ve yeni mantıksal sonu, yani korunan son elemandan sonraki konumu gösteren

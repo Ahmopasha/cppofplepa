@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 356 | 14 | 19 |
+| C++ | 389 | 357 | 13 | 19 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -76,11 +76,8 @@ Konu konu:
   dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
   `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
-- **STL derinliği:** algoritma grupları (sayısal; kapların arayüzleri, uyumlandırıcıları
-  ve tür üyeleri I 23.8–23.17'de, salt okuyan algoritmalar I 23.18'de, değiştiren ve
-  taşıyan algoritmalar I 23.19'da, konumlandıran ve sıralama algoritmaları I 23.20'de,
-  sıralı aralık algoritmaları I 23.21'de, *heap* algoritmaları I 23.22'de),
-  `std::views::slide`.
+- **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
+  üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te eklendi).
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)` ve *perfect returning*, üye göstericileri, koşullu `explicit`,
   `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş
@@ -113,7 +110,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 356 anlatılıyor · 14 kısmen · 19 yok.
+**Özet (389 madde):** 357 anlatılıyor · 13 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -490,7 +487,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.20 | anlatılıyor | `std::shuffle` `<random>` ile birlikte bekliyor |
 | sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7, I 23.20 | anlatılıyor |  |
 | sıralanmış aralıklar üzerinde koşturulan algoritmalar (sorted range algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.21 | anlatılıyor |  |
-| nümerik algoritmalar (numeric algorithms) | İleri 20312 (d. 20) | I 23.7 | kısmen |  |
+| nümerik algoritmalar (numeric algorithms) | İleri 20312 (d. 20) | I 23.7, I 23.23 | anlatılıyor |  |
 | algoritmaların lambda ifadelerini kullanması | C++ 7591 (d. 12) (metin) | I 23.7; I 24 | anlatılıyor |  |
 | **Lambda İfadeleri (Lambda Expressions)** | | | | |
 | kapanış türleri ve kapanış nesneleri (closure types and closure objects) | C++ 8071 (d. 13); İleri 18285 (d. 18) | I 24.1; II 12.1 | anlatılıyor |  |
@@ -587,7 +584,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::reference_wrapper`, `std::ref` | C++ 33827 (d. 31) | — | yok |  |
 | `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | — | yok |  |
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
-| `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`) | kısmen | `std::iota` I 23.23'te anlatılacak |
+| `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`), I 23.23 (`std::iota`) | anlatılıyor |  |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |
 | *Heap* algoritmaları | C++ 30435 (d. 28) | I 23.7, I 23.22 | anlatılıyor |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
@@ -914,7 +911,7 @@ notlarda karşılık bulunamadı; 36'sı notlarda var.
 | Fonksiyon parametresi nasıl seçilir (değerle mi, `const` referansla mı) | İleri 4664 (d. 6) | I 2.4.6 | anlatılıyor |  |
 | `std::copy`, `std::move`, `std::copy_backward`, `std::move_backward` | İleri 4863 (d. 6) | I 23.19 | anlatılıyor |  |
 | C++20 ile gelen küçük değişiklikler (işaretli tamsayı kaydırma vb.) | İleri 19339 (d. 19) | — | yok |  |
-| `std::iota` | İleri 20312 (d. 20) | I 23.7 (sayım) | kısmen |  |
+| `std::iota` | İleri 20312 (d. 20) | I 23.7 (sayım), I 23.23 | anlatılıyor |  |
 | *Exception Tracker* deyimi | İleri 24422 (d. 24) | II 14.6 | anlatılıyor |  |
 | *Fragile Base Class Problem* | İleri 25460 (d. 25) | II 6.12 | anlatılıyor |  |
 | Numaralandırma türleri için `operator|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
