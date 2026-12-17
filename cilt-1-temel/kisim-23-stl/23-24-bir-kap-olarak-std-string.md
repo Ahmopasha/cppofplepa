@@ -10,14 +10,13 @@ son_kontrol: "2026-12 (C++20)"
 ## 23.24 Bir kap olarak `std::string`
 
 **`std::string`, karakterleri eleman olarak tutan bir kaptır.** Standart onu bir **bitişik
-kap** *(contiguous container)* olarak tanımlar: iteratörleri bitişik iteratördür (Kısım
-23.2), karakterler bellekte `std::vector`'deki gibi art arda durur. Kısım 23.4'teki sıralı
-kaplar arasında sayılmaz, ama Kısım 23.5'teki ortak işlemlerden `emplace` ailesi
-dışındakiler onda da vardır. İteratörleri sayesinde Kısım 23.7'deki algoritmalar bir
-`std::string`'in iteratörleriyle çağrılabilir. `std::vector`'den bir farkı, karakterlerin
-ardında (boş yazıda da) her zaman değeri `'\0'` olan bir boş karakter bulunmasıdır; bu
-karakter `size()`'a katılmaz ve `s[s.size()]`'in boş karakteri vermesinin (Kısım 20.2)
-nedeni de budur.
+kap** *(contiguous container)* olarak tanımlar: iteratörleri bitişik iteratördür
+(Kısım 23.2), karakterler bellekte `std::vector`'deki gibi art arda durur. Kısım 23.4'teki
+sıralı kaplar arasında sayılmaz, ama Kısım 23.5'teki ortak işlemlerden `emplace` ailesi
+dışındakiler onda da vardır. Kısım 23.7'deki algoritmalar onun iteratörleriyle
+çağrılabilir. `std::vector`'den bir farkı, karakterlerin ardında (boş yazıda da) her zaman
+değeri `'\0'` olan bir boş karakter bulunmasıdır; bu karakter `size()`'a katılmaz ve
+`s[s.size()]`'in boş karakteri vermesinin (Kısım 20.2) nedeni de budur.
 
 **Yazı, kaplar gibi iteratörle ya da aralık tabanlı `for` döngüsüyle dolaşılır (Kısım
 23.3).** Kısım 20.2'deki gibi indisle ya da `at` ile de dolaşılabilir; dolaşırken indis
@@ -103,13 +102,13 @@ it = a.erase(a.begin() + 5);                // a: "**berker..", *it == 'k'
 a.erase(a.begin(), a.begin() + 2);          // a: "berker.."
 ```
 
-**Algoritmalar `std::string`'e de uygulanır (Kısım 23.19–23.20).** `std::reverse`
-karakterlerin sırasını tersine çevirir. `std::sort` karakterleri `char` değerlerine göre
-sıralar; standart yalnızca rakamların değerlerinin `'0'`'dan `'9'`'a birer artarak
-sıralandığını güvence altına alır, harflerin değerleri karakter kodlamasına bağlıdır.
-Belirli bir değere eşit bütün karakterleri silmek için Kısım 23.7'deki *remove-erase*
-deyimi ya da C++20'de gelen ve silinen karakter sayısını döndüren `std::erase` kullanılır;
-`std::erase`'in `std::string` için olan biçimi `<string>` başlık dosyasında bildirilir:
+**Algoritmalar `std::string`'e de uygulanır (Kısım 23.20).** `std::reverse` karakterlerin
+sırasını tersine çevirir. `std::sort` karakterleri `char` değerlerine göre sıralar;
+standart yalnızca rakamların değerlerinin `'0'`'dan `'9'`'a birer artarak sıralandığını
+güvence altına alır, harflerin değerleri karakter kodlamasına bağlıdır. Belirli bir değere
+eşit bütün karakterleri silmek için Kısım 23.7'deki *remove-erase* deyimi ya da C++20'de
+gelen ve silinen karakter sayısını döndüren `std::erase` kullanılır; `std::erase`'in
+`std::string` için olan biçimi `<string>` başlık dosyasında bildirilir:
 
 ```cpp
 std::string b{"30521"};

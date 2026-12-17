@@ -208,6 +208,9 @@
     ([string.require]/4), iteratör alan `insert`/`erase`, algoritmalar ve `std::erase`
     ([string.erasure]). Kısım 20.4'e atıf; terim sözlüğüne "bitişik kap" eklendi. AI
     hakem panelinden geçti (iki tur).
+  - Cilt I 23.24: algoritmalar paragrafındaki atıf düzeltildi (`std::reverse` ve
+    `std::sort` Kısım 23.20'de; "Kısım 23.19–23.20" yerine "Kısım 23.20"); ilk
+    paragrafta tekrar eden "iteratör" sözcüğü sadeleştirildi.
 
 ### Düzeltmeler
 
