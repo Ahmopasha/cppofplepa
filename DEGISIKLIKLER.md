@@ -211,6 +211,14 @@
   - Cilt I 23.24: algoritmalar paragrafındaki atıf düzeltildi (`std::reverse` ve
     `std::sort` Kısım 23.20'de; "Kısım 23.19–23.20" yerine "Kısım 23.20"); ilk
     paragrafta tekrar eden "iteratör" sözcüğü sadeleştirildi.
+  - Cilt I 26.9 Biçimsiz giriş–çıkış (yeni alt bölüm): `get(c)`/`put`, argümansız
+    `get()` ve `EOF` ([char.traits.require]), `read`/`write`, `gcount`
+    ([istream.unformatted]; `std::getline` etkilemez, [string.io]), ikili kip ve metin
+    kipi ([ios.openmode], [filebuf]/2, C 7.21.2), nesne baytlarını yazıp okumanın tür
+    kısıtı ([basic.types]/2), `seekg`/`seekp`/`tellg`/`tellp` (`eofbit` temizliği, metin
+    kipinde uzaklık kısıtı; C 7.21.9.2/4; [filebuf.virtuals]/17 nedeniyle
+    `seekg(0, std::ios::beg)`). Kısım 26.2 ve 26.5'e atıf; terim sözlüğüne "ikili kip /
+    metin kipi" eklendi. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 

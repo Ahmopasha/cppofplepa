@@ -27,5 +27,8 @@ std::ofstream log{"log.txt", std::ios::app};        // sona ekle
 std::fstream f{"veri.bin", std::ios::in | std::ios::out | std::ios::binary};
 ```
 
+`std::ios::binary` dosyayı ikili kipte açar; ikili kip ve metin kipi Kısım 26.9'da
+anlatılıyor.
+
 Dosyanın açılıp açılmadığını **her zaman denetleyin**; açılmamış bir akıma yazmak sessizce
 başarısız olur.

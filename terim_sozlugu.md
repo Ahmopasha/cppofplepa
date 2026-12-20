@@ -279,7 +279,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | lazy evaluation | tembel değerlendirme | Cilt II 8.5 |
 | proxy | vekil nesne | Cilt I 23.3 |
 | vocabulary types | çevrilmedi | Cilt II 11.1 |
-| formatted / unformatted I/O | biçimli / biçimsiz giriş-çıkış | Cilt I 26.2 |
+| formatted / unformatted I/O | biçimli / biçimsiz giriş-çıkış | Cilt I 26.2, 26.9 |
+| binary mode / text mode | ikili kip / metin kipi | Cilt I 26.9 |
 | stream | akım | Cilt I 26.1 |
 | buffer | tampon | Cilt I 26.1 |
 | null-terminated string | C yazısı | Cilt I 20.2 |

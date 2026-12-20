@@ -41,3 +41,6 @@ sayısına sınır koymaz, ikincisi satır sonunu da atıp durur:
 
 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 ```
+
+`std::getline` ve `ignore` biçimsiz işlemlerdir; biçimsiz giriş–çıkış Kısım 26.9'da
+anlatılıyor.

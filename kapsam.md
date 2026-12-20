@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 358 | 12 | 19 |
+| C++ | 389 | 359 | 11 | 19 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -111,7 +111,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 358 anlatılıyor · 12 kısmen · 19 yok.
+**Özet (389 madde):** 359 anlatılıyor · 11 kısmen · 19 yok.
 
 ### Doğrulanan adaylar
 
@@ -522,7 +522,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | akımın durumu (condition states) | C++ 40456 (d. 35) (metin) | I 26.3 | anlatılıyor |  |
 | string akımları (string streams) | C++ 39459 (d. 35) (metin) | I 26.6 | anlatılıyor |  |
 | dosya işlemleri (file operations) | C++ 41774 (d. 36) | I 26.5 | anlatılıyor |  |
-| formatsız giriş ve çıkış işlemleri (unformatted input output) | C++ 11863 (d. 16) (metin) | I 26.2 | kısmen | Yalnızca `std::getline` |
+| formatsız giriş ve çıkış işlemleri (unformatted input output) | C++ 11863 (d. 16) (metin) | I 26.2, I 26.9 | anlatılıyor |  |
 | bellek üstünde yapılan giriş çıkış işlemleri (in-memory input output operations) | C++ 39459 (d. 35) (metin) | I 26.6 | anlatılıyor |  |
 | **Bazı önemli STL Öğelerinin Tanıtımı** | | | | |
 | std::pair | C++ 24459 (d. 24) | II 4.7 (geçiyor) | yok | `std::pair` anlatılmıyor |
