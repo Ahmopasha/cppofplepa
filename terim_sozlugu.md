@@ -288,6 +288,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | string stream | yazı akımı | Cilt I 26.1 |
 | manipulator | manipülatör | Cilt I 26.4 |
 | field width | alan genişliği | Cilt I 26.4 |
+| epoch | başlangıç noktası | Cilt I 28.3 |
 
 ### Lambda ve çağrılabilirler
 

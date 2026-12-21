@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 363 | 10 | 16 |
+| C++ | 389 | 364 | 9 | 16 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -72,12 +72,11 @@ ve `yok` kararı bağlamıyla verildi.
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
 Konu konu:
 
-- **Kütüphane:** `std::chrono`, `<random>` (`std::discrete_distribution` dahil),
+- **Kütüphane:** `<random>` (`std::discrete_distribution` dahil),
   `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::function`, `std::bind`,
   `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
   `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
-  I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono`'nun süreleri I 28.2'de
-  eklendi).
+  I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -113,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 363 anlatılıyor · 10 kısmen · 16 yok.
+**Özet (389 madde):** 364 anlatılıyor · 9 kısmen · 16 yok.
 
 ### Doğrulanan adaylar
 
@@ -534,7 +533,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
-| std::chrono | C++ 45569 (d. 38); İleri 34473 (d. 32) | I 28.2, II 16.5 (geçiyor) | kısmen | Süreler I 28.2'de; zaman noktaları ve saatler I 28.3'e (yazılacak) |
+| std::chrono | C++ 45569 (d. 38); İleri 34473 (d. 32) | I 28.2–28.3, II 16.5 (geçiyor) | anlatılıyor | Süreler I 28.2'de, zaman noktaları ve saatler I 28.3'te |
 | standart random kütüphanesi | C++ 46224 (d. 38); C++ 46445 (d. 39) | — | yok | `<random>` |
 | std::string_view sınıfı (C++17) | C++ 11153 (d. 15); İleri 6326 (d. 7) | II 11.2 | anlatılıyor |  |
 | std::optional sınıfı (C++17) | C++ 48441 (d. 40); İleri 7078 (d. 7) | II 11.4 | anlatılıyor |  |

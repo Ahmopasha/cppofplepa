@@ -252,6 +252,13 @@
     ([time.duration.cons]/3), `std::chrono::duration_cast`/`floor`/`ceil`/`round`
     ([time.duration.cast]), aritmetik ve karşılaştırma, C++20'de akıma yazdırma
     ([time.duration.io]). AI hakem panelinden geçti (üç tur).
+  - Cilt I 28.3 Zaman Noktaları ve Saatler (yeni alt bölüm): `std::chrono::time_point`
+    ve başlangıç noktası ([time.point]), saatlerin üyeleri ([time.clock.req]),
+    `system_clock` (C++20'den itibaren Unix zamanı), `steady_clock`,
+    `high_resolution_clock`, zaman noktası aritmetiği ve dönüşümü, `steady_clock` ile
+    süre ölçme, `to_time_t`/`from_time_t` ([time.clock.system.members]), C++20'de akıma
+    yazdırma ([time.clock.system.nonmembers]). Terim sözlüğüne "başlangıç noktası"
+    *(epoch)* eklendi. AI hakem panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
