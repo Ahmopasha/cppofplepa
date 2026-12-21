@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 361 | 10 | 18 |
+| C++ | 389 | 362 | 9 | 18 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -73,10 +73,10 @@ ve `yok` kararı bağlamıyla verildi.
 Konu konu:
 
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>` (`std::discrete_distribution`
-  dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::initializer_list`,
-  `std::function`, `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`,
-  `std::exchange`, `std::nested_exception` (`std::pair` I 23.25'te, `std::tuple`
-  I 23.26'da eklendi).
+  dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::function`,
+  `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
+  `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
+  I 23.25–23.27'de eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 361 anlatılıyor · 10 kısmen · 18 yok.
+**Özet (389 madde):** 362 anlatılıyor · 9 kısmen · 18 yok.
 
 ### Doğrulanan adaylar
 
@@ -528,7 +528,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | **Bazı önemli STL Öğelerinin Tanıtımı** | | | | |
 | std::pair | C++ 24459 (d. 24) | I 23.25 | anlatılıyor |  |
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
-| std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5 | kısmen | İlk değer verme bağlamında; sınıfın kendisi anlatılmıyor |
+| std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
 | std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
 | std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | — | yok | `std::regex` |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |

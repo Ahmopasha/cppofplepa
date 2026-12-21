@@ -14,11 +14,11 @@ son_kontrol: "2026-11 (C++20)"
 İki istisnası vardır.
 
 **`std::initializer_list` alan kaplar.** `std::initializer_list`, küme parantezi içindeki
-değerleri taşıyan standart kütüphane türüdür; kaplar Kısım 23.4'te anlatılır. Küme
-parantezi, varsa `std::initializer_list` parametreli kurucu işlevi, değerler listenin
-eleman türüne dönüştürülebiliyorsa diğerlerine (dönüşüm daraltıcı olsa bile; o zaman
-sentaks hatasıdır, Kısım 3.7) tercih eder. Boş küme parantezi bunun dışındadır: sınıfın
-varsayılan kurucu işlevi (Kısım 12.8) varsa o çağrılır.
+değerleri taşıyan standart kütüphane türüdür (Kısım 23.27); kaplar Kısım 23.4'te
+anlatılır. Küme parantezi, varsa `std::initializer_list` parametreli kurucu işlevi,
+değerler listenin eleman türüne dönüştürülebiliyorsa diğerlerine (dönüşüm daraltıcı olsa
+bile; o zaman sentaks hatasıdır, Kısım 3.7) tercih eder. Boş küme parantezi bunun
+dışındadır: sınıfın varsayılan kurucu işlevi (Kısım 12.8) varsa o çağrılır.
 
 ```cpp
 std::vector<int> v1(10, 5);    // 5 değerli 10 eleman

@@ -233,6 +233,13 @@
     `std::tie` ile `<` yazmak, demetlerden oluşan kap. 23.25'te `"bir"` yazı sabiti
     cümlesi daraltıldı. Terim sözlüğüne "demet" eklendi. AI hakem panelinden geçti (üç
     tur).
+  - Cilt I 23.27 `std::initializer_list` (yeni alt bölüm): `const T` elemanlı arka plan
+    dizisi ([dcl.init.list]/5), daraltıcı dönüşüm, `auto` ile çıkarımın koşulu,
+    `size`/`begin`/`end` ve aralık tabanlı `for` (boş nesne dahil), elemanların `const`
+    olması, sabit ifade olmayan değerler, kopyalamanın elemanları kopyalamaması
+    ([support.initlist]), `std::initializer_list` parametreli işlev ve kurucu işlev,
+    kurucu işlev önceliği (Kısım 3.9'a atıf), `std::string{49, 'A'}`. Kısım 3.9'dan
+    atıf. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
