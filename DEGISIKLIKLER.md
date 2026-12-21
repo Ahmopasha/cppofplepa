@@ -240,6 +240,12 @@
     ([support.initlist]), `std::initializer_list` parametreli işlev ve kurucu işlev,
     kurucu işlev önceliği (Kısım 3.9'a atıf), `std::string{49, 'A'}`. Kısım 3.9'dan
     atıf. AI hakem panelinden geçti (üç tur).
+  - Cilt I Kısım 28 — Zaman Kütüphanesi (yeni kısım; Kısım 27'den geçiş paragrafı). 28.1
+    `std::ratio`: sadeleştirme ve işaret kuralı, `type`, sentaks hatası durumları
+    ([ratio.ratio]), SI eş isimleri ve `yocto`/`zepto`/`zetta`/`yotta`'nın koşullu
+    tanımı ([ratio.si]), aritmetik ve karşılaştırma şablonları ([ratio.arithmetic],
+    [ratio.comparison]). Kısım 26–27 geçişindeki "Cilt I'in son bölümü" ifadesi
+    düzeltildi; README'de kısım sayısı 29. AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 
