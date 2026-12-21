@@ -246,6 +246,12 @@
     tanımı ([ratio.si]), aritmetik ve karşılaştırma şablonları ([ratio.arithmetic],
     [ratio.comparison]). Kısım 26–27 geçişindeki "Cilt I'in son bölümü" ifadesi
     düzeltildi; README'de kısım sayısı 29. AI hakem panelinden geçti (iki tur).
+  - Cilt I 28.2 Süreler: `std::chrono::duration` (yeni alt bölüm): tik sayısı ve tik
+    uzunluğu ([time.duration]), hazır eş isimler ve tik türlerinin en az genişlikleri,
+    süre sonekleri (C++14), kendi süre türü, örtülü dönüşümün koşulu
+    ([time.duration.cons]/3), `std::chrono::duration_cast`/`floor`/`ceil`/`round`
+    ([time.duration.cast]), aritmetik ve karşılaştırma, C++20'de akıma yazdırma
+    ([time.duration.io]). AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
