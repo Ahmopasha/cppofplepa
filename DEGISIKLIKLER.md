@@ -248,6 +248,9 @@
   parametrelerinin hepsi varsayılan argümanlı kurucu işlev ([dcl.init.list]/2); boş küme
   parantezi istisnası varsayılan kurucu işlevin varlığına bağlandı ([over.match.list]/1).
   AI hakem panelinden geçti (iki tur).
+- Cilt I 23.27: kurucu işlev önceliği cümlesi küme parantezinin boş olmadığı durumla
+  sınırlandı; boş küme parantezi dahil kuralın tamamı için Kısım 3.9'a atıf
+  ([over.match.list]/1.1). AI hakem panelinden geçti (bir tur).
 - Tarama sonu normatif düzeltmeler (iddia tablosu `tarama/2026-12/tarama-sonu.md`; AI
   hakem panelinden geçti):
   - Cilt II 1.1.3: nesne türüne R-Value referans döndüren çağrı X-Value, işlev türüne

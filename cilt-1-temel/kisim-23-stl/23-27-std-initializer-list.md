@@ -82,10 +82,11 @@ void g()
 
 **Bir sınıfa `std::initializer_list` parametreli bir kurucu işlev yazılabilir.**
 `std::vector` gibi kapların küme parantezli bir listeyle kurulabilmesi bu sayededir. Küme
-parantezli ilk değer vermede aşağıdaki (3) gibi tek parametresi `std::initializer_list`
-olan bir kurucu işlev, değerler listenin eleman türüne dönüştürülebiliyorsa öteki kurucu
-işlevlere tercih edilir (Kısım 3.9). Normal parantezle ya da küme parantezi olmadan `=`
-ile yapılan ilk değer vermede ise öteki kurucu işlevler seçilebilir:
+parantezli ilk değer vermede küme parantezi boş değilse aşağıdaki (3) gibi tek
+parametresi `std::initializer_list` olan bir kurucu işlev, değerler listenin eleman
+türüne dönüştürülebiliyorsa öteki kurucu işlevlere tercih edilir (boş küme parantezi
+dahil kuralın tamamı Kısım 3.9'da). Normal parantezle ya da küme parantezi olmadan
+`=` ile yapılan ilk değer vermede ise öteki kurucu işlevler seçilebilir:
 
 ```cpp
 class Liste {
