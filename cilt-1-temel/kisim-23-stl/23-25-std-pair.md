@@ -30,7 +30,7 @@ std::cout << p2.first << ' ' << p2.second;   // 7 yediler
 yazmadan çift oluşturmanın yolu `std::make_pair`'di. `std::make_pair` (Kısım 23.14) de
 türleri argümanların türlerinden çıkaran bir işlev şablonudur. Aşağıdaki örneklerde
 ikisi aynı çift türünü verir: ikisi de çiftin eleman türlerini belirlerken dizi türünü
-gösterici türüne çevirir (Kısım 4.3), bu yüzden yazı sabitinden `const char*` elde
+gösterici türüne çevirir (Kısım 4.3), bu yüzden `"bir"` yazı sabitinden `const char*` elde
 edilir:
 
 ```cpp

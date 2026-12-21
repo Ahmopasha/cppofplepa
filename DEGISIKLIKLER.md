@@ -226,6 +226,13 @@
     atama (üye şablonlar; `const` ve taşıma koşulları, [pairs.pair]), iki değer döndürme
     ve yapısal bağlama, `std::get` ([pair.astuple]). Kısım 23.13'ten atıf. AI hakem
     panelinden geçti (beş tur).
+  - Cilt I 23.26 `std::tuple` (yeni alt bölüm): demet ve öğe, parametre paketi, kurucu
+    işlevler ve CTAD, `std::get` ile sıra numarasıyla ve türle erişim (tür eş ismiyle
+    erişim dahil, [tuple.elem]), `std::make_tuple` ve `std::ref`, birden çok değer
+    döndürme, `std::tie` ve `std::ignore`, karşılaştırmanın koşulları ([tuple.rel]),
+    `std::tie` ile `<` yazmak, demetlerden oluşan kap. 23.25'te `"bir"` yazı sabiti
+    cümlesi daraltıldı. Terim sözlüğüne "demet" eklendi. AI hakem panelinden geçti (üç
+    tur).
 
 ### Düzeltmeler
 

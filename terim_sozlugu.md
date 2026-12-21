@@ -268,6 +268,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | strict weak ordering | katı zayıf sıralama | Cilt I 23.13 |
 | hint (insert position) | ipucu | Cilt I 23.13 |
 | node handle | düğüm tutamacı | Cilt I 23.13 |
+| tuple | demet | Cilt I 23.26 (Cilt II 4.13) |
 | predicate | yüklem | Cilt I 23.18 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
