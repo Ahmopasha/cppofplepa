@@ -219,6 +219,13 @@
     kipinde uzaklık kısıtı; C 7.21.9.2/4; [filebuf.virtuals]/17 nedeniyle
     `seekg(0, std::ios::beg)`). Kısım 26.2 ve 26.5'e atıf; terim sözlüğüne "ikili kip /
     metin kipi" eklendi. AI hakem panelinden geçti (üç tur).
+  - Cilt I 23.25 `std::pair` (yeni alt bölüm): veri elemanları ve tür eş isimleri,
+    varsayılan kurucu işlevin değerle ilk değer vermesi, CTAD ve `std::make_pair` (C++17
+    öncesi yol; dizinin göstericiye dönüşmesi), aynı türden çiftlerin karşılaştırılması
+    (sözlük sırası; eşdeğerlik için Cilt II 16.4), `swap`, başka türden çiftten kurma ve
+    atama (üye şablonlar; `const` ve taşıma koşulları, [pairs.pair]), iki değer döndürme
+    ve yapısal bağlama, `std::get` ([pair.astuple]). Kısım 23.13'ten atıf. AI hakem
+    panelinden geçti (beş tur).
 
 ### Düzeltmeler
 

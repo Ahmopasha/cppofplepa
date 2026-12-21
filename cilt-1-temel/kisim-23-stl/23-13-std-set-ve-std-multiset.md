@@ -52,18 +52,17 @@ elemanların kendi karşılaştırma operatörlerini kullanır (Kısım 14.5).
 
 **`std::set`'te tek bir değer alan `insert`, eklemenin yapılıp yapılmadığını da
 bildirir.** Dönüş türü `std::pair<iterator, bool>`'dur. `std::pair`, `first` ve `second`
-adlı iki veri elemanı olan bir sınıf şablonudur. `first` eklenen ya da eklemeyi engelleyen
-eşdeğer elemanı gösterir; `second` ekleme yapıldıysa `true`'dur. `std::multiset`'te tek
-değer alan `insert` her zaman ekler ve eklenen elemanı gösteren iteratörü döndürür.
-`emplace` iki kapta da tek değer alan `insert` gibi davranır, ama elemanı kabın içinde
-oluşturur (Kısım 23.5). `insert` bir `std::initializer_list` (`s.insert({6, 7})`) ya da
-bir iteratör aralığı (`s.insert(ilk, son)`) da alabilir; elemanlar ölçüte göre yerine
-konur, `std::set`'te eşdeğeri olanlar eklenmez ve bu biçimler bir değer döndürmez.
-`insert(konum, x)` ve `emplace_hint(konum, ...)` biçimlerindeki konum bir **ipucu**
-*(hint)* olarak
-kullanılır: eleman yine ölçüte göre yerine konur. Bu iki biçim iki kapta da yalnızca bir
-iteratör döndürür; bu iteratör eklenen elemanı ya da eklemeyi engelleyen eşdeğer elemanı
-gösterir.
+adlı iki veri elemanı olan bir sınıf şablonudur (Kısım 23.25). `first` eklenen ya da
+eklemeyi engelleyen eşdeğer elemanı gösterir; `second` ekleme yapıldıysa `true`'dur.
+`std::multiset`'te tek değer alan `insert` her zaman ekler ve eklenen elemanı gösteren
+iteratörü döndürür. `emplace` iki kapta da tek değer alan `insert` gibi davranır, ama
+elemanı kabın içinde oluşturur (Kısım 23.5). `insert` bir `std::initializer_list`
+(`s.insert({6, 7})`) ya da bir iteratör aralığı (`s.insert(ilk, son)`) da alabilir;
+elemanlar ölçüte göre yerine konur, `std::set`'te eşdeğeri olanlar eklenmez ve bu biçimler
+bir değer döndürmez. `insert(konum, x)` ve `emplace_hint(konum, ...)` biçimlerindeki konum
+bir **ipucu** *(hint)* olarak kullanılır: eleman yine ölçüte göre yerine konur. Bu iki
+biçim iki kapta da yalnızca bir iteratör döndürür; bu iteratör eklenen elemanı ya da
+eklemeyi engelleyen eşdeğer elemanı gösterir.
 
 ```cpp
 std::set<int> s{1, 3, 4};

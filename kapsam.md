@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 359 | 11 | 19 |
+| C++ | 389 | 360 | 11 | 18 |
 | İleri C++ | 253 | 166 | 20 | 67 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -73,9 +73,10 @@ ve `yok` kararı bağlamıyla verildi.
 Konu konu:
 
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>` (`std::discrete_distribution`
-  dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::pair`, `std::tuple`,
+  dahil), `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::tuple`,
   `std::initializer_list`, `std::function`, `std::bind`, `std::reference_wrapper`,
-  `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception`.
+  `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception` (`std::pair`
+  I 23.25'te eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -111,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 359 anlatılıyor · 11 kısmen · 19 yok.
+**Özet (389 madde):** 360 anlatılıyor · 11 kısmen · 18 yok.
 
 ### Doğrulanan adaylar
 
@@ -133,7 +134,7 @@ doğrulandı:
 `yok` satırları konu konu:
 
 - **Kütüphane:** `std::chrono`, `std::ratio`, `<random>`, `std::regex`, `std::bitset`,
-  `std::pair`, `std::this_thread`.
+  `std::this_thread`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
@@ -525,7 +526,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | formatsız giriş ve çıkış işlemleri (unformatted input output) | C++ 11863 (d. 16) (metin) | I 26.2, I 26.9 | anlatılıyor |  |
 | bellek üstünde yapılan giriş çıkış işlemleri (in-memory input output operations) | C++ 39459 (d. 35) (metin) | I 26.6 | anlatılıyor |  |
 | **Bazı önemli STL Öğelerinin Tanıtımı** | | | | |
-| std::pair | C++ 24459 (d. 24) | II 4.7 (geçiyor) | yok | `std::pair` anlatılmıyor |
+| std::pair | C++ 24459 (d. 24) | I 23.25 | anlatılıyor |  |
 | std::tuple | C++ 34052 (d. 31) | II 4.13 (geçiyor) | kısmen | `std::tuple` yalnızca `std::apply` bağlamında |
 | std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5 | kısmen | İlk değer verme bağlamında; sınıfın kendisi anlatılmıyor |
 | std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
