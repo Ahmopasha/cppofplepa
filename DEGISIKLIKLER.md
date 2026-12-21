@@ -243,6 +243,11 @@
 
 ### Düzeltmeler
 
+- Cilt I 3.9: küme parantezli ilk değer vermede öncelik tanınan kurucu işlevin tanımı
+  standarda göre daraltıldı: ilk parametresi `std::initializer_list` olan ve varsa öteki
+  parametrelerinin hepsi varsayılan argümanlı kurucu işlev ([dcl.init.list]/2); boş küme
+  parantezi istisnası varsayılan kurucu işlevin varlığına bağlandı ([over.match.list]/1).
+  AI hakem panelinden geçti (iki tur).
 - Tarama sonu normatif düzeltmeler (iddia tablosu `tarama/2026-12/tarama-sonu.md`; AI
   hakem panelinden geçti):
   - Cilt II 1.1.3: nesne türüne R-Value referans döndüren çağrı X-Value, işlev türüne

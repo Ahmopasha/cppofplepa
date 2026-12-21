@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "3 — İlk Değer Verme"
 baslik: "3.9 Hangisini kullanmalı"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 3.9 Hangisini kullanmalı
@@ -15,10 +15,13 @@ son_kontrol: "2026-11 (C++20)"
 
 **`std::initializer_list` alan kaplar.** `std::initializer_list`, küme parantezi içindeki
 değerleri taşıyan standart kütüphane türüdür (Kısım 23.27); kaplar Kısım 23.4'te
-anlatılır. Küme parantezi, varsa `std::initializer_list` parametreli kurucu işlevi,
-değerler listenin eleman türüne dönüştürülebiliyorsa diğerlerine (dönüşüm daraltıcı olsa
-bile; o zaman sentaks hatasıdır, Kısım 3.7) tercih eder. Boş küme parantezi bunun
-dışındadır: sınıfın varsayılan kurucu işlevi (Kısım 12.8) varsa o çağrılır.
+anlatılır. İlk parametresi `std::initializer_list` olan ve varsa öteki parametrelerinin
+hepsi varsayılan argümanlı (Kısım 7) bir kurucu işlev, küme parantezli ilk değer vermede
+öteki kurucu işlevlere tercih edilir; yeter ki değerler listenin eleman türüne
+dönüştürülebilsin (dönüşüm daraltıcı olsa bile; o zaman sentaks hatasıdır, Kısım 3.7).
+`std::vector`'ün böyle bir kurucu işlevi vardır. Sınıfın varsayılan kurucu işlevi
+(Kısım 12.8) varsa boş küme parantezi bu önceliğin dışındadır: varsayılan kurucu
+işlev çağrılır.
 
 ```cpp
 std::vector<int> v1(10, 5);    // 5 değerli 10 eleman
