@@ -289,6 +289,10 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | manipulator | manipülatör | Cilt I 26.4 |
 | field width | alan genişliği | Cilt I 26.4 |
 | epoch | başlangıç noktası | Cilt I 28.3 |
+| random number engine | rastgele sayı motoru | Cilt I 29.1 |
+| distribution (random numbers) | dağılım | Cilt I 29.1 |
+| state (random number engine) | durum | Cilt I 29.1 |
+| seed | tohum | Cilt I 29.1 |
 
 ### Lambda ve çağrılabilirler
 

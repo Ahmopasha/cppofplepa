@@ -259,6 +259,13 @@
     süre ölçme, `to_time_t`/`from_time_t` ([time.clock.system.members]), C++20'de akıma
     yazdırma ([time.clock.system.nonmembers]). Terim sözlüğüne "başlangıç noktası"
     *(epoch)* eklendi. AI hakem panelinden geçti (beş tur).
+  - Cilt I Kısım 29 — Rastgele Sayı Üretimi (yeni kısım; Kısım 28'den sonra, kullanıcı
+    kararı): kısım başlığı ve Kısım 28'den geçiş paragrafı. 29.1 Rastgele Sayı Motorları:
+    motor ile dağılımın ayrımı, motor algoritmasının standartta yazılı olması
+    ([rand.req.eng], [rand.predef]), `std::mt19937`, `discard`, tohum ve `seed`,
+    `std::random_device` ([rand.device]), `==` ve akıma yazma, motorun kopyalanması ve
+    tek motorun paylaşılması. Terim sözlüğüne rastgele sayı motoru, dağılım, durum ve
+    tohum eklendi; README'de Cilt I'in kısım sayısı 30. AI hakem panelinden geçti (üç tur).
 
 ### Düzeltmeler
 
