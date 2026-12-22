@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 365 | 10 | 14 |
-| İleri C++ | 253 | 168 | 20 | 65 |
+| C++ | 389 | 366 | 10 | 13 |
+| İleri C++ | 253 | 173 | 20 | 60 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -76,7 +76,7 @@ Konu konu:
   `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
   `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
   I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te, `<random>`
-  I 29.1–29.2'de, `std::regex`'in notasyonu I 30.1'de eklendi).
+  I 29.1–29.2'de, `std::regex`'in notasyonu ile eşleme ve arama I 30.1–30.2'de eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -100,8 +100,8 @@ YOL_HARITASI'nın ikinci adımı var: `std::expected`, `std::mdspan`,
 `operator[]`. Ayrıca İleri C++ programındaki bazı deyimler (*construction tracker*,
 *container idioms*, *gather*, *guarded suspension*, *implementation class*, *named
 parameter*, *propagate const*, *proxy*, *virtual friend*, *local buffer optimization*,
-*lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi çoklu görev,
-`std::sub_match`, `std::regex_error`.
+*lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi çoklu görev
+(`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
 
 **C. Kapsam kararı gereken konular.** SOLID ilkeleri; `<cstdarg>` ile `printf` benzeri
 işlev; komut satırı argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 365 anlatılıyor · 10 kısmen · 14 yok.
+**Özet (389 madde):** 366 anlatılıyor · 10 kısmen · 13 yok.
 
 ### Doğrulanan adaylar
 
@@ -138,8 +138,8 @@ doğrulandı:
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma.
-- **Hata yönetimi:** `std::regex_error`; dinamik hata belirtimi ve `std::unexpected`
-  (C++17'de kaldırıldı; Cilt II 13.2'ye not olarak girecek).
+- **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
+  Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
 
 `kısmen` satırlarının en büyük grubu STL'dir. Notlar kapları, algoritmaları ve
@@ -370,7 +370,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ std::logic_error | C++ 19141 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::runtime_error | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::system_error | C++ 20099 (d. 21) (metin) | I 18.4 | anlatılıyor | Ağaçta ve tek cümleyle; hata kodu mekanizması anlatılmıyor |
-| ↳ std::regex_error | — | — | yok | `std::regex` de kitapta yok |
+| ↳ std::regex_error | — | I 30.2 | anlatılıyor |  |
 | ↳ std::bad_alloc | C++ 7147 (d. 12) (metin) | I 15.4 | anlatılıyor |  |
 | ↳ std::bad_typeid | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::bad_cast | C++ 20097 (d. 21) (metin) | I 19.2 | anlatılıyor |  |
@@ -529,7 +529,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
 | std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
 | std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
-| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1 | kısmen | Notasyon I 30.1'de; kütüphane I 30.2–30.3'e (yazılacak) |
+| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1–30.2 | kısmen | Notasyon I 30.1'de, eşleme ve arama I 30.2'de; iteratörler ve değiştirme I 30.3'e (yazılacak) |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 168 anlatılıyor · 20 kısmen · 65 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 34'ü notlarda var.
+**Özet (253 madde):** 173 anlatılıyor · 20 kısmen · 60 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 30'u notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -833,11 +833,11 @@ notlarda karşılık bulunamadı; 34'ü notlarda var.
 | virtual friend | — | — | yok |  |
 | **std::regex** | | | | |
 | regex grammer | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.1 | anlatılıyor | Notasyon (ECMAScript dilbilgisi) |
-| std::basic_regex | İleri 36293 (d. 34); C++ 47082 (d. 39) | — | yok |  |
-| std::sub_match | — | — | yok |  |
-| std::match_results | İleri 19388 (d. 19) (metin) | — | yok |  |
-| regex_match | C++ 47748 (d. 40) | — | yok |  |
-| regex_search | C++ 47748 (d. 40) | — | yok |  |
+| std::basic_regex | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.2 | anlatılıyor |  |
+| std::sub_match | — | I 30.2 | anlatılıyor |  |
+| std::match_results | İleri 19388 (d. 19) (metin) | I 30.2 | anlatılıyor |  |
+| regex_match | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
+| regex_search | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
 | regex_replace | İleri 37228 (d. 34) (metin) | — | yok |  |
 | std::regex_iterator | İleri 37073 (d. 34) (metin) | — | yok |  |
 | std::regex_token_iterator | İleri 37137 (d. 34) (metin) | — | yok |  |

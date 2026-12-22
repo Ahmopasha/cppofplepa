@@ -282,6 +282,13 @@
     düzenli ifade, eşleşme, alt ifade, geri başvuru, dilbilgisi, nicelik, karakter sınıfı,
     kelime sınırı ve bayrak eklendi; README'de Cilt I'in kısım sayısı 31. AI hakem
     panelinden geçti (beş tur).
+  - Cilt I 30.2 Eşleme ve Arama: `std::regex` kurulumu ve `std::regex_error`
+    ([re.regex.construct], [re.badexp]), `mark_count`, `icase` ve `nosubs`,
+    `std::regex_match` ile `std::regex_search` farkı ([re.alg.match], [re.alg.search]),
+    `std::smatch`/`std::cmatch` ve alt eşleşmeler ([re.results], [re.submatch]), geçici
+    `std::string` ile silinmiş biçimler (C++14) ve `std::cmatch` için yaşam süresi uyarısı.
+    Terim sözlüğüne alt eşleşme eklendi. Kapsamda `std::regex` satırları güncellendi.
+    AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

@@ -302,6 +302,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | character class | karakter sınıfı | Cilt I 30.1 |
 | word boundary | kelime sınırı | Cilt I 30.1 |
 | flag (regular expression) | bayrak | Cilt I 30.1 |
+| sub-match (std::sub_match) | alt eşleşme | Cilt I 30.2 |
 
 ### Lambda ve çağrılabilirler
 
