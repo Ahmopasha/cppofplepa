@@ -266,6 +266,13 @@
     `std::random_device` ([rand.device]), `==` ve akıma yazma, motorun kopyalanması ve
     tek motorun paylaşılması. Terim sözlüğüne rastgele sayı motoru, dağılım, durum ve
     tohum eklendi; README'de Cilt I'in kısım sayısı 30. AI hakem panelinden geçti (üç tur).
+  - Cilt I 29.2 Dağılımlar: dağılımın motoru referansla alması ([rand.req.dist]),
+    `std::uniform_int_distribution` ve `std::uniform_real_distribution` (aralıklar,
+    varsayılanlar, önkoşullar), `std::normal_distribution`, CTAD ve tamsayı argüman tuzağı,
+    `std::discrete_distribution` (ağırlıklar, `probabilities`), tür kısıtları
+    ([rand.req.genl]), `std::shuffle` ([alg.random.shuffle]). Kapsamda `<random>`
+    "anlatılıyor"; İleri C++ tablosundaki *biased distribution* satırı da kapandı.
+    AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

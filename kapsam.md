@@ -64,20 +64,19 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 364 | 10 | 15 |
-| İleri C++ | 253 | 166 | 20 | 67 |
+| C++ | 389 | 365 | 9 | 15 |
+| İleri C++ | 253 | 167 | 20 | 66 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
 Konu konu:
 
-- **Kütüphane:** `<random>` (`std::discrete_distribution` dahil),
-  `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::function`, `std::bind`,
-  `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
+- **Kütüphane:** `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::function`,
+  `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
   `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
-  I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te, `<random>`'ın
-  motorları I 29.1'de eklendi).
+  I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te, `<random>`
+  I 29.1–29.2'de eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -113,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 364 anlatılıyor · 10 kısmen · 15 yok.
+**Özet (389 madde):** 365 anlatılıyor · 9 kısmen · 15 yok.
 
 ### Doğrulanan adaylar
 
@@ -486,7 +485,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | algoritmaların temel özellikleri ve genel ilkeler | C++ 6772 (d. 11); İleri 4807 (d. 6) | I 23.1, I 23.7 | anlatılıyor |  |
 | salt okuyan algoritmalar non-modifying algorithms) | C++ 5938 (d. 10) (metin) | I 23.7, I 23.18 | anlatılıyor |  |
 | kap öğelerini değiştiren algoritmalar (modifying algorithms) | C++ 36045 (d. 32); İleri 427 (d. 1) | I 23.7, I 23.19 | anlatılıyor |  |
-| kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.20 | anlatılıyor | `std::shuffle` `<random>` ile birlikte bekliyor |
+| kap öğelerini konumlandıran algoritmalar (mutating algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.20, I 29.2 | anlatılıyor | `std::shuffle` I 29.2'de |
 | sıralama ile ilgili algoritmalar (sorting algorithms) | C++ 26563 (d. 25) (metin) | I 23.7, I 23.20 | anlatılıyor |  |
 | sıralanmış aralıklar üzerinde koşturulan algoritmalar (sorted range algorithms) | C++ 30511 (d. 28) | I 23.7, I 23.21 | anlatılıyor |  |
 | nümerik algoritmalar (numeric algorithms) | İleri 20312 (d. 20) | I 23.7, I 23.23 | anlatılıyor |  |
@@ -535,7 +534,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
 | std::chrono | C++ 45569 (d. 38); İleri 34473 (d. 32) | I 28.2–28.3, II 16.5 (geçiyor) | anlatılıyor | Süreler I 28.2'de, zaman noktaları ve saatler I 28.3'te |
-| standart random kütüphanesi | C++ 46224 (d. 38); C++ 46445 (d. 39) | I 29.1 | kısmen | Motorlar I 29.1'de; dağılımlar I 29.2'ye (yazılacak) |
+| standart random kütüphanesi | C++ 46224 (d. 38); C++ 46445 (d. 39) | I 29.1–29.2 | anlatılıyor | Motorlar I 29.1'de, dağılımlar I 29.2'de |
 | std::string_view sınıfı (C++17) | C++ 11153 (d. 15); İleri 6326 (d. 7) | II 11.2 | anlatılıyor |  |
 | std::optional sınıfı (C++17) | C++ 48441 (d. 40); İleri 7078 (d. 7) | II 11.4 | anlatılıyor |  |
 | std::variant sınıfı (C++17) | C++ 16529 (d. 18); İleri 7805 (d. 8) | II 11.5 | anlatılıyor |  |
@@ -615,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 166 anlatılıyor · 20 kısmen · 67 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 36'sı notlarda var.
+**Özet (253 madde):** 167 anlatılıyor · 20 kısmen · 66 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 35'i notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -796,7 +795,7 @@ notlarda karşılık bulunamadı; 36'sı notlarda var.
 | **C++ idioms and techniques** | | | | |
 | ADL + fallback | İleri 24747 (d. 25) | II 14.4 | anlatılıyor |  |
 | attorney - client | İleri 36208 (d. 32) | II 14.2 | anlatılıyor |  |
-| biased distribution (std::discrete_distribution) | C++ 46703 (d. 39) (metin) | — | yok | `<random>` de kitapta yok |
+| biased distribution (std::discrete_distribution) | C++ 46703 (d. 39) (metin) | I 29.2 | anlatılıyor | Hileli zar örneği |
 | clamp | İleri 34876 (d. 32) | I 23.18 | anlatılıyor | `std::clamp` (notlarda kendi başlığı) |
 | construction tracker | — | — | yok |  |
 | copy & swap idiom | İleri 35561 (d. 32) | II 2.8 | anlatılıyor |  |
