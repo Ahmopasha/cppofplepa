@@ -293,6 +293,15 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | distribution (random numbers) | dağılım | Cilt I 29.1 |
 | state (random number engine) | durum | Cilt I 29.1 |
 | seed | tohum | Cilt I 29.1 |
+| regular expression | düzenli ifade | Cilt I 30.1 |
+| match (regular expression) | eşleşme | Cilt I 30.1 |
+| sub-expression (regular expression) | alt ifade | Cilt I 30.1 |
+| back reference | geri başvuru | Cilt I 30.1 |
+| grammar (regular expression) | dilbilgisi | Cilt I 30.1 |
+| quantifier | nicelik | Cilt I 30.1 |
+| character class | karakter sınıfı | Cilt I 30.1 |
+| word boundary | kelime sınırı | Cilt I 30.1 |
+| flag (regular expression) | bayrak | Cilt I 30.1 |
 
 ### Lambda ve çağrılabilirler
 

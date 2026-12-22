@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 365 | 9 | 15 |
-| İleri C++ | 253 | 167 | 20 | 66 |
+| C++ | 389 | 365 | 10 | 14 |
+| İleri C++ | 253 | 168 | 20 | 65 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -76,7 +76,7 @@ Konu konu:
   `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
   `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
   I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te, `<random>`
-  I 29.1–29.2'de eklendi).
+  I 29.1–29.2'de, `std::regex`'in notasyonu I 30.1'de eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 365 anlatılıyor · 9 kısmen · 15 yok.
+**Özet (389 madde):** 365 anlatılıyor · 10 kısmen · 14 yok.
 
 ### Doğrulanan adaylar
 
@@ -133,7 +133,7 @@ doğrulandı:
 
 `yok` satırları konu konu:
 
-- **Kütüphane:** `std::regex`, `std::bitset`, `std::this_thread`.
+- **Kütüphane:** `std::bitset`, `std::this_thread`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar,
   `decltype(auto)`, veri elemanı ve üye işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
@@ -529,7 +529,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
 | std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
 | std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
-| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | — | yok | `std::regex` |
+| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1 | kısmen | Notasyon I 30.1'de; kütüphane I 30.2–30.3'e (yazılacak) |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 167 anlatılıyor · 20 kısmen · 66 yok. `yok` satırlarının 31'inde
-notlarda karşılık bulunamadı; 35'i notlarda var.
+**Özet (253 madde):** 168 anlatılıyor · 20 kısmen · 65 yok. `yok` satırlarının 31'inde
+notlarda karşılık bulunamadı; 34'ü notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -832,7 +832,7 @@ notlarda karşılık bulunamadı; 35'i notlarda var.
 | virtual constructor | C++ 15639 (d. 18) | II 6.5 | anlatılıyor |  |
 | virtual friend | — | — | yok |  |
 | **std::regex** | | | | |
-| regex grammer | İleri 36293 (d. 34); C++ 47082 (d. 39) | — | yok | `std::regex` kitapta yok |
+| regex grammer | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.1 | anlatılıyor | Notasyon (ECMAScript dilbilgisi) |
 | std::basic_regex | İleri 36293 (d. 34); C++ 47082 (d. 39) | — | yok |  |
 | std::sub_match | — | — | yok |  |
 | std::match_results | İleri 19388 (d. 19) (metin) | — | yok |  |

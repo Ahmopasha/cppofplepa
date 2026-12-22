@@ -273,6 +273,15 @@
     ([rand.req.genl]), `std::shuffle` ([alg.random.shuffle]). Kapsamda `<random>`
     "anlatılıyor"; İleri C++ tablosundaki *biased distribution* satırı da kapandı.
     AI hakem panelinden geçti (iki tur).
+  - Cilt I Kısım 30 — Düzenli İfadeler (yeni kısım; Kısım 29'dan sonra, kullanıcı kararı):
+    kısım başlığı ve Kısım 29'dan geçiş paragrafı. 30.1 Düzenli İfade Notasyonu: ham yazı
+    sabitiyle kalıp yazma ve `"\."` ([lex.ccon]), ECMAScript dilbilgisi ([re.synopt],
+    [re.grammar]), öğe tablosu, karakter sınıfları, nicelikler, alt ifadeler ve `(?:...)`,
+    geri başvuru, `\b`, `^`, `$` ve C++17'deki `multiline` bayrağı. Notlardaki `^`/`$`
+    ("satırın başı") ve `ba{3, 6}k` yanlışları standarda göre düzeltildi. Terim sözlüğüne
+    düzenli ifade, eşleşme, alt ifade, geri başvuru, dilbilgisi, nicelik, karakter sınıfı,
+    kelime sınırı ve bayrak eklendi; README'de Cilt I'in kısım sayısı 31. AI hakem
+    panelinden geçti (beş tur).
 
 ### Düzeltmeler
 
