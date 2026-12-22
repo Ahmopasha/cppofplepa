@@ -113,8 +113,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
-  eklemeden sonra güncelleniyor. Güncel durum (2026-12-22): C++ programı 370 anlatılıyor,
-  9 kısmen, 10 yok; İleri C++ programı 181 anlatılıyor, 20 kısmen, 52 yok.
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-22): C++ programı 373 anlatılıyor,
+  9 kısmen, 7 yok; İleri C++ programı 185 anlatılıyor, 20 kısmen, 48 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -141,7 +141,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   17.6 `final`, 18.4 ve 18.10 hata sınıfları ve `std::set_terminate`, 20.2, 22.2–22.4,
   Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.27: kaplar, uyumlandırıcılar, algoritmalar,
   `std::string`, `std::pair`, `std::tuple`, `std::initializer_list`), 26.9 biçimsiz
-  giriş–çıkış.
+  giriş–çıkış, Kısım 32 çağrılabilir nesneler; Cilt II 15.2, 15.8, 15.13–15.14
+  (eşzamanlılık).
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`, çok
   boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve

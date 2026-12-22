@@ -317,6 +317,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | init capture | ilk değerli yakalama | Cilt II 12.3 |
 | generic lambda | genelleştirilmiş lambda | Cilt II 12.4 |
 | IIFE | hemen çağrılan lambda | Cilt II 12.5 |
+| pointer to member | üye göstericisi | Cilt I 32.3 |
+| placeholder (std::bind) | yer tutucu | Cilt I 32.4 |
 
 ### Eşzamanlılık
 

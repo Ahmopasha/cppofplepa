@@ -34,7 +34,7 @@ Derleyen: Ahmet Kandemir Pehlivanlı
 İki cilt **kümülatif okunmak** üzere yazıldı. Bağlayıcı kural şu: Cilt I, Cilt II'nin
 geri almak zorunda kalacağı hiçbir şey söylemez. Basitleştirme vardır, yanıltma yoktur.
 
-**Cilt I — Temel** (32 kısım). Yeni mezun bir C++ geliştiricisinin ilk yılında bilmesi
+**Cilt I — Temel** (33 kısım). Yeni mezun bir C++ geliştiricisinin ilk yılında bilmesi
 gerekenler. Her konu, o aracı doğru kullanabilmeye yetecek kadar anlatılır.
 
 **Cilt II — İleri** (18 kısım). Kıdemli bir geliştiricinin bilmesi gerekenler: araçların

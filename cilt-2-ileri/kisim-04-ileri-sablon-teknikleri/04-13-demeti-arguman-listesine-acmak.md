@@ -33,7 +33,8 @@ std::apply([](const auto&... ogeler) {
 
 Yakın akrabası `std::invoke`'tur. O, bir çağrılabilir nesneyi **tek tip** biçimde
 çağırmaya yarar; sıradan fonksiyonlar, üye fonksiyon göstericileri ve veri elemanı
-göstericileri farklı sözdizimleri gerektirir, `std::invoke` bu farkı gizler.
+göstericileri (Cilt I, Kısım 32.3) farklı sözdizimleri gerektirir, `std::invoke` bu farkı
+gizler.
 
 ```cpp
 struct S { int x; void f(); };

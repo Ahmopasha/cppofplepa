@@ -55,7 +55,7 @@ kendisi geçirir; yazılan argümanlar ondan sonra gelir.
 Çağrılabilir nesne ve argümanlar, **kurucu işlevi çağıran iş parçacığında kopyalanır**
 (R-Value ise taşınır); çağrılan fonksiyon bu kopyaları alır. Dizi argümanında yalnızca
 gösterici kopyalanır; örnekteki `std::string` yeni iş parçacığında oluşturulur. Nesnenin
-kendisi `std::ref` ile geçirilir (Cilt I, Kısım 23.26):
+kendisi `std::ref` ile geçirilir (Cilt I, Kısım 32.1):
 
 ```cpp
 void doldur(std::vector<int>& v) { v.push_back(31); }

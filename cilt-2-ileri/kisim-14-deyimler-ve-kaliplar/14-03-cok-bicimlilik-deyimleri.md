@@ -43,7 +43,8 @@ public:
 `Cizilebilir` nesnesi, `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o
 türün hiçbir taban sınıftan türemesi gerekmez.
 
-`std::function` bu deyimin standart kütüphanedeki uygulamasıdır; `std::any` de öyle.
+`std::function` (Cilt I, Kısım 32.2) bu deyimin standart kütüphanedeki uygulamasıdır;
+`std::any` de öyle.
 
 ### Strategy
 

@@ -54,8 +54,8 @@ std::get<i>(t);                        // sentaks hatası: i derleme zamanında 
 **`std::make_tuple`, öğe türlerini argümanların türlerinden çıkararak bir demet
 oluşturur.** Öğe türleri `std::make_pair`'de olduğu gibi belirlenir (Kısım 23.25). Öğeler
 argümanlardan kurulan ayrı nesnelerdir; bu yüzden demetin bir öğesini değiştirmek, argüman
-olarak verilen değişkeni değiştirmez. Argüman `std::ref` ile verilirse (`<functional>`)
-öğe o değişkene bir referans olur:
+olarak verilen değişkeni değiştirmez. Argüman `std::ref` ile verilirse (`<functional>`,
+Kısım 32.1) öğe o değişkene bir referans olur:
 
 ```cpp
 int yas = 31;

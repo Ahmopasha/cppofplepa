@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 371 | 9 | 9 |
+| C++ | 389 | 373 | 9 | 7 |
 | İleri C++ | 253 | 185 | 20 | 48 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -72,17 +72,17 @@ ve `yok` kararı bağlamıyla verildi.
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
 Konu konu:
 
-- **Kütüphane:** `std::bitset`, `std::function`, `std::bind`, `std::reference_wrapper`,
-  `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception` (`std::pair`,
+- **Kütüphane:** `std::bitset`, `std::exchange`, `std::nested_exception` (`std::pair`,
   `std::tuple` ve `std::initializer_list` I 23.25–23.27'de, `std::ratio` I 28.1'de,
-  `std::chrono` I 28.2–28.3'te, `<random>` I 29.1–29.2'de, `std::regex` I 30.1–30.3'te
-  eklendi).
+  `std::chrono` I 28.2–28.3'te, `<random>` I 29.1–29.2'de, `std::regex` I 30.1–30.3'te,
+  `std::reference_wrapper`, `std::function`, `std::bind`, `std::mem_fn` ve `std::not_fn`
+  I 32.1–32.4'te eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), üye göstericileri,
-  koşullu `explicit`, dizilerle ilgili konular (diziye gösterici, boyutu
-  belirtilmemiş diziler, dizilerin şablonlarla kullanımı); attribute'lar I 31.1–31.2'de,
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), koşullu `explicit`,
+  dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin
+  şablonlarla kullanımı); attribute'lar I 31.1–31.2'de, üye göstericileri I 32.3'te,
   `decltype(auto)` ve *perfect returning* II 1.2.8'de eklendi.
 - **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
@@ -113,7 +113,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 371 anlatılıyor · 9 kısmen · 9 yok.
+**Özet (389 madde):** 373 anlatılıyor · 9 kısmen · 7 yok.
 
 ### Doğrulanan adaylar
 
@@ -135,8 +135,7 @@ doğrulandı:
 `yok` satırları konu konu:
 
 - **Kütüphane:** `std::bitset`.
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), veri elemanı ve üye
-  fonksiyon göstericileri.
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7).
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma.
 - **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
@@ -549,8 +548,8 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | static_assert | C++ 18600 (d. 20) (metin) | II 5.6 | anlatılıyor |  |
 | decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12); satır 35 ile aynı konu |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
-| veri elemanı göstericileri (data member pointers) | C++ 36275 (d. 32); İleri 20446 (d. 20) | II 4.1 (geçiyor) | yok | Veri elemanı göstericileri |
-| üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | II 8.9 (geçiyor) | yok | Üye fonksiyon göstericileri |
+| veri elemanı göstericileri (data member pointers) | C++ 36275 (d. 32); İleri 20446 (d. 20) | I 32.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | I 32.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | ham string sabitleri (raw string literals) | İleri 6182 (d. 7) | I 2.8 | anlatılıyor |  |
 | ikilik sayı sisteminde yazılan sabitler (binary literals) | C++ 7975 (d. 12) (metin) | I 2.8 | anlatılıyor |  |
 | basamak ayırıcısı (digit seperator) | C++ 30227 (d. 28) | I 2.8 | anlatılıyor |  |
@@ -581,10 +580,10 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 
 | Konu | Ders notları | Kitapta | Durum | Not |
 |---|---|---|---|---|
-| `std::function` | C++ 35422 (d. 32) | II 6.13, II 14.3 (geçiyor) | kısmen | Tür silme örneği olarak; sınıfın kendisi anlatılmıyor |
-| `std::bind` | C++ 35820 (d. 32) | — | yok |  |
-| `std::reference_wrapper`, `std::ref` | C++ 33827 (d. 31) | — | yok |  |
-| `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | — | yok |  |
+| `std::function` | C++ 35422 (d. 32) | I 32.2; II 14.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| `std::bind` | C++ 35820 (d. 32) | I 32.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| `std::reference_wrapper`, `std::ref` | C++ 33827 (d. 31) | I 32.1 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | I 32.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
 | `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`), I 23.23 (`std::iota`) | anlatılıyor |  |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |

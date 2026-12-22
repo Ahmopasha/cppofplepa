@@ -48,13 +48,12 @@ hataları varsayılan olarak hata göndererek bildirmez; bu biçimde ayarlandık
 gönderdikleri hataların tabanı `std::ios_base::failure`'dır ve bu sınıf
 `std::system_error`'dan türer. `std::bad_weak_ptr`, süresi dolmuş bir `std::weak_ptr`
 (Kısım 25.4) `std::shared_ptr`'ın kurucu işlevine verildiğinde gönderilir;
-`std::weak_ptr`'ın `lock()` fonksiyonu ise hata göndermez. `std::future_error`,
-`std::bad_function_call` ve `std::bad_exception` Cilt II'deki olanaklara bağlıdır:
+`std::weak_ptr`'ın `lock()` fonksiyonu ise hata göndermez. `std::bad_function_call`,
+hedefi olmayan bir `std::function` nesnesi çağrıldığında gönderilir (Kısım 32.2).
+`std::future_error` ve `std::bad_exception` Cilt II'deki olanaklara bağlıdır:
 `std::future_error`, `std::future` ve `std::promise` ile ilgili hataları bildirir (Cilt
-II, Kısım 15.5); `std::bad_function_call`, hedefi olmayan bir `std::function` nesnesi
-çağrıldığında (Cilt II, Kısım 6.13) gönderilir; `std::bad_exception`,
-`std::current_exception` işlenen hata nesnesini kopyalarken hata çıkar ve bu hata da
-döndürülemezse kullanılır (Cilt II, Kısım 13.4).
+II, Kısım 15.5); `std::bad_exception`, `std::current_exception` işlenen hata nesnesini
+kopyalarken hata çıkar ve bu hata da döndürülemezse kullanılır (Cilt II, Kısım 13.4).
 
 `std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklayan bir yazı döndürür.
 Sanal bir fonksiyondur; kendi hata sınıflarınızda geçersiz kılabilirsiniz.

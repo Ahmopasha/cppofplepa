@@ -339,6 +339,16 @@
     eşzamanlılıkta notlardan kalan konu yok. Sözlüğe bir kayıt (iş parçacığı havuzu). Kod
     denetiminin bilinen eksikler listesine iki C++20 kütüphane parçası eklendi. AI hakem
     panelinden geçti (iki tur).
+  - Cilt I Kısım 32: Çağrılabilir Nesneler (yeni) ve Kısım 31–32 geçişi. 32.1
+    `std::reference_wrapper`, `std::ref`, `std::cref` ([refwrap]); 32.2 `std::function`,
+    boş nesne ve `std::bad_function_call`, tutulan kopya ([func.wrap.func]); 32.3 üye
+    göstericileri, `.*` ve `->*`, `&` ve parantez zorunluluğu ([expr.unary.op]/4,
+    [expr.mptr.oper]); 32.4 `std::mem_fn`, `std::not_fn` ve `std::bind`, bağlanan
+    argümanların kopyalanması ([func.bind]), standart kütüphane üyelerinin göstericisini
+    oluşturmanın belirtilmemiş davranış olması ([namespace.std]/6, C++20'den itibaren).
+    Cilt I 18.4 ve 23.26 ile Cilt II 4.13, 14.3 ve 15.2'de atıflar güncellendi. Kapsamda
+    altı satır anlatılıyor oldu. Sözlüğe iki kayıt (üye göstericisi, yer tutucu). AI hakem
+    panelinden geçti (iki tur).
 
 ### Terim
 
