@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 374 | 9 | 6 |
-| İleri C++ | 253 | 186 | 21 | 46 |
+| C++ | 389 | 375 | 8 | 6 |
+| İleri C++ | 253 | 192 | 20 | 41 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -81,10 +81,11 @@ Konu konu:
   I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap arayüzü
   I 23.24'te, notlardaki eksik görünümler (`drop_while`, `slide`, `adjacent`, `pairwise`,
   `chunk_by`, `join_with`, `repeat`) II 8.6'da eklendi.
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), koşullu `explicit`,
-  dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin
-  şablonlarla kullanımı); attribute'lar I 31.1–31.2'de, üye göstericileri I 32.3'te,
-  `decltype(auto)` ve *perfect returning* II 1.2.8'de eklendi.
+- **Dil:** tamamlandı. Yapısal bağlamanın temel kullanımı I 4.7'de, arayüzü II 4.14'te,
+  koşullu `explicit` II 16.7'de, diziye gösterici I 8.8'de, boyutu belirtilmemiş diziler
+  ve dizilerin şablonlarla kullanımı II 4.4 ve II 4.7'de, attribute'lar I 31.1–31.2'de,
+  üye göstericileri I 32.3'te, `decltype(auto)` ve *perfect returning* II 1.2.8'de
+  eklendi.
 - **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
@@ -114,7 +115,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 374 anlatılıyor · 9 kısmen · 6 yok.
+**Özet (389 madde):** 375 anlatılıyor · 8 kısmen · 6 yok.
 
 ### Doğrulanan adaylar
 
@@ -557,7 +558,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu; notlardaki örnekte `switch` de var |
 | alignas belirteci (alignas specifier) | — | II 17.8 | anlatılıyor |  |
 | alignof operatörü (alignof operator) | İleri 37395 (d. 34) (metin) | II 17.8 | anlatılıyor |  |
-| yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 0.2 (tablo), I 4.7 | kısmen | Temel kullanım I 4.7'de (Aşama 3, 2026-12). Mekanizma Cilt II'de: arayüz (`std::tuple_size`/`std::tuple_element`/`get`), `get`'in değer döndürdüğü türler (ör. `std::ranges::subrange`), I 4.7'ye karşılıklı atıf |
+| yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 4.7; II 4.14 | anlatılıyor | Temel kullanım I 4.7'de, arayüz (`std::tuple_size`, `std::tuple_element`, `get`) II 4.14'te; aşama 3'te eklendi (2026-12) |
 | attribute’lar (attributes) | C++ 51654 (d. 42) | I 31.1–31.2; II 6.8 (`[[no_unique_address]]`) | anlatılıyor | Aşama 3'te eklendi (2026-12): I 31.1 sözdizimi ve uyarılarla ilgili olanlar, I 31.2 `noreturn`, `likely`/`unlikely`, `no_unique_address`, `carries_dependency` |
 | **Concurrency** | | | | |
 | memory model | İleri 42526 (d. 44) (metin) | II 15.1 | anlatılıyor |  |
@@ -614,8 +615,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 186 anlatılıyor · 21 kısmen · 46 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 16'sı notlarda var.
+**Özet (253 madde):** 192 anlatılıyor · 20 kısmen · 41 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 11'i notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -676,15 +677,15 @@ notlarda karşılık bulunamadı; 16'sı notlarda var.
 | type deductions in function & class templates | İleri 3687 (d. 5); C++ 830 (d. 3) | I 22.2; II 4.7 | anlatılıyor |  |
 | deduction guides | İleri 10080 (d. 10) | II 4.7 | anlatılıyor |  |
 | **array type** | | | | |
-| pointer to arrays | C++ 599 (d. 3) (metin) | — | yok | Diziye gösterici anlatılmıyor |
-| incomplete array types | İleri 28157 (d. 25) (metin) | — | yok | Boyutu belirtilmemiş dizi türleri anlatılmıyor |
+| pointer to arrays | C++ 599 (d. 3) (metin) | I 8.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| incomplete array types | İleri 28157 (d. 25) (metin) | II 4.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | array references | İleri 9769 (d. 10) (metin) | I 8.8 | anlatılıyor |  |
 | auto type deduction & arrays | C++ 1938 (d. 4) | I 4.3 | anlatılıyor |  |
-| arrays as template arguments | İleri 9734 (d. 10) (metin) | I 22.3 | kısmen | Dizi şablon argümanı olarak yalnızca örnekte |
-| arrays and explicit specialization | İleri 27771 (d. 25) (metin) | — | yok |  |
-| arrays and partial specialization | İleri 27764 (d. 25) (metin) | — | yok |  |
+| arrays as template arguments | İleri 9734 (d. 10) (metin) | I 22.2; II 4.4, II 4.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| arrays and explicit specialization | İleri 27771 (d. 25) (metin) | II 4.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| arrays and partial specialization | İleri 27764 (d. 25) (metin) | II 4.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | array decay / no array decay | C++ 1938 (d. 4) | I 4.3 | anlatılıyor |  |
-| arrays and type alias declarations | İleri 10603 (d. 10) (metin) | — | yok |  |
+| arrays and type alias declarations | İleri 10603 (d. 10) (metin) | I 8.8, I 16.1 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **constants & constant expressions** | | | | |
 | constexpr variables | İleri 1069 (d. 2) (metin) | I 6.5 | anlatılıyor |  |
 | constexpr functions | İleri 16260 (d. 16); C++ 1204 (d. 4) | I 6.6; II 18.1 | anlatılıyor |  |
@@ -919,5 +920,5 @@ notlarda karşılık bulunamadı; 16'sı notlarda var.
 | Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | — | yok |  |
 | `printf` benzeri, `std::string` döndüren fonksiyon (`<cstdarg>`) | İleri 33619 (d. 25) | — | yok |  |
 | `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | — | yok |  |
+| Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | II 16.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | *Strategy* kalıbı | İleri 44168 (d. 44) | II 14.3 | anlatılıyor |  |

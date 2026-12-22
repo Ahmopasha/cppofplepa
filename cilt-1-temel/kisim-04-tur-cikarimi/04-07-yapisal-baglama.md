@@ -103,4 +103,4 @@ elemanları yapısal bağlama bildiriminin bulunduğu yerde erişilebilir olmal�
 sınıfta bildirilmiş olmalıdır; erişim denetimi Kısım 12.3'te, kalıtım Kısım 17'de
 anlatılıyor. Standart kütüphanedeki `std::pair` ve `std::tuple` gibi bazı türler de, veri
 elemanları üzerinden değil kütüphanenin sağladığı bir arayüz üzerinden ayrıştırılabilir;
-bu türlerde öğe sayısını ve sırasını bu arayüz belirler.
+bu türlerde öğe sayısını ve sırasını bu arayüz belirler (Cilt II, Kısım 4.14).

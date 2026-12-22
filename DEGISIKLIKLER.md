@@ -358,6 +358,15 @@
     `repeat` (C++23). Cilt I 13.7, 14.7 ve 18.7'ye atıf eklendi. Kapsamda üç satır
     anlatılıyor, bir satır kısmen oldu. Kod denetiminin bilinen eksikler listesine C++23
     görünümleri eklendi. AI hakem panelinden geçti (iki tur).
+  - Cilt II 4.14: yapısal bağlamanın arayüzü (yeni): üç yolun sırası, `std::tuple_size`,
+    `std::tuple_element`, `get`, kendi sınıfı için arayüz ([dcl.struct.bind]/3–5,
+    [tuple.helper]); lambdada yakalama ve `static` için Standart Notu — C++20 (P1091R3).
+  - Cilt II 16.7: koşullu `explicit` (yeni; [dcl.fct.spec]/4, P0892R2).
+  - Diziler: Cilt I 8.8'e diziye gösterici ve diziye referans döndüren fonksiyonlar;
+    Cilt II 4.4'e dizi türleri için özelleştirme ve boyutu belirtilmemiş diziler;
+    Cilt II 4.7'ye boyutun argümandan çıkarılması eklendi. Cilt I 4.7 ve 12.13'e atıf
+    eklendi. Kapsamda sekiz satır anlatılıyor oldu. Sözlüğe üç kayıt (*tuple-like*,
+    diziye gösterici, boyutu belirtilmemiş dizi). AI hakem panelinden geçti (iki tur).
 
 ### Terim
 

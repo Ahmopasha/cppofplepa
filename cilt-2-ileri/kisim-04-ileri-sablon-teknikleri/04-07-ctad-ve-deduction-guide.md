@@ -4,7 +4,7 @@ kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.7 CTAD ve deduction guide"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 4.7 CTAD ve deduction guide
@@ -35,6 +35,20 @@ Kutu k{"merhaba"};      // Kutu<const char*> değil, Kutu<std::string>
 
 Deduction guide sınıfın dışında, sınıfla aynı kapsamda yazılır ve bir bildirimdir; gövdesi
 yoktur.
+
+Tür olmayan parametreler de çıkarılabilir. Kurucu işlevin parametresi diziye referanssa
+(Cilt I, Kısım 8.8) hem eleman türü hem eleman sayısı argümandan gelir:
+
+```cpp
+template<typename T, std::size_t N>
+class Tampon {
+public:
+    Tampon(const T (&a)[N]) { }
+};
+
+double olcumler[]{1.0, 2.0, 3.0, 4.0};
+Tampon t{olcumler};      // Tampon<double, 4>
+```
 
 > **Standart Notu — C++17**
 > **C++17 öncesi:** Sınıf şablonlarında tür argümanları açıkça yazılmak zorundaydı.

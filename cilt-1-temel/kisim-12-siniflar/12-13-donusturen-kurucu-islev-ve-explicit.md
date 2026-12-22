@@ -47,4 +47,5 @@ Myclass m2{20};        // geçerli — açık çağrı
 > yazılmış bir çağrının sessizce geçerli olmasına yol açar.
 
 Parametre türünün `int` olması şart değildir; `double`, `const char*` ve diğer türler de
-aynı sonucu doğurur.
+aynı sonucu doğurur. C++20'den itibaren `explicit` bir koşula da bağlanabilir (Cilt II,
+Kısım 16.7).

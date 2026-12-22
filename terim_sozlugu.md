@@ -128,7 +128,10 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | default member initializer | sınıf içi ilk değer | Cilt I 3.10 (ayrıntısı Cilt I 12.11) |
 | top-level const | üst düzey `const` | Cilt I 4.2 |
 | decay | çürüme | Cilt I 4.3 |
-| structured binding | yapısal bağlama | Cilt I 4.7 |
+| structured binding | yapısal bağlama | Cilt I 4.7 (arayüzü Cilt II 4.14) |
+| tuple-like | çevrilmedi | Cilt II 4.14 |
+| pointer to array | diziye gösterici | Cilt I 8.8 |
+| array of unknown bound | boyutu belirtilmemiş dizi | Cilt II 4.4 |
 | forward declaration | ileri bildirim | Cilt I 2.6 |
 | floating-point type | gerçek sayı türü | Cilt I 3.7 |
 
