@@ -112,8 +112,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
-  eklemeden sonra güncelleniyor. Güncel durum (2026-12-22): C++ programı 368 anlatılıyor,
-  9 kısmen, 12 yok; İleri C++ programı 176 anlatılıyor, 20 kısmen, 57 yok.
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-22): C++ programı 370 anlatılıyor,
+  9 kısmen, 10 yok; İleri C++ programı 178 anlatılıyor, 20 kısmen, 55 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -123,7 +123,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   | `std::regex` | 112 | 86 | eklendi: Cilt I Kısım 30 (2026-12) |
   | `<random>` | 59 | 27 | eklendi: Cilt I Kısım 29 (2026-12) |
   | Attribute'lar (`[[nodiscard]]` …) | 32 | 40 | eklendi: Cilt I Kısım 31 (2026-12) |
-  | `decltype(auto)` | — | 41 | yalnızca 0.2 tablosunda |
+  | `decltype(auto)` | — | 41 | eklendi: Cilt II 1.2.8 (2026-12) |
   | Semaforlar, `std::call_once` | — | 21 / 14 | yok |
 
   Bu tablo terim aramasıyla çıkarıldı; `kapsam.md` notlar → kitap yönünde, yazım varyantlarıyla

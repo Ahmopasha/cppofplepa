@@ -311,6 +311,13 @@
     `no_unique_address` (boş veri elemanının boyutu ve adresi)
     ([dcl.attr.nouniqueaddr], [intro.object]), `carries_dependency`. Kapsamda
     attribute'lar anlatılıyor oldu. AI hakem panelinden geçti (iki tur).
+  - Cilt II 1.2.8 `decltype(auto)` ve *perfect returning* (yeni): `decltype` kurallarıyla
+    tür çıkarımı, tek başına yazılması ([dcl.type.auto.deduct]/4), geri dönüş türünde
+    parantezin etkisi ve sarkan referans, sonucu olduğu gibi döndüren sarmalayıcı işlev ve
+    lambda, sonucu değişkende tutan biçim; Standart Notu — C++23 (P2266R3:
+    `return (m);` ve R-Value referans türünden yerel değişken). Kısım 9.2'ye atıf eklendi.
+    Kapsamda dört satır anlatılıyor oldu. Sözlüğe bir kayıt (*perfect returning*). AI
+    hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

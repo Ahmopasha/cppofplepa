@@ -86,6 +86,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | reference collapsing | referans çökmesi | Cilt II 1.2.2 |
 | forwarding reference *(universal reference)* | çevrilmedi | Cilt I 8.9 (ayrıntısı Cilt II 1.2.1) |
 | perfect forwarding | mükemmel gönderim | Cilt II 1.2.5 |
+| perfect returning | çevrilmedi | Cilt II 1.2.8 |
 | life extension | ömrün uzatılması | Cilt I 8.3 |
 | dangling reference | sarkan referans | Cilt I 8.3 |
 | full-expression | tam ifade | Cilt I 8.3 |

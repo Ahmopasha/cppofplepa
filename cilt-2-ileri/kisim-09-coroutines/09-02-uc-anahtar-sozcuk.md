@@ -26,7 +26,7 @@ bildirimine bakarak anlayamazsınız; tanımını görmeniz gerekir. Notlarda bu
 *opaque* olarak nitelendirilmiş.
 
 Ayrıca bazı işlevler eşyordam olamaz: `main`, kurucu ve sonlandırıcı işlevler, dönüş türü
-`auto` ya da `decltype(auto)` ile çıkarılan işlevler ve C tarzı değişken sayıda argüman
-alan (`...`) işlevler. Şablonlu olmayan (bkz. Kısım 7.2) bir `constexpr` ya da `consteval`
-işlev de eşyordam olamaz. Eşyordamın gövdesinde `return` deyimi bulunamaz; dönüş
-`co_return` ile yapılır.
+`auto` ya da `decltype(auto)` (Kısım 1.2.8) ile çıkarılan işlevler ve C tarzı değişken
+sayıda argüman alan (`...`) işlevler. Şablonlu olmayan (bkz. Kısım 7.2) bir `constexpr` ya
+da `consteval` işlev de eşyordam olamaz. Eşyordamın gövdesinde `return` deyimi bulunamaz;
+dönüş `co_return` ile yapılır.

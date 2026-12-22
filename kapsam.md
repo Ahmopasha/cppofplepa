@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 368 | 9 | 12 |
-| İleri C++ | 253 | 176 | 20 | 57 |
+| C++ | 389 | 370 | 9 | 10 |
+| İleri C++ | 253 | 178 | 20 | 55 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -80,10 +80,10 @@ Konu konu:
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), `decltype(auto)` ve
-  *perfect returning*, üye göstericileri, koşullu `explicit`, `thread_local`, dizilerle
-  ilgili konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin şablonlarla
-  kullanımı); attribute'lar I 31.1–31.2'de eklendi.
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), üye göstericileri,
+  koşullu `explicit`, `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu
+  belirtilmemiş diziler, dizilerin şablonlarla kullanımı); attribute'lar I 31.1–31.2'de,
+  `decltype(auto)` ve *perfect returning* II 1.2.8'de eklendi.
 - **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 368 anlatılıyor · 9 kısmen · 12 yok.
+**Özet (389 madde):** 370 anlatılıyor · 9 kısmen · 10 yok.
 
 ### Doğrulanan adaylar
 
@@ -134,8 +134,8 @@ doğrulandı:
 `yok` satırları konu konu:
 
 - **Kütüphane:** `std::bitset`, `std::this_thread`.
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), `decltype(auto)`,
-  veri elemanı ve üye işlev göstericileri.
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), veri elemanı ve üye
+  işlev göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma.
 - **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
@@ -190,7 +190,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | decltype belirteci ile tür çıkarımı (decltype type deduction) | C++ 834 (d. 3); İleri 4247 (d. 5) | II 1.1.4 | anlatılıyor |  |
 | sonradan gelen geri dönüş türü (trailing  return type) | C++ 1341 (d. 4); İleri 7156 (d. 7) | I 4.6 | anlatılıyor |  |
 | auto geri dönüş değeri türü (auto return type) | C++ 23277 (d. 23); İleri 7156 (d. 7) | I 4.6 | anlatılıyor |  |
-| decltype auto tür çıkarımı (decltype auto) | İleri 4251 (d. 5) | I 0.2 (tablo); II 9.2 (geçiyor) | yok | İleri notlarda 41 satır (ders 5, 11, 13, 25) |
+| decltype auto tür çıkarımı (decltype auto) | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **kapsamlandırılmış enum türleri (scoped enums)** | | | | |
 | geleneksel enum türleri (conventional enum types) | C++ 156 (d. 2); İleri 19940 (d. 19) | I 5.1, I 5.2 | anlatılıyor |  |
 | baz tür seçimi (underlying type) | C++ 2330 (d. 5) | I 1.8, I 5.3 | anlatılıyor |  |
@@ -546,7 +546,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | aralık tabanlı for döngüleri (range based for loops) | C++ 26591 (d. 25) | I 23.3 | anlatılıyor |  |
 | ilk değer vermeli if ve switch deyimleri (if/switch with initializers) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | static_assert | C++ 18600 (d. 20) (metin) | II 5.6 | anlatılıyor |  |
-| decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | I 0.2 (tablo) | yok | Satır 35 ile aynı konu |
+| decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12); satır 35 ile aynı konu |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
 | veri elemanı göstericileri (data member pointers) | C++ 36275 (d. 32); İleri 20446 (d. 20) | II 4.1 (geçiyor) | yok | Veri elemanı göstericileri |
 | üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | II 8.9 (geçiyor) | yok | Üye işlev göstericileri |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 176 anlatılıyor · 20 kısmen · 57 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 27'si notlarda var.
+**Özet (253 madde):** 178 anlatılıyor · 20 kısmen · 55 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 25'i notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -661,7 +661,7 @@ notlarda karşılık bulunamadı; 27'si notlarda var.
 | forwarding reference vs R value reference | İleri 22412 (d. 23) | II 1.2; I 8.9 | anlatılıyor |  |
 | std::forward | İleri 3033 (d. 4) (metin) | II 1.2 | anlatılıyor |  |
 | auto && for perfect forwarding | C++ 943 (d. 3) | II 1.2; I 23.3 | anlatılıyor |  |
-| decltype(auto) and perfect returning | İleri 4251 (d. 5) | II 9.2 (geçiyor) | yok | `decltype(auto)` ve *perfect returning* anlatılmıyor |
+| decltype(auto) and perfect returning | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | deferred perfect_returning | — | — | yok | Notlarda bulunamadı |
 | perfect forwarding of return values | — | — | yok | Notlarda bulunamadı |
 | perfect forwarding in STL | C++ 23751 (d. 23) | I 23.5 | kısmen | `emplace` işlevleri var; STL'de mükemmel gönderim ayrıca anlatılmıyor |
@@ -670,7 +670,7 @@ notlarda karşılık bulunamadı; 27'si notlarda var.
 | **type deduction (C++11/14/17/20/23)** | | | | |
 | auto type deduction | İleri 3687 (d. 5); C++ 22266 (d. 22) | I 4.1–4.5 | anlatılıyor |  |
 | decltype specifier | İleri 4247 (d. 5); C++ 834 (d. 3) | II 1.1.4 | anlatılıyor |  |
-| decltype(auto) | İleri 4251 (d. 5) | I 0.2 (tablo) | yok |  |
+| decltype(auto) | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | trailing return type | İleri 7156 (d. 7); C++ 1341 (d. 4) | I 4.6 | anlatılıyor |  |
 | auto return type type deduction in lambda expressions | C++ 29835 (d. 28) (metin) | I 24.2 | kısmen | Lambdada geri dönüş türü çıkarımı kısaca |
 | type deductions in function & class templates | İleri 3687 (d. 5); C++ 830 (d. 3) | I 22.2; II 4.7 | anlatılıyor |  |
