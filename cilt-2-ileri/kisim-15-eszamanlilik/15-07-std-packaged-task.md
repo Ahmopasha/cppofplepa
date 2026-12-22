@@ -20,4 +20,4 @@ int sonuc = f.get();
 ```
 
 İş parçacığı havuzu kurarken temel yapı taşıdır: görevler `std::packaged_task` olarak
-kuyruğa konur, havuzdaki iş parçacıkları sırayla alıp çalıştırır.
+kuyruğa konur, havuzdaki iş parçacıkları sırayla alıp çalıştırır (Kısım 15.14).

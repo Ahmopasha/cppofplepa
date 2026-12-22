@@ -342,6 +342,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | counting semaphore | sayaçlı semafor | Cilt II 15.12 |
 | binary semaphore | ikili semafor | Cilt II 15.12 |
 | critical section | kritik bölge | Cilt II 15.12 |
+| thread pool | iş parçacığı havuzu | Cilt II 15.14 |
 | false sharing | yanlış paylaşım | Cilt II 17.8 |
 | constant initialization | sabit ilk değer verme | Cilt II 3.1 (ayrıntısı Cilt II 17.5) |
 | eligible (special member function) | uygun | Cilt II 3.3 |

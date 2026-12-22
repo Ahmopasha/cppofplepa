@@ -20,8 +20,8 @@ belleğin ne zaman ayrılıp ne zaman geri verileceğini bu belirler. Otomatik v
 | İş parçacığına özel (`thread_local`) | İş parçacığı başlarken (ertelenmesi gerçeklemeye bağlı); blok içindeyse her iş parçacığında akış bildirime ilk geldiğinde | İş parçacığı biterken |
 
 Statik ömürlü nesnelerin iki aşamada ilk değer alması ve blok dışındakilerde ilk değer
-vermenin ertelenebilmesi Cilt II, Kısım 17.5'tedir. İş parçacıklarını Kısım 27'de
-göreceğiz.
+vermenin ertelenebilmesi Cilt II, Kısım 17.5'tedir. İş parçacıklarını Kısım 27'de,
+`thread_local` değişkenleri Cilt II, Kısım 15.13'te göreceğiz.
 
 Dinamik ömür, hayatın başlangıcı ve sonu **tamamen programcıya bırakılan** kategoridir.
 Nesnenin ömrü bir kapsama bağlı kalamıyorsa ya da kaç nesneye ihtiyaç duyacağınız ancak

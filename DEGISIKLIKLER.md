@@ -327,6 +327,18 @@
     ([thread.sema.cnt]). Cilt I 27.4 ve Cilt II 17.5'e atıf eklendi. Kapsamda üç satır
     anlatılıyor oldu. Sözlüğe dört kayıt (semafor, sayaçlı semafor, ikili semafor, kritik
     bölge). AI hakem panelinden geçti (tek tur).
+  - Cilt II 15.2'ye üç başlık: iş parçacığına argüman geçirme (kopyalama, `std::ref`,
+    `detach` ve sarkan referans; [thread.thread.constr]), `std::this_thread` ile
+    `hardware_concurrency()` ([thread.thread.this], [thread.thread.static]) ve
+    `std::osyncstream` ([syncstream]). Cilt II 15.8'e `std::atomic<std::shared_ptr>`
+    ([util.smartptr.atomic]). Cilt II 15.13 `thread_local` (yeni): her iş parçacığında ayrı
+    nesne, hayatın başlangıcı ve sonu ([basic.stc.thread], [basic.start.dynamic]/7), adresi
+    paylaşılan nesne. Cilt II 15.14 İş parçacığı havuzu (yeni): `std::jthread`,
+    `std::condition_variable_any` ve `std::packaged_task` ile düzgün kapanan havuz. Cilt I
+    15.1 ve 27.4 ile Cilt II 15.7'ye atıf eklendi. Kapsamda beş satır anlatılıyor oldu;
+    eşzamanlılıkta notlardan kalan konu yok. Sözlüğe bir kayıt (iş parçacığı havuzu). Kod
+    denetiminin bilinen eksikler listesine iki C++20 kütüphane parçası eklendi. AI hakem
+    panelinden geçti (iki tur).
 
 ### Terim
 

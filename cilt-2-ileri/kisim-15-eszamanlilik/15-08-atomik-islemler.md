@@ -55,3 +55,37 @@ Altıncı değer `std::memory_order::consume`'dur; standart bir notta onun yerin
 
 Sayaç artırma gibi bağımsız işlemlerde `std::memory_order::relaxed` güvenlidir; bayrak ve
 kilit kurulumunda `std::memory_order::acquire`/`std::memory_order::release` gerekir.
+
+### `std::atomic<std::shared_ptr>`
+
+Aynı kaynağı paylaşan ayrı `std::shared_ptr` nesneleri, farklı iş parçacıklarında
+senkronizasyonsuz kopyalanabilir, atanabilir ve yok edilebilir.
+**Aynı `std::shared_ptr` nesnesine** bir iş parçacığı yazarken bir başkası erişiyorsa
+data race oluşur. C++20'de `std::shared_ptr` ve `std::weak_ptr` için gelen `std::atomic`
+özelleştirmeleri (`<memory>`) bunu önler:
+
+```cpp
+struct Ayar {
+    std::string sunucu = "yerel";
+    int bekleme = 30;
+};
+
+std::atomic<std::shared_ptr<const Ayar>> ayar{std::make_shared<const Ayar>()};
+
+void kullan()
+{
+    std::shared_ptr<const Ayar> a = ayar.load();     // a yaşadıkça nesne de yaşar
+    std::cout << a->sunucu << ' ' << a->bekleme << '\n';
+}
+
+void degistir()
+{
+    ayar.store(std::make_shared<const Ayar>(Ayar{"uzak", 60}));
+}
+```
+
+`kullan`, `load`'u bir kez çağırıp dönen kopyayla çalıştığı için ya eski ayarı ya da yeni
+ayarı görür, ikisinin karışımını görmez. **Atomik olan yalnızca göstericidir**;
+gösterdiği nesne korunmaz. Burada nesne `const` olduğu ve hiç değiştirilmediği için
+ayrıca kilit gerekmez. İşlemlerin kilitsiz olup olmadığı gerçeklemeye bağlıdır ve
+`is_lock_free()` ile sorgulanabilir.

@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 370 | 9 | 10 |
-| İleri C++ | 253 | 181 | 20 | 52 |
+| C++ | 389 | 371 | 9 | 9 |
+| İleri C++ | 253 | 185 | 20 | 48 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -81,7 +81,7 @@ Konu konu:
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), üye göstericileri,
-  koşullu `explicit`, `thread_local`, dizilerle ilgili konular (diziye gösterici, boyutu
+  koşullu `explicit`, dizilerle ilgili konular (diziye gösterici, boyutu
   belirtilmemiş diziler, dizilerin şablonlarla kullanımı); attribute'lar I 31.1–31.2'de,
   `decltype(auto)` ve *perfect returning* II 1.2.8'de eklendi.
 - **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
@@ -90,8 +90,9 @@ Konu konu:
   kurulması, *positive lambda*.
 - **Sınıflar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda kopyalama ve taşıma,
   *named constructor*, *fast pimpl*, fabrikalar, güçlü türler (*strong types*).
-- **Eşzamanlılık:** `std::this_thread`, `std::atomic<std::shared_ptr>`, iş parçacığı
-  havuzu; `std::call_once` II 15.11'de, semaforlar II 15.12'de eklendi.
+- **Eşzamanlılık:** kalan konu yok; `std::this_thread` II 15.2'de,
+  `std::atomic<std::shared_ptr>` II 15.8'de, `std::call_once` II 15.11'de, semaforlar
+  II 15.12'de, `thread_local` II 15.13'te, iş parçacığı havuzu II 15.14'te eklendi.
 
 **B. Programda var, notlarda yok.** Kaynağı ders notları olamaz; yazılırsa
 `derleyen (ders notlarında yok)` olur ve README provenans tablosuna girer. İçinde
@@ -112,7 +113,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 370 anlatılıyor · 9 kısmen · 10 yok.
+**Özet (389 madde):** 371 anlatılıyor · 9 kısmen · 9 yok.
 
 ### Doğrulanan adaylar
 
@@ -133,7 +134,7 @@ doğrulandı:
 
 `yok` satırları konu konu:
 
-- **Kütüphane:** `std::bitset`, `std::this_thread`.
+- **Kütüphane:** `std::bitset`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), veri elemanı ve üye
   fonksiyon göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
@@ -562,7 +563,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | **Concurrency** | | | | |
 | memory model | İleri 42526 (d. 44) (metin) | II 15.1 | anlatılıyor |  |
 | thread’ler ve thread yönetimi | C++ 51713 (d. 42); İleri 39046 (d. 44) | I 27.1; II 15.2 | anlatılıyor |  |
-| std::this_thread isim alanı | C++ 52364 (d. 46) (metin) | — | yok |  |
+| std::this_thread isim alanı | C++ 52364 (d. 46) (metin) | II 15.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | data race kavramı ve data_race’den kaçınma | — | I 27.2 | anlatılıyor | Notlarda "data race" terimi geçmiyor |
 | standart mutex sınıfları ve mutex işlemleri | İleri 39092 (d. 44) | I 27.3; II 15.3 | anlatılıyor |  |
 | lock_guard ve unique_lock sınıfları | İleri 39214 (d. 44) | I 27.3; II 15.3 | anlatılıyor |  |
@@ -614,8 +615,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 181 anlatılıyor · 20 kısmen · 52 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 22'si notlarda var.
+**Özet (253 madde):** 185 anlatılıyor · 20 kısmen · 48 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 18'i notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -873,10 +874,10 @@ notlarda karşılık bulunamadı; 22'si notlarda var.
 | **concurrency in C++** | | | | |
 | memory model | İleri 37489 (d. 44) | II 15.1 | anlatılıyor |  |
 | std::thread | C++ 53331 (d. 48) | II 15.2; I 27.1 | anlatılıyor |  |
-| std::this_thread namespace | İleri 38175 (d. 44) (metin) | — | yok |  |
+| std::this_thread namespace | İleri 38175 (d. 44) (metin) | II 15.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::jthread | İleri 37997 (d. 44) (metin) | II 15.2 | anlatılıyor |  |
 | std::stop_token | İleri 38969 (d. 44) (metin) | II 15.2 | anlatılıyor |  |
-| thread_local storage | İleri 38655 (d. 44) (metin) | I 15.1 (tablo); II 18.1 (geçiyor) | yok | `thread_local` anlatılmıyor |
+| thread_local storage | İleri 38655 (d. 44) (metin) | II 15.13; I 15.1 (tablo) | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | race condition & data race | — | I 27.2 | anlatılıyor |  |
 | standard mutex classes | İleri 39097 (d. 44) | II 15.3 | anlatılıyor |  |
 | std::lock_guard | İleri 39214 (d. 44) | I 27.3 | anlatılıyor |  |
@@ -894,8 +895,8 @@ notlarda karşılık bulunamadı; 22'si notlarda var.
 | std::atomic | İleri 41858 (d. 44) | II 15.8 | anlatılıyor |  |
 | atomic operations | İleri 41858 (d. 44) | II 15.8 | anlatılıyor |  |
 | sequenced before / happens before / syncronised with | İleri 44639 (d. 44) | II 15.1, II 15.8 | kısmen | *happens-before* ve *synchronizes-with* ilişkileri adıyla anlatılmıyor |
-| std::atomic\<shared_ptr> | İleri 42161 (d. 44) (metin) | — | yok |  |
-| thread pools | İleri 43645 (d. 44) | II 15.7 (geçiyor) | yok | İş parçacığı havuzu anlatılmıyor |
+| std::atomic\<shared_ptr> | İleri 42161 (d. 44) (metin) | II 15.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| thread pools | İleri 43645 (d. 44) | II 15.14 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | sequential consistency | İleri 44651 (d. 44) | II 15.1, II 15.8 | anlatılıyor |  |
 | acquire release semantics | C++ 37574 (d. 34) | II 15.8 | anlatılıyor |  |
 | std::counting_semaphore | İleri 43791 (d. 44) (metin) | II 15.12 | anlatılıyor | Aşama 3'te eklendi (2026-12) |

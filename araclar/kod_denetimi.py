@@ -92,6 +92,10 @@ BILINEN_EKSIKLER = [
      "std::generator (C++23) bu standart kütüphanede yok"),
     (r"no member named 'hardware_(destructive|constructive)_interference_size' in namespace 'std'",
      "std::hardware_destructive_interference_size (C++17) bu standart kütüphanede yok"),
+    (r"no member named 'osyncstream' in namespace 'std'",
+     "std::osyncstream (C++20) bu standart kütüphanede yok"),
+    (r"is_trivially_copyable<std::(shared|weak)_ptr<",
+     "std::atomic<std::shared_ptr> (C++20) bu standart kütüphanede yok"),
     (r"no member named '(par|par_unseq|seq|unseq)' in namespace 'std::execution'",
      "paralel algoritmalar (C++17) bu standart kütüphanede varsayılan olarak kapalı"),
 ]
