@@ -31,7 +31,8 @@ ayrıca hedef nesnenin eski kaynağını sızdırmaz: ya serbest bırakır ya da
 devralınmış nesneye verir): kaynağı almak, ve kaynağı devralınmış nesneyi geçerli bir
 durumda, en azından **sonlandırıcı işlevi güvenle çalışabilecek** ve yeniden atanabilecek
 biçimde bırakmak (Kısım 2.4.7). İkincisini ihmal ederseniz aynı belleği iki kez serbest
-bırakırsınız; bu tanımsız davranıştır.
+bırakırsınız; bu tanımsız davranıştır. İki adımı tek ifadede birleştiren `std::exchange`
+Cilt II, Kısım 2.9'da anlatılır.
 
 Kopyalama ya da taşıma fonksiyonlarından biri çağrılacaksa (aynı türden bir PR-Value'dan
 ilk değer verilirken hiçbiri çağrılmaz, Kısım 13.3), taşıyan fonksiyonlar, argüman `const`

@@ -30,3 +30,6 @@ Yetki operator|(Yetki a, Yetki b)
 
 Karşılığında tür güvenliğini kazanırsınız; `Yetki` ile başka bir `enum class` yanlışlıkla
 birleştirilemez. Birkaç satır operatör yüklemesi, bunun makul bir bedelidir.
+
+Bit sayısı derleme zamanında belliyse standart kütüphanedeki `std::bitset` de
+kullanılabilir (Kısım 23.28).

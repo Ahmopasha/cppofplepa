@@ -34,4 +34,5 @@ Tek başına `throw;` yazımı, o an yakalanmış ve işlenmekte olan hatayı ye
 yeni bir nesne oluşturulmaz. Genellikle `catch` bloğunun içinde yazılır, ama oradan
 çağrılan bir fonksiyonda da kullanılabilir. İşlenmekte olan bir hata yokken çalışırsa
 `std::terminate` çağrılır. `throw ex;` yazarsanız kopyalama olur ve dilimlenme riski
-doğar.
+doğar. Farklı bir hata nesnesine çevirirken asıl hatayı da saklamanın yolu Cilt II, Kısım
+13.6'dadır.

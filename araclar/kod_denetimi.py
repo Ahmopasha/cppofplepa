@@ -96,6 +96,8 @@ BILINEN_EKSIKLER = [
      "std::osyncstream (C++20) bu standart kütüphanede yok"),
     (r"is_trivially_copyable<std::(shared|weak)_ptr<",
      "std::atomic<std::shared_ptr> (C++20) bu standart kütüphanede yok"),
+    (r"no member named '(slide|chunk|adjacent|pairwise|join_with|stride|enumerate)' in namespace 'std::ranges::views'",
+     "bu görünüm (C++23) bu standart kütüphanede yok"),
     (r"no member named '(par|par_unseq|seq|unseq)' in namespace 'std::execution'",
      "paralel algoritmalar (C++17) bu standart kütüphanede varsayılan olarak kapalı"),
 ]

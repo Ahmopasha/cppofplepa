@@ -349,6 +349,15 @@
     Cilt I 18.4 ve 23.26 ile Cilt II 4.13, 14.3 ve 15.2'de atıflar güncellendi. Kapsamda
     altı satır anlatılıyor oldu. Sözlüğe iki kayıt (üye göstericisi, yer tutucu). AI hakem
     panelinden geçti (iki tur).
+  - Cilt I 23.28: `std::bitset` (yeni): kurma, bitleri değiştirme ve sorgulama, vekil
+    nesne döndüren `[]`, operatörler, dönüşümler ([template.bitset], [bitset.members]).
+  - Cilt II 2.9: `std::exchange` (yeni), 13.6: `std::nested_exception` (yeni):
+    `std::throw_with_nested`, `std::rethrow_if_nested` ([utility.exchange],
+    [except.nested]). 8.6'ya notlarda olup kitapta olmayan yedi görünüm eklendi:
+    `drop_while` (C++20), `slide`, `adjacent`, `pairwise`, `chunk_by`, `join_with` ve
+    `repeat` (C++23). Cilt I 13.7, 14.7 ve 18.7'ye atıf eklendi. Kapsamda üç satır
+    anlatılıyor, bir satır kısmen oldu. Kod denetiminin bilinen eksikler listesine C++23
+    görünümleri eklendi. AI hakem panelinden geçti (iki tur).
 
 ### Terim
 

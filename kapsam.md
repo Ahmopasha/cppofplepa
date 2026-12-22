@@ -64,22 +64,23 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 373 | 9 | 7 |
-| İleri C++ | 253 | 185 | 20 | 48 |
+| C++ | 389 | 374 | 9 | 6 |
+| İleri C++ | 253 | 186 | 21 | 46 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
 Konu konu:
 
-- **Kütüphane:** `std::bitset`, `std::exchange`, `std::nested_exception` (`std::pair`,
-  `std::tuple` ve `std::initializer_list` I 23.25–23.27'de, `std::ratio` I 28.1'de,
-  `std::chrono` I 28.2–28.3'te, `<random>` I 29.1–29.2'de, `std::regex` I 30.1–30.3'te,
+- **Kütüphane:** tamamlandı. `std::pair`, `std::tuple` ve `std::initializer_list`
+  I 23.25–23.27'de, `std::bitset` I 23.28'de, `std::ratio` I 28.1'de, `std::chrono`
+  I 28.2–28.3'te, `<random>` I 29.1–29.2'de, `std::regex` I 30.1–30.3'te,
   `std::reference_wrapper`, `std::function`, `std::bind`, `std::mem_fn` ve `std::not_fn`
-  I 32.1–32.4'te eklendi).
-- **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
-  üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
-  arayüzü I 23.24'te eklendi).
+  I 32.1–32.4'te, `std::exchange` II 2.9'da, `std::nested_exception` II 13.6'da eklendi.
+- **STL derinliği:** tamamlandı. Kapların arayüzleri, uyumlandırıcıları ve tür üyeleri
+  I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap arayüzü
+  I 23.24'te, notlardaki eksik görünümler (`drop_while`, `slide`, `adjacent`, `pairwise`,
+  `chunk_by`, `join_with`, `repeat`) II 8.6'da eklendi.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), koşullu `explicit`,
   dizilerle ilgili konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin
   şablonlarla kullanımı); attribute'lar I 31.1–31.2'de, üye göstericileri I 32.3'te,
@@ -113,7 +114,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 373 anlatılıyor · 9 kısmen · 7 yok.
+**Özet (389 madde):** 374 anlatılıyor · 9 kısmen · 6 yok.
 
 ### Doğrulanan adaylar
 
@@ -134,7 +135,6 @@ doğrulandı:
 
 `yok` satırları konu konu:
 
-- **Kütüphane:** `std::bitset`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7).
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma.
@@ -528,7 +528,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::pair | C++ 24459 (d. 24) | I 23.25 | anlatılıyor |  |
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
 | std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
-| std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
+| std::bitset | C++ 34376 (d. 31) | I 23.28 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1–30.3 | anlatılıyor | Notasyon I 30.1'de, eşleme ve arama I 30.2'de, iteratörler ve değiştirme I 30.3'te |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 185 anlatılıyor · 20 kısmen · 48 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 18'i notlarda var.
+**Özet (253 madde):** 186 anlatılıyor · 21 kısmen · 46 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 16'sı notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -769,7 +769,7 @@ notlarda karşılık bulunamadı; 18'i notlarda var.
 | when to throw when to catch | — | I 18.7 | anlatılıyor |  |
 | what to throw what to catch | İleri 39848 (d. 44) | I 18.3 | anlatılıyor |  |
 | std::exception_ptr / std::current_exception / std::rethrow_exception | İleri 35789 (d. 32) | II 13.4 | anlatılıyor |  |
-| std::nested_exception | İleri 36081 (d. 32) (metin) | — | yok | `std::nested_exception` anlatılmıyor |
+| std::nested_exception | İleri 36081 (d. 32) (metin) | II 13.6 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | polymorphic_exception | İleri 35642 (d. 32) | II 14.3 | anlatılıyor |  |
 | exception_dispatcher | İleri 24519 (d. 24) | II 14.6 | anlatılıyor |  |
 | **spaceship operator (C++20)** | | | | |
@@ -785,7 +785,7 @@ notlarda karşılık bulunamadı; 18'i notlarda var.
 | std::print (C++23) | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
 | **Selected C++23 Language and Library Additions** | | | | |
 | std::expected | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
-| C++23 ranges adaptors & ranges::to | İleri 22683 (d. 23) | II 8.6, II 8.11 | anlatılıyor |  |
+| C++23 ranges adaptors & ranges::to | İleri 22683 (d. 23) | II 8.6, II 8.11 | anlatılıyor | `slide`, `adjacent`, `pairwise`, `chunk_by`, `join_with`, `repeat` 2026-12'de eklendi |
 | explicit object parameter / deducing this | İleri 33668 (d. 25) | II 16.3 | anlatılıyor |  |
 | std::print / std::format | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
 | std::mdspan | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
@@ -822,7 +822,7 @@ notlarda karşılık bulunamadı; 18'i notlarda var.
 | reference counting | C++ 38239 (d. 34) (metin) | I 25.3; II 17.9 | anlatılıyor |  |
 | return type resolver | İleri 25241 (d. 25) | II 14.4 | anlatılıyor |  |
 | scope guard | İleri 25053 (d. 25) | II 14.5 | anlatılıyor |  |
-| slide algorithm | İleri 22859 (d. 23) | — | yok | `std::views::slide` da kitapta yok |
+| slide algorithm | İleri 22859 (d. 23) | II 8.6 | kısmen | Notlarda yalnızca `std::views::slide` var; o eklendi (2026-12). Program, öğeleri `std::rotate` ile kaydıran algoritmayı kastediyor olabilir |
 | strong types | İleri 34473 (d. 32) | — | yok |  |
 | swap functions | İleri 35561 (d. 32); C++ 4181 (d. 8) | II 2.8, II 14.4, II 14.7 | anlatılıyor |  |
 | tag dispatch | İleri 25594 (d. 25) (metin) | II 5.2 | anlatılıyor |  |
@@ -918,6 +918,6 @@ notlarda karşılık bulunamadı; 18'i notlarda var.
 | Numaralandırma türleri için `operator|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
 | Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | — | yok |  |
 | `printf` benzeri, `std::string` döndüren fonksiyon (`<cstdarg>`) | İleri 33619 (d. 25) | — | yok |  |
-| `std::exchange` | İleri 34765 (d. 32) | — | yok |  |
+| `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | — | yok |  |
 | *Strategy* kalıbı | İleri 44168 (d. 44) | II 14.3 | anlatılıyor |  |
