@@ -9,6 +9,6 @@ son_kontrol: "2026-10 (C++20)"
 ---
 
 Algoritmaların önemli bir kısmı, ne yapacağını bir koşul ya da karşılaştırma olarak
-dışarıdan alır. Bu davranışı ayrı bir işlev ya da sınıf yazarak vermek mümkündür, ama o
-kod kullanıldığı yerden uzakta durur. Lambda ifadeleri onu tam ihtiyaç duyulduğu yerde
+dışarıdan alır. Bu davranışı ayrı bir fonksiyon ya da sınıf yazarak vermek mümkündür, ama
+o kod kullanıldığı yerden uzakta durur. Lambda ifadeleri onu tam ihtiyaç duyulduğu yerde
 yazmayı sağlar.

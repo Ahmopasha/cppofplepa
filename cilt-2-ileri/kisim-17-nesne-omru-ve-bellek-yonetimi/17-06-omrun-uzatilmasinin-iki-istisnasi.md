@@ -11,7 +11,7 @@ son_kontrol: "2026-12 (C++23)"
 Cilt I Kısım 8.3'te, `const` bir referansa bağlanan geçici nesnenin ömrünün referans
 kadar uzadığı söylenmiş, iki istisnası kural olarak verilmişti. Gerekçeleri şunlardır.
 
-**İşlevden döndürülen referans için geçerli değildir.**
+**Fonksiyondan döndürülen referans için geçerli değildir.**
 
 ```cpp
 const std::string& bozuk()
@@ -20,7 +20,7 @@ const std::string& bozuk()
 }
 ```
 
-Uzatma, referansın **bağlandığı kapsamla** sınırlıdır. Referans işlevden döndüğünde o
+Uzatma, referansın **bağlandığı kapsamla** sınırlıdır. Referans fonksiyondan döndüğünde o
 kapsam kapanır ve geçici nesne yok edilir; çağırana sarkan bir referans döner.
 
 **Kurucu işlevle ilk değer alan referans veri elemanı için geçerli değildir.** Küme
@@ -37,12 +37,12 @@ public:
 Sarmal x{std::string{"gecici"}};      // geçici nesne bu bildirimin sonunda yok olur
 ```
 
-Geçici nesne, kurucu işlevin `s` parametresine bağlanır. Bir işlev çağrısında referans
+Geçici nesne, kurucu işlevin `s` parametresine bağlanır. Bir fonksiyon çağrısında referans
 parametreye bağlanan geçici nesne, çağrıyı içeren tam ifadenin sonuna kadar yaşar; burada
 bu, `x`'in bildiriminin sonudur. `r{s}` ile `r` de aynı geçici nesneye bağlanır, ama
 geçici nesneyi oluşturan ifadeyle değil, `s` referansı üzerinden. **Var olan bir referans
 üzerinden yapılan bağlama ömrü uzatmaz.** Bildirim bittiğinde geçici nesne yok olur ve
-`x.r` sarkar; sarkan `r`'yi (ör. bir üye işlevde) kullanmak tanımsız davranıştır.
+`x.r` sarkar; sarkan `r`'yi (ör. bir üye fonksiyonda) kullanmak tanımsız davranıştır.
 
 Geçici nesneyi doğrudan ilk değer verme listesinde bağlamak ise sentaks hatasıdır:
 
@@ -60,8 +60,8 @@ sentaks hatası oldu; çözüm bir **kusur raporu** *(defect report)* olduğunda
 kiplerine de uygulanır.
 
 İkisinin ortak nedeni şudur: ömür uzatma, derleyicinin **yerel olarak** görebildiği bir
-bağlamda çalışır. İşlev sınırını veya nesne sınırını aştığında, geçici nesnenin ne kadar
-yaşaması gerektiğini belirleyemez.
+bağlamda çalışır. Fonksiyon sınırını veya nesne sınırını aştığında, geçici nesnenin ne
+kadar yaşaması gerektiğini belirleyemez.
 
 > **Referans türünden veri elemanı tutmaktan kaçının.** Kaçınamıyorsanız, bağlanan
 > nesnenin sınıf nesnesinden uzun yaşadığını belgeleyin. Aynı uyarı `std::string_view` ve

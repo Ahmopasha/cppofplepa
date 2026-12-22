@@ -19,9 +19,9 @@ Yalnızca **değerlendirilmeyen bağlamlarda** kullanılır; `decltype` ve `size
 böyle bağlamlardır. Değerlendirilmeyen bir bağlam dışında kullanılırsa program sentaks
 hatasıdır; bu yüzden tanımına ihtiyaç duyulmaz.
 
-Çözdüğü problem şudur: bir işlevin geri dönüş türünü sormak istiyorsunuz ama o işlevi
-çağırabilmek için bir nesneye ihtiyacınız var; nesneyi oluşturmak için de kurucu işleve.
-Sınıfın varsayılan kurucu işlevi yoksa sıkışırsınız.
+Çözdüğü problem şudur: bir fonksiyonun geri dönüş türünü sormak istiyorsunuz ama o
+fonksiyonu çağırabilmek için bir nesneye ihtiyacınız var; nesneyi oluşturmak için de
+kurucu işleve. Sınıfın varsayılan kurucu işlevi yoksa sıkışırsınız.
 
 ```cpp
 template<typename T>
@@ -32,7 +32,7 @@ using SonucTuru = decltype(std::declval<T>().func());
 et ki elimde `T` türünden bir ifade var" der. `T` bir nesne türüyse ifade bir X-Value'dur
 (Kısım 1.1.3).
 
-Dönüş türünün değer değil referans olması kasıtlıdır: diziler ve işlevler değerle
+Dönüş türünün değer değil referans olması kasıtlıdır: diziler ve fonksiyonlar değerle
 döndürülemez. `std::add_rvalue_reference_t`, `T` sol taraf referansıysa referans
 çökmesiyle (Kısım 1.2.2) sol taraf referansı, `void` ise `void` verir; böylece
 `std::declval<int&>()` bir L-Value olur, `std::declval<void>()` da yazılabilir.

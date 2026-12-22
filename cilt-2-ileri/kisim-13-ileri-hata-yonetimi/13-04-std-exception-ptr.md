@@ -30,17 +30,17 @@ if (tutulan)
     std::rethrow_exception(tutulan);        // yeniden gönder
 ```
 
-Üç işlev birlikte çalışır. `std::current_exception` genellikle bir `catch` bloğu içinde
-çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir
+Üç fonksiyon birlikte çalışır. `std::current_exception` genellikle bir `catch` bloğu
+içinde çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir
 `std::exception_ptr` döndürür; hangisinin döndüğü belirtilmemiştir. İşlenmekte olan bir
 hata yoksa boş bir değer döndürür. `std::rethrow_exception` gösterilen hatayı ya da onun
 bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. Boş bir
 `std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız davranıştır.
-`std::make_exception_ptr` ise bir fabrika işlevidir; elinizdeki hata nesnesinin kopyasını
-gösteren bir `std::exception_ptr` üretir.
+`std::make_exception_ptr` ise bir fabrika fonksiyonudur; elinizdeki hata nesnesinin
+kopyasını gösteren bir `std::exception_ptr` üretir.
 
 Asıl kullanım alanı **iş parçacıkları arasıdır.** Bir iş parçacığında oluşan hata diğerine
-kendiliğinden geçmez; `std::thread` ya da `std::jthread`'e verilen işlevden yakalanmadan
-çıkan hatada `std::terminate` çağrılır. `std::future` hatayı başka bir iş parçacığına
-taşıyabilir: `std::promise::set_exception` hatayı `std::exception_ptr` olarak alır,
-`std::future::get` çağrıldığında saklanan hata yeniden gönderilir (bkz. Kısım 15.5).
+kendiliğinden geçmez; `std::thread` ya da `std::jthread`'e verilen fonksiyondan
+yakalanmadan çıkan hatada `std::terminate` çağrılır. `std::future` hatayı başka bir iş
+parçacığına taşıyabilir: `std::promise::set_exception` hatayı `std::exception_ptr` olarak
+alır, `std::future::get` çağrıldığında saklanan hata yeniden gönderilir (bkz. Kısım 15.5).

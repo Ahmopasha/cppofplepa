@@ -15,10 +15,10 @@ template<typename T>
 struct type_identity { using type = T; };
 ```
 
-İşlevi, **tür çıkarımını engellemektir.** Bir işlev parametresinin türü
-`std::type_identity_t<T>` olarak yazılırsa, o işlev parametresi `T`'nin çıkarımına
-katılmaz; `T` öteki işlev parametrelerinden çıkarılır, açıkça belirtilir ya da varsayılan
-şablon argümanından alınır.
+Fonksiyonu, **tür çıkarımını engellemektir.** Bir fonksiyon parametresinin türü
+`std::type_identity_t<T>` olarak yazılırsa, o fonksiyon parametresi `T`'nin çıkarımına
+katılmaz; `T` öteki fonksiyon parametrelerinden çıkarılır, açıkça belirtilir ya da
+varsayılan şablon argümanından alınır.
 
 ```cpp
 template<typename T>

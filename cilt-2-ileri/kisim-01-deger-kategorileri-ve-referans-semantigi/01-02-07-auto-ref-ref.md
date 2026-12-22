@@ -26,5 +26,5 @@ En sık kullanıldığı yer aralık tabanlı `for` döngüleridir. `auto&` baz�
 vekil nesneye *(proxy)* erişir; vekil nesne geçicidir ve `auto&` ona bağlanamaz.
 `auto&&` her iki durumda da çalışır.
 
-Bir değişkeni `auto&&` ile tanımlayıp sonra başka bir işleve iletiyorsanız, orada da
+Bir değişkeni `auto&&` ile tanımlayıp sonra başka bir fonksiyona iletiyorsanız, orada da
 `std::forward<decltype(r)>(r)` yazmanız gerekir.

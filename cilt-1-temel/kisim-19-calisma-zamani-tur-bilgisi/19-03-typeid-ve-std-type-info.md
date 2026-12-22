@@ -28,7 +28,7 @@ std::cout << typeid(*s).name();
 **`typeid(*s)` ile `typeid(s)` farklıdır.** İlki nesnenin dinamik türünü, ikincisi
 göstericinin statik türünü (`Sekil*`) verir.
 
-**`name()` işlevinin döndürdüğü yazı gerçeklemeye bağlıdır.** Biçimi gerçeklemeden
+**`name()` fonksiyonunun döndürdüğü yazı gerçeklemeye bağlıdır.** Biçimi gerçeklemeden
 gerçeklemeye değişebilir; bu yazıyı programın mantığında kullanmayın, yalnızca hata
 ayıklama çıktısında kullanın.
 

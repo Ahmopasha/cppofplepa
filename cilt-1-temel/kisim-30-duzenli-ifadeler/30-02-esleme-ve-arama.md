@@ -13,7 +13,7 @@ son_kontrol: "2026-12 (C++20)"
 isteğe bağlı olarak bayrakları (Kısım 30.1) alır; dilbilgisi bayrağı verilmezse ECMAScript
 dilbilgisi kullanılır. Kalıp geçerli değilse kurucu işlev `std::regex_error` türünden bir
 hata gönderir. `std::regex_error`, `std::runtime_error`'dan türemiştir (Kısım 18.4);
-`code` üye işlevi hatanın türünü `std::regex_constants` isim alanındaki bir sabitle
+`code` üye fonksiyonu hatanın türünü `std::regex_constants` isim alanındaki bir sabitle
 bildirir:
 
 ```cpp
@@ -26,7 +26,7 @@ catch (const std::regex_error& e) {
 }
 ```
 
-`mark_count` üye işlevi kalıptaki alt ifadelerin sayısını verir; `(?:...)` sayılmaz.
+`mark_count` üye fonksiyonu kalıptaki alt ifadelerin sayısını verir; `(?:...)` sayılmaz.
 Kurulumda verilen bayraklar kalıbın nasıl yorumlanacağını değiştirir: `std::regex::icase`
 büyük ve küçük harf ayrımı yapılmadan eşleme yapılmasını sağlar; `std::regex::nosubs` ile
 kalıptaki parantezler alt ifade sayılmaz, `(?:...)` gibi yalnızca gruplar. Bu yüzden
@@ -47,10 +47,11 @@ Bu bayraklar `std::regex_constants` isim alanında tanımlıdır; `std::regex::i
 `std::regex_constants::icase` aynı sabittir.
 
 **`std::regex_match` yazının bütününü, `std::regex_search` bir parçasını kalıpla eşler.**
-İki işlev de bir yazı (C dizgesi ya da `std::string`) ve bir `std::regex` alır, eşleşme
-varsa `true` döndürür. `std::regex_match` yalnızca yazının tamamını kapsayan eşleşmeleri
-kabul eder; `std::regex_search` yazının içinde soldan başlayarak kalıba uyan ilk parçayı
-arar. Bir kelime listesini kalıba göre süzmek için `std::regex_match` kullanılır:
+İki fonksiyon da bir yazı (C dizgesi ya da `std::string`) ve bir `std::regex` alır,
+eşleşme varsa `true` döndürür. `std::regex_match` yalnızca yazının tamamını kapsayan
+eşleşmeleri kabul eder; `std::regex_search` yazının içinde soldan başlayarak kalıba uyan
+ilk parçayı arar. Bir kelime listesini kalıba göre süzmek için `std::regex_match`
+kullanılır:
 
 ```cpp
 std::vector<std::string> kelimeler{"present", "apple", "statement", "measure"};
@@ -61,16 +62,16 @@ for (const auto& k : kelimeler)
 ```
 
 **Eşleşmenin ayrıntıları bir `std::smatch` ya da `std::cmatch` nesnesine yazılır.** İki
-işlevin, ikinci argüman olarak bir `std::match_results` nesnesi alan biçimleri de vardır.
-`std::smatch`, `std::match_results<std::string::const_iterator>`; `std::cmatch` ise
-`std::match_results<const char*>` türünün tür eş ismidir; `std::string` için
+fonksiyonun, ikinci argüman olarak bir `std::match_results` nesnesi alan biçimleri de
+vardır. `std::smatch`, `std::match_results<std::string::const_iterator>`; `std::cmatch`
+ise `std::match_results<const char*>` türünün tür eş ismidir; `std::string` için
 `std::smatch`, C dizgesi için `std::cmatch` kullanılır. Eşleşme bulunursa nesnenin 0
 indisli öğesi kalıbın tamamının eşleştiği parçayı, `n` indisli öğesi `n`. alt ifadenin
 eşleştiği parçayı tutar; `size` alt ifade sayısının bir fazlasını verir. Her öğe bir **alt
 eşleşme** *(sub-match)* nesnesidir (`std::ssub_match` ya da `std::csub_match`): `str`
 eşleşen parçayı bir `std::string` olarak, `length` uzunluğunu verir; nesne `std::string`'e
 dönüşür ve `<<` ile yazdırılabilir. `std::smatch` ve `std::cmatch` nesnelerinin `str(n)`,
-`length(n)` ve `position(n)` üye işlevleri `n` indisli öğenin parçasını, uzunluğunu ve
+`length(n)` ve `position(n)` üye fonksiyonları `n` indisli öğenin parçasını, uzunluğunu ve
 aranan yazının başından konumunu verir; `n` verilmezse 0 alınır, yani eşleşmenin tamamı.
 `prefix` eşleşmeden önceki, `suffix` sonraki parçayı birer alt eşleşme olarak verir:
 
@@ -89,7 +90,7 @@ if (std::regex_search(metin, m, kod)) {
 }
 ```
 
-İki işlevin farkı aynı kalıpta görülür. `Get|GetValue` kalıbı `"GetValue"` yazısıyla
+İki fonksiyonun farkı aynı kalıpta görülür. `Get|GetValue` kalıbı `"GetValue"` yazısıyla
 eşlenirken varsayılan ECMAScript dilbilgisinde `|` seçenekleri soldan sağa denenir:
 `std::regex_search` ilk seçenekle eşleşen `Get` parçasını bulur; `std::regex_match` ise
 yazının tamamını kapsayan eşleşmeyi arar ve `GetValue`'yu bulur. Eşleşme bulunamazsa

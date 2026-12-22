@@ -11,7 +11,7 @@ son_kontrol: "2026-10 (C++20)"
 Şimdiye kadar iki referans türü gördünüz: `T&` ve `T&&`. `T&&` biçimini Kısım 13'te,
 taşıma semantiğiyle birlikte kullanacaksınız.
 
-Dilde başka bir referans türü yoktur, ama `T&&` yazılışının işlev şablonlarında
+Dilde başka bir referans türü yoktur, ama `T&&` yazılışının fonksiyon şablonlarında
 (şablonlar: Kısım 22) özel bir kullanımı vardır. Bildirimde yazılan `T&&` biçim olarak
 R-Value referanstır; ancak `T` çağrıdan çıkarılıyorsa, yani `T` çağrıda açıkça yazılmayıp
 argümanın türünden belirleniyorsa, L-Value argümanla yapılan çağrıda parametre L-Value

@@ -13,8 +13,8 @@ Bir sınıf bloğunun başlıca üç tür öğesi vardır:
 **Veri elemanları** *(data members)* — sınıf bloğunda bildirilen değişkenler. `static`
 olan ve olmayan diye ikiye ayrılır.
 
-**Üye işlevler** *(member functions)* — sınıf bloğunda bildirilen işlevler. Yine `static`
-olan ve olmayan diye ikiye ayrılır.
+**Üye fonksiyonlar** *(member functions)* — sınıf bloğunda bildirilen fonksiyonlar. Yine
+`static` olan ve olmayan diye ikiye ayrılır.
 
 **Tür üyeleri** *(type members)* — sınıf bloğu içindeki tür eş isimleri, başka sınıf
 bildirimleri, `enum` türleri.
@@ -25,7 +25,7 @@ public:
     using deger_turu = int;        // tür üyesi
     static int sayac;              // static veri elemanı
     int x;                         // veri elemanı
-    void func();                   // üye işlev
-    static void yardimci();        // static üye işlev
+    void func();                   // üye fonksiyon
+    static void yardimci();        // static üye fonksiyon
 };
 ```

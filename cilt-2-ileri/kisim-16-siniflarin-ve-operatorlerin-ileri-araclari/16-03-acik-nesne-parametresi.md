@@ -19,7 +19,7 @@ public:
 };
 ```
 
-Parametre listesinin ilk parametresi `this` ile bildirilirse o parametre, üye işlevin
+Parametre listesinin ilk parametresi `this` ile bildirilirse o parametre, üye fonksiyonun
 çağrıldığı nesneyle sıradan bir parametre gibi ilk değer alır: türü referanssa nesnenin
 kendisine bağlanır, değer türündense nesneden ilk değer alan ayrı bir nesnedir: L-Value
 nesneden kopyalanır, R-Value nesneden taşınabilir (Kısım 2). Gövdede `this` göstericisi
@@ -39,9 +39,9 @@ public:
 ```
 
 `Self`, nesnenin kategorisini ve `const`luğunu taşır; bu, Kısım 1.2'deki forwarding
-reference mekanizmasının üye işlevlere uygulanmış hâlidir. Bu şablon Kısım 16.2'deki iki
-sürümle aynı şeyi yapmaz: `const` olmayan L-Value nesnede `const std::vector<int>&` yerine
-`std::vector<int>&` döndürür, yani `veri` değiştirilebilir. `const` olmayan R-Value
+reference mekanizmasının üye fonksiyonlara uygulanmış hâlidir. Bu şablon Kısım 16.2'deki
+iki sürümle aynı şeyi yapmaz: `const` olmayan L-Value nesnede `const std::vector<int>&`
+yerine `std::vector<int>&` döndürür, yani `veri` değiştirilebilir. `const` olmayan R-Value
 nesnede `veri`'yi değer olarak değil `std::vector<int>&&` olarak döndürür (`const` R-Value
 nesnede `const std::vector<int>&&`). Dönen referans nesnenin `veri` elemanını gösterir;
 nesne geçiciyse `veri` de onunla birlikte ömrünü yitirir; `auto&& r = Sarmal{}.al();`

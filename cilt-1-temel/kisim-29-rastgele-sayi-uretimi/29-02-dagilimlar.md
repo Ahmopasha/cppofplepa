@@ -9,7 +9,7 @@ son_kontrol: "2026-12 (C++20)"
 ## 29.2 Dağılımlar
 
 **Dağılım, motordan aldığı sayıları belirli bir olasılık kuralına göre dönüştüren bir
-işlev nesnesidir.** Çağrı operatörü bir motor alır: `zar(eng)` biçiminde çağrılır ve
+fonksiyon nesnesidir.** Çağrı operatörü bir motor alır: `zar(eng)` biçiminde çağrılır ve
 sonucu dağılımın `result_type` türünden verir. Dağılım, motoru değerle alan
 `std::generate_n`'in (Kısım 29.1) tersine, motoru kopyalamaz, referansla alır; motordan
 sayı çektiğinde ilerleyen, motorun kendisidir. Bir çağrının motordan kaç sayı çektiği
@@ -45,7 +45,7 @@ sağlanmazsa davranış tanımsızdır). `b` verilmezse `T`'nin en büyük değe
 verilmezse 0 olur; şablon argümanının varsayılanı `int`'tir. `T` yalnızca `short`, `int`,
 `long`, `long long` ya da bunların `unsigned` biçimlerinden biri olabilir; bunların
 dışındaki bir türle (örneğin `char` ya da `bool`) kullanmak tanımsız davranıştır; aynı
-kısıt `std::discrete_distribution` için de geçerlidir. `a()` ve `b()` üye işlevleri
+kısıt `std::discrete_distribution` için de geçerlidir. `a()` ve `b()` üye fonksiyonları
 aralığın uçlarını verir.
 
 **`std::uniform_real_distribution` yarı açık bir aralığa düzgün yayılmış gerçek sayılar
@@ -97,7 +97,7 @@ değerinin gelme olasılığı, `i` indisli ağırlığın (ilk ağırlığın i
 ağırlıkların toplamına oranıdır. Ağırlıklar sonlu (NaN ya da sonsuz olmayan) ve negatif
 olmayan sayılar olmalı, toplamları sıfırdan büyük olmalıdır. Ağırlıklar bir iteratör
 aralığıyla ya da küme parantezi içinde verilebilir. Hiç ağırlık verilmezse dağılım her
-zaman 0 verir. Şablon argümanının varsayılanı `int`'tir. `probabilities` üye işlevi
+zaman 0 verir. Şablon argümanının varsayılanı `int`'tir. `probabilities` üye fonksiyonu
 olasılıkları bir `std::vector<double>` olarak döndürür:
 
 ```cpp

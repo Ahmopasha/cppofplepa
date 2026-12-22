@@ -19,7 +19,7 @@ Tamamlanmamış bir türle **yapabilecekleriniz**:
 
 ```cpp
 Myclass* p;                    // gösterici tanımlama
-Myclass& f(Myclass&);          // işlev bildiriminde parametre ve geri dönüş türü
+Myclass& f(Myclass&);          // fonksiyon bildiriminde parametre ve geri dönüş türü
 using Mc = Myclass;            // tür eş ismi
 extern Myclass m;              // extern bildirim
 ```

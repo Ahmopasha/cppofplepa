@@ -12,9 +12,10 @@ son_kontrol: "2026-12 (C++20)"
 edilir.** `std::chrono::time_point<Clock, Duration>` sınıf şablonu zaman çizgisi
 üzerindeki bir anı gösterir. Bu anı, `Clock` saatinin başlangıç noktasından geçen ve
 `Duration` türünde tutulan bir süre olarak saklar. `Duration`'ın varsayılan şablon
-argümanı saatin kendi süre türüdür. Saklanan süreyi `time_since_epoch` üye işlevi verir.
-Varsayılan kurucu işlev başlangıç noktasını, süre alan kurucu işlev başlangıç noktasından
-o süre sonrasını gösteren zaman noktasını kurar. Süre alan kurucu işlev `explicit`'tir:
+argümanı saatin kendi süre türüdür. Saklanan süreyi `time_since_epoch` üye fonksiyonu
+verir. Varsayılan kurucu işlev başlangıç noktasını, süre alan kurucu işlev başlangıç
+noktasından o süre sonrasını gösteren zaman noktasını kurar. Süre alan kurucu işlev
+`explicit`'tir:
 
 ```cpp
 using namespace std::chrono;
@@ -25,8 +26,8 @@ time_point<system_clock, seconds> t2 = 90s;  // sentaks hatası
 seconds gecen = t.time_since_epoch();        // 90 s
 ```
 
-**Saat, bir süre türünü, bir zaman noktası türünü ve şimdiki zamanı veren bir işlevi bir
-araya getirir.** Zaman noktalarının başlangıç noktası, saatin başlangıç noktasıdır.
+**Saat, bir süre türünü, bir zaman noktası türünü ve şimdiki zamanı veren bir fonksiyonu
+bir araya getirir.** Zaman noktalarının başlangıç noktası, saatin başlangıç noktasıdır.
 Standart kütüphanenin saatleri şu üyeleri bildirir:
 
 | Üye | Anlamı |
@@ -35,7 +36,7 @@ Standart kütüphanenin saatleri şu üyeleri bildirir:
 | `duration` | `std::chrono::duration<rep, period>` |
 | `time_point` | Saatin zaman noktası türü |
 | `is_steady` | Saat geri gitmiyor, tikleri eşit aralıklıysa `true` olan statik sabit |
-| `now` | Şimdiki zamanı gösteren zaman noktasını döndüren statik üye işlev |
+| `now` | Şimdiki zamanı gösteren zaman noktasını döndüren statik üye fonksiyon |
 
 **Bu bölüm standart kütüphanenin saatlerinden üçünü anlatır.** `std::chrono::system_clock`
 sistem genelindeki gerçek zaman saatinin gösterdiği zamanı verir. Standart
@@ -79,8 +80,8 @@ uyar (Kısım 28.2):
 `std::chrono::time_point<std::chrono::system_clock, std::chrono::milliseconds>` türüne
 dönüşür, tersi örtülü yapılmaz. Ters yöndeki dönüşüm `std::chrono::time_point_cast` ile
 yapılır; `std::chrono::floor`, `std::chrono::ceil` ve `std::chrono::round` zaman noktaları
-için de vardır (C++17'den itibaren); bu işlevlerin hepsi hedef süre türünü şablon argümanı
-olarak alır.
+için de vardır (C++17'den itibaren); bu fonksiyonların hepsi hedef süre türünü şablon
+argümanı olarak alır.
 
 ```cpp
 auto s = time_point_cast<seconds>(v);  // başlangıç noktasından 90 s sonra; kesir atılır
@@ -115,14 +116,14 @@ değildir. Hedefin tik türü kayan noktalıysa (`std::chrono::duration<double>`
 dönüşüm `std::chrono::duration_cast` ile yapılırsa satır her gerçeklemede derlenir.
 
 **`std::chrono::system_clock`'un zaman noktaları C'nin `std::time_t` türüne
-çevrilebilir.** `std::time_t`, `<ctime>` başlık dosyasındaki C işlevlerinin (yerel saati
-veren `std::localtime` gibi) kullandığı türdür. `std::chrono::system_clock::to_time_t`,
-`std::chrono::system_clock::time_point` türündeki bir zaman noktasını `std::time_t` türüne
-çevirir; `std::chrono::system_clock::from_time_t` da bir `std::time_t` değerini bu türden
-bir zaman noktasına çevirir. Bu iki dönüşümde `std::time_t` ile
-`std::chrono::system_clock::time_point`'un duyarlılığından kaba olanı kullanılır; değerin
-yuvarlanması ya da kesrin atılması gerçeklemeye bağlıdır. Aşağıdaki örnekte
-`simdi - 35min` bir zaman noktasıdır; süre türü toplam kuralına göre belirlenir ve
+çevrilebilir.** `std::time_t`, `<ctime>` başlık dosyasındaki C fonksiyonlarının (yerel
+saati veren `std::localtime` gibi) kullandığı türdür.
+`std::chrono::system_clock::to_time_t`, `std::chrono::system_clock::time_point` türündeki
+bir zaman noktasını `std::time_t` türüne çevirir; `std::chrono::system_clock::from_time_t`
+da bir `std::time_t` değerini bu türden bir zaman noktasına çevirir. Bu iki dönüşümde
+`std::time_t` ile `std::chrono::system_clock::time_point`'un duyarlılığından kaba olanı
+kullanılır; değerin yuvarlanması ya da kesrin atılması gerçeklemeye bağlıdır. Aşağıdaki
+örnekte `simdi - 35min` bir zaman noktasıdır; süre türü toplam kuralına göre belirlenir ve
 `std::chrono::system_clock::duration` türüne örtülü dönüşmeyebilir. Bu yüzden örnek bu
 zaman noktasını önce `std::chrono::time_point_cast<std::chrono::system_clock::duration>`
 ile `std::chrono::system_clock::time_point` türüne çevirir (gerekirse kesir atılır).

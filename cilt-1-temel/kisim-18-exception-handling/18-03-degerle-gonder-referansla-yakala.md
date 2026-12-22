@@ -34,4 +34,5 @@ kurucu işlevi hata göndermez, ama kendi yazdığınız bir hata sınıfınınk
 kopyalama sırasında hata çıkarsa program `std::terminate` ile sonlanır. Daha önemlisi,
 türemiş sınıf türünden bir hata taban sınıf türünden bir parametreyle yakalanırsa
 parametreye yalnızca taban sınıf kısmı kopyalanır, yani **dilimlenir** (Kısım 17.9); bu
-parametre üzerinden yapılan sanal işlev çağrıları türemiş sınıfın sürümünü çalıştırmaz.
+parametre üzerinden yapılan sanal fonksiyon çağrıları türemiş sınıfın sürümünü
+çalıştırmaz.

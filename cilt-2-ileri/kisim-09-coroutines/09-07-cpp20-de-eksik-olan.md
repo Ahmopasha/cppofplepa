@@ -39,14 +39,12 @@ kütüphanelerden alınır.
 > `promise_type` sözleşmesini sağlayan tür elle yazılır (Kısım 9.3).
 > **C++23 ile:** `<generator>` başlık dosyası ve `std::generator` eklendi.
 
-> **Standart Notu — C++20**
-> **C++20 öncesi:** Askıya alınabilen işlev yoktu. Üreteç yazmak için ya bütün değerleri
-> önceden bir kaba doldurmak, ya durumu elle taşıyan bir iteratör sınıfı yazmak
-> gerekiyordu. Eşzamansız işlemler, kütüphane düzeyinde birbirine bağlanan devam
-> işlevleriyle birleştiriliyordu.
-> **C++20 ile:** `co_await`, `co_yield` ve `co_return` ile akış bölünebilir; eşzamansız
-> kod, sıradan sıralı kod gibi yazılabilir.
-> **Neden değişti:** Eşzamansız işlemleri yalnızca kütüphaneyle, devam işlevleri
-> zinciriyle birleştirmek, döngü ve koşul gibi alışılmış denetim akışı araçlarının
-> kullanılmasını engelliyordu; bir devam işlevinde hata ayıklarken oraya nasıl
-> gelindiğine dair pek az bilgi bulunuyordu.
+> **Standart Notu — C++20** **C++20 öncesi:** Askıya alınabilen fonksiyon yoktu. Üreteç
+> yazmak için ya bütün değerleri önceden bir kaba doldurmak, ya durumu elle taşıyan bir
+> iteratör sınıfı yazmak gerekiyordu. Eşzamansız işlemler, kütüphane düzeyinde birbirine
+> bağlanan devam fonksiyonlarıyla birleştiriliyordu. **C++20 ile:** `co_await`, `co_yield`
+> ve `co_return` ile akış bölünebilir; eşzamansız kod, sıradan sıralı kod gibi
+> yazılabilir. **Neden değişti:** Eşzamansız işlemleri yalnızca kütüphaneyle, devam
+> fonksiyonları zinciriyle birleştirmek, döngü ve koşul gibi alışılmış denetim akışı
+> araçlarının kullanılmasını engelliyordu; bir devam fonksiyonunda hata ayıklarken oraya
+> nasıl gelindiğine dair pek az bilgi bulunuyordu.

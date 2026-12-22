@@ -54,7 +54,7 @@ cilt-1-temel/                        Cilt I
     02-04-01-bu-konuyu-neden-...md   alt-alt başlık 2.4.1
     02-04-99-cilt-ii-ye-gecis.md     2.4'ün sonundaki "Cilt II'ye geçiş" kutusu
     ...
-  kisim-09-islev-yuklemesi-.../
+  kisim-09-fonksiyon-yuklemesi-.../
     09-99-cilt-ii-ye-gecis.md        kısmın sonundaki "Cilt II'ye geçiş" kutusu
 cilt-2-ileri/                        Cilt II, aynı düzen
 gecisler/                            kısımlar ve ciltler arasındaki geçiş paragrafları

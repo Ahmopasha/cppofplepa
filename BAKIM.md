@@ -75,7 +75,7 @@ yaygınsa açılır. Bir istisna vardır: Cilt I'in ufku C++20 olduğu için, C+
 > SFINAE, veya sınıf şablonu özelleştirmesi kullanılırdı.
 > **C++17 ile:** `if constexpr` ile doğrudan yazılır.
 > **Neden değişti:** Derleme zamanı kararını birden çok yükleme yazmadan, yükleme
-> çözümlemesine ve SFINAE'ye başvurmadan tek bir işlev şablonunda verebilmek için
+> çözümlemesine ve SFINAE'ye başvurmadan tek bir fonksiyon şablonunda verebilmek için
 > (P0128R1; bugünkü söz dizimi P0292R2).
 ```
 
@@ -99,7 +99,7 @@ const Myclass cm{};
 `python3 araclar/kod_denetimi.py` kitaptaki her `cpp` bloğunu derler: Cilt I'i
 `-std=c++20`, Cilt II'yi `-std=c++23` ile, `-pedantic-errors` bayrağıyla. Bloğun parça mı
 tam program mı olduğunu araç kendisi bulur; standart başlıkları ekler, gerekirse bloğu bir
-işlev gövdesine koyar, aynı dosyadaki önceki bloğu bağlam olarak kullanır. Ayrıca:
+fonksiyon gövdesine koyar, aynı dosyadaki önceki bloğu bağlam olarak kullanır. Ayrıca:
 
 - Yorumunda "sentaks hatası", "derlenmez", "çift anlamlılık hatası" geçen ya da
   "hata —" ile başlayan satırların tam o satırda hata verdiğini doğrular. Bilerek hata

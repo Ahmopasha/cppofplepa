@@ -9,9 +9,9 @@ son_kontrol: "2026-11 (C++20)"
 ## 26.4 Manipülatörler
 
 **Manipülatörler** *(manipulators)*, akım işlemine (`<<` ya da `>>`) katılarak akımın
-ayarlarını değiştiren ya da akımda bir iş yapan (ör. `std::endl`) işlev ya da nesnelerdir.
-`std::hex` gibi argümansız biçim ayarları `<ios>`, `std::setw` gibi argüman alanlar
-`<iomanip>`, `std::endl` `<ostream>` başlığındadır.
+ayarlarını değiştiren ya da akımda bir iş yapan (ör. `std::endl`) fonksiyon ya da
+nesnelerdir. `std::hex` gibi argümansız biçim ayarları `<ios>`, `std::setw` gibi argüman
+alanlar `<iomanip>`, `std::endl` `<ostream>` başlığındadır.
 
 ```cpp
 #include <iomanip>

@@ -16,7 +16,7 @@ Bir sınıfın bileşik tür sayılması için (C++20'den itibaren):
 - Kullanıcının **bildirdiği** ya da devralınan **kurucu işlevi olmamalı**; `= default` ya
   da `= delete` ile bildirilen kurucu işlev de sayılır
 - Doğrudan `private` veya `protected` **static olmayan veri elemanı olmamalı**
-- **Sanal işlevi** ve **sanal taban sınıfı olmamalı**
+- **Sanal fonksiyonu** ve **sanal taban sınıfı olmamalı**
 - Doğrudan `private` veya `protected` **taban sınıfı olmamalı**
 
 ```cpp

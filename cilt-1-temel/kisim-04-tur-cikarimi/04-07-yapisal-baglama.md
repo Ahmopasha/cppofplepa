@@ -63,8 +63,8 @@ salt okunur olarak bağlanır.
 **İsim sayısı öğe sayısına eşit olmalıdır.** Dizide eleman sayısına, veri elemanları
 üzerinden ayrıştırılan bir sınıfta `static` olmayan veri elemanlarının sayısına eşit
 olmayan bir isim listesi sentaks hatasıdır. Kullanmayacağınız bir öğe için de bir isim
-yazılır; bunun için çoğu zaman `_` seçilir. Bir işlevin içinde `_` sıradan bir isimdir,
-aynı kapsamda ikinci kez bildirilemez:
+yazılır; bunun için çoğu zaman `_` seçilir. Bir fonksiyonun içinde `_` sıradan bir
+isimdir, aynı kapsamda ikinci kez bildirilemez:
 
 ```cpp
 struct Nokta { int x, y, z; };

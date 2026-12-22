@@ -14,7 +14,7 @@ ve onun arayüzünü bir soyut veri yapısının arayüzüne indirgeyen sınıf 
 Birinci şablon argümanı eleman türü, ikincisi altta kullanılan kabın türüdür. İkinci
 argüman verilmezse `std::stack<T>` ve `std::queue<T>` bir `std::deque<T>`,
 `std::priority_queue<T>` bir `std::vector<T>` kullanır. Bu uyumlandırıcıların
-iteratörleri, `begin` ve `end` üye işlevleri yoktur; aralık tabanlı `for` ile
+iteratörleri, `begin` ve `end` üye fonksiyonları yoktur; aralık tabanlı `for` ile
 dolaşılamazlar, elemanları algoritmalara bir aralık olarak verilemez. Yalnızca arayüzün
 izin verdiği elemanlara erişilir. Bu üç uyumlandırıcıda da `pop` sildiği elemanı
 döndürmez. Boş bir uyumlandırıcıda `top`, `front`, `back` ya da `pop` çağırmak tanımsız
@@ -39,12 +39,12 @@ while (!s.empty()) {
 ```
 
 `top`, `push` ve `pop`, altta kullanılan kabın `back`, `push_back` ve `pop_back` üye
-işlevlerini çağırır; bu üç işleve sahip her sıralı kap kullanılabilir. `std::vector`,
-`std::list` ve `std::deque` bunlardandır. `std::stack` ve `std::queue`'nun kurucu işlevine
-altta kullanılan türden bir kap verilebilir; kap, uyumlandırıcının içine kopyalanır ya da
-taşınır (Kısım 13.7). Bu kurucu işlevler `explicit`'tir (Kısım 12.13); parametreleri
-ikinci şablon argümanı türünden bir referanstır. Şablon argümanları yazılmazsa ikisi de
-verilen kabın türünden çıkarılır (CTAD, Kısım 22.4):
+fonksiyonlarını çağırır; bu üç fonksiyona sahip her sıralı kap kullanılabilir.
+`std::vector`, `std::list` ve `std::deque` bunlardandır. `std::stack` ve `std::queue`'nun
+kurucu işlevine altta kullanılan türden bir kap verilebilir; kap, uyumlandırıcının içine
+kopyalanır ya da taşınır (Kısım 13.7). Bu kurucu işlevler `explicit`'tir (Kısım 12.13);
+parametreleri ikinci şablon argümanı türünden bir referanstır. Şablon argümanları
+yazılmazsa ikisi de verilen kabın türünden çıkarılır (CTAD, Kısım 22.4):
 
 ```cpp
 std::deque<int> d{1, 2, 3};
@@ -60,9 +60,10 @@ std::stack<int> s5 = d;                    // sentaks hatası: kurucu işlev exp
 **`std::queue`'da ilk eklenen eleman ilk çıkarılır: ilk giren ilk çıkar *(first in, first
 out, FIFO)*.** `push` ve `emplace` sona ekler, `pop` baştaki elemanı siler; `front` ile
 baştaki, `back` ile sondaki elemana erişilir. `empty` ve `size` de vardır. `front`,
-`back`, `push_back` ve `pop_front` üye işlevlerine sahip her sıralı kap kullanılabilir;
-`std::deque` ve `std::list` bunlardandır. `std::vector`'ün `pop_front` üye işlevi olmadığı
-için `std::queue<int, std::vector<int>>`'te `pop` çağrısı sentaks hatasıdır.
+`back`, `push_back` ve `pop_front` üye fonksiyonlarına sahip her sıralı kap
+kullanılabilir; `std::deque` ve `std::list` bunlardandır. `std::vector`'ün `pop_front` üye
+fonksiyonu olmadığı için `std::queue<int, std::vector<int>>`'te `pop` çağrısı sentaks
+hatasıdır.
 
 ```cpp
 std::queue<std::string> q;
@@ -83,12 +84,12 @@ belirtilmemiştir. Üçüncü şablon argümanı ölçütün türüdür; varsay�
 Örneğin `std::greater<int>` verilirse `top` en küçük sayıyı verir. Ölçüt türünü şablon
 argümanı olarak yazmak için ikinci şablon argümanı olan kap türü de yazılmalıdır
 (aşağıdaki `enk`). Rastgele erişimli iteratörleri ve `front`, `push_back`, `pop_back` üye
-işlevleri olan her sıralı kap kullanılabilir; `std::vector` ve `std::deque` bunlardandır.
-`std::priority_queue<int>`'te `top` `const int&` döndürdüğü için tepedeki eleman onun
-üzerinden değiştirilemez. Mevcut bir kaptan kurarken `std::priority_queue`'nun kurucu
-işlevine önce ölçüt nesnesi, sonra kap verilir. Kap burada da kopyalanır ya da taşınır;
-elemanlarının önceden sıralı olması gerekmez. Kurucu işleve bir iteratör aralığı da
-verilebilir:
+fonksiyonları olan her sıralı kap kullanılabilir; `std::vector` ve `std::deque`
+bunlardandır. `std::priority_queue<int>`'te `top` `const int&` döndürdüğü için tepedeki
+eleman onun üzerinden değiştirilemez. Mevcut bir kaptan kurarken `std::priority_queue`'nun
+kurucu işlevine önce ölçüt nesnesi, sonra kap verilir. Kap burada da kopyalanır ya da
+taşınır; elemanlarının önceden sıralı olması gerekmez. Kurucu işleve bir iteratör aralığı
+da verilebilir:
 
 ```cpp
 std::vector<int> v{3, 1, 4, 1, 5};
@@ -113,7 +114,7 @@ yoktur.
 
 **Bu üç uyumlandırıcıda altta kullanılan kap, `c` adlı `protected` veri elemanıdır**
 (`std::priority_queue`'da ölçüt de `comp` adlı `protected` veri elemanıdır). Bunlardan
-`public` kalıtımla türetilen bir sınıf `c`'ye erişebilir ve arayüze yeni işlevler
+`public` kalıtımla türetilen bir sınıf `c`'ye erişebilir ve arayüze yeni fonksiyonlar
 ekleyebilir (Kısım 12.3, 17.2):
 
 ```cpp

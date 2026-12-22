@@ -29,8 +29,8 @@ arka planda devam eder.
 
 **Bir iş parçacığını temsil eden (`joinable()`) bir `std::thread` nesnesinin hayatı `join`
 veya `detach` çağrılmadan biterse program sonlanır:** nesnenin sonlandırıcı işlevi
-`std::terminate` işlevini çağırır. Böyle bir nesneye taşıyarak atama yapmak da aynı sonucu
-doğurur. Taşınmış ya da varsayılan kurulmuş nesne bir iş parçacığını temsil etmez.
+`std::terminate` fonksiyonunu çağırır. Böyle bir nesneye taşıyarak atama yapmak da aynı
+sonucu doğurur. Taşınmış ya da varsayılan kurulmuş nesne bir iş parçacığını temsil etmez.
 
 `std::thread` kopyalamaya kapalı, taşımaya açıktır; bir iş parçacığının iki sahibi
 olamaz.

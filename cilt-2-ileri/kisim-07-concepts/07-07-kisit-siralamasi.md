@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 7.7 Kısıt sıralaması
 
-İki yükleme öteki bütün ölçütlerde eşitse ve şablon parametre listeleri ile işlev
+İki yükleme öteki bütün ölçütlerde eşitse ve şablon parametre listeleri ile fonksiyon
 parametre türleri eşdeğerse, **daha kısıtlı olan** seçilir. Bir kısıtın ötekini içermesine
 **kapsama** *(subsumption)* denir.
 

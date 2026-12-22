@@ -9,13 +9,13 @@ son_kontrol: "2026-11 (C++23)"
 ## 9.4 Eşyordam çerçevesi
 
 Eşyordamın otomatik ömürlü yerel değişkenleri ve çalışma noktası, sıradan bir
-işlevinkilerden farklı olarak, askıya alındığında da korunmalıdır; bunlar, eşyordam
+fonksiyonunkilerden farklı olarak, askıya alındığında da korunmalıdır; bunlar, eşyordam
 çağrıldığında oluşturulan **eşyordam durumunda** *(coroutine state)* tutulur. Yaygın adı
 **eşyordam çerçevesidir** *(coroutine frame)*; çağrı yığınındaki çerçeveyle (Kısım 9.1)
 aynı şey değildir.
 
 Standart, gerçeklemenin eşyordam durumu için ek bellek ayırması gerekebileceğini söyler.
-Gerekirse bellek bir ayırma işleviyle alınır: önce `promise_type`'ın kapsamında
+Gerekirse bellek bir ayırma fonksiyonuyla alınır: önce `promise_type`'ın kapsamında
 `operator new` aranır, bulunmazsa global `operator new` kullanılır (bkz. Kısım 17.1).
 Böylece `promise_type` içinde kendi `operator new`'ünüzü tanımlayarak ayırmayı
 değiştirebilirsiniz; belleği geri veren `operator delete` de önce `promise_type`'ın
@@ -29,7 +29,7 @@ ettirilir, `done()` ile bitip bitmediği sorulur, `destroy()` ile çerçeve yok 
 
 **Tutamak bir akıllı gösterici değildir.** Eşyordam durumu iki yoldan yok edilir:
 `final_suspend` askıya almıyorsa akış eşyordamın sonuna ulaşınca kendiliğinden, ya da
-tutamağın `destroy()` işlevi çağrıldığında. `destroy()` yalnızca askıdaki bir eşyordam
+tutamağın `destroy()` fonksiyonu çağrıldığında. `destroy()` yalnızca askıdaki bir eşyordam
 için çağrılabilir; durumu zaten yok edilmiş ya da o anda çalışan bir eşyordam için
 çağırmak tanımsız davranıştır. Eşyordam sonuna ulaşmadan bırakılırsa ya da `final_suspend`
 askıya aldığı (ör. `std::suspend_always` döndürdüğü) için **son askıya alma noktasında**

@@ -66,7 +66,7 @@ auto k2 = std::make_tuple(std::ref(yas), ad);    // std::tuple<int&, std::string
 std::get<0>(k2) *= 2;                            // yas: 62
 ```
 
-**Bir işlevden birden çok değer döndürmek için demet döndürülebilir.** Dönen demet bir
+**Bir fonksiyondan birden çok değer döndürmek için demet döndürülebilir.** Dönen demet bir
 değişkende saklanıp öğeleri `std::get` ile tek tek okunabilir ya da öğeleri yapısal
 bağlamayla (Kısım 4.7) ayrı adlara bağlanabilir. Değişkenler önceden tanımlanmışsa
 `std::tie` kullanılır: `std::tie(a, b, c)`, argümanı olan değişkenlere referanslardan

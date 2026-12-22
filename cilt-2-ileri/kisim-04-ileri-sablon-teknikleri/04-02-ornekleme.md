@@ -28,11 +28,11 @@ class Kutu {
 template class Kutu<int>;      // açık örnekleme tanımı
 ```
 
-Açık örnekleme, özelleştirmeyi tek bir çeviri biriminde örnekler. İşlev şablonlarının ve
-sınıf şablonu üye işlevlerinin tanımları (dönüş türü çıkarılanlar ile `inline` ya da
-`constexpr` olanlar dışında) bu sayede başlık dosyasından çıkarılıp o çeviri birimine,
+Açık örnekleme, özelleştirmeyi tek bir çeviri biriminde örnekler. Fonksiyon şablonlarının
+ve sınıf şablonu üye fonksiyonlarının tanımları (dönüş türü çıkarılanlar ile `inline` ya
+da `constexpr` olanlar dışında) bu sayede başlık dosyasından çıkarılıp o çeviri birimine,
 açık örnekleme satırından önce konabilir; öteki çeviri birimleri yalnızca bildirimi görür
 ve açıkça örneklenmiş özelleştirmeleri kullanır. Sınıf şablonunun tanımı ise başlıkta
-kalır. Bedeli esnekliktir: hiçbir yerde açıkça örneklenmemiş bir özelleştirme, işlevin
+kalır. Bedeli esnekliktir: hiçbir yerde açıkça örneklenmemiş bir özelleştirme, fonksiyonun
 tanımını görmeyen bir çeviri biriminde örnekleme gerektirecek biçimde kullanılırsa
 derleyicinin bildirmek zorunda olmadığı bir hata olur.

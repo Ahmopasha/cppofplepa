@@ -10,7 +10,7 @@ son_kontrol: "2026-11 (C++20)"
 
 **Birincisi: `std::move` taşıma yapmaz.** Yalnızca bir nesne ifadesini X-Value olarak
 işaretler. Taşımayı yapan, o işaretlenmiş ifadeyi alan **taşıyan kurucu işlev**
-*(move constructor)* veya **taşıyan atama işlevi** *(move assignment operator)* olur
+*(move constructor)* veya **taşıyan atama fonksiyonu** *(move assignment operator)* olur
 (Kısım 13.7). İngilizcede bunu şöyle söylerler: *"move does not move."*
 
 **İkincisi: kaynağı devralınmış nesneyi *(moved-from object)* kendi değeriyle

@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 15.2 `new` ve `delete`
 
-C dilinde dinamik bellek işlemleri kütüphane işlevleriyle yapılır. C++'ta bunlar
+C dilinde dinamik bellek işlemleri kütüphane fonksiyonlarıyla yapılır. C++'ta bunlar
 **operatör düzeyinde** işlemlerdir.
 
 ```cpp

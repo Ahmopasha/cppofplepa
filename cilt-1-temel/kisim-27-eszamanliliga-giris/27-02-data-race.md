@@ -105,8 +105,9 @@ Bu, üç stratejinin en hızlısı ve en güvenlisidir.
 **Değiştirmeyin.** Paylaşılan veri `const` ise ve `mutable` eleman (bkz. Kısım 12.15) gibi
 yollarla gizlice yazılmıyorsa, bütün erişimler okuma olur ve ikinci koşul sağlanmaz. Sabit
 veriyi kaç iş parçacığının okuduğunun önemi yoktur. Aksi belirtilmedikçe standart
-kütüphane işlevleri, başka iş parçacıklarının erişebildiği nesnelerden yalnızca `const`
-olmayan argümanları (üye işlevlerde `this` dahil) üzerinden eriştiklerini değiştirebilir.
+kütüphane fonksiyonları, başka iş parçacıklarının erişebildiği nesnelerden yalnızca
+`const` olmayan argümanları (üye fonksiyonlarda `this` dahil) üzerinden eriştiklerini
+değiştirebilir.
 
 **Senkronize edin.** Paylaşım da değişiklik de kaçınılmazsa, erişimleri `std::mutex` (bkz.
 Kısım 27.3) ile sıralayın ya da atomik işlemler kullanın.

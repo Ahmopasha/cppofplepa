@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 12.1 Sınıf nedir
 
-Sınıf, veriyi ve o veri üzerinde çalışan işlevleri tek bir tür altında toplamanın yoludur.
-Kullanıcı tanımlı bir tür oluşturursunuz ve o türden nesneler, yerleşik türlerden
+Sınıf, veriyi ve o veri üzerinde çalışan fonksiyonları tek bir tür altında toplamanın
+yoludur. Kullanıcı tanımlı bir tür oluşturursunuz ve o türden nesneler, yerleşik türlerden
 nesneler gibi kullanılır.
 
 `class` ve `struct` anahtar sözcüklerinin tek farkı **varsayılan erişim belirleyicisidir:**

@@ -9,8 +9,8 @@ son_kontrol: "2026-11 (C++20)"
 ## 17.8 Soyut sınıflar
 
 Bazı taban sınıfların kendi başına anlamı yoktur; yalnızca arayüz tanımlarlar. Böyle
-sınıflarda işlevi, tanımlamak zorunda kalmadan bildirmek istersiniz. Bunun için
-**saf sanal işlev** *(pure virtual function)* kullanılır:
+sınıflarda fonksiyonu, tanımlamak zorunda kalmadan bildirmek istersiniz. Bunun için
+**saf sanal fonksiyon** *(pure virtual function)* kullanılır:
 
 ```cpp
 class Sekil {
@@ -20,8 +20,9 @@ public:
 };
 ```
 
-En az bir saf sanal işlevi olan sınıfa **soyut sınıf** *(abstract class)* denir. Soyut
+En az bir saf sanal fonksiyonu olan sınıfa **soyut sınıf** *(abstract class)* denir. Soyut
 sınıf türünden nesne oluşturulamaz; yalnızca gösterici ve referans tanımlanabilir.
-Hiyerarşide geçersiz kılınmamış bir saf sanal işlev kalırsa türemiş sınıf da soyut olur.
+Hiyerarşide geçersiz kılınmamış bir saf sanal fonksiyon kalırsa türemiş sınıf da soyut
+olur.
 
 Soyut olmayan sınıflara **somut sınıf** *(concrete class)* denir.

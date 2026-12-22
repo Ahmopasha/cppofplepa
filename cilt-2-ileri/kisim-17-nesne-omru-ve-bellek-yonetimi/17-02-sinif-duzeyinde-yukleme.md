@@ -30,7 +30,7 @@ public:
 
 Üç nokta önemlidir.
 
-**Bu işlevler örtülü olarak `static`'tir.** `static` yazmasanız da öyledirler;
+**Bu fonksiyonlar örtülü olarak `static`'tir.** `static` yazmasanız da öyledirler;
 `operator new` nesne henüz yokken, `operator delete` ise nesne yok edildikten sonra
 çağrıldığı için `this` göstericileri olamaz.
 

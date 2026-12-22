@@ -32,16 +32,17 @@ for (const auto& [ad, y] : yas)
 
 `std::unordered_set<K>`, `std::unordered_set<K, std::hash<K>, std::equal_to<K>>` demektir;
 `std::unordered_map<K, T>`'de bu iki şablon argümanı `T`'den sonra gelir. Bu iki
-argümandan ilki **karma işlevinin** türüdür: karma işlevi bir anahtardan `std::size_t`
-türünden bir değer üretir. İkincisi **eşitlik karşılaştırıcısının** *(key equality
-predicate)* türüdür; varsayılan `std::equal_to<K>` anahtarları `==` ile karşılaştırır. Bu
-kaplarda sıralama ölçütü yoktur: iki anahtar, eşitlik karşılaştırıcısı `true` döndürüyorsa
-eşdeğerdir (Kısım 23.13'teki eşdeğerlik ise ölçüte dayanır). **Eşdeğer anahtarlar için
-karma işlevi aynı değeri döndürmelidir.** Eşitlik karşılaştırıcısı (varsayılanla
-kullanılan `==` de) bir eşdeğerlik ilişkisi kurmalıdır: her anahtar kendisine eşdeğerdir,
-`x` `y`'ye eşdeğerse `y` de `x`'e eşdeğerdir, `x` `y`'ye ve `y` `z`'ye eşdeğerse `x` de
-`z`'ye eşdeğerdir. Ayrıca kaptaki bir anahtar için karma işlevi, kaptaki iki anahtar için
-de eşitlik karşılaştırıcısı her çağrıda aynı sonucu vermelidir.
+argümandan ilki **karma fonksiyonunun** türüdür: karma fonksiyonu bir anahtardan
+`std::size_t` türünden bir değer üretir. İkincisi **eşitlik karşılaştırıcısının** *(key
+equality predicate)* türüdür; varsayılan `std::equal_to<K>` anahtarları `==` ile
+karşılaştırır. Bu kaplarda sıralama ölçütü yoktur: iki anahtar, eşitlik karşılaştırıcısı
+`true` döndürüyorsa eşdeğerdir (Kısım 23.13'teki eşdeğerlik ise ölçüte dayanır). **Eşdeğer
+anahtarlar için karma fonksiyonu aynı değeri döndürmelidir.** Eşitlik karşılaştırıcısı
+(varsayılanla kullanılan `==` de) bir eşdeğerlik ilişkisi kurmalıdır: her anahtar
+kendisine eşdeğerdir, `x` `y`'ye eşdeğerse `y` de `x`'e eşdeğerdir, `x` `y`'ye ve `y`
+`z`'ye eşdeğerse `x` de `z`'ye eşdeğerdir. Ayrıca kaptaki bir anahtar için karma
+fonksiyonu, kaptaki iki anahtar için de eşitlik karşılaştırıcısı her çağrıda aynı sonucu
+vermelidir.
 
 `std::hash`'in tamsayı, kayan noktalı sayı, numaralandırma ve gösterici türleri ile
 `std::string` gibi bazı standart kütüphane türleri için özelleştirmeleri standart
@@ -60,8 +61,8 @@ kovaya düşer.** Eşdeğer olmayan anahtarlar da aynı kovaya düşebilir; buna
 `bucket(k)` `k` anahtarının bulunacağı kovanın indisini, `bucket_size(n)` `n`. kovadaki
 eleman sayısını verir. `begin(n)` ve `end(n)` yalnızca `n`. kovanın elemanlarını dolaşan
 iteratörler döndürür. `bucket_size(n)`, `begin(n)` ve `end(n)` için `n`,
-`bucket_count()`'tan küçük olmalıdır; kova sayısı sıfırken bu üç işlev de `bucket(k)` de
-çağrılmamalıdır; bu koşullara uyulmazsa davranış tanımsızdır. `load_factor()` **yük
+`bucket_count()`'tan küçük olmalıdır; kova sayısı sıfırken bu üç fonksiyon da `bucket(k)`
+de çağrılmamalıdır; bu koşullara uyulmazsa davranış tanımsızdır. `load_factor()` **yük
 faktörünü** *(load factor)*, yani kova başına ortalama eleman sayısını verir (`float`
 türünden; kova sayısı sıfır değilken `static_cast<float>(size()) / bucket_count()` ile
 hesaplanabilir). Kap, bu oranın `max_load_factor()`'ın değerini aşmaması için kova
@@ -91,8 +92,8 @@ sırasında **kovaların yeniden düzenlenmesinin** *(rehashing)* tekrar tekrar 
 **Kovaların yeniden düzenlenmesi bütün iteratörleri geçersiz kılar, elemanların sırasını
 ve bulundukları kovaları değiştirir, ama elemanlara referans ve göstericileri geçersiz
 kılmaz.** Kova sayısı ekleme sırasında kendiliğinden artabildiği için eleman ekleyen üye
-işlevler (`insert`, `emplace`, `[]`, `try_emplace`) bütün iteratörleri geçersiz kılabilir;
-referanslar ve göstericiler geçerli kalır. Ekleme sonrasındaki eleman sayısı
+fonksiyonlar (`insert`, `emplace`, `[]`, `try_emplace`) bütün iteratörleri geçersiz
+kılabilir; referanslar ve göstericiler geçerli kalır. Ekleme sonrasındaki eleman sayısı
 `max_load_factor()` ile ekleme öncesindeki `bucket_count()`'un çarpımını geçmiyorsa
 iteratörler de geçerli kalır. `erase` yalnızca silinen elemanların iteratörlerini,
 referanslarını ve göstericilerini geçersiz kılar. `rehash` ve `reserve` çağrısı kovaları
@@ -111,7 +112,7 @@ for (int i = 2; i <= 1000; ++i)
 
 `insert`, `emplace`, `find`, `count`, `contains`, `erase`, `extract`, `merge` ve
 `equal_range` Kısım 23.13'teki gibi, `std::unordered_map`'in `[]`, `at` ve `try_emplace`
-üye işlevleri Kısım 23.14'teki gibi çalışır; eşdeğerlik ve geçersizleşme kuralları
+üye fonksiyonları Kısım 23.14'teki gibi çalışır; eşdeğerlik ve geçersizleşme kuralları
 yukarıdaki gibidir, ama Kısım 23.14'teki `std::multimap`'ten farklı olarak adında `multi`
 geçenlerde eklenen elemanın eşdeğer elemanlar arasındaki yeri belirtilmemiştir. `merge`,
 hedef kaba ait bütün iteratörleri ve aktarılan elemanların iteratörlerini geçersiz kılar.
@@ -119,8 +120,8 @@ hedef kaba ait bütün iteratörleri ve aktarılan elemanların iteratörlerini 
 göstericiler geçerli kalır, ama eleman düğüm tutamacındayken bunlar üzerinden erişmek
 tanımsız davranıştır. Eşdeğer eleman yoksa `equal_range`'in döndürdüğü iki iteratör de
 `end()`'dir. `lower_bound` ve `upper_bound` yoktur; `key_comp` yerine `hash_function()`
-karma işlevini, `key_eq()` eşitlik karşılaştırıcısını döndürür. İteratörler en az ileri
-iteratör kategorisindedir; `rbegin` ve `rend` yoktur. Adında `multi` geçenlerde eşdeğer
-anahtarlı elemanlar dolaşmada yan yana gelir. İki kap yalnızca `==` ve `!=` ile
+karma fonksiyonunu, `key_eq()` eşitlik karşılaştırıcısını döndürür. İteratörler en az
+ileri iteratör kategorisindedir; `rbegin` ve `rend` yoktur. Adında `multi` geçenlerde
+eşdeğer anahtarlı elemanlar dolaşmada yan yana gelir. İki kap yalnızca `==` ve `!=` ile
 karşılaştırılır; `==` elemanların sırasına bakmaz, aynı elemanları aynı sayıda içeren iki
 kap eşittir.

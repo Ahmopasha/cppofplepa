@@ -9,4 +9,4 @@ son_kontrol: "2026-11 (C++20)"
 > **Cilt II'ye geçiş**
 > Buraya kadarki bilgi, değer kategorilerini doğru kullanarak kod yazmaya yeter.
 > Kategorilerin arkasındaki model, `decltype` ile ilişkisi, C++17'nin getirdiği tanım
-> değişikliği ve işlev yükleme çözümlemesindeki rolü için: **Cilt II, Kısım 1.1**.
+> değişikliği ve fonksiyon yükleme çözümlemesindeki rolü için: **Cilt II, Kısım 1.1**.

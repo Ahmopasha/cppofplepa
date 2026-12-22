@@ -46,7 +46,7 @@ C++23'te parametre listesinde `this` ile bildirilen bir parametre varsa (Kısım
 türleri farklıdır. Türün adı olmadığı için onu yazarak bildirim yapılamaz; kapanış
 nesnesini tutan değişken `auto` ile bildirilir ya da tür `decltype` ile alınır.
 
-Yakalama listesi boş bir lambda, aynı parametre ve dönüş türlerine sahip bir işlev
+Yakalama listesi boş bir lambda, aynı parametre ve dönüş türlerine sahip bir fonksiyon
 göstericisine örtülü olarak dönüşür:
 
 ```cpp
@@ -55,4 +55,4 @@ int (*fp)(int) = [](int x) { return x * 2; };     // yakalama listesi boş: geç
 
 Bu dönüşüm yakalama listesi boş genelleştirilmiş lambdalarda (Kısım 12.4) da vardır.
 Yakalama listesi doluysa, gövde hiçbir şey yakalamasa bile (`[=]` gibi), dönüşüm yoktur;
-veri taşıyabilen bir nesne işlev göstericisine sığmaz.
+veri taşıyabilen bir nesne fonksiyon göstericisine sığmaz.

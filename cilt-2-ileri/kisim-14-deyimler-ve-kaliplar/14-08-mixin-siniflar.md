@@ -68,7 +68,7 @@ diğerinde değildir.
 | **CRTP** | Taban, türemiş sınıfı bilir | `class Somut : public Taban<Somut>` |
 | **Mixin** | Türemiş sınıf, tabanı bilir | `class Mixin : public Taban` (Taban parametre) |
 
-CRTP'de amaç, taban sınıfın türemiş sınıfın işlevlerini çağırabilmesidir; statik çok
+CRTP'de amaç, taban sınıfın türemiş sınıfın fonksiyonlarını çağırabilmesidir; statik çok
 biçimlilik kurulur (bkz. Kısım 6.13). Mixin'de amaç, davranışı katman katman
 eklemektir; çok biçimlilik hedeflenmez.
 
@@ -76,15 +76,15 @@ eklemektir; çok biçimlilik hedeflenmez.
 
 ### Boş taban sınıf optimizasyonu
 
-Mixin'lerin çoğu **durumsuzdur**; yalnızca işlev ekler, veri elemanı eklemez. Böyle bir
-katman nesneye kendi verisini katmaz. Zincirdeki bütün katmanlar böyleyse ve `Cekirdek` de
-boşsa, en dıştaki katman dışında zincirdeki her sınıf boş bir taban sınıf olur; boş ve
-standart düzenli bir taban sınıfın alt nesnesi sıfır boyutludur, en dıştaki katmandan
-oluşturulan tam nesnenin boyutu ise sıfırdan büyüktür (bkz. Kısım 6.8). Boş ama standart
-düzenli olmayan bir katmanın alt nesnesinin sıfır boyutlu olup olmadığı gerçeklemeye
-bağlıdır (Kısım 6.8); sanal işlevli ya da sanal taban sınıflı bir katmanın boyutu ise
-sıfırdan büyüktür. `Cekirdek` veri taşıyorsa katmanlar boş taban sınıf değildir; boyutun
-artmayacağını standart güvence altına almaz.
+Mixin'lerin çoğu **durumsuzdur**; yalnızca fonksiyon ekler, veri elemanı eklemez. Böyle
+bir katman nesneye kendi verisini katmaz. Zincirdeki bütün katmanlar böyleyse ve
+`Cekirdek` de boşsa, en dıştaki katman dışında zincirdeki her sınıf boş bir taban sınıf
+olur; boş ve standart düzenli bir taban sınıfın alt nesnesi sıfır boyutludur, en dıştaki
+katmandan oluşturulan tam nesnenin boyutu ise sıfırdan büyüktür (bkz. Kısım 6.8). Boş ama
+standart düzenli olmayan bir katmanın alt nesnesinin sıfır boyutlu olup olmadığı
+gerçeklemeye bağlıdır (Kısım 6.8); sanal fonksiyonlu ya da sanal taban sınıflı bir
+katmanın boyutu ise sıfırdan büyüktür. `Cekirdek` veri taşıyorsa katmanlar boş taban sınıf
+değildir; boyutun artmayacağını standart güvence altına almaz.
 
 Aynı davranışları composition ile eklemek — her katmanı veri elemanı yapmak — her katman
 için en az bir bayt getirir. C++20'den itibaren `[[no_unique_address]]` ile veri elemanı
@@ -103,9 +103,9 @@ class Nesne {
 };
 ```
 
-Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** Mixin'de eklenen işlevler
+Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** Mixin'de eklenen fonksiyonlar
 nesnenin `public` arayüzünde görünür; yukarıdaki gibi veri elemanı olarak tutulan ilke
-sınıflarının işlevleri görünmez, sınıf onları içeride kullanır.
+sınıflarının fonksiyonları görünmez, sınıf onları içeride kullanır.
 
 Seçim kuralı şudur: eklenen davranışı kullanıcının **doğrudan çağırması** gerekiyorsa
 mixin, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı.

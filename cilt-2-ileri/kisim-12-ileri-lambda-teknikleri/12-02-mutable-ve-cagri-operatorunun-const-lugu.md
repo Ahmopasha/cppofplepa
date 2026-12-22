@@ -9,13 +9,13 @@ son_kontrol: "2026-11 (C++23)"
 ## 12.2 `mutable` ve çağrı operatörünün `const`luğu
 
 Cilt I Kısım 24.4'te verilen kuralın gerekçesi Kısım 12.1'deki anatomiden doğrudan okunur:
-derleyicinin ürettiği `operator()` işlevi **`const`'tur.**
+derleyicinin ürettiği `operator()` fonksiyonu **`const`'tur.**
 
 ```cpp
 class Kapanis {
     int a;
 public:
-    int operator()() const { return ++a; }      // sentaks hatası: const üye işlev
+    int operator()() const { return ++a; }      // sentaks hatası: const üye fonksiyon
 };
 ```
 
@@ -67,8 +67,8 @@ f();                         // a artık 11
 ```
 
 Yakalama listesi boş olmayan `mutable` bir lambda, `const` bir kapanış nesnesi üzerinden
-çağrılamaz; liste boş ve lambda genelleştirilmemişse çağrı, işlev göstericisine dönüşüm
-(Kısım 12.1) üzerinden yapılabilir. Genelleştirilmiş lambdada bu yol yoktur, çünkü dönüşüm
-işlevi bir şablondur. Durum taşıyan bir lambdayı algoritmalara geçirirken de dikkat edin:
-standart algoritmalar, aksi belirtilmedikçe işlev nesnelerini serbestçe kopyalayabilir;
-kopyalanırsa her kopya kendi durumunu taşır.
+çağrılamaz; liste boş ve lambda genelleştirilmemişse çağrı, fonksiyon göstericisine
+dönüşüm (Kısım 12.1) üzerinden yapılabilir. Genelleştirilmiş lambdada bu yol yoktur, çünkü
+dönüşüm fonksiyonu bir şablondur. Durum taşıyan bir lambdayı algoritmalara geçirirken de
+dikkat edin: standart algoritmalar, aksi belirtilmedikçe fonksiyon nesnelerini serbestçe
+kopyalayabilir; kopyalanırsa her kopya kendi durumunu taşır.

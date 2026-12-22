@@ -20,8 +20,8 @@ public:
 ```cpp
 class Myclass {
     int x;
-    friend void global_func(Myclass&);        // global işleve
-    friend void Baska::uye(Myclass&);         // başka sınıfın bir üye işlevine
+    friend void global_func(Myclass&);        // global fonksiyona
+    friend void Baska::uye(Myclass&);         // başka sınıfın bir üye fonksiyonuna
     friend class Baska;                       // bütün bir sınıfa
 };
 ```
@@ -29,10 +29,10 @@ class Myclass {
 `friend` bildirimi sınıfın neresinde yapıldığının önemi yoktur; erişim belirleyicileri
 onu etkilemez.
 
-Yalnızca sınıf içinde `friend` olarak bildirilen bir işlevin ismi sıradan isim aramayla
-bulunmaz; yalnızca argümana bağlı isim arama (Kısım 16.5) ile, örneğin argümanlardan biri
-bu sınıf türündeyse, bulunabilir. İşlev, sınıfın bulunduğu isim alanında (Kısım 16.2)
-ayrıca bildirilirse sıradan aramayla da bulunur.
+Yalnızca sınıf içinde `friend` olarak bildirilen bir fonksiyonun ismi sıradan isim
+aramayla bulunmaz; yalnızca argümana bağlı isim arama (Kısım 16.5) ile, örneğin
+argümanlardan biri bu sınıf türündeyse, bulunabilir. Fonksiyon, sınıfın bulunduğu isim
+alanında (Kısım 16.2) ayrıca bildirilirse sıradan aramayla da bulunur.
 
 `friend`, kapsüllemeyi delen bir araçtır; ihtiyaç duyulan en dar biçimi tercih edin.
-Bütün bir sınıfa `friend` vermek yerine, yalnızca erişmesi gereken üye işleve verin.
+Bütün bir sınıfa `friend` vermek yerine, yalnızca erişmesi gereken üye fonksiyona verin.

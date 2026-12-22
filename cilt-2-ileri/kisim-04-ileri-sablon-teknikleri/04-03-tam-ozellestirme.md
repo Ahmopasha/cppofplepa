@@ -27,10 +27,10 @@ public:
 
 `template<>` yazımındaki boş açılı parantez, "hiçbir parametre açıkta kalmadı" demektir.
 
-İşlev şablonları da tam özelleştirilebilir, ama **yapılmamalıdır.** İşlev
-özelleştirmeleri yükleme çözümlemesine normal işlevler gibi katılmaz; önce hangi şablonun
-seçileceğine karar verilir, sonra o şablonun özelleştirmesi aranır. Sonuç, sezgiye aykırı
-seçimler olur.
+Fonksiyon şablonları da tam özelleştirilebilir, ama **yapılmamalıdır.** Fonksiyon
+özelleştirmeleri yükleme çözümlemesine normal fonksiyonlar gibi katılmaz; önce hangi
+şablonun seçileceğine karar verilir, sonra o şablonun özelleştirmesi aranır. Sonuç,
+sezgiye aykırı seçimler olur.
 
-> İşlev şablonlarında özelleştirme yerine **yükleme** kullanın. Normal bir işlev yazmak,
-> özelleştirme yazmaktan hem daha basit hem daha öngörülebilirdir.
+> Fonksiyon şablonlarında özelleştirme yerine **yükleme** kullanın. Normal bir fonksiyon
+> yazmak, özelleştirme yazmaktan hem daha basit hem daha öngörülebilirdir.

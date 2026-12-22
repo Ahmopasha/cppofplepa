@@ -22,7 +22,7 @@ requires std::integral<T>
 void func(T t);
 ```
 
-Şablon parametre listesinden sonra yazılabildiği gibi, işlev bildiriminden sonra da
+Şablon parametre listesinden sonra yazılabildiği gibi, fonksiyon bildiriminden sonra da
 yazılabilir:
 
 ```cpp
@@ -30,12 +30,12 @@ template<typename T>
 void func(T t) requires std::integral<T>;
 ```
 
-İkinci biçim, sınıf şablonunun şablon olmayan üye işlevlerinde gereklidir: kendi şablon
-parametre listeleri olmadığından sınıfın şablon parametrelerine kısıt ancak böyle konur.
-Sınıf şablonunun şablon olmayan üyesi yine de şablonlu bir işlevdir (kendisi şablon olan
-ya da şablonlu bir varlığın üyesi olan veya onun içinde tanımlanan işlev; şablonun içinde
-tanımlanan sınıflar da şablonludur); şablonlu olmayan bir işlevde sondaki `requires`
-cümlesi sentaks hatasıdır.
+İkinci biçim, sınıf şablonunun şablon olmayan üye fonksiyonlarında gereklidir: kendi
+şablon parametre listeleri olmadığından sınıfın şablon parametrelerine kısıt ancak böyle
+konur. Sınıf şablonunun şablon olmayan üyesi yine de şablonlu bir fonksiyondur (kendisi
+şablon olan ya da şablonlu bir varlığın üyesi olan veya onun içinde tanımlanan fonksiyon;
+şablonun içinde tanımlanan sınıflar da şablonludur); şablonlu olmayan bir fonksiyonda
+sondaki `requires` cümlesi sentaks hatasıdır.
 
 Kısıtlar mantık operatörleriyle birleştirilir:
 

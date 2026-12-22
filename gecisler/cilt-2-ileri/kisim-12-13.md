@@ -9,5 +9,5 @@ son_kontrol: "2026-10 (C++23)"
 ---
 
 Kısım 2.6'da `noexcept`'in, bir kabın elemanlarını taşıyıp taşımayacağını belirlediği
-görülmüştü. Hata göndermeme garantisi, bir işlevin hata karşısında verebileceği
+görülmüştü. Hata göndermeme garantisi, bir fonksiyonun hata karşısında verebileceği
 garantilerden yalnızca biridir.

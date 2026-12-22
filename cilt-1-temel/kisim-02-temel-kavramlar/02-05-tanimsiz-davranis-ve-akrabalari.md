@@ -38,8 +38,9 @@ int f2();
 int x = f1() + 5 * f2();
 ```
 
-`f1` mi önce çağrılır `f2` mi, garanti edilmez. İşlevlerin yan etkisi varsa sonuç, aynı
-gerçeklemede bile, değişebilir. (Çarpmanın önceliği ayrı bir konudur; o garantilidir.)
+`f1` mi önce çağrılır `f2` mi, garanti edilmez. Fonksiyonların yan etkisi varsa sonuç,
+aynı gerçeklemede bile, değişebilir. (Çarpmanın önceliği ayrı bir konudur; o
+garantilidir.)
 
 **Gerçeklemeye bağlı davranış** *(implementation-defined behavior)*. Gerçekleme yine seçim
 yapar, ama seçimini **belgelemek zorundadır.**

@@ -26,7 +26,7 @@ void artir()
 `std::lock_guard`, RAII uygular (bkz. Kısım 18.6): kurucu işlevinde kilidi alır,
 sonlandırıcı işlevinde bırakır. Hata gönderilse bile kilit bırakılır.
 
-> **`std::mutex` nesnesinin `lock()` ve `unlock()` işlevlerini doğrudan çağırmayın.**
+> **`std::mutex` nesnesinin `lock()` ve `unlock()` fonksiyonlarını doğrudan çağırmayın.**
 > Arada bir `return` olursa veya hata gönderilirse kilit bırakılmaz; kilidi bekleyen iş
 > parçacıkları süresiz bekleyebilir. Ayrıca kilidi tutan iş parçacığının onu bırakmadan
 > yeniden almaya çalışması, bırakmadan bitmesi ya da kilitli `std::mutex`'in yok edilmesi

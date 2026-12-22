@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 6.9 Kısıtlı çok biçimlilik
 
-Sanal işlevlerin bir kısmının yalnızca hiyerarşi içinden çağrılabilmesini
+Sanal fonksiyonların bir kısmının yalnızca hiyerarşi içinden çağrılabilmesini
 isteyebilirsiniz. Erişim belirleyicisini `protected` yaparak arayüzü dışarıya kapatır,
 hiyerarşiye açık bırakırsınız. Sınırı şudur: türemiş sınıf, taban sınıfın statik olmayan
 `protected` üyesine bir nesne ifadesi üzerinden erişirken ifadenin statik türü kendi

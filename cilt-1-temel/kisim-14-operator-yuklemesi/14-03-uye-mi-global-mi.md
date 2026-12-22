@@ -11,8 +11,8 @@ kutular: ["Standart Notu — C++20"]
 
 Seçim, sol operandın ne olduğuna bakılarak yapılır.
 
-**Sol operand kendi sınıfınızsa** üye işlev yazabilirsiniz. Bu durumda sol operand işlevin
-çağrıldığı nesne (`*this`), sağ operand parametre olur.
+**Sol operand kendi sınıfınızsa** üye fonksiyon yazabilirsiniz. Bu durumda sol operand
+fonksiyonun çağrıldığı nesne (`*this`), sağ operand parametre olur.
 
 ```cpp
 class Kesir {
@@ -22,23 +22,23 @@ public:
 };
 ```
 
-**Sol operand başka bir türse** üye işlev yazamazsınız; o türün sınıfına müdahale
+**Sol operand başka bir türse** üye fonksiyon yazamazsınız; o türün sınıfına müdahale
 edemezsiniz. Akım operatörleri bu gruptadır:
 
 ```cpp
 std::ostream& operator<<(std::ostream& os, const Kesir& k);
 ```
 
-Sol operand `std::ostream` olduğu için bu işlev üye olamaz.
+Sol operand `std::ostream` olduğu için bu fonksiyon üye olamaz.
 
-**Simetri gerektiren aritmetik operatörlerde üye olmayan işlev tercih edilir.** Üye işlev
-yazarsanız sol operand kullanıcı tanımlı bir dönüşüme (örneğin dönüştüren kurucu işlevle)
-uğrayamaz. Yukarıdaki kurucu işlev `int`'ten dönüştürdüğü için:
+**Simetri gerektiren aritmetik operatörlerde üye olmayan fonksiyon tercih edilir.** Üye
+fonksiyon yazarsanız sol operand kullanıcı tanımlı bir dönüşüme (örneğin dönüştüren kurucu
+işlevle) uğrayamaz. Yukarıdaki kurucu işlev `int`'ten dönüştürdüğü için:
 
 ```cpp
 Kesir k{1, 2};
 k + 5;      // geçerli
-5 + k;      // üye işlevle sentaks hatası, üye olmayan işlevle geçerli
+5 + k;      // üye fonksiyonla sentaks hatası, üye olmayan fonksiyonla geçerli
 ```
 
 > **Standart Notu — C++20**

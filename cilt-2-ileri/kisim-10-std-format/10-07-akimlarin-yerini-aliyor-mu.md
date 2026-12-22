@@ -10,7 +10,7 @@ son_kontrol: "2026-11 (C++23)"
 ## 10.7 Akımların yerini alıyor mu
 
 Tamamen değil. `std::format` **çıktı biçimlendirmesini** devralır; akımların diğer iki
-işlevi yerinde kalır.
+fonksiyonu yerinde kalır.
 
 | İş | Araç |
 |---|---|
@@ -18,9 +18,9 @@ işlevi yerinde kalır.
 | Girdi ayrıştırma | Akımlar (`>>`, `std::getline`) |
 | Dosya ve bellek üzerinde akım soyutlaması | Akımlar |
 
-Cilt I Kısım 26.1'deki hiyerarşi hâlâ geçerli ve `std::ostream&` parametreli işlev yazma
-alışkanlığı da öyle. `std::print` ve `std::println`'in, çıktının gideceği yeri ilk argüman
-olarak alan biçimleri de vardır: C akımı için `std::FILE*` alanlar `<print>`'te,
+Cilt I Kısım 26.1'deki hiyerarşi hâlâ geçerli ve `std::ostream&` parametreli fonksiyon
+yazma alışkanlığı da öyle. `std::print` ve `std::println`'in, çıktının gideceği yeri ilk
+argüman olarak alan biçimleri de vardır: C akımı için `std::FILE*` alanlar `<print>`'te,
 `std::ostream&` alanlar `<ostream>`'dadır:
 
 <!-- kod-baglam

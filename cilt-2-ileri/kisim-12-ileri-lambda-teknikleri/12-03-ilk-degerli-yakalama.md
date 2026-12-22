@@ -31,5 +31,5 @@ auto f = [n = v.size()] { return n; };          // n'nin türü v.size()'ın tü
 auto g = [s = std::string{"ön ek: "}] { };      // yeni nesne oluştur
 ```
 
-Sınıf üye işlevinde `this` yerine nesnenin kopyasını yakalamak da bu yolla yapılırdı;
+Sınıf üye fonksiyonunda `this` yerine nesnenin kopyasını yakalamak da bu yolla yapılırdı;
 C++17'den itibaren `[*this]` yazımı daha kısa.

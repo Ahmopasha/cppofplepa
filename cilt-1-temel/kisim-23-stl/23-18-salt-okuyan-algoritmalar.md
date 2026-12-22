@@ -17,9 +17,9 @@ kategorisi isteyebilir (Kısım 23.2).
 
 İsmi `_if` ile biten algoritmalar bir **yüklem** *(predicate)* alır: bir eleman
 verildiğinde sonucu `bool`'a dönüşen bir çağrılabilir. `std::find_if` ve `std::count_if`,
-`std::find` ile `std::count`'un aradığı değer yerine bir yüklem alır. Yüklem bir işlev ya
-da bir lambda ifadesi (Kısım 24) olabilir. Yüklem elemanı değiştirmemeli ve aldığı
-eleman üzerinden `const` olmayan bir işlev çağırmamalıdır.
+`std::find` ile `std::count`'un aradığı değer yerine bir yüklem alır. Yüklem bir fonksiyon
+ya da bir lambda ifadesi (Kısım 24) olabilir. Yüklem elemanı değiştirmemeli ve aldığı
+eleman üzerinden `const` olmayan bir fonksiyon çağırmamalıdır.
 
 **`std::find` aranan değere eşit ilk elemanı, `std::find_if` yüklemi sağlayan ilk elemanı
 gösteren iteratörü döndürür; böyle bir eleman yoksa aralığın sonunu (`last`) döndürür.**
@@ -39,7 +39,7 @@ auto m = std::count_if(v.begin(), v.end(), tek);   // 2
 
 `std::find` elemanları baştan başlayarak tek tek aranan değerle `==` ile karşılaştırır.
 Aranan değere eşit son eleman, ters iteratörlerle bulunabilir (Kısım 23.2). Birleşik
-kaplarda kabın `find` üye işlevi ölçüte göre arar ve elemanları tek tek dolaşmaz
+kaplarda kabın `find` üye fonksiyonu ölçüte göre arar ve elemanları tek tek dolaşmaz
 (Kısım 23.13).
 
 **`std::all_of` bütün elemanlar yüklemi sağlıyorsa, `std::any_of` en az bir eleman
@@ -95,10 +95,10 @@ döndürür; `std::minmax_element` ikisini bir `std::pair` içinde döndürür.*
 ikisi de `last` olan bir çift döndürür. En küçük ya da en büyük değere eşdeğer birden çok
 eleman varsa `std::min_element` ve `std::max_element` bunların ilkini gösterir;
 `std::minmax_element` ise en küçüklerin ilkini, en büyüklerin sonuncusunu gösterir.
-Karşılaştırma varsayılan olarak `<` ile yapılır; son argüman olarak bir ölçüt
-verilebilir. Bu alt bölümde ölçüt alan her işlevde ölçüt, `std::set`'teki gibi bir katı
-zayıf sıralama oluşturmalıdır (Kısım 23.13). Ölçüt algoritmaya bir nesne olarak geçilir;
-örneğin `std::greater<int>{}` ile `std::max_element` en küçük elemanı gösterir.
+Karşılaştırma varsayılan olarak `<` ile yapılır; son argüman olarak bir ölçüt verilebilir.
+Bu alt bölümde ölçüt alan her fonksiyonda ölçüt, `std::set`'teki gibi bir katı zayıf
+sıralama oluşturmalıdır (Kısım 23.13). Ölçüt algoritmaya bir nesne olarak geçilir; örneğin
+`std::greater<int>{}` ile `std::max_element` en küçük elemanı gösterir.
 
 ```cpp
 std::vector<int> s{4, 9, 1, 9, 1};

@@ -15,9 +15,9 @@ bulunup değiştirilebilir ya da metin parçalara ayrılabilir. `<regex>` kütü
 C++11'den itibaren vardır. Bu bölüm önce notasyonu, sonra kütüphaneyi anlatıyor.
 
 Kalıp bir `std::regex` nesnesine yazı olarak verilir. Bir yazının **eşleşme** *(match)*
-sağlayıp sağlamadığını iki işlev sınar: `std::regex_match` yazının bütünü kalıba uyuyorsa,
-`std::regex_search` bir parçası uyuyorsa `true` döndürür (ikisinin ayrıntıları bölümün
-devamında):
+sağlayıp sağlamadığını iki fonksiyon sınar: `std::regex_match` yazının bütünü kalıba
+uyuyorsa, `std::regex_search` bir parçası uyuyorsa `true` döndürür (ikisinin ayrıntıları
+bölümün devamında):
 
 ```cpp
 std::regex sayi{R"(\d+)"};                          // bir ya da daha çok rakam

@@ -43,21 +43,21 @@ Bitişik iteratör aynı zamanda rastgele erişimli bir iteratördür. Bitişik 
 C++17'de geldi; C++20'den itibaren ayrı bir kategori olarak sayılır.
 
 `std::sort` rastgele erişimli iteratör ister; bu yüzden `std::list` ile kullanılamaz,
-`std::list` kendi `sort` üye işlevini sunar.
+`std::list` kendi `sort` üye fonksiyonunu sunar.
 
 İteratör kategorilerinin şablon kodunda nasıl sorgulandığı (`iterator_traits`):
 **Cilt II, Kısım 4.11.**
 
-**Kapların `begin` ve `end` üye işlevlerinin global karşılıkları `std::begin` ve
-`std::end` işlev şablonlarıdır.** Bir kap için `std::begin(v)`, `v.begin()`'in değerini;
-`std::end(v)`, `v.end()`'in değerini döndürür. Bu işlevlere bir C dizisi de geçilebilir:
-`std::begin` dizinin ilk elemanının adresini, `std::end` son elemandan sonraki konumun
-adresini döndürür. Bunun için dizinin türü boyutuyla birlikte bilinmelidir: işlev
-parametresinde göstericiye dönüşmüş bir diziyle `std::begin` çağrısı sentaks hatasıdır.
-Örnekte `yazdir`'ın parametresi referans olduğu için dizinin türü korunur. Böylece aynı
-şablon kodu hem kaplarla hem C dizileriyle çalışır. İşlevler `<iterator>` başlık
-dosyasında bildirilir; `<vector>`, `<list>`, `<string>` gibi kap başlık dosyalarından biri
-eklendiğinde de kullanılabilir.
+**Kapların `begin` ve `end` üye fonksiyonlarının global karşılıkları `std::begin` ve
+`std::end` fonksiyon şablonlarıdır.** Bir kap için `std::begin(v)`, `v.begin()`'in
+değerini; `std::end(v)`, `v.end()`'in değerini döndürür. Bu fonksiyonlara bir C dizisi de
+geçilebilir: `std::begin` dizinin ilk elemanının adresini, `std::end` son elemandan
+sonraki konumun adresini döndürür. Bunun için dizinin türü boyutuyla birlikte
+bilinmelidir: fonksiyon parametresinde göstericiye dönüşmüş bir diziyle `std::begin`
+çağrısı sentaks hatasıdır. Örnekte `yazdir`'ın parametresi referans olduğu için dizinin
+türü korunur. Böylece aynı şablon kodu hem kaplarla hem C dizileriyle çalışır.
+Fonksiyonlar `<iterator>` başlık dosyasında bildirilir; `<vector>`, `<list>`, `<string>`
+gibi kap başlık dosyalarından biri eklendiğinde de kullanılabilir.
 
 ```cpp
 template<typename T>
@@ -77,11 +77,11 @@ int main()
 }
 ```
 
-`const` olmayan bir kapta `begin` ve `end` üye işlevleri kabın `iterator` tür eş isminden,
-`const` bir kapta `const_iterator` tür eş isminden iteratör döndürür; kapların `cbegin` ve
-`cend` üye işlevleri ise her durumda `const_iterator` döndürür. Böyle bir iteratörle
-eleman okunabilir ama değiştirilemez. Global karşılıkları `std::cbegin` ve `std::cend`'dir
-(başlık dosyaları `std::begin` ile aynı):
+`const` olmayan bir kapta `begin` ve `end` üye fonksiyonları kabın `iterator` tür eş
+isminden, `const` bir kapta `const_iterator` tür eş isminden iteratör döndürür; kapların
+`cbegin` ve `cend` üye fonksiyonları ise her durumda `const_iterator` döndürür. Böyle bir
+iteratörle eleman okunabilir ama değiştirilemez. Global karşılıkları `std::cbegin` ve
+`std::cend`'dir (başlık dosyaları `std::begin` ile aynı):
 
 ```cpp
 std::vector<int> v{1, 2, 3};
@@ -91,7 +91,7 @@ int x = *it;        // geçerli: okuma
 *it = 10;           // sentaks hatası: const_iterator ile eleman değiştirilemez
 ```
 
-**İteratörler üzerinde çalışan yardımcı işlev şablonları vardır.** Bunlar, `+` ve `-`
+**İteratörler üzerinde çalışan yardımcı fonksiyon şablonları vardır.** Bunlar, `+` ve `-`
 işlemlerini desteklemeyen iteratörlerle de aynı biçimde çağrılır; her birinin girdi
 iteratöründen daha güçlü bir kategori istediği durum maddesinde belirtilir.
 `std::iter_swap` dışındakiler `<iterator>` başlık dosyasında bildirilir:
@@ -116,7 +116,7 @@ iteratöründen daha güçlü bir kategori istediği durum maddesinde belirtilir
   olmalıdır.
 
 `std::list`'in iteratörü çift yönlüdür; `it += 3` ya da `it2 - it1` yazılamaz, ama bu
-işlevler çalışır:
+fonksiyonlar çalışır:
 
 ```cpp
 std::list<int> li{10, 20, 30, 40, 50};
@@ -168,12 +168,12 @@ son elemanı bulur, bulamazsa aralığın sonunu (burada `v.rend()`) döndürür
 
 Kabın `reverse_iterator` tür eş ismi, `<iterator>`'da bildirilen `std::reverse_iterator`
 sınıf şablonunun (sınıf şablonları: Kısım 22) kabın iteratör türüyle elde edilen türüdür.
-Böyle bir ters iteratör nesnesi, kabın sıradan bir iteratörünü saklar; `base()` üye işlevi
-bu iteratörü döndürür. `v.rbegin()` `v.end()`'i, `v.rend()` `v.begin()`'i saklar. Ters
-iteratörün `++` işlemi sakladığı iteratöre `--` uygular. Ters iteratörün `*` işlemi,
-sakladığı konumdan bir önceki elemanı verir. Bu yüzden `r.base()`, `r`'nin gösterdiği
-elemandan bir sonraki konumu gösterir. `erase` (Kısım 23.5) ters iteratör kabul etmez;
-ters iteratörle bulunan elemanı silmek için `std::prev(r.base())` geçilir:
+Böyle bir ters iteratör nesnesi, kabın sıradan bir iteratörünü saklar; `base()` üye
+fonksiyonu bu iteratörü döndürür. `v.rbegin()` `v.end()`'i, `v.rend()` `v.begin()`'i
+saklar. Ters iteratörün `++` işlemi sakladığı iteratöre `--` uygular. Ters iteratörün `*`
+işlemi, sakladığı konumdan bir önceki elemanı verir. Bu yüzden `r.base()`, `r`'nin
+gösterdiği elemandan bir sonraki konumu gösterir. `erase` (Kısım 23.5) ters iteratör kabul
+etmez; ters iteratörle bulunan elemanı silmek için `std::prev(r.base())` geçilir:
 
 ```cpp
 std::vector<int> v{2, 5, 2, 8, 2, 1};

@@ -13,16 +13,16 @@ için, o türün **belirli bir sözleşmeyi** sağlaması gerekir.
 
 Eşyordamın davranışını `promise_type` adlı bir tür belirler. Bu tür
 `std::coroutine_traits<R, P...>::promise_type` ile bulunur (`R` dönüş türü, `P...`
-parametre türleridir; statik olmayan üye işlevlerde `P...` listesinin başına, işlevin
-`const`, `volatile` ve referans niteleyicisine göre `Myclass&`, `const Myclass&` ya da
-`Myclass&&` gibi bir tür gelir; ilk parametresi `this` ile bildirilmiş işlevlerde ise o
-parametrenin türü gelir ve listede ikinci kez yer almaz (bkz. Kısım 16.3)).
-`std::coroutine_traits`'in birincil şablonu `R::promise_type`'ı kullandığından en yaygın
-yol, dönüş türünün içinde `promise_type` tanımlamaktır; `promise_type`'ın dönüş türünün
-içinde tanımlanması zorunlu değildir; `std::coroutine_traits` özelleştirilerek
-`promise_type` dışarıdan da verilebilir. Özelleştirme, standart kütüphanenin ya da
-gerçeklemenin değil programın tanımladığı en az bir türe bağlı olmalıdır (böyle türlere
-program tanımlı tür denir; bkz. Kısım 14.7).
+parametre türleridir; statik olmayan üye fonksiyonlarda `P...` listesinin başına,
+fonksiyonun `const`, `volatile` ve referans niteleyicisine göre `Myclass&`,
+`const Myclass&` ya da `Myclass&&` gibi bir tür gelir; ilk parametresi `this` ile
+bildirilmiş fonksiyonlarda ise o parametrenin türü gelir ve listede ikinci kez yer almaz
+(bkz. Kısım 16.3)). `std::coroutine_traits`'in birincil şablonu `R::promise_type`'ı
+kullandığından en yaygın yol, dönüş türünün içinde `promise_type` tanımlamaktır;
+`promise_type`'ın dönüş türünün içinde tanımlanması zorunlu değildir;
+`std::coroutine_traits` özelleştirilerek `promise_type` dışarıdan da verilebilir.
+Özelleştirme, standart kütüphanenin ya da gerçeklemenin değil programın tanımladığı en az
+bir türe bağlı olmalıdır (böyle türlere program tanımlı tür denir; bkz. Kısım 14.7).
 
 ```cpp
 struct Generator {

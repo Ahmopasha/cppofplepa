@@ -27,7 +27,7 @@ public:
 ```
 
 `operator->` ve `operator*` yüklendiği için nesne, gösterici gibi kullanılır. Bu sınıf
-yalnızca fikri gösterir: derleyicinin yazdığı kopyalama işlevleri (Kısım 13.5) göstericiyi
-kopyalar, bu yüzden bir `BasitAkilli` kopyalanırsa iki nesne aynı göstericiyi siler ve
-ikinci silme tanımsız davranıştır. Standart kütüphanenin akıllı göstericileri bu fikrin
-tam hâlidir ve bu sorunu da çözer.
+yalnızca fikri gösterir: derleyicinin yazdığı kopyalama fonksiyonları (Kısım 13.5)
+göstericiyi kopyalar, bu yüzden bir `BasitAkilli` kopyalanırsa iki nesne aynı göstericiyi
+siler ve ikinci silme tanımsız davranıştır. Standart kütüphanenin akıllı göstericileri bu
+fikrin tam hâlidir ve bu sorunu da çözer.

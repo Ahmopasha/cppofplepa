@@ -17,12 +17,12 @@ class Sozluk {
 public:
     void ekle(const std::string& k, const std::string& d) { veri[k] = d; }
     std::size_t boyut() const { return veri.size(); }
-    // veri'nin öteki üye işlevleri dışarıya açılmadı
+    // veri'nin öteki üye fonksiyonları dışarıya açılmadı
 };
 ```
 
 Bu bir kısıtlama değil, **üstünlüktür.** `public` kalıtımda taban sınıfın `public` üyeleri
-türemiş sınıfın da `public` üyeleri olur; istemediğiniz işlevler de dışarıya açılır.
+türemiş sınıfın da `public` üyeleri olur; istemediğiniz fonksiyonlar da dışarıya açılır.
 Composition'da ne açacağınıza siz karar verirsiniz.
 
 `private` kalıtımın composition ile karşılaştırması ve hangi üç durumda tercih edilmesi

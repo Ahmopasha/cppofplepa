@@ -15,10 +15,10 @@ işlecin operandının değerini hesaplamak için kullanılan bir reçetedir.** 
 ifadeler de PR-Value'dur; bunlar bir nesneye ilk değer vermez.
 
 PR-Value'nun ilk değer verdiği nesneye *result object* denir. Bu nesne PR-Value ile (cv
-nitelemesi dışında) aynı türden bir değişken, işlev parametresi ya da geri dönüş değeriyse
-PR-Value onu doğrudan kurar; standart arada başka bir nesne gerektirmez. Ancak bir
-**geçici** nesne gerektiğinde reçete o geçici nesneye dönüştürülür. Buna *materialization*
-denir ve bir PR-Value → X-Value dönüşümüdür.
+nitelemesi dışında) aynı türden bir değişken, fonksiyon parametresi ya da geri dönüş
+değeriyse PR-Value onu doğrudan kurar; standart arada başka bir nesne gerektirmez. Ancak
+bir **geçici** nesne gerektiğinde reçete o geçici nesneye dönüştürülür. Buna
+*materialization* denir ve bir PR-Value → X-Value dönüşümüdür.
 
 Materialization başlıca şu durumlarda olur: PR-Value bir referansa bağlanırken, sınıf
 türündeki bir PR-Value'nun bir üyesine erişilirken, dizi türündeki bir PR-Value

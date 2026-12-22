@@ -17,15 +17,15 @@ elemanı değerdir. Anahtar `const` olduğu için iteratör üzerinden yalnızca
 değiştirilebilir: `it->second = "hilal";` geçerlidir, `it->first = 2;` sentaks hatasıdır.
 
 Üçüncü şablon argümanı anahtarları karşılaştıran ölçütün türüdür:
-`std::map<int, std::string>`, `std::map<int, std::string, std::less<int>>` demektir.
-Kısım 23.13'te `std::set` ve `std::multiset` için anlatılanlar bu kaplarda da geçerlidir
-(ölçüt ve eşdeğerlik anahtara uygulanır; kurucu işlevlere ve `insert`'e verilen elemanlar
+`std::map<int, std::string>`, `std::map<int, std::string, std::less<int>>` demektir. Kısım
+23.13'te `std::set` ve `std::multiset` için anlatılanlar bu kaplarda da geçerlidir (ölçüt
+ve eşdeğerlik anahtara uygulanır; kurucu işlevlere ve `insert`'e verilen elemanlar
 çifttir): ölçüt ve katı zayıf sıralama koşulu, eşdeğerlik, kurucu işlevler, atama ve kap
 karşılaştırması (`assign` yoktur), `insert`'ün liste, aralık ve ipucu alan biçimleri,
 `emplace`, `emplace_hint`, `find`, `count`, `contains`, `lower_bound`, `upper_bound`,
-`equal_range`, `erase`, `extract` (tutamacın üye işlevleri farklıdır; aşağıya bakınız),
-`merge` ve `key_comp`. Bu işlevlerin `k` parametresi bir anahtardır. İteratörlerin ve
-referansların geçersiz kılınması da aynıdır (Kısım 23.6).
+`equal_range`, `erase`, `extract` (tutamacın üye fonksiyonları farklıdır; aşağıya
+bakınız), `merge` ve `key_comp`. Bu fonksiyonların `k` parametresi bir anahtardır.
+İteratörlerin ve referansların geçersiz kılınması da aynıdır (Kısım 23.6).
 
 Kap, çiftlerden oluşan bir `std::initializer_list` ile kurulabilir. Elemanlar dolaşılırken
 yapısal bağlama (Kısım 4.7) anahtarı ve değeri ayrı adlara bağlar:
@@ -103,11 +103,11 @@ veri elemanlarını karşılaştıran bir ölçütle (örneğin büyükten küç
 `std::pair<const std::string, int>` olursa `std::sort` kullanılamaz: `std::sort`
 elemanların taşınarak atanabilmesini ister, bu çift ise taşınarak atanamaz.
 
-Düğüm tutamacının (Kısım 23.13) bu kaplarda `value()` üye işlevi yoktur; yerine `key()`
-anahtara, `mapped()` değere değiştirilebilir bir referans verir; tutamaç boşken bunları
-çağırmak da, `value()`'da olduğu gibi, tanımsız davranıştır; anahtarın kapta olduğu
-bilinmiyorsa önce `empty()` denetlenir (Kısım 23.13). Bir elemanın anahtarı bu yolla
-değiştirilir:
+Düğüm tutamacının (Kısım 23.13) bu kaplarda `value()` üye fonksiyonu yoktur; yerine
+`key()` anahtara, `mapped()` değere değiştirilebilir bir referans verir; tutamaç boşken
+bunları çağırmak da, `value()`'da olduğu gibi, tanımsız davranıştır; anahtarın kapta
+olduğu bilinmiyorsa önce `empty()` denetlenir (Kısım 23.13). Bir elemanın anahtarı bu
+yolla değiştirilir:
 
 ```cpp
 auto t = isim.extract(15);    // korhan kaptan çıkar

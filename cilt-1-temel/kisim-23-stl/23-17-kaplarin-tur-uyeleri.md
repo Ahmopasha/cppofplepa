@@ -25,11 +25,12 @@ birleşik kapların hepsinde bulunan tür üyeleri şunlardır:
 | `difference_type` | İki iteratörün farkının türü; işaretli bir tamsayı türü |
 | `size_type` | Eleman sayısının türü; işaretsiz bir tamsayı türü |
 
-`size_type`, `size` üye işlevi olan kaplarda `size`'ın geri dönüş türüdür; `std::vector`,
-`std::deque` ve `std::array`'de `operator[]` ile `at` üye işlevlerinin indeks parametresi
-de bu türdendir. Hangi tamsayı türü olduğu kaba ve gerçeklemeye bağlıdır; standart,
-işaretsiz bir tamsayı türü olmasını ve `difference_type`'ın negatif olmayan her değerini
-gösterebilmesini ister. `difference_type`, kabın iteratörlerinin fark türüyle aynıdır.
+`size_type`, `size` üye fonksiyonu olan kaplarda `size`'ın geri dönüş türüdür;
+`std::vector`, `std::deque` ve `std::array`'de `operator[]` ile `at` üye fonksiyonlarının
+indeks parametresi de bu türdendir. Hangi tamsayı türü olduğu kaba ve gerçeklemeye
+bağlıdır; standart, işaretsiz bir tamsayı türü olmasını ve `difference_type`'ın negatif
+olmayan her değerini gösterebilmesini ister. `difference_type`, kabın iteratörlerinin fark
+türüyle aynıdır.
 
 ```cpp
 std::vector<int> v{10, 20, 30};
@@ -82,7 +83,7 @@ birleşik kapların yalnızca bazılarında vardır:
 - Birleşik kaplarda `key_compare` (ölçütün türü) ve `value_compare` (elemanları
   karşılaştıran tür; `std::set` ve `std::multiset`'te `key_compare` ile aynıdır,
   `std::map` ve `std::multimap`'te elemanları anahtarlarına göre karşılaştırır) vardır.
-- Sırasız birleşik kaplarda `hasher` (karma işlevinin türü), `key_equal` (eşitlik
+- Sırasız birleşik kaplarda `hasher` (karma fonksiyonunun türü), `key_equal` (eşitlik
   karşılaştırıcısının türü), `local_iterator` ve `const_local_iterator` (`begin(n)` ile
   `end(n)`'in döndürdüğü, tek bir kovayı dolaşan iteratör türleri) vardır
   (Kısım 23.15).
@@ -95,12 +96,12 @@ kullanılan kabın türü olan `container_type` vardır; iteratör türleri yokt
 `std::string` de bir kaptır ve tablodaki tür üyelerine sahiptir;
 `std::string::size_type`, yazının uzunluğunun ve karakter indekslerinin türüdür.
 
-**Aşağıdaki örnekteki gibi, işlev bloğunda türü bir şablon parametresinin tür üyesi olan
-bir değişken bildirilirken tür üyesinin isminin (ör. `C::value_type`) başına `typename`
-yazılır.** Aşağıdaki işlev şablonu, dolaşılabilen ve elemanları `+=` ile toplanabilen bir
-kabın (ör. `std::vector<int>`, `std::list<double>`) elemanlarını toplar; toplamın türü
-kabın `value_type`'ıdır; işlevin geri dönüş türü de `return` deyiminden bu tür olarak
-çıkarılır (Kısım 4.6):
+**Aşağıdaki örnekteki gibi, fonksiyon bloğunda türü bir şablon parametresinin tür üyesi
+olan bir değişken bildirilirken tür üyesinin isminin (ör. `C::value_type`) başına
+`typename` yazılır.** Aşağıdaki fonksiyon şablonu, dolaşılabilen ve elemanları `+=` ile
+toplanabilen bir kabın (ör. `std::vector<int>`, `std::list<double>`) elemanlarını toplar;
+toplamın türü kabın `value_type`'ıdır; fonksiyonun geri dönüş türü de `return` deyiminden
+bu tür olarak çıkarılır (Kısım 4.6):
 
 ```cpp
 template<typename C>
@@ -115,7 +116,7 @@ auto topla(const C& c)
 
 Şablon parametresine bağımlı olan `C::value_type` gibi isimlere **bağımlı isim**
 *(dependent name)* denir; derleyici, şablonun tanımında bu ismin bir tür olduğunu bilemez.
-İşlev bloğundaki bu bildirimde başına `typename` yazılmazsa sentaks hatası olur. Hangi
+Fonksiyon bloğundaki bu bildirimde başına `typename` yazılmazsa sentaks hatası olur. Hangi
 bağlamlarda `typename` gerektiği Cilt II Kısım 4.9'da anlatılır.
 `topla(std::vector<int>{1, 2, 3})` çağrısı `int` türünden 6, `topla(std::list<double>{0.5,
 1.5})` çağrısı `double` türünden 2 değerini döndürür.

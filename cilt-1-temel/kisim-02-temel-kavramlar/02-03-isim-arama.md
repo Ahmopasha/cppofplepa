@@ -12,8 +12,8 @@ Derleyici bir isim gördüğünde onu bir varlıkla eşleştirmek zorundadır. B
 arama** *(name lookup)* denir.
 
 Kuralın tek cümlelik hâli şudur: **arama, ismin bulunduğu ilk kapsamda durur.** Bulunan
-ismin işe yarayıp yaramadığına bakılmaz; arama orada biter. İşlev çağrılarında, argümanın
-türüne bağlı ek bir arama da yapılabilir (Kısım 16.5).
+ismin işe yarayıp yaramadığına bakılmaz; arama orada biter. Fonksiyon çağrılarında,
+argümanın türüne bağlı ek bir arama da yapılabilir (Kısım 16.5).
 
 ```cpp
 void func(int);
@@ -26,7 +26,7 @@ int main()
 }
 ```
 
-Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama, işlev yükleme
+Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama, fonksiyon yükleme
 çözümlemesinden **önce** ve ondan bağımsız yapılır. Sıra şudur:
 
 1. **İsim arama** — ismin hangi kapsamda olduğu bulunur

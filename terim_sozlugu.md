@@ -57,13 +57,13 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | object file | nesne dosyası | Cilt I 0.3 |
 | translation unit | çeviri birimi | Cilt I 0.3 |
 | move constructor | taşıyan kurucu işlev | Cilt I 2.4.7 |
-| move assignment operator | taşıyan atama işlevi | Cilt I 2.4.7 |
+| move assignment operator | taşıyan atama fonksiyonu | Cilt I 2.4.7 |
 | binary literal | ikilik sabit | Cilt I 2.8 |
 | digit separator | basamak ayırıcı | Cilt I 2.8 |
 | raw string literal | ham yazı sabiti | Cilt I 2.8 |
 | null pointer constant | boş gösterici sabiti | Cilt I 1.5 |
 | basic character set | temel karakter kümesi | Cilt I 1.2 |
-| implicit function declaration | örtülü işlev bildirimi | Cilt I 1.6 |
+| implicit function declaration | örtülü fonksiyon bildirimi | Cilt I 1.6 |
 | enumerator | numaralandırıcı | Cilt I 1.8 |
 | underlying type | temel tür | Cilt I 1.8 |
 | language linkage | dil bağlantısı | Cilt I 1.10 |
@@ -99,7 +99,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
 | data member | veri elemanı | Cilt I 12.2 |
-| member function | üye işlev | Cilt I 12.2 |
+| member function | üye fonksiyon | Cilt I 12.2 |
 | type member / nested type | tür üyesi / içsel tür | Cilt I 12.2, 12.18 |
 | constructor | kurucu işlev | Cilt I 12.8 |
 | destructor | sonlandırıcı işlev | Cilt I 12.9 |
@@ -108,7 +108,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | converting constructor | dönüştüren kurucu işlev | Cilt I 12.13 |
 | target constructor | hedef kurucu işlev | Cilt I 12.12 |
 | ill-formed, no diagnostic required | derleyicinin bildirmek zorunda olmadığı hata | Cilt I 12.12 |
-| special member functions | özel üye işlevler | Cilt I 13.1 |
+| special member functions | özel üye fonksiyonlar | Cilt I 13.1 |
 | shallow / deep copy | sığ / derin kopyalama | Cilt I 13.5 |
 | memberwise copy | üye üye kopyalama | Cilt I 13.2 |
 | object slicing | nesne dilimlenmesi | Cilt I 17.9 |
@@ -131,13 +131,13 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | forward declaration | ileri bildirim | Cilt I 2.6 |
 | floating-point type | gerçek sayı türü | Cilt I 3.7 |
 
-### İşlevler ve şablonlar
+### Fonksiyonlar ve şablonlar
 
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
-| function overloading | işlev yüklemesi | Cilt I 9.1 |
+| function overloading | fonksiyon yüklemesi | Cilt I 9.1 |
 | three-way comparison operator | üç yollu karşılaştırma operatörü | Cilt I 14.5 (ayrıntısı Cilt II 16.4) |
-| hash function | karma işlevi | Cilt I 23.4 |
+| hash function | karma fonksiyonu | Cilt I 23.4 |
 | overload resolution | yükleme çözümlemesi | Cilt I 9.3 |
 | viable function | uygun aday | Cilt I 9.4 |
 | ambiguity | çift anlamlılık | Cilt I 9.4 |
@@ -172,7 +172,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | implicit instantiation | örtülü örnekleme | Cilt II 4.2 |
 | explicit specialization | tam özelleştirme | Cilt II 4.3 |
 | partial specialization | kısmi özelleştirme | Cilt II 4.4 |
-| function parameter pack | işlev parametre paketi | Cilt II 4.5 |
+| function parameter pack | fonksiyon parametre paketi | Cilt II 4.5 |
 | stream iterator | akım iteratörü | Cilt II 4.12 |
 | insert iterator | ekleme iteratörü | Cilt I 23.19 (Cilt II 4.12) |
 | stable (sorting) | kararlı (sıralama) | Cilt I 23.20 |
@@ -181,7 +181,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | binary search | ikili arama | Cilt I 23.21 |
 | binary tree | ikili ağaç | Cilt I 23.22 |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
-| metafunction | meta işlev | Cilt II 5.1 |
+| metafunction | meta fonksiyon | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |
 | concept | kavram | Cilt II 7.1 |
 | requires-clause | `requires` cümlesi | Cilt II 7.2 |
@@ -209,11 +209,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | base class | taban sınıf | Cilt I 17.1 |
 | derived class | türemiş sınıf | Cilt I 17.1 |
 | polymorphism | çok biçimlilik | Cilt I 17.6 |
-| virtual function | sanal işlev | Cilt I 17.6 |
+| virtual function | sanal fonksiyon | Cilt I 17.6 |
 | overriding | geçersiz kılma | Cilt I 17.6 |
 | polymorphic class | çok biçimli sınıf | Cilt I 17.6 |
 | identifier with special meaning | özel anlamlı isim | Cilt I 17.6 |
-| pure virtual function | saf sanal işlev | Cilt I 17.8 |
+| pure virtual function | saf sanal fonksiyon | Cilt I 17.8 |
 | abstract class | soyut sınıf | Cilt I 17.8 |
 | concrete class | somut sınıf | Cilt I 17.8 |
 | exception | hata | Cilt I 18.1 |
@@ -226,7 +226,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | basic / strong guarantee | temel / güçlü garanti | Cilt II 13.1 |
 | nothrow guarantee | hata göndermeme garantisi | Cilt II 13.1 |
 | potentially-throwing expression | hata gönderebilen ifade | Cilt II 13.2 |
-| function-try-block | işlev `try` bloğu | Cilt II 13.5 |
+| function-try-block | fonksiyon `try` bloğu | Cilt II 13.5 |
 | moved-from state | kaynağı devralınmış nesne durumu | Cilt I 2.4.7 |
 | copy elision | kopyalama eliminasyonu | Cilt II 3.1 |
 | pessimistic move | çevrilmedi | Cilt II 2.7 |
@@ -337,7 +337,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | hosted implementation | barındırılan gerçekleme | Cilt II 15.8 |
 | execution policy | çalıştırma ilkesi | Cilt II 15.9 |
 | vectorization-unsafe | vektörleşmeye uygun olmayan | Cilt II 15.9 |
-| element access function | öğe erişim işlevi | Cilt II 15.9 |
+| element access function | öğe erişim fonksiyonu | Cilt II 15.9 |
 | false sharing | yanlış paylaşım | Cilt II 17.8 |
 | constant initialization | sabit ilk değer verme | Cilt II 3.1 (ayrıntısı Cilt II 17.5) |
 | eligible (special member function) | uygun | Cilt II 3.3 |
@@ -356,8 +356,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | locale-specific form | yerel ayara özgü biçim | Cilt II 10.3 |
 | ordinary literal encoding | sıradan yazı sabiti kodlaması | Cilt II 10.6 |
 | fixed underlying type | temel türü belli | Cilt II 11.7 |
-| immediate function | ivedi işlev | Cilt II 18.3 |
-| immediate function context | ivedi işlev bağlamı | Cilt II 18.3 |
+| immediate function | ivedi fonksiyon | Cilt II 18.3 |
+| immediate function context | ivedi fonksiyon bağlamı | Cilt II 18.3 |
 
 ### Deyimler
 
@@ -405,6 +405,7 @@ Karar kayıtlarında dağınık duran kararların dizini.
 | `opaque` betimlemesi çevrilmedi, sözlüğe alınmadı | Cilt II 9 karar kaydı |
 | `requires requires` yazımı kitapta hiç kullanılmadı | Cilt II 7 karar kaydı |
 | Deyim numaraları (notlardaki 1–21) kitaba taşınmadı | Cilt II 14 karar kaydı |
+| *function* → fonksiyon; yalnızca "kurucu işlev" ve "sonlandırıcı işlev" kalır. Notlardaki kullanım böyle: "fonksiyon" ağır basıyor, "üye fonksiyon" ve "sanal fonksiyon" var, "kurucu fonksiyon" hiç yok (kullanıcı kararı, 2026-12-22) | DEGISIKLIKLER.md, 2026-12 |
 
 ---
 
@@ -426,8 +427,9 @@ karşılık bulunmadı.
 ## 6. Kullanılmayan karşılıklar
 
 Aşağıdaki sözcükler kitapta yerine sağdaki karşılık kullanılmak üzere bırakıldı.
-`araclar/derle.py`, kod blokları dışında bunlardan birini görürse uyarır.
+`araclar/derle.py`, kod blokları dışında bunlardan birini görürse uyarır; "İstisna"
+sütunundaki öbekler uyarı vermez.
 
-| Kullanılmaz | Yerine |
-|---|---|
-| fonksiyon | işlev |
+| Kullanılmaz | Yerine | İstisna |
+|---|---|---|
+| işlev | fonksiyon | kurucu işlev, sonlandırıcı işlev |

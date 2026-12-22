@@ -13,12 +13,13 @@ ilgilendirir: `noreturn`, `likely` ve `unlikely` programın akışı, `no_unique
 nesnelerin bellekteki yerleşimi, `carries_dependency` eşzamanlı programlama için bilgi
 verir.
 
-**`[[noreturn]]`, işlevin kendisini çağırana geri dönmeyeceğini söyler.** Bir işlev
-bildirimine yazılır. Geri dönüş türünün `void` olmasıyla karıştırılmamalıdır: `void`
-döndüren sıradan bir işlev değer vermez, ama işi bitince çağırana döner. `[[noreturn]]`
-yazılmış işlevde ise çağrının ardındaki koda geçilmez; işlev örneğin bir hata gönderir ya
-da programı sonlandırır. Standart kütüphanenin programı sonlandıran `std::terminate`,
-`std::abort` (Kısım 18.10) ve `std::exit` işlevleri böyle bildirilmiştir:
+**`[[noreturn]]`, fonksiyonun kendisini çağırana geri dönmeyeceğini söyler.** Bir
+fonksiyon bildirimine yazılır. Geri dönüş türünün `void` olmasıyla karıştırılmamalıdır:
+`void` döndüren sıradan bir fonksiyon değer vermez, ama işi bitince çağırana döner.
+`[[noreturn]]` yazılmış fonksiyonda ise çağrının ardındaki koda geçilmez; fonksiyon
+örneğin bir hata gönderir ya da programı sonlandırır. Standart kütüphanenin programı
+sonlandıran `std::terminate`, `std::abort` (Kısım 18.10) ve `std::exit` fonksiyonları
+böyle bildirilmiştir:
 
 ```cpp
 [[noreturn]] void hata_bildir(const std::string& ileti)
@@ -30,15 +31,15 @@ int bol(int a, int b)
 {
     if (b != 0)
         return a / b;
-    hata_bildir("sıfıra bölme");   // geri dönülmez: akış işlevin sonuna ulaşmaz
+    hata_bildir("sıfıra bölme");   // geri dönülmez: akış fonksiyonun sonuna ulaşmaz
 }
 ```
 
 `hata_bildir`'in geri dönmediği, gövdesine bakmadan, bildirimindeki `[[noreturn]]`'den
 anlaşılır. Gönderilen hata çağıranda yakalanabilir; hata göndererek çıkmak geri dönüş
-sayılmaz. `[[noreturn]]` işlevin geri dönmesini engellemez; programcının verdiği bir
-sözdür. Bu *attribute* ile bildirilmiş bir işlev çağrılır ve geri dönerse tanımsız
-davranış oluşur. Derleyicinin, geri dönebilecek böyle bir işlev için uyarı vermesi
+sayılmaz. `[[noreturn]]` fonksiyonun geri dönmesini engellemez; programcının verdiği bir
+sözdür. Bu *attribute* ile bildirilmiş bir fonksiyon çağrılır ve geri dönerse tanımsız
+davranış oluşur. Derleyicinin, geri dönebilecek böyle bir fonksiyon için uyarı vermesi
 önerilir:
 
 ```cpp
@@ -49,15 +50,15 @@ davranış oluşur. Derleyicinin, geri dönebilecek böyle bir işlev için uyar
 }                              // kod 0 ya da negatifse geri döner: tanımsız davranış
 ```
 
-Bir çeviri biriminde bir işlevin herhangi bir bildirimine `[[noreturn]]` yazılıyorsa, o
-birimdeki ilk bildirimine de yazılmalıdır; yazılmazsa sentaks hatasıdır:
+Bir çeviri biriminde bir fonksiyonun herhangi bir bildirimine `[[noreturn]]` yazılıyorsa,
+o birimdeki ilk bildirimine de yazılmalıdır; yazılmazsa sentaks hatasıdır:
 
 ```cpp
 void kapat();
 [[noreturn]] void kapat();     // sentaks hatası: ilk bildirimde [[noreturn]] yok
 ```
 
-İşlev bir çeviri biriminde `[[noreturn]]` ile, bir başkasında onsuz bildirilirse bu,
+Fonksiyon bir çeviri biriminde `[[noreturn]]` ile, bir başkasında onsuz bildirilirse bu,
 derleyicinin bildirmek zorunda olmadığı bir hatadır: program geçersizdir, ama derleyici
 bunu bildirmeyebilir.
 
@@ -108,7 +109,7 @@ sentaks hatasıdır.
 
 **`[[no_unique_address]]`, bir veri elemanının kendine ait bir adrese gereksinimi
 olmadığını söyler (C++20'den itibaren).** Statik olmayan bir veri elemanına yazılır. Boş
-bir sınıf türünden (örneğin statik olmayan veri elemanı, sanal işlevi ve taban sınıfı
+bir sınıf türünden (örneğin statik olmayan veri elemanı, sanal fonksiyonu ve taban sınıfı
 olmayan bir sınıftan) veri elemanı da olağan durumda en az bir bayt yer kaplar; çünkü
 sınıfın öteki elemanlarından ayrı bir adresi olmalıdır. `[[no_unique_address]]` bu
 zorunluluğu kaldırır:
@@ -127,6 +128,6 @@ adreste bulunamaz. Aynı işi kalıtımla yapan eski yol ve ikisinin farkı Cilt
 anlatılıyor (Cilt II, Kısım 6.8).
 
 **`[[carries_dependency]]`, eşzamanlı programlamada alt düzey kod içindir ve ender
-kullanılır.** Bir işleve ya da işlev parametresine yazılır; atomik işlemlerin
+kullanılır.** Bir fonksiyona ya da fonksiyon parametresine yazılır; atomik işlemlerin
 `std::memory_order::consume` sıralamasıyla (Cilt II, Kısım 15.8) birlikte kullanılır.
 Programın anlamını değiştirmez, derleyicinin daha verimli kod üretmesini sağlayabilir.

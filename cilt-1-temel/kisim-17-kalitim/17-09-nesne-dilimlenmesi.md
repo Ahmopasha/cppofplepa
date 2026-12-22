@@ -24,5 +24,5 @@ r.ciz();              // Daire::ciz çağrılır
 ```
 
 Kural buradan çıkar: **çok biçimli davranış istiyorsanız gösterici veya referans
-kullanın, değer kullanmayın.** Bu, işlev parametreleri için de geçerlidir; taban sınıf
+kullanın, değer kullanmayın.** Bu, fonksiyon parametreleri için de geçerlidir; taban sınıf
 türünü değerle parametre olarak almayın.

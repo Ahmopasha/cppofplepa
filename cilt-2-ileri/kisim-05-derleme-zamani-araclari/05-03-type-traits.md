@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 5.3 `type_traits`
 
-Standart kütüphanenin hazır meta işlev koleksiyonudur. Üç gruba ayrılır.
+Standart kütüphanenin hazır meta fonksiyon koleksiyonudur. Üç gruba ayrılır.
 
 **Tür sorgulayanlar** — `value` üzerinden `bool` döndürür.
 
@@ -44,6 +44,6 @@ std::remove_reference_t<T>     // ::type yerine
 Yeni kodda kısaltmaları kullanın. Uzun biçimler C++11 dönemine aittir.
 
 `std::decay`, argümanın değerle geçirilmesi hâlinde oluşacak türü verir: referanslık ile
-üst düzey `const` ve `volatile` düşer; dizi türü öğe göstericisine, işlev türü işlev
-göstericisine **çürür** (Cilt I Kısım 4.3). Cilt I Kısım 4.2'deki `auto x = expr;`
-kalıbının meta işlev karşılığıdır.
+üst düzey `const` ve `volatile` düşer; dizi türü öğe göstericisine, fonksiyon türü
+fonksiyon göstericisine **çürür** (Cilt I Kısım 4.3). Cilt I Kısım 4.2'deki
+`auto x = expr;` kalıbının meta fonksiyon karşılığıdır.

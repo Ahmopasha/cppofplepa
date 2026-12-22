@@ -14,13 +14,13 @@ Ne veri elemanı ne de arayüzü olan bir sınıf ne işe yarar? Etiketleme, ilk
 
 Böyle bir sınıfın `sizeof` değeri sıfır olamaz; tam bir nesnenin ve sıradan bir veri
 elemanının boyutu sıfırdan büyük olmalıdır. Ancak boş sınıf bir **taban sınıf** olarak
-kullanıldığında ona yer ayrılmayabilir. Buna *empty base optimization* denir. Sanal işlevi
-ya da sanal tabanı (Kısım 6.11), boyutu sıfırdan büyük bir alt nesnesi ya da uzunluğu
-sıfırdan büyük adsız bit alanı olan bir sınıf türünden alt nesnenin boyutu her zaman
-sıfırdan büyüktür. Bunların dışında, boş sınıf **standart düzenli** *(standard-layout)*
-bir sınıfsa taban alt nesnesinin boyutu sıfırdır; öteki boş sınıflarda durum gerçeklemeye
-bağlıdır. Boş bir sınıfın standart düzenli olması için sanal işlevi ya da sanal tabanı
-olmamalı, aynı türden birden fazla taban alt nesnesi de bulunmamalıdır.
+kullanıldığında ona yer ayrılmayabilir. Buna *empty base optimization* denir. Sanal
+fonksiyonu ya da sanal tabanı (Kısım 6.11), boyutu sıfırdan büyük bir alt nesnesi ya da
+uzunluğu sıfırdan büyük adsız bit alanı olan bir sınıf türünden alt nesnenin boyutu her
+zaman sıfırdan büyüktür. Bunların dışında, boş sınıf **standart düzenli**
+*(standard-layout)* bir sınıfsa taban alt nesnesinin boyutu sıfırdır; öteki boş sınıflarda
+durum gerçeklemeye bağlıdır. Boş bir sınıfın standart düzenli olması için sanal fonksiyonu
+ya da sanal tabanı olmamalı, aynı türden birden fazla taban alt nesnesi de bulunmamalıdır.
 
 ```cpp
 struct Bos { };

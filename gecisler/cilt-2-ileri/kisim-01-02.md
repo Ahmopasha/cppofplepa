@@ -10,5 +10,5 @@ son_kontrol: "2026-10 (C++23)"
 
 Kısım 1, bir ifadenin kaynağının ne zaman devralınabileceğini değer kategorileri üzerinden
 tanımladı. Bu bölüm o tanımın sınıflar tarafındaki karşılığını ele alıyor: kaynağı
-devralan işlevlerin ne zaman var olduğu, ne zaman bastırıldığı ve hangi koşullarda yerini
-sessizce kopyalamaya bıraktığı.
+devralan fonksiyonların ne zaman var olduğu, ne zaman bastırıldığı ve hangi koşullarda
+yerini sessizce kopyalamaya bıraktığı.

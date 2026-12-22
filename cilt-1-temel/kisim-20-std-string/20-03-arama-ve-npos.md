@@ -27,5 +27,5 @@ int i = s.find("abc");     // yanlış — npos int'e sığmaz
 auto i = s.find("abc");    // doğru
 ```
 
-Diğer arama işlevleri: `rfind`, `find_first_of`, `find_last_of`, `find_first_not_of`,
+Diğer arama fonksiyonları: `rfind`, `find_first_of`, `find_last_of`, `find_first_not_of`,
 `find_last_not_of`.

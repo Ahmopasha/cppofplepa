@@ -15,6 +15,6 @@ hangi uzunluğa kadar yapıldığı gerçeklemeden gerçeklemeye değişir.
 
 Pratik sonucu, kısa yazılarla çalışmanın sanıldığından ucuz olabilmesidir.
 
-Bir işlev, parametresi olan yazıyı yalnızca okuyacaksa onu `const std::string&` olarak
+Bir fonksiyon, parametresi olan yazıyı yalnızca okuyacaksa onu `const std::string&` olarak
 almak, argüman bir `std::string` olduğunda kopyalamayı önler. `std::string_view` (Cilt II,
 Kısım 11.2) çoğu zaman daha da iyidir.

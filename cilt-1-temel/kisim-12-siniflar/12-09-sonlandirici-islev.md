@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 12.9 Sonlandırıcı işlev
 
-Nesnenin hayatını bitiren üye işlevdir. İsmi `~` ile başlar, parametre almaz, geri dönüş
-türü yoktur, `static` olamaz ve bir sınıfta yalnızca bir tane bulunabilir.
+Nesnenin hayatını bitiren üye fonksiyondur. İsmi `~` ile başlar, parametre almaz, geri
+dönüş türü yoktur, `static` olamaz ve bir sınıfta yalnızca bir tane bulunabilir.
 
 ```cpp
 class Myclass {

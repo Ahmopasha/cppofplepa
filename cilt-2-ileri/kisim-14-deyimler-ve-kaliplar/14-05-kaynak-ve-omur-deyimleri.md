@@ -55,7 +55,7 @@ if (f) {                                    // açılamadıysa kapatılacak bir 
 }
 ```
 
-`iptal()` işlevi, işlem başarılı olduğunda geri almayı durdurmaya yarar; işlem
+`iptal()` fonksiyonu, işlem başarılı olduğunda geri almayı durdurmaya yarar; işlem
 tabanlı kodda kullanılır.
 
 ### Nifty Counter
@@ -77,5 +77,5 @@ nesnenin sonlandırıcı işlevi elle çağrılır.
 Standart, `std::cout` ve öteki akım nesneleri için benzer bir davranış ister:
 `<iostream>`'u dahil etmenin sonucu, sanki başlık statik ömürlü bir `std::ios_base::Init`
 nesnesi tanımlıyormuş gibidir. Akım nesneleri bu türden ilk nesne oluşturulurken ya da
-ondan önce ve her durumda `main` işlevinin gövdesi çalışmaya başlamadan önce kurulur ve
-program boyunca yok edilmez.
+ondan önce ve her durumda `main` fonksiyonunun gövdesi çalışmaya başlamadan önce kurulur
+ve program boyunca yok edilmez.

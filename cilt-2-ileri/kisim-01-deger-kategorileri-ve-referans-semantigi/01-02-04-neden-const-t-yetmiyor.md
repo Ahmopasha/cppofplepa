@@ -8,14 +8,14 @@ son_kontrol: "2026-10 (C++23)"
 
 ### 1.2.4 Neden `const T&` yetmiyor
 
-`T&&` parametreli bir işleve gönderebildiğiniz ifadeleri, `const T&` parametreli bir
-işleve de gönderebilirsiniz (`volatile` nitelikli R-Value'lar dışında). Öyleyse fark
+`T&&` parametreli bir fonksiyona gönderebildiğiniz ifadeleri, `const T&` parametreli bir
+fonksiyona da gönderebilirsiniz (`volatile` nitelikli R-Value'lar dışında). Öyleyse fark
 nedir?
 
-Fark, **gövdenin içinde** ortaya çıkar. `const T&` parametreli işlevin gövdesinde
+Fark, **gövdenin içinde** ortaya çıkar. `const T&` parametreli fonksiyonun gövdesinde
 argümanın değer kategorisi ve `const`luğu **kaybolmuştur**; elinizde yalnızca "bir
-şeye `const` referans" vardır. `T&&` parametreli işlevin gövdesinde ise bu iki bilgi
+şeye `const` referans" vardır. `T&&` parametreli fonksiyonun gövdesinde ise bu iki bilgi
 `T`'nin içinde korunur.
 
-Bilgiyi korumak tek başına bir amaç değildir. Amaç, o bilgiyi **bir sonraki işleve
+Bilgiyi korumak tek başına bir amaç değildir. Amaç, o bilgiyi **bir sonraki fonksiyona
 aktarabilmektir.**

@@ -10,4 +10,4 @@ son_kontrol: "2026-10 (C++20)"
 
 `std::string` türünden bir veri elemanı barındıran her sınıf, bir sınıfı başka bir sınıfın
 parçası yapar. Bu ilişkinin kendi kuralları vardır: parçaların hangi sırayla hayata
-geldiği ve özel üye işlevlerin bu durumda nasıl davrandığı bu bölümün konusu.
+geldiği ve özel üye fonksiyonların bu durumda nasıl davrandığı bu bölümün konusu.

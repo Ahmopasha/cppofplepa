@@ -25,7 +25,7 @@ std::vector<int, KendiAyiricim<int>> v;
 ```
 
 Bir ayırıcının sunması gereken asgari arayüz şunlardır: `value_type` tür üyesi, `allocate`
-ve `deallocate` üye işlevleri, `==` karşılaştırması, başka bir türe yeniden bağlanmış
+ve `deallocate` üye fonksiyonları, `==` karşılaştırması, başka bir türe yeniden bağlanmış
 ayırıcıdan dönüştüren kurucu işlev ve kopyalama ile taşıma (çoğu zaman örtülü olanlar
 yeter); bu kurucu işlevler, `==` ve `deallocate` hata göndermemelidir. Kalanını
 `std::allocator_traits` varsayılan değerlerle tamamlar. Yalnızca `rebind` için varsayılan,

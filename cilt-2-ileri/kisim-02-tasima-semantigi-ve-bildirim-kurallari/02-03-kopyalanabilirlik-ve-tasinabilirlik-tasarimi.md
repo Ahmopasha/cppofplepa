@@ -20,7 +20,7 @@ public:
 };
 ```
 
-Kopyalayan işlevleri bildirmek taşıyanları *not declared* yapar; ayrıca silmeye gerek
+Kopyalayan fonksiyonları bildirmek taşıyanları *not declared* yapar; ayrıca silmeye gerek
 yoktur. `std::mutex` bu gruptadır.
 
 **Kopyalanamaz ama taşınabilir:**
@@ -33,5 +33,5 @@ public:
 };
 ```
 
-Taşıyan işlevleri bildirmek kopyalayanları siler. `std::unique_ptr` ve `std::thread` bu
-gruptadır.
+Taşıyan fonksiyonları bildirmek kopyalayanları siler. `std::unique_ptr` ve `std::thread`
+bu gruptadır.

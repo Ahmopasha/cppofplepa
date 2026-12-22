@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 19.4 Ne zaman kullanmamalı
 
-RTTI kullanma ihtiyacı, çoğu zaman tasarımın sanal işlevlerle çözülmesi gereken bir yerde
-çözülmediğinin işaretidir.
+RTTI kullanma ihtiyacı, çoğu zaman tasarımın sanal fonksiyonlarla çözülmesi gereken bir
+yerde çözülmediğinin işaretidir.
 
 <!-- kod-baglam
 struct Kare : Sekil { };
@@ -23,7 +23,7 @@ if (typeid(*s) == typeid(Daire))       daire_ciz(s);
 else if (typeid(*s) == typeid(Kare))   kare_ciz(s);
 ```
 
-Bu koda her yeni şekil türü eklendiğinde dokunmanız gerekir. Sanal bir `ciz()` işlevi
+Bu koda her yeni şekil türü eklendiğinde dokunmanız gerekir. Sanal bir `ciz()` fonksiyonu
 aynı işi yapar ve yeni türler eklendiğinde değişmez (bkz. Kısım 17.6).
 
 RTTI'nin meşru kullanımı, hiyerarşinin dışından gelen ve genişletilemeyen durumlardır:

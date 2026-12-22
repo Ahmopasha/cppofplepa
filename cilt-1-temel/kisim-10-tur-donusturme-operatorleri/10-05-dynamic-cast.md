@@ -26,5 +26,5 @@ Başarısız olursa göstericilerde `nullptr` döndürür, referanslarda `std::b
 (Kısım 18). Ayrıntısı ve maliyeti: **Kısım 19 (RTTI).**
 
 Bu denetimli aşağı dönüşüm için taban sınıfın çok biçimli olması, yani en az bir sanal
-işlevi bulunması gerekir; yoksa sentaks hatası alırsınız. Türemiş sınıftan taban sınıfa
-dönüşümde (Kısım 17.4) bu koşul aranmaz.
+fonksiyonu bulunması gerekir; yoksa sentaks hatası alırsınız. Türemiş sınıftan taban
+sınıfa dönüşümde (Kısım 17.4) bu koşul aranmaz.

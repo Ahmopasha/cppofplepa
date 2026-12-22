@@ -89,7 +89,7 @@ for (; p != q; ++p)
 ```
 
 **`std::regex_replace` eşleşmeleri değiştirilmiş yeni bir yazı döndürür; aranan yazı
-değişmez.** İşlev aranan yazıyı, kalıbı ve her eşleşmenin yerine konacak yazıyı alır.
+değişmez.** Fonksiyon aranan yazıyı, kalıbı ve her eşleşmenin yerine konacak yazıyı alır.
 Eşleşmeyen parçalar olduğu gibi kopyalanır. Yerine konacak yazıdaki `$` işaretleri
 varsayılan olarak ECMAScript'in kurallarıyla yorumlanır: `$&` yerine eşleşmenin tamamı,
 `$n` (`$1`, `$2` …) yerine `n`. alt ifadenin eşleştiği parça gelir; `$$` tek bir `$`

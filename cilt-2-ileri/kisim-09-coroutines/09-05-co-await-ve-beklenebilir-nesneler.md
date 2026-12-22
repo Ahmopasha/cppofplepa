@@ -13,7 +13,7 @@ yazılmış bir `co_await`'te operand önce, `promise_type` kapsamında `await_t
 bulunursa ona verilir (`co_yield`'in ve `initial_suspend`/`final_suspend`'in örtük
 `co_await`'lerinde bu adım atlanır); ortaya çıkan nesne için uygulanabilir bir
 `operator co_await` varsa onun sonucu, yoksa nesnenin kendisi kullanılır. Elde edilen
-nesne üç üye işlev sunmalıdır:
+nesne üç üye fonksiyon sunmalıdır:
 
 ```cpp
 struct Bekleyici {
@@ -25,7 +25,7 @@ struct Bekleyici {
 
 Sıra şudur. Önce `await_ready` çağrılır; doğru dönerse askıya alma hiç olmaz. Yanlış
 dönerse eşyordam askıya alınmış sayılır ve ardından `await_suspend` çağrılır; tutamak bu
-işleve verilir, eşyordam askıda kaldığı sürece daha sonra bu tutamakla devam
+fonksiyona verilir, eşyordam askıda kaldığı sürece daha sonra bu tutamakla devam
 ettirilebilir; son askıya alma noktasındaki bir eşyordamı devam ettirmek tanımsız
 davranıştır. `await_suspend` `void`, `bool` ya da bir `std::coroutine_handle`
 döndürebilir: `void` döndürürse ya da `bool` olarak `true` verirse denetim eşyordamı

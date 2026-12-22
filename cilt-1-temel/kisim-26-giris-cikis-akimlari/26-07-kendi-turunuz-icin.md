@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 26.7 Kendi türünüz için `<<`
 
-Kısım 14.5'te anlatıldı; burada tekrarlanmıyor. Özet: global işlev olmak zorundadır,
+Kısım 14.5'te anlatıldı; burada tekrarlanmıyor. Özet: global fonksiyon olmak zorundadır,
 akımı referansla alır ve referansla döndürür.
 
 ```cpp
@@ -18,5 +18,5 @@ std::ostream& operator<<(std::ostream& os, const Kesir& k)
 }
 ```
 
-Akım nesnesini `std::ostream&` olarak alın, `std::cout` olarak değil; işleviniz böylece
-dosya ve yazı akımlarıyla da çalışır.
+Akım nesnesini `std::ostream&` olarak alın, `std::cout` olarak değil; fonksiyonunuz
+böylece dosya ve yazı akımlarıyla da çalışır.

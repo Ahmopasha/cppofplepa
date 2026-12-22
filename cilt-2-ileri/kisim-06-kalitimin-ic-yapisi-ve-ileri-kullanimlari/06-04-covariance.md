@@ -8,9 +8,9 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 6.4 Covariance
 
-Geçersiz kılan işlevin geri dönüş türü, taban sınıftakiyle aynı olmak zorunda değildir.
-Taban sınıf `B*` döndürüyorsa türemiş sınıf, `B`'den türetilmiş bir `D*` döndürebilir.
-Buna *covariant return type* denir.
+Geçersiz kılan fonksiyonun geri dönüş türü, taban sınıftakiyle aynı olmak zorunda
+değildir. Taban sınıf `B*` döndürüyorsa türemiş sınıf, `B`'den türetilmiş bir `D*`
+döndürebilir. Buna *covariant return type* denir.
 
 ```cpp
 class Sekil {

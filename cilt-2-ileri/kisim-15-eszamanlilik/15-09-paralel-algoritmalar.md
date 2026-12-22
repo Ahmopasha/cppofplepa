@@ -26,10 +26,10 @@ işi çağıran iş parçacığında da yapabilir.
 
 Kullanım koşulları katıdır. Geçirdiğiniz çağrılabilir nesneler **data race üretmemeli**.
 `std::execution::par_unseq` ve `std::execution::unseq` durumunda kilit almak gibi
-**vektörleşmeye uygun olmayan** *(vectorization-unsafe)* kütüphane işlevleri de
+**vektörleşmeye uygun olmayan** *(vectorization-unsafe)* kütüphane fonksiyonları da
 çağrılmamalıdır; çağrılırsa davranış tanımsızdır, çünkü vektörleşme işlemlerin birbirine
 geçmesine yol açar. Standart ilkelerin dördünde de algoritmanın çağırdığı bir **öğe erişim
-işlevinden** *(element access function)*, örneğin geçirdiğiniz karşılaştırıcıdan, hata
+fonksiyonundan** *(element access function)*, örneğin geçirdiğiniz karşılaştırıcıdan, hata
 kaçarsa `std::terminate` çağrılır; bu hata, ilkesiz çağrıdaki gibi çağırana ulaşmaz.
 
 Kazanç her zaman oluşmaz. Standart bir iş parçacığı kurulmasını bile garanti etmez; küçük

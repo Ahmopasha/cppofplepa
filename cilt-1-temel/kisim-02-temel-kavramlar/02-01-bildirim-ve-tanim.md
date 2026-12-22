@@ -31,5 +31,5 @@ class Myclass { int a; }; // tanım
 Ayrımın pratik karşılığı şudur: bir ismi **kullanabilmek** için çoğu zaman bildirimini
 görmek yeterlidir, tanımını görmeniz gerekmez. Bir sınıf türünden nesne oluşturmak ya da
 `sizeof` uygulamak ise sınıfın tanımını gerektirir (Kısım 2.6). Bu yüzden bildirimler ve
-sınıf tanımları başlık dosyalarına, `inline` olmayan işlevlerin tanımları kaynak dosyalara
-konur (Kısım 0.4).
+sınıf tanımları başlık dosyalarına, `inline` olmayan fonksiyonların tanımları kaynak
+dosyalara konur (Kısım 0.4).

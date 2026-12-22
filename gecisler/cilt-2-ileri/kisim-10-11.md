@@ -9,6 +9,6 @@ son_kontrol: "2026-10 (C++23)"
 ---
 
 `std::format`, biçimlendirmedeki hataları tür sistemine yakalatıyordu. Bu bölümdeki türler
-aynı ilkeyi işlev arayüzlerine uygular: "değer olmayabilir", "şu türlerden biri" ya da
+aynı ilkeyi fonksiyon arayüzlerine uygular: "değer olmayabilir", "şu türlerden biri" ya da
 "sahiplenmeden bakılan bir dizi" gibi niyetleri, `-1` veya `nullptr` gibi özel değerlere
 başvurmadan türün kendisiyle ifade ederler.

@@ -10,13 +10,13 @@ son_kontrol: "2026-12 (C++20)"
 
 **`std::chrono::duration<Rep, Period>` bir süreyi, tik sayısı ve bir tikin uzunluğuyla
 temsil eder.** Bu sınıf şablonu `<chrono>` başlık dosyasındadır ve C++11'de eklenmiştir;
-zaman kütüphanesinin türleri ve işlevleri `std::chrono` isim alanındadır; süre sonekleri
-ise ayrı bir isim alanındadır (aşağıda). `Rep` tik sayısının türüdür; genellikle bir
-aritmetik türdür, aritmetik tür gibi davranan bir sınıf da olabilir. Bu bölümdeki kurallar
-aritmetik tik türleri için anlatılıyor. `Period` bir tikin kaç saniye olduğunu gösteren
-pozitif bir `std::ratio` türüdür (Kısım 28.1); varsayılan şablon argümanı `std::ratio<1>`,
-yani bir saniyedir. Tik sayısını `count` üye işlevi verir; sürenin kendisi tik sayısı ile
-bir tikin uzunluğunun çarpımıdır.
+zaman kütüphanesinin türleri ve fonksiyonları `std::chrono` isim alanındadır; süre
+sonekleri ise ayrı bir isim alanındadır (aşağıda). `Rep` tik sayısının türüdür; genellikle
+bir aritmetik türdür, aritmetik tür gibi davranan bir sınıf da olabilir. Bu bölümdeki
+kurallar aritmetik tik türleri için anlatılıyor. `Period` bir tikin kaç saniye olduğunu
+gösteren pozitif bir `std::ratio` türüdür (Kısım 28.1); varsayılan şablon argümanı
+`std::ratio<1>`, yani bir saniyedir. Tik sayısını `count` üye fonksiyonu verir; sürenin
+kendisi tik sayısı ile bir tikin uzunluğunun çarpımıdır.
 
 **Sık kullanılan birimler için tür eş isimleri vardır.** Tik türleri işaretli tamsayı
 türleridir; standart hangi tür olduğunu belirtmez, yalnızca aşağıdaki en az genişlikleri
@@ -74,9 +74,9 @@ duration<double> k = 3500ms;           // 3.5 s
 milliseconds y = YarimSaniye{131};     // 65500 ms
 ```
 
-**Kesir atılabilecek dönüşüm işlevlerle yapılır.** Koşul sağlanmıyorsa ilk bloktaki
+**Kesir atılabilecek dönüşüm fonksiyonlarla yapılır.** Koşul sağlanmıyorsa ilk bloktaki
 `Kare{x}` gibi bir yazım da sentaks hatasıdır: `std::chrono::seconds{3500ms}` ya da
-`static_cast<std::chrono::seconds>(3500ms)` derlenmez; dönüşüm aşağıdaki işlevlerle
+`static_cast<std::chrono::seconds>(3500ms)` derlenmez; dönüşüm aşağıdaki fonksiyonlarla
 yapılır. `std::chrono::duration_cast<Hedef>`, hedefin tik türü tamsayıysa kesri sıfıra
 doğru atar. Aynı durumda `std::chrono::floor` aşağıya, `std::chrono::ceil` yukarıya
 yuvarlar; `std::chrono::round` en yakın değere yuvarlar, iki değer eşit uzaklıktaysa tik

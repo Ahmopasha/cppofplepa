@@ -14,7 +14,7 @@ olan bir nesnenin dinamik türüne dayanır; kurucu işlev çalışmadan önce o
 yoktur. Ama elinizde bir taban sınıf göstericisi varken, ardındaki nesnenin
 **kendi türünden** bir kopyasını oluşturmak isteyebilirsiniz.
 
-Çözüm, işi sanal bir işleve devretmektir:
+Çözüm, işi sanal bir fonksiyona devretmektir:
 
 ```cpp
 class Sekil {

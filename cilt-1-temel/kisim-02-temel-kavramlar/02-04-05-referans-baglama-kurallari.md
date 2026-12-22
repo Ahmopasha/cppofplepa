@@ -37,7 +37,7 @@ olabilir, daha az olamaz: `const int&` bir `int`'e doğrudan bağlanır, `int&` 
 `const int`'e bağlanamaz. Nesnenin türü, `const` farkı bir yana, referansın türüyle aynı
 ya da ondan türemiş değilse (ör. `int` ile `double`), `T&` bağlanamaz; `const T&` ve `T&&`
 ise, değer o türe dönüştürülebiliyorsa, dönüştürülmüş değeri tutan geçici bir nesneye
-bağlanır (sınıf türlerinde tür dönüştürme operatör işlevleri bu kuralı değiştirebilir;
+bağlanır (sınıf türlerinde tür dönüştürme operatör fonksiyonları bu kuralı değiştirebilir;
 Cilt II, Kısım 16.1):
 
 ```cpp

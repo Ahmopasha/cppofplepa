@@ -16,7 +16,7 @@ void yazdir(const Ts&... args);
 ```
 
 `Ts` bir **parametre paketidir**; sıfır veya daha fazla türü temsil eder. `args` ise bir
-**işlev parametre paketidir** *(function parameter pack)*.
+**fonksiyon parametre paketidir** *(function parameter pack)*.
 
 Paketin eleman sayısı `sizeof...` ile alınır:
 

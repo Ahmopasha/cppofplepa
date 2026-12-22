@@ -10,17 +10,17 @@ son_kontrol: "2026-12 (C++20)"
 
 Bazı durumlarda dil `std::terminate`'i çağırır. Bunların bir kısmını önceki bölümlerde
 gördünüz: gönderilen hata için uygun bir `catch` bloğu bulunamaması (Kısım 18.5), hata
-nesnesini değerle yakalayan bir `catch` parametresine kopyalayan işlevin dışına hata
+nesnesini değerle yakalayan bir `catch` parametresine kopyalayan fonksiyonun dışına hata
 çıkması (Kısım 18.3), işlenmekte olan bir hata yokken `throw;` ifadesinin çalıştırılması
 (Kısım 18.7), yığın geri sarılırken yok edilen bir nesnenin sonlandırıcı işlevinin dışına
-hata çıkması (Kısım 18.8), `noexcept` bir işlevin dışına hata çıkması (Kısım 18.8).
+hata çıkması (Kısım 18.8), `noexcept` bir fonksiyonun dışına hata çıkması (Kısım 18.8).
 
 `std::terminate` geri dönmez. Yaptığı iş, olağan durumda o anda geçerli olan *terminate
-handler* işlevini çağırmaktır. Varsayılan *terminate handler*, sonlandırıcı işlevleri
+handler* fonksiyonunu çağırmaktır. Varsayılan *terminate handler*, sonlandırıcı işlevleri
 çalıştırmadan programı sonlandıran `std::abort`'u çağırır.
 
 `<exception>` başlığındaki `std::set_terminate`, parametresiz ve `void` döndüren bir
-işlevin adresini alır (Kısım 4.3), onu *terminate handler* yapar ve öncekini döndürür:
+fonksiyonun adresini alır (Kısım 4.3), onu *terminate handler* yapar ve öncekini döndürür:
 
 <!-- kod: cikis-sinyal -->
 ```cpp

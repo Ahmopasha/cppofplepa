@@ -9,6 +9,6 @@ son_kontrol: "2026-10 (C++20)"
 ---
 
 Sınıflara geçmeden önce bir bağlayıcı meselesinin çözülmesi gerekiyor. Sınıf tanımları
-başlık dosyalarına konur ve üye işlevlerin gövdeleri sık sık sınıfın içinde yazılır. Böyle
-bir başlık birden fazla kaynak dosyaya dahil edildiğinde bağlayıcının hata vermemesini
-sağlayan araç, bu bölümün konusu olan `inline`'dır.
+başlık dosyalarına konur ve üye fonksiyonların gövdeleri sık sık sınıfın içinde yazılır.
+Böyle bir başlık birden fazla kaynak dosyaya dahil edildiğinde bağlayıcının hata
+vermemesini sağlayan araç, bu bölümün konusu olan `inline`'dır.

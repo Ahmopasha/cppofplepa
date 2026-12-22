@@ -29,11 +29,11 @@ auto kare(int x) { return x * x; }    // int çıkarılır
 ```
 
 Bu kullanımda geri dönüş türü tanımdaki `return` deyiminden çıkarılır, hiç `return` deyimi
-yoksa `void` olur; bu yüzden işlevi kullanan bir ifadeden (örneğin çağrıdan) önce türün
-çıkarılmış olması gerekir. İşlevin dışında bu, tanımın önce gelmesi demektir. İşlev kendi
-gövdesinde ise türü bir `return` deyiminden çıkarıldıktan sonra kendini çağırabilir.
-Başlık ve kaynak dosyasıyla çalışırken bu kural, tanımın aynı çeviri biriminde (Kısım 0.3)
-bulunması demektir. Başlık dosyasında yalnızca bildirimini verip kaynak dosyada
-tanımladığınız bir işlevde bu yazım işe yaramaz: işlev başka kaynak dosyalardan
-çağrılamaz. Tanımı birden çok kaynak dosyanın dahil ettiği bir başlık dosyasına
-yazacaksanız işlevi `inline` tanımlayın (Kısım 11.1).
+yoksa `void` olur; bu yüzden fonksiyonu kullanan bir ifadeden (örneğin çağrıdan) önce
+türün çıkarılmış olması gerekir. Fonksiyonun dışında bu, tanımın önce gelmesi demektir.
+Fonksiyon kendi gövdesinde ise türü bir `return` deyiminden çıkarıldıktan sonra kendini
+çağırabilir. Başlık ve kaynak dosyasıyla çalışırken bu kural, tanımın aynı çeviri
+biriminde (Kısım 0.3) bulunması demektir. Başlık dosyasında yalnızca bildirimini verip
+kaynak dosyada tanımladığınız bir fonksiyonda bu yazım işe yaramaz: fonksiyon başka kaynak
+dosyalardan çağrılamaz. Tanımı birden çok kaynak dosyanın dahil ettiği bir başlık
+dosyasına yazacaksanız fonksiyonu `inline` tanımlayın (Kısım 11.1).

@@ -29,7 +29,7 @@ std::cout << r;      // geçerli — geçici nesne hâlâ hayatta
 ```
 
 Bu uzatmanın en sık karşılaşılan iki istisnası vardır ve ikisi de hata kaynağıdır.
-**İşlevden döndürülen referans için geçerli değildir** (bkz. Kısım 8.6). Ve **referans
+**Fonksiyondan döndürülen referans için geçerli değildir** (bkz. Kısım 8.6). Ve **referans
 veri elemanı, kurucu işlevin (bkz. Kısım 12) referans parametresinden ilk değer alıyorsa
 geçerli değildir**. Kurucu işleve argüman olarak verilen geçici nesne, kurucu işlev
 çağrısını içeren tam ifade bitince yok olur ve veri elemanı **sarkan referans**

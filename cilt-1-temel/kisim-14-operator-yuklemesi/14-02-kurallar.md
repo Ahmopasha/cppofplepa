@@ -19,10 +19,10 @@ operand alır ve `*`'tan sonra değerlendirilir; yükleme bunu değiştirmez.
 **En az bir operand kullanıcı tanımlı tür olmalıdır.** Yerleşik türler için operatör
 yükleyemezsiniz.
 
-**Operatör işlevleri ya isim alanı kapsamında (Kısım 16) bir işlev, ya da `static` olmayan bir üye işlev olmalıdır.**
-C++20'de tek istisnası, üye olarak yazıldıklarında örtülü olarak `static` olan
-`operator new`, `operator delete` ve dizi biçimleri `operator new[]`,
-`operator delete[]`'tir (Kısım 15); C++23 ayrıca `operator()` ve `operator[]`'in `static`
-olmasına izin verir.
+**Operatör fonksiyonları ya isim alanı kapsamında (Kısım 16) bir fonksiyon, ya da `static`
+olmayan bir üye fonksiyon olmalıdır.** C++20'de tek istisnası, üye olarak yazıldıklarında
+örtülü olarak `static` olan `operator new`, `operator delete` ve dizi biçimleri
+`operator new[]`, `operator delete[]`'tir (Kısım 15); C++23 ayrıca `operator()` ve
+`operator[]`'in `static` olmasına izin verir.
 
-Dördü üye işlev olmak **zorundadır**: `=`, `[]`, `()`, `->`.
+Dördü üye fonksiyon olmak **zorundadır**: `=`, `[]`, `()`, `->`.

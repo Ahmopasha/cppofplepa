@@ -28,7 +28,7 @@ varsayılan `public`'tir.
 
 **İsim arama.** Ad önce türemiş sınıf kapsamında aranır. Bulunamazsa taban sınıfların
 hepsinde **aynı anda** aranır. Birden fazla tabanda bulunursa çift anlamlılık hatası
-oluşur; işlev yüklemesi devreye girmez, çünkü kapsamlar farklıdır.
+oluşur; fonksiyon yüklemesi devreye girmez, çünkü kapsamlar farklıdır.
 
 ```cpp
 class A  { public: void func(int);    };
@@ -45,5 +45,5 @@ x.A::func(87);   // nitelenerek çözülür
 taban sınıflar bildirimdeki sırayla kurulur (sanal taban sınıflar bunlardan önce kurulur;
 Kısım 6.11). Nesne içindeki yerleşim sırası ise belirtilmemiştir. Türemiş nesnenin içinde
 iki taban sınıfın da ayrı birer alt nesnesi vardır. Yukarıdaki ilk örnekteki `A` ve `B`
-sanal işlev taşıdığı için alt nesneleri sıfır boyutlu olamaz; bu yüzden `A*` ve `B*`
+sanal fonksiyon taşıdığı için alt nesneleri sıfır boyutlu olamaz; bu yüzden `A*` ve `B*`
 dönüşümleri aynı adresi vermez.

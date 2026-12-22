@@ -29,9 +29,9 @@ int main()
 ```
 
 Üye ismi aranırken arama, ismi bulduğu ilk sınıfta durur. `func` ismi `Der` içinde
-bulunduğu için taban sınıfa hiç bakılmaz. **Taban sınıf ile türemiş sınıfın işlevleri
-arasında kendiliğinden işlev yüklemesi olmaz**, çünkü farklı kapsamlardadırlar; `using`
-bildirimiyle (Kısım 16.3) aynı kapsama taşınabilirler.
+bulunduğu için taban sınıfa hiç bakılmaz. **Taban sınıf ile türemiş sınıfın fonksiyonları
+arasında kendiliğinden fonksiyon yüklemesi olmaz**, çünkü farklı kapsamlardadırlar;
+`using` bildirimiyle (Kısım 16.3) aynı kapsama taşınabilirler.
 
 Bunu istemiyorsanız taban sınıftaki ismi türemiş sınıf kapsamına taşıyın:
 
@@ -56,8 +56,8 @@ int main()
 }
 ```
 
-İmzalar birebir aynı olursa çift anlamlılık hatası **oluşmaz**; türemiş sınıftaki işlev
-seçilir.
+İmzalar birebir aynı olursa çift anlamlılık hatası **oluşmaz**; türemiş sınıftaki
+fonksiyon seçilir.
 
-`using` bildirimini taban sınıfın `private` bölümündeki bir işlev için yaparsanız,
+`using` bildirimini taban sınıfın `private` bölümündeki bir fonksiyon için yaparsanız,
 bildirimin kendisi sentaks hatası olur.

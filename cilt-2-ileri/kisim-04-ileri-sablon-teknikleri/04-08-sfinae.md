@@ -22,11 +22,11 @@ func(42);                              // ikincisi seçilir, hata verilmez
 ```
 
 Kural yalnızca **doğrudan bağlamda** *(immediate context)* geçerlidir. Yerleştirmenin
-yapıldığı başlıca yerler işlevin `noexcept` belirteci dışındaki türü (geri dönüş ve
+yapıldığı başlıca yerler fonksiyonun `noexcept` belirteci dışındaki türü (geri dönüş ve
 parametre türleri) ve şablon parametresi bildirimleridir; aşağıdaki `std::enable_if_t` bir
 şablon parametresi bildirimindedir. Yerleştirmenin tetiklediği bir sınıf şablonu
-örneklemesinin içi ve işlevin gövdesi doğrudan bağlamda değildir; buralarda oluşan hata
-sentaks hatasıdır.
+örneklemesinin içi ve fonksiyonun gövdesi doğrudan bağlamda değildir; buralarda oluşan
+hata sentaks hatasıdır.
 
 SFINAE'yi bilinçli olarak kullanmanın standart aracı `std::enable_if`'tir:
 

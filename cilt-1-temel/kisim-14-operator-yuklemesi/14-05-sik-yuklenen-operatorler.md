@@ -14,7 +14,7 @@ son_kontrol: "2026-11 (C++20)"
 Kesir operator+(const Kesir&, const Kesir&);
 ```
 
-`+=` biçimini üye işlev olarak yazıp `+`'yı ona dayandırmak yaygın bir düzendir; tek
+`+=` biçimini üye fonksiyon olarak yazıp `+`'yı ona dayandırmak yaygın bir düzendir; tek
 yerde mantık, iki operatör.
 
 **Karşılaştırma operatörleri.** C++20 öncesinde altı karşılaştırma operatörünün her biri
@@ -24,8 +24,8 @@ C++20'de `!=` ifadeleri `==` kullanılarak, sıralama ifadeleri de
 kullanılarak yeniden yazılabilir; operatörü ayrıca yazdıysanız hangisinin kullanılacağına
 yükleme çözümlemesi (Kısım 9) karar verir: **Cilt II, Kısım 16.4.**
 
-**İndisleme operatörü.** Üye işlev olmak zorundadır. `const` ve `const` olmayan iki sürüm
-yazılır:
+**İndisleme operatörü.** Üye fonksiyon olmak zorundadır. `const` ve `const` olmayan iki
+sürüm yazılır:
 
 <!-- kod-baglam
 class Dizi {

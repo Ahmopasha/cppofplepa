@@ -26,6 +26,6 @@ const auto pozitif_toplam = [] {
 
 Kullanım amacı, karmaşık mantıkla hesaplanan bir değeri **`const` olarak** tanımlamaktır.
 Hesaplama birden çok deyim gerektiriyorsa, lambda olmadan ya ara değişkenler kapsamda
-kalır ya da ayrı bir işlev yazarsınız; hemen çağrılan lambda hesaplamayı ilk değer
+kalır ya da ayrı bir fonksiyon yazarsınız; hemen çağrılan lambda hesaplamayı ilk değer
 ifadesinin içinde tutar. Hesaplama tek bir ifadeye sığıyorsa lambda gerekmez; koşula göre
 seçim için koşul operatörü (`?:`) yeter.

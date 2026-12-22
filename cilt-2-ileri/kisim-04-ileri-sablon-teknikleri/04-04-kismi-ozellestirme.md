@@ -23,7 +23,7 @@ class Cift<T*, T*> { };         // ikisi de aynı türden gösterici olanlar
 ```
 
 **Kısmi özelleştirme yalnızca sınıf şablonlarında ve değişken şablonlarında yapılabilir.**
-İşlev şablonlarında mümkün değildir; orada yine yükleme kullanılır.
+Fonksiyon şablonlarında mümkün değildir; orada yine yükleme kullanılır.
 
 Cilt II Kısım 1.1.7'deki değer kategorisi tespit kodu, değişken şablonunun kısmi
 özelleştirmesine dayanıyordu; oradaki `p<T&>` ve `p<T&&>` tanımları bu mekanizmanın

@@ -9,9 +9,9 @@ son_kontrol: "2026-10 (C++23)"
 ## 18.2 `constexpr` sınıflar ve kurucu işlevler
 
 Bir sınıf türünden nesnenin derleme zamanında oluşabilmesi için, onu oluşturan kurucu
-işlevin gövdesi kullanıcı tarafından yazılmışsa bu işlev `constexpr` olmalıdır. Bileşik
-türler (Cilt I, Kısım 3.10) ve örtülü tanımlanan kurucu işlevler bu şartı kendiliğinden
-karşılayabilir.
+işlevin gövdesi kullanıcı tarafından yazılmışsa bu fonksiyon `constexpr` olmalıdır.
+Bileşik türler (Cilt I, Kısım 3.10) ve örtülü tanımlanan kurucu işlevler bu şartı
+kendiliğinden karşılayabilir.
 
 ```cpp
 class Nokta {
@@ -32,9 +32,9 @@ sınıfın statik olmayan veri elemanları (`union` elemanları hariç) ve taban
 sonlandırıcı şartı C++20'den itibaren geçerlidir; öncesinde sonlandırıcının trivial olması
 gerekirdi. Artık sonlandırıcı işlev de `constexpr` olabilir; bu, derleme zamanında bellek
 ayıran türlerin çalışabilmesinin ön koşuludur. Örtülü tanımlanan sonlandırıcı da şartı
-kendiliğinden karşılayabilir. Kurucu ve sonlandırıcı dışındaki üye işlevlerin `constexpr`
-olması literal tür şartını karşılamaz; onlar sabit ifadede çağrılabilmek için `constexpr`
-yazılır.
+kendiliğinden karşılayabilir. Kurucu ve sonlandırıcı dışındaki üye fonksiyonların
+`constexpr` olması literal tür şartını karşılamaz; onlar sabit ifadede çağrılabilmek için
+`constexpr` yazılır.
 
 Bir `constexpr` nesne aynı zamanda `const`'tur; `mutable` veri elemanları dışında
 değiştirilemez.

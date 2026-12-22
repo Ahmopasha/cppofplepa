@@ -22,8 +22,8 @@ void artir() { ++sayac; }        // kilit gerekmez
 `std::atomic<T>` bir sınıf şablonudur. Temel işlemleri: `load`, `store`, `exchange`,
 `compare_exchange_weak` ve `compare_exchange_strong`.
 
-`is_lock_free()` üye işlevi, nesnenin atomik işlemlerinin **kilitsiz** *(lock-free)* olup
-olmadığını bildirir. `is_always_lock_free` (C++17) ise türün işlemlerinin her zaman
+`is_lock_free()` üye fonksiyonu, nesnenin atomik işlemlerinin **kilitsiz** *(lock-free)*
+olup olmadığını bildirir. `is_always_lock_free` (C++17) ise türün işlemlerinin her zaman
 kilitsiz olup olmadığını derleme zamanında bildirir; değeri `true` ise `is_lock_free()` de
 `true` döner. Kilitsiz olmayan işlemler bloklayabilir. İşlemleri kilitsiz olmayan bir
 atomik tür de data race'i önler; standart performans hakkında bir şey söylemez.
@@ -36,8 +36,8 @@ ve `std::atomic_unsigned_lock_free` tür eş adları da her zaman kilitsizdir.
 
 ### Bellek sıralaması
 
-Atomik işlemlerin üye işlev biçimleri bir `std::memory_order` değeri alabilir; operatör
-biçimleri (`=`, `++`, `T`'ye dönüşüm) her zaman varsayılanı kullanır. Varsayılan
+Atomik işlemlerin üye fonksiyon biçimleri bir `std::memory_order` değeri alabilir;
+operatör biçimleri (`=`, `++`, `T`'ye dönüşüm) her zaman varsayılanı kullanır. Varsayılan
 `std::memory_order::seq_cst`'dir (Kısım 15.1).
 
 | Sıralama | Ne garantiler |

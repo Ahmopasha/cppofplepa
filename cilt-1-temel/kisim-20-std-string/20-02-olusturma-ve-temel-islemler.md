@@ -23,7 +23,7 @@ s2.clear();       // boşalt
 ```
 
 **Uzunluk, indis ve adet `std::string::size_type` türündendir.** `size()` bu türden bir
-değer döndürür; işlevlerin indis ya da karakter sayısı bildiren parametreleri de bu
+değer döndürür; fonksiyonların indis ya da karakter sayısı bildiren parametreleri de bu
 türdendir (`s3`'teki `5`, `s5`'teki `2` ve `3`). `size_type`, `std::string` içinde
 bildirilmiş bir tür eş ismidir. `std::string` bir sınıf şablonundan elde edildiği için
 (Kısım 22), aynı şablondan elde edilen başka türlerde bu eş isim başka bir türe karşılık
@@ -53,12 +53,13 @@ için `std::out_of_range` gönderir. Birleştirme `+` ve `+=` ile yapılır.
 karakter dizisiyle karşılaştırılabilir.** Böyle bir diziye **C yazısı** *(null-terminated
 string)* denir (Kısım 20.1). Karşılaştırma karakter karakter, sözlük sırasıyla yapılır;
 biri ötekinin baş kısmıysa kısa olan küçüktür. Standart bu karşılaştırmalar için global
-`operator==` ve `operator<=>` işlevleri bildirir; `!=` ve dört sıralama operatörü (`<`,
-`<=`, `>`, `>=`) ve C yazısının sol işlenen olduğu karşılaştırmalar C++20'den itibaren
-bunlar kullanılarak yeniden yazılır; C yazısı soldaysa işlenenlerin yeri de değiştirilir
-(Kısım 14.5). `operator==` ve `operator<=>`'nin ikişer yüklemesi vardır: biri iki
-`std::string`, öteki solda `std::string`, sağda C yazısı alır. `==`, `!=`, `<`, `<=`, `>`,
-`>=` ifadelerinin sonucu `bool`'dur. Bir karakterle karşılaştırma için işlev yoktur:
+`operator==` ve `operator<=>` fonksiyonları bildirir; `!=` ve dört sıralama operatörü
+(`<`, `<=`, `>`, `>=`) ve C yazısının sol işlenen olduğu karşılaştırmalar C++20'den
+itibaren bunlar kullanılarak yeniden yazılır; C yazısı soldaysa işlenenlerin yeri de
+değiştirilir (Kısım 14.5). `operator==` ve `operator<=>`'nin ikişer yüklemesi vardır: biri
+iki `std::string`, öteki solda `std::string`, sağda C yazısı alır. `==`, `!=`, `<`, `<=`,
+`>`, `>=` ifadelerinin sonucu `bool`'dur. Bir karakterle karşılaştırma için fonksiyon
+yoktur:
 
 ```cpp
 std::string s{"merhaba"};
@@ -66,13 +67,13 @@ std::string s{"merhaba"};
 s == "merhaba";               // true
 "mer" < s;                    // true: "mer", s'nin baş kısmı ve daha kısa
 s != std::string{"Merhaba"};  // true: büyük ve küçük harf ayrı karakterlerdir
-s == 'm';                     // sentaks hatası: karakterle karşılaştırma işlevi yok
+s == 'm';                     // sentaks hatası: karakterle karşılaştırma fonksiyonu yok
 ```
 
-**`compare` üye işlevi `int` döndürür:** `*this` küçükse negatif, eşitse sıfır, büyükse
-pozitif bir değer. Yazının bir bölümünü karşılaştıran yüklemeleri de vardır, bunlarda
-sonucu seçilen bölüm belirler; verilen bir konum, ait olduğu yazının uzunluğundan büyükse
-`std::out_of_range` gönderilir:
+**`compare` üye fonksiyonu `int` döndürür:** `*this` küçükse negatif, eşitse sıfır,
+büyükse pozitif bir değer. Yazının bir bölümünü karşılaştıran yüklemeleri de vardır,
+bunlarda sonucu seçilen bölüm belirler; verilen bir konum, ait olduğu yazının uzunluğundan
+büyükse `std::out_of_range` gönderilir:
 
 ```cpp
 s.compare("merhaba");       // 0

@@ -8,6 +8,6 @@ kaynak: "derleyen"
 son_kontrol: "2026-10 (C++20)"
 ---
 
-Bu bölümle birlikte işlevlerin C'de bulunmayan özelliklerine geçiliyor. Varsayılan argüman
-bunların en basitidir, ama işlev yüklemesiyle (Kısım 9) bir arada kullanıldığında bir
-tuzak barındırır.
+Bu bölümle birlikte fonksiyonların C'de bulunmayan özelliklerine geçiliyor. Varsayılan
+argüman bunların en basitidir, ama fonksiyon yüklemesiyle (Kısım 9) bir arada
+kullanıldığında bir tuzak barındırır.

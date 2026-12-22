@@ -20,7 +20,7 @@ getline(std::cin, s1);          // std:: yazmadık
 kullanılmışlardır. Çalışmalarının sebebi **argümana bağlı isim arama**
 *(argument-dependent name lookup, ADL)* mekanizmasıdır.
 
-Kural şudur: nitelenmemiş bir işlev çağrısında ve operatör ifadelerinde, isim yalnızca
+Kural şudur: nitelenmemiş bir fonksiyon çağrısında ve operatör ifadelerinde, isim yalnızca
 normal kapsamlarda değil, **argümanların türlerinin ait olduğu isim alanlarında da**
 aranır.
 
@@ -32,15 +32,16 @@ bakacağı bir isim alanı yoktur. Bu yüzden `std::vector<int> v;` için
 döndürür; `std::sort` bu aralığı sıralar; bkz. Kısım 23.2 ve 23.7): `std::vector`'ün
 iteratör türü gerçeklemeye bağlıdır ve `int*` olabilir. `std::sort` yazın.
 
-ADL olmasaydı, başka bir isim alanında bildirilmiş bir operatör işlevini `a + b` biçiminde
-kullanmak için önce bir `using` bildirimi ya da direktifi gerekirdi; yoksa her seferinde
-`std::operator+(a, b)` gibi bir işlev çağrısı yazardınız, çünkü operatör ifadesine isim
-alanı yazılamaz. ADL, operatörlerin nitelenmeden yazılabilmesini sağlar (bkz. Kısım 14.4).
+ADL olmasaydı, başka bir isim alanında bildirilmiş bir operatör fonksiyonunu `a + b`
+biçiminde kullanmak için önce bir `using` bildirimi ya da direktifi gerekirdi; yoksa her
+seferinde `std::operator+(a, b)` gibi bir fonksiyon çağrısı yazardınız, çünkü operatör
+ifadesine isim alanı yazılamaz. ADL, operatörlerin nitelenmeden yazılabilmesini sağlar
+(bkz. Kısım 14.4).
 
-İki ek nokta. Sınıf içinde `friend` olarak bildirilen işlevlerin isimleri de,
-argümanlardan biri o sınıf türündeyse, ADL yoluyla bulunur; operatör işlevlerini sınıf
+İki ek nokta. Sınıf içinde `friend` olarak bildirilen fonksiyonların isimleri de,
+argümanlardan biri o sınıf türündeyse, ADL yoluyla bulunur; operatör fonksiyonlarını sınıf
 içinde `friend` olarak tanımlamak bu sayede mümkündür (bkz. Kısım 12.16 ve 14.4). Ve ADL,
-işlev yüklemesinin aday listesini genişletir; Kısım 9.3'teki birinci aşamanın bir
+fonksiyon yüklemesinin aday listesini genişletir; Kısım 9.3'teki birinci aşamanın bir
 parçasıdır.
 
 ADL'i şablonlarla birlikte kullanan bir deyim: **Cilt II, Kısım 14.4.**

@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 12.8 Kurucu işlev
 
-Nesneyi hayata getiren üye işlevdir. Üç özelliği vardır: ismi sınıfın ismiyle aynıdır,
+Nesneyi hayata getiren üye fonksiyondur. Üç özelliği vardır: ismi sınıfın ismiyle aynıdır,
 geri dönüş türü **yoktur** (`void` de değil), ve `static` olamaz.
 
 ```cpp

@@ -11,7 +11,7 @@ son_kontrol: "2026-12 (C++23)"
 Cilt I'deki liste sık karşılaşılanlarla sınırlıydı. Aşağıdakiler kütüphane yazarken
 karşınıza çıkar.
 
-**İşlev isimleri L-Value'dur**, geri dönüş türlerinden bağımsız olarak:
+**Fonksiyon isimleri L-Value'dur**, geri dönüş türlerinden bağımsız olarak:
 
 ```cpp
 void moo();  int foo();  int& bar();  int&& baz();
@@ -22,14 +22,14 @@ bar   // L-Value
 baz   // L-Value
 ```
 
-İstisna statik olmayan üye işlevlerdir. Böyle bir işleve ister nesne üzerinden
+İstisna statik olmayan üye fonksiyonlardır. Böyle bir fonksiyona ister nesne üzerinden
 (`nesne.uye`, `p->uye`) ister nitelenmiş adla (`Myclass::uye`; tekli `&`'nin operandı
 olduğu durum dışında) başvuran ifade L-Value değildir. Nesne üzerinden erişen ifade
-PR-Value'dur ve yalnızca bir çağrının sol tarafında kullanılabilir. Statik üye işleve
+PR-Value'dur ve yalnızca bir çağrının sol tarafında kullanılabilir. Statik üye fonksiyona
 nesne üzerinden erişilse bile ifade L-Value'dur.
 
 **Geri dönüş türü bir nesne türüne R-Value referans olan (`T&&`, `T` bir nesne türü)
-işlev çağrısı X-Value üretir:**
+fonksiyon çağrısı X-Value üretir:**
 
 <!-- kod-baglam
 int&& baz();
@@ -38,8 +38,9 @@ int&& baz();
 baz()   // X-Value
 ```
 
-**Geri dönüş türü bir işlev türüne R-Value referans olan çağrı ise L-Value üretir.**
-**İşleve L-Value ya da R-Value referans türüne dönüştürülen bir işlev de L-Value kalır:**
+**Geri dönüş türü bir fonksiyon türüne R-Value referans olan çağrı ise L-Value üretir.**
+**Fonksiyona L-Value ya da R-Value referans türüne dönüştürülen bir fonksiyon da L-Value
+kalır:**
 
 <!-- kod-baglam
 void moo();
@@ -77,8 +78,8 @@ sonuç o tür ve kategoridedir (L-Value ya da X-Value). Türler farklıysa bir o
 bu yalnızca ikisi aynı kategoriden GL-Value ise ve türleri yalnızca cv nitelemesiyle
 farklıysa olur (ör. `int` ile `const int`). Operandlardan biri sınıf türündense, öbürü
 onun türüne o kategoride bir referansla doğrudan bağlanabilmelidir (ör. türemiş ile taban
-sınıf ya da `operator A&()` gibi bir dönüşüm işlevi). Bu bağlanma kurulamazsa (ya da hedef
-operand PR-Value ise), öbür operandın türüne PR-Value olarak dönüşüm de denenir (ör.
+sınıf ya da `operator A&()` gibi bir dönüşüm fonksiyonu). Bu bağlanma kurulamazsa (ya da
+hedef operand PR-Value ise), öbür operandın türüne PR-Value olarak dönüşüm de denenir (ör.
 dönüştüren bir kurucuyla). Bu denemeler iki yönde de bir dönüşüm buluyorsa ya da dönüşüm
 belirsizse ifade sentaks hatasıdır. Yalnızca bir yönde buluyorsa o operand dönüştürülür;
 operandlar böylece aynı tür ve kategoriden GL-Value olursa sonuç o tür ve kategoridedir.

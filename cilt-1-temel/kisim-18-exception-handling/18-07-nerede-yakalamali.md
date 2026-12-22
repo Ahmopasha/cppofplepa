@@ -32,6 +32,6 @@ catch (const std::exception& ex) {
 
 Tek başına `throw;` yazımı, o an yakalanmış ve işlenmekte olan hatayı yeniden gönderir;
 yeni bir nesne oluşturulmaz. Genellikle `catch` bloğunun içinde yazılır, ama oradan
-çağrılan bir işlevde de kullanılabilir. İşlenmekte olan bir hata yokken çalışırsa
+çağrılan bir fonksiyonda da kullanılabilir. İşlenmekte olan bir hata yokken çalışırsa
 `std::terminate` çağrılır. `throw ex;` yazarsanız kopyalama olur ve dilimlenme riski
 doğar.

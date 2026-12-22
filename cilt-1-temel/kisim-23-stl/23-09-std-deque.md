@@ -18,7 +18,7 @@ Kurucu işlevler, `=` ve `assign`, `[]` ve `at`, `front` ve `back`, `insert` ve 
 yüklemeleri, `push_back`, `emplace_back`, `emplace`, `pop_back`, `resize`, `swap` ve
 karşılaştırma `std::vector`'deki gibi kullanılır (Kısım 23.8; `emplace` ailesi için
 Kısım 23.5). Başa ekleme ve baştan silme için `std::vector`'de olmayan `push_front`,
-`emplace_front` ve `pop_front` üye işlevleri vardır:
+`emplace_front` ve `pop_front` üye fonksiyonları vardır:
 
 ```cpp
 std::deque<int> d;
@@ -37,9 +37,9 @@ d.emplace_front(9);          // d: 9 4 2 1 3 5
 Boş bir kapta `pop_front` çağrısı tanımsız davranıştır.
 
 **`std::deque`'in elemanlarının bitişik olma garantisi yoktur.** Bu yüzden `data()` üye
-işlevi yoktur; iteratörleri rastgele erişimlidir ama bitişik iteratör olmaları garanti
+fonksiyonu yoktur; iteratörleri rastgele erişimlidir ama bitişik iteratör olmaları garanti
 edilmez (Kısım 23.2). Kapasite sorgulanamaz ve önceden ayrılamaz: `capacity()` ve
-`reserve()` üye işlevleri bulunmaz. `shrink_to_fit()` vardır; bellek kullanımını
+`reserve()` üye fonksiyonları bulunmaz. `shrink_to_fit()` vardır; bellek kullanımını
 azaltmak için bağlayıcı olmayan bir istektir ve eleman sayısını değiştirmez. Bu çağrı
 bütün iteratörleri (`end()` dahil), referansları ve göstericileri geçersiz kılabilir.
 

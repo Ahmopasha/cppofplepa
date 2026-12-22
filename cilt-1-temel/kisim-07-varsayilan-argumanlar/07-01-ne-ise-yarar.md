@@ -17,5 +17,5 @@ yazdir("merhaba");          // ayirici '\n'
 yazdir("merhaba", ' ');     // ayirici ' '
 ```
 
-Aynı işi, işlevi iki kez yükleyerek (Kısım 9.1) de yapabilirdiniz. Varsayılan argüman, tek
-bir tanımla aynı sonucu verir.
+Aynı işi, fonksiyonu iki kez yükleyerek (Kısım 9.1) de yapabilirdiniz. Varsayılan argüman,
+tek bir tanımla aynı sonucu verir.

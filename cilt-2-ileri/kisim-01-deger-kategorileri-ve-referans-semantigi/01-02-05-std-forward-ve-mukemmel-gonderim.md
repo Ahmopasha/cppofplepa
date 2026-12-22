@@ -48,7 +48,7 @@ ortadan kaldırmaz; başlıcaları:
   değildir.
 - Küme parantezli ilk değer listeleri iletilemez.
 
-Standart kütüphanedeki kanonik örneği kapların `emplace` işlevleridir. `emplace`'e
+Standart kütüphanedeki kanonik örneği kapların `emplace` fonksiyonlarıdır. `emplace`'e
 geçirdiğiniz argümanlar, kabın içinde oluşturulacak nesnenin kurucu işlevine, L-Value mı
 R-Value mi oldukları ve `const`lukları bozulmadan iletilir.
 

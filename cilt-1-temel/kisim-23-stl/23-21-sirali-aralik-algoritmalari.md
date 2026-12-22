@@ -41,14 +41,14 @@ bool bulundu = std::binary_search(sehir.begin(), sehir.end(),
 ```
 
 **`std::lower_bound`, `std::upper_bound` ve `std::equal_range`, `std::set`'in aynı adlı
-üye işlevleri gibi çalışır (Kısım 23.13), ama ileri iteratör sunan her sıralı aralıkta
+üye fonksiyonları gibi çalışır (Kısım 23.13), ama ileri iteratör sunan her sıralı aralıkta
 kullanılabilir.** `std::lower_bound` ölçüte göre değerden önce gelmeyen ilk elemanı,
 `std::upper_bound` değerden sonra gelen ilk elemanı gösteren iteratörü döndürür; böyle bir
 eleman yoksa aralığın sonunu döndürür. `std::equal_range` bu iki iteratörü bir `std::pair`
 olarak döndürür; aradaki elemanlar değere eşdeğer olanlardır, eşdeğer eleman yoksa iki
 iteratör eşittir. Bu yüzden `std::distance` (Kısım 23.2) ile eşdeğer elemanlar
 sayılabilir. `std::lower_bound`'un döndürdüğü konum, değerin sıralamayı bozmadan
-eklenebileceği ilk konumdur; vektörün `insert` işleviyle (Kısım 23.8) birlikte
+eklenebileceği ilk konumdur; vektörün `insert` fonksiyonuyla (Kısım 23.8) birlikte
 kullanılınca aralık sıralı kalır; bloğun son satırı, ilk örnekteki sıralı `sehir`'e
 `kisa_once` ile ekleme yapar:
 
@@ -68,7 +68,7 @@ sehir.insert(std::lower_bound(sehir.begin(), sehir.end(), std::string{"mus"}, ki
 
 Dört arama algoritması da en az ileri iteratör ister; iteratör rastgele erişimli değilse
 iteratörün ilerletildiği adım sayısı aralığın uzunluğuyla orantılı olur. `std::set`,
-`std::multiset`, `std::map` ve `std::multimap` için kabın aynı adlı üye işlevlerini,
+`std::multiset`, `std::map` ve `std::multimap` için kabın aynı adlı üye fonksiyonlarını,
 varlık sorgusu için de üye `contains`'i ya da `find`'ı seçin (Kısım 23.13).
 
 **`std::set_union`, `std::set_intersection`, `std::set_difference` ve
@@ -102,7 +102,7 @@ std::set_symmetric_difference(a.begin(), a.end(), b.begin(), b.end(),
 `std::set`'in elemanları ölçüte göre sıralı olduğu için aynı ölçütle sıralı iki
 `std::set`'in iteratörleri de bu algoritmalara kaynak aralık olarak verilebilir. Sıralı
 iki listenin bütün elemanlarını, eşdeğer olanları atmadan tek sıralı listede toplamak için
-listenin `merge` işlevi Kısım 23.11'de anlatıldı.
+listenin `merge` fonksiyonu Kısım 23.11'de anlatıldı.
 
 **`std::next_permutation` aralığın elemanlarını bir sonraki permütasyona (sıralanışa)
 dizer.** Permütasyonlar sözlük sırasına göre sıralanmış kabul edilir (Kısım 23.18). Bir
@@ -113,7 +113,7 @@ sıralı aralık istemez; ama bütün permütasyonları dolaşmak için aralık 
 verilecek ölçütle sıralanır. Aralıkta eşdeğer elemanlar varsa yalnızca ölçüte göre
 birbirinden farklı permütasyonlar dolaşılır; eşdeğer elemanların yer değiştirmesi ayrı bir
 permütasyon sayılmaz. Aşağıdaki `do`-`while` döngüsü (koşul sonda olduğu için
-başlangıçtaki permütasyon da işlenir), bir işlevi aynı elemanların bütün
+başlangıçtaki permütasyon da işlenir), bir fonksiyonu aynı elemanların bütün
 permütasyonlarıyla denemek için de kullanılabilir. `std::next_permutation` çift yönlü
 iteratör ister ve bir sıralama ölçütü de alabilir; aşağıdaki ikinci döngü, alt bölümün ilk
 kod bloğundaki `kisa_once` ölçütünü kullanır:

@@ -25,7 +25,7 @@ public:
 C++11'den itibaren bir kurucu işlev, ilk değer verme listesinde
 **aynı sınıfın başka bir kurucu işlevini** çağırabilir. Buna **devretme** *(delegation)*,
 böyle bir kurucu işleve **devreden kurucu işlev** *(delegating constructor)*, çağrılan
-işleve de **hedef kurucu işlev** *(target constructor)* denir.
+fonksiyona da **hedef kurucu işlev** *(target constructor)* denir.
 
 ```cpp
 class Baglanti {
@@ -127,12 +127,12 @@ argümanlarını göremez.
 İkisi birlikte de kullanılabilir ve çoğu sınıfta doğru çözüm budur: varsayılan değerler
 sınıf içinde, ortak mantık hedef kurucu işlevde.
 
-### `init()` yardımcı işleviyle karşılaştırma
+### `init()` yardımcı fonksiyonuyla karşılaştırma
 
-C++11 öncesinde ortak kod, `private` bir `init()` işlevinde toplanırdı. Devretme bunun
+C++11 öncesinde ortak kod, `private` bir `init()` fonksiyonunda toplanırdı. Devretme bunun
 yerini alır ve iki üstünlüğü vardır.
 
-`init()` işlevi **atama yapar, ilk değer vermez.** Dolayısıyla `const` ve referans
+`init()` fonksiyonu **atama yapar, ilk değer vermez.** Dolayısıyla `const` ve referans
 türünden veri elemanlarına dokunamaz (bkz. Kısım 12.10); devretme dokunabilir.
 
 Ve `init()` çağrılmadan önce veri elemanları bir kez varsayılan olarak hayata gelir; iki

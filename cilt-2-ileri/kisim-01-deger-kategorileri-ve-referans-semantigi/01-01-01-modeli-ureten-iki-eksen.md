@@ -11,8 +11,8 @@ son_kontrol: "2026-10 (C++23)"
 Cilt I'de üç kategori operasyonel olarak sıralanmıştı. Bu üçlü keyfi değildir; iki
 ikili sorunun kesişiminden doğar:
 
-- İfadenin bir **kimliği** var mı? Yani belirli bir nesneye ya da işleve karşılık geliyor
-  mu? Bir isimle temsil edilmesi şart değildir. L-Value'ların adresi yerleşik `&`
+- İfadenin bir **kimliği** var mı? Yani belirli bir nesneye ya da fonksiyona karşılık
+  geliyor mu? Bir isimle temsil edilmesi şart değildir. L-Value'ların adresi yerleşik `&`
   işleciyle alınabilir; X-Value'ların kimliği olduğu hâlde adresi alınamaz.
 - İfadenin **kaynakları devralınabilir** mi?
 

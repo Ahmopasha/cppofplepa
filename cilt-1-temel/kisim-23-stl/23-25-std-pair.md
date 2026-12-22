@@ -28,7 +28,7 @@ std::cout << p2.first << ' ' << p2.second;   // 7 yediler
 **Şablon argümanları yazılmadan da çift oluşturulabilir.** C++17'den itibaren CTAD
 (Kısım 22.4) türleri kurucu işlevin argümanlarından çıkarır; C++17 öncesinde türleri
 yazmadan çift oluşturmanın yolu `std::make_pair`'di. `std::make_pair` (Kısım 23.14) de
-türleri argümanların türlerinden çıkaran bir işlev şablonudur. Aşağıdaki örneklerde
+türleri argümanların türlerinden çıkaran bir fonksiyon şablonudur. Aşağıdaki örneklerde
 ikisi aynı çift türünü verir: ikisi de çiftin eleman türlerini belirlerken dizi türünü
 gösterici türüne çevirir (Kısım 4.3), bu yüzden `"bir"` yazı sabitinden `const char*` elde
 edilir:
@@ -64,7 +64,7 @@ da `std::swap(p, q)` ile karşılıklı takas edilir.** `first`'ü `const int` o
 **Elemanları karşılık gelen elemanların `const` hâllerinden kurulabildiği sürece bir
 çift, başka türlerden bir çiftten kurulabilir; karşılık gelen elemanların `const`
 hâlleri kendi elemanlarına atanabildiği sürece ona başka türlerden bir çift atanabilir.**
-Bunu sağlayan kurucu işlev ve atama işlevi üye şablonlardır (Kısım 22.4). `const`
+Bunu sağlayan kurucu işlev ve atama fonksiyonu üye şablonlardır (Kısım 22.4). `const`
 olmayan kaynak çift geçici bir nesneyse (Kısım 12.17) ya da `std::move` ile verilmişse
 (Kısım 2.4.7) elemanları mümkünse taşınarak (Kısım 13.7), değilse kopyalanarak
 kullanılır; bu yüzden bu durumda yalnızca taşınabilen türden elemanlar da kullanılabilir.
@@ -82,7 +82,7 @@ std::pair<int, Veri> pv;
 pu = pv;                               // sentaks hatası: std::string'e Veri atanamaz
 ```
 
-**Bir işlevden iki değer döndürmek için çift döndürülebilir.** Dönen çiftin elemanları
+**Bir fonksiyondan iki değer döndürmek için çift döndürülebilir.** Dönen çiftin elemanları
 yapısal bağlamayla (Kısım 4.7) iki ayrı ada bağlanabilir:
 
 ```cpp

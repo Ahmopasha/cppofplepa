@@ -21,11 +21,11 @@ Sabit ifade olmayan bir ilk değer verme gerektiren nesneler bu aşamaya kalır.
 gerçekleme, belirli koşullar sağlanıyorsa böyle bir ilk değer vermeyi de statik olarak
 yapabilir. Blok dışındaki, `inline` olmayan bir değişkende dinamik ilk değer vermenin
 `main`'in ilk deyiminden önce mi yapılacağı, yoksa ertelenip mi yapılacağı gerçeklemeye
-bağlıdır; ertelenirse, aynı çeviri biriminde tanımlı, `inline` olmayan bir işlevin ya da
-değişkenin ilk değer verme dışındaki ilk **ODR kullanımı** *(odr-use)* gerçekleşmeden önce
-yapılır (ODR için bkz. Cilt I, Kısım 2.7). Blok dışındaki statik ya da iş parçacığı ömürlü
-bir değişkenin ilk değer verilmesinden (doğrudan ya da dolaylı) kaynaklanan kullanımlar bu
-garantiye girmez.
+bağlıdır; ertelenirse, aynı çeviri biriminde tanımlı, `inline` olmayan bir fonksiyonun ya
+da değişkenin ilk değer verme dışındaki ilk **ODR kullanımı** *(odr-use)* gerçekleşmeden
+önce yapılır (ODR için bkz. Cilt I, Kısım 2.7). Blok dışındaki statik ya da iş parçacığı
+ömürlü bir değişkenin ilk değer verilmesinden (doğrudan ya da dolaylı) kaynaklanan
+kullanımlar bu garantiye girmez.
 
 ```cpp
 int oku();
@@ -57,8 +57,8 @@ initialization order fiasco* denir.
 **Sabit ifadeyle ilk değer verin.** `constexpr` veya `constinit` kullanarak nesneyi
 statik ilk değer verme aşamasına taşırsanız sorun ortadan kalkar (bkz. Kısım 18.4).
 
-**Nesneyi işlev içine taşıyın.** Dinamik ilk değer alan yerel `static` nesneler, denetim
-bildirimden ilk kez geçtiğinde hayata gelir; sıra, erişim sırasına bağlanmış olur.
+**Nesneyi fonksiyon içine taşıyın.** Dinamik ilk değer alan yerel `static` nesneler,
+denetim bildirimden ilk kez geçtiğinde hayata gelir; sıra, erişim sırasına bağlanmış olur.
 
 <!-- kod-baglam
 struct Ayarlar { };

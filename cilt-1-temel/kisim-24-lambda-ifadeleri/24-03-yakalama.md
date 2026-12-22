@@ -48,8 +48,8 @@ Lambda, tanımlandığı ifadenin içinde hemen kullanılıyorsa referansla yaka
 ve kopyalamadan ucuzdur. Saklanacak, döndürülecek veya başka bir iş parçacığına
 geçirilecekse kopyalayarak yakalayın.
 
-Sınıf üye işlevinin içinde `[=]` yazmak, veri elemanlarını **kopyalamaz**: gövdede
-`static` olmayan bir üye (veri elemanı ya da üye işlev) kullanılınca nesnenin kendisi
+Sınıf üye fonksiyonunun içinde `[=]` yazmak, veri elemanlarını **kopyalamaz**: gövdede
+`static` olmayan bir üye (veri elemanı ya da üye fonksiyon) kullanılınca nesnenin kendisi
 (`*this`) referansla yakalanır ve bu üyeye o nesne üzerinden erişilir. Veri elemanı
 lambdanın kopyası değil asıl nesnenin elemanı olduğu için Kısım 24.4'teki kopya kısıtı ona
 uygulanmaz. Nesne yok olduktan sonra lambda çağrılırsa tanımsız davranıştır (sarkan
@@ -57,7 +57,7 @@ referans). `[*this]` ise C++17'den itibaren nesneyi kopyalar.
 
 > **Standart Notu — C++20**
 > **C++20 öncesi:** `[=]`, gövdede `static` olmayan bir üye (veri elemanı ya da üye
-> işlev) kullanılınca `*this`'i örtülü olarak referansla yakalardı; `[=, this]` yazımı
+> fonksiyon) kullanılınca `*this`'i örtülü olarak referansla yakalardı; `[=, this]` yazımı
 > sentaks hatasıydı.
 > **C++20 ile:** `*this`'in `[=]` ile örtülü olarak yakalanması hâlâ geçerlidir ama
 > artık önerilmiyor (Kısım 5.2); aynı anlam için C++20'den itibaren `[=, this]` yazılır.

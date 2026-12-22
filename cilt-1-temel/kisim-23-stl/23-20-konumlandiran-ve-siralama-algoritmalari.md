@@ -21,7 +21,7 @@ yetinir; `std::reverse_copy` kaynakta çift yönlü, hedefte çıktı; `std::par
 kaynakta girdi, hedefte rastgele erişimli iteratör ister; `std::is_sorted` ve
 `std::is_sorted_until` ileri, `std::is_partitioned` girdi iteratörüyle yetinir. Bu yüzden
 `std::reverse` `std::list` ile kullanılabilir, `std::sort` kullanılamaz; liste kendi
-`sort` üye işlevini sunar (Kısım 23.11).
+`sort` üye fonksiyonunu sunar (Kısım 23.11).
 
 **`std::reverse` aralığın elemanlarını ters sıraya dizer ve bir şey döndürmez;
 `std::reverse_copy` kaynağı değiştirmeden elemanları ters sırayla hedefe yazar ve hedefe

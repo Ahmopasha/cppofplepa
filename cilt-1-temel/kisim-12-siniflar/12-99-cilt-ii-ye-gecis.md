@@ -7,6 +7,6 @@ son_kontrol: "2026-11 (C++20)"
 ---
 
 > **Cilt II'ye geçiş**
-> Sınıfların ileri araçları — tür dönüştürme operatör işlevleri, referans niteleyicili
-> üye işlevler, bileşik türlerin tam koşulları — için: **Cilt II, Kısım 16.**
+> Sınıfların ileri araçları — tür dönüştürme operatör fonksiyonları, referans niteleyicili
+> üye fonksiyonlar, bileşik türlerin tam koşulları — için: **Cilt II, Kısım 16.**
 > Kapsüllemeyi daraltan Pimpl ve Attorney-Client deyimleri için: **Cilt II, Kısım 14.**

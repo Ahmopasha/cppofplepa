@@ -11,7 +11,7 @@ son_kontrol: "2026-12 (C++20)"
 **`std::set`, elemanlarını bir sıralama ölçütüne göre sıralı tutan ve her anahtardan en
 fazla bir tane barındıran birleşik kaptır; `std::multiset`'te anahtarlar
 tekrarlanabilir.** İkisi de `<set>` başlık dosyasındadır; elemanın kendisi anahtardır.
-Eleman ölçüte göre yerine konur; `push_back`, `push_front` gibi üye işlevler yoktur.
+Eleman ölçüte göre yerine konur; `push_back`, `push_front` gibi üye fonksiyonlar yoktur.
 **Elemanlara iteratör üzerinden yalnızca `const` erişilir:** `*s.begin() = 5;` sentaks
 hatasıdır. Anahtarı değiştirmek için eleman silinip yenisi eklenir ya da aşağıdaki
 `extract` kullanılır.
@@ -47,7 +47,7 @@ Kap boş olarak, bir `std::initializer_list` ile ya da bir iteratör aralığıy
 her birine ayrıca bir ölçüt nesnesi verilebilir. `std::vector`'den farklı olarak, yalnızca
 eleman sayısı ya da eleman sayısı ve değer alan kurucu işlevler yoktur. `=` ile atama,
 `swap`, `size`, `empty`, `clear` ve karşılaştırma öteki kaplardaki gibidir (Kısım 23.5,
-23.8), ama bu kaplarda `assign` üye işlevi yoktur; kap karşılaştırması ölçütü değil,
+23.8), ama bu kaplarda `assign` üye fonksiyonu yoktur; kap karşılaştırması ölçütü değil,
 elemanların kendi karşılaştırma operatörlerini kullanır (Kısım 14.5).
 
 **`std::set`'te tek bir değer alan `insert`, eklemenin yapılıp yapılmadığını da
@@ -111,7 +111,7 @@ eşdeğer ilk elemanı, `extract(it)` `it`'in gösterdiği elemanı kaptan çık
 sahiplenen bir **düğüm tutamacı** *(node handle)* döndürür (türü kabın `node_type` üye
 türüdür); `extract(k)`'de eşdeğer eleman yoksa tutamaç boştur (`empty()`). `extract(it)`'e
 `end()` vermek, `erase(it)`'te olduğu gibi, tanımsız davranıştır. Tutamacın `value()` üye
-işlevi elemana değiştirilebilir bir referans verir. Tutamaç boşken `value()` çağırmak
+fonksiyonu elemana değiştirilebilir bir referans verir. Tutamaç boşken `value()` çağırmak
 tanımsız davranıştır; anahtarın kapta olduğu bilinmiyorsa önce `empty()` denetlenir.
 Tutamaç `insert(std::move(t))` ile aynı kaba ya da uyumlu başka bir kaba (örneğin bir
 `std::set<std::string>`'ten bir `std::multiset<std::string>`'e) eklenir; tutamaç

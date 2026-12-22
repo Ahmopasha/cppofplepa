@@ -12,7 +12,7 @@ son_kontrol: "2026-12 (C++20)"
 zamanda eleman silinebilen bir sıralı kaptır.** `<list>` başlık dosyasında bildirilir;
 şablon parametreleri `std::vector`'ünkilerle aynıdır (Kısım 23.8). İteratörleri çift
 yönlüdür (Kısım 23.2): bir elemana indisle ulaşılamaz; eldeki bir iteratörden (ör.
-`begin()`) adım adım ilerlemek gerekir. Bu yüzden `[]` operatörü ve `at` üye işlevi
+`begin()`) adım adım ilerlemek gerekir. Bu yüzden `[]` operatörü ve `at` üye fonksiyonu
 yoktur; elemanlar bitişik tutulmadığı için `data` da yoktur. `capacity`, `reserve` ve
 `shrink_to_fit` de sunulmaz.
 
@@ -35,10 +35,10 @@ li.erase(li.begin());              // li: 1 9 2 3
 *it = 5;                           // it hâlâ geçerli; li: 1 9 5 3
 ```
 
-**`std::list`, bazı algoritmaların işini kendi üye işlevleriyle yapar; böyle durumlarda
-algoritma yerine üye işlevi seçin.** Bu üye işlevler `std::vector`'de ve `std::deque`'te
-yoktur. Algoritma kaba iteratörler üzerinden erişir (Kısım 23.7); üye işlev ise kabın
-yapısından yararlanır:
+**`std::list`, bazı algoritmaların işini kendi üye fonksiyonlarıyla yapar; böyle
+durumlarda algoritma yerine üye fonksiyonu seçin.** Bu üye fonksiyonlar `std::vector`'de
+ve `std::deque`'te yoktur. Algoritma kaba iteratörler üzerinden erişir (Kısım 23.7); üye
+fonksiyon ise kabın yapısından yararlanır:
 
 - `sort()` elemanları `<` operatörüyle sıralar; sıralama ölçütü `sort(ölçüt)` biçiminde
   bir çağrılabilir olarak da verilebilir. Sıralama ölçütüne göre hiçbiri ötekinden önce
@@ -46,11 +46,11 @@ yapısından yararlanır:
   iteratör istediği için `std::list` ile kullanılamaz (Kısım 23.2).
 - `reverse()` elemanların sırasını ters çevirir; `std::reverse` algoritması da `std::list`
   ile kullanılabilir, ama eleman değerlerini takas ettiği için eleman türünün **takas
-  edilebilir** *(swappable)* olmasını ister; `reverse()` üye işlevi istemez.
+  edilebilir** *(swappable)* olmasını ister; `reverse()` üye fonksiyonu istemez.
 - `remove(x)` `x`'e eşit elemanları, `remove_if(koşul)` çağrılabilir olarak verilen bir
   koşulu sağlayan elemanları gerçekten siler ve C++20'den itibaren silinen eleman sayısını
   döndürür; `std::remove` ise eleman silmez (Kısım 23.7). C++20'nin `std::erase` ve
-  `std::erase_if` işlevleri `std::list` için aynı işi yapar.
+  `std::erase_if` fonksiyonları `std::list` için aynı işi yapar.
 - `unique()` art arda gelen eşit elemanlardan yalnızca ilkini bırakır, ötekileri siler ve
   C++20'den itibaren silinen eleman sayısını döndürür; `std::unique` ise eleman silmez.
   Art arda gelmeyen eşit elemanlar silinmez; bu yüzden çoğunlukla `sort`'tan sonra

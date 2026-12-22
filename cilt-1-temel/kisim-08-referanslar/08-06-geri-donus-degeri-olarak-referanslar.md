@@ -8,9 +8,9 @@ son_kontrol: "2026-10 (C++20)"
 
 ## 8.6 Geri dönüş değeri olarak referanslar
 
-Bir işlev L-Value referans döndürebilir. Döndürdüğünde çağrı ifadesi L-Value olur; `const`
-olmayan bir L-Value referans döndürüyorsa atamanın solunda da durabilir. (Nesne türüne
-R-Value referans (`T&&`) döndüren bir çağrı ise X-Value'dur; bkz. Kısım 2.4.3.)
+Bir fonksiyon L-Value referans döndürebilir. Döndürdüğünde çağrı ifadesi L-Value olur;
+`const` olmayan bir L-Value referans döndürüyorsa atamanın solunda da durabilir. (Nesne
+türüne R-Value referans (`T&&`) döndüren bir çağrı ise X-Value'dur; bkz. Kısım 2.4.3.)
 
 <!-- kod-baglam
 std::vector<int> vec(10);
@@ -30,14 +30,14 @@ eleman(vec, 3) = 42;     // geçerli
 int& bozuk()
 {
     int x = 10;
-    return x;        // x işlev bitince yok olur
+    return x;        // x fonksiyon bitince yok olur
 }
 ```
 
 Bu kod sentaks hatası değildir. Dönen referans, artık var olmayan bir nesneyi gösterir;
 kullanmak tanımsız davranıştır.
 
-Kural: referans döndürüyorsanız, döndürdüğünüz şeyin **işlev çağrısından daha uzun
+Kural: referans döndürüyorsanız, döndürdüğünüz şeyin **fonksiyon çağrısından daha uzun
 yaşadığından** emin olun. Çağıranın referansla verdiği ve çağrıdan sonra da yaşayan bir
 nesnenin kendisi ya da elemanı, yaşamaya devam eden bir nesnenin veri elemanı ve `static`
 ömürlü nesneler bu koşulu sağlar; `static` olmayan yerel nesneler (değerle alınan

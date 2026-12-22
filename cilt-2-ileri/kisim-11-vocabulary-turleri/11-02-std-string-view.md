@@ -23,9 +23,9 @@ yazdir(s.substr(0, 3)); // dikkat — substr yeni bir std::string döndürür
 ```
 
 Cilt I Kısım 20.6'da yalnızca adı geçmişti. Kazancı şudur: `const std::string&`
-parametreli bir işleve `const char*` geçirirseniz geçici bir `std::string` oluşur ve yazı
-ona kopyalanır; bunun için dinamik bellek ayrılıp ayrılmadığını standart belirtmez (yaygın
-gerçeklemelerde kısa yazılar için küçük yazı optimizasyonu, Cilt I Kısım 20.6).
+parametreli bir fonksiyona `const char*` geçirirseniz geçici bir `std::string` oluşur ve
+yazı ona kopyalanır; bunun için dinamik bellek ayrılıp ayrılmadığını standart belirtmez
+(yaygın gerçeklemelerde kısa yazılar için küçük yazı optimizasyonu, Cilt I Kısım 20.6).
 `std::string_view` ile geçici `std::string` oluşmaz.
 
 **Tehlikesi sahiplenmemesidir.** Gösterdiği yazı yok olursa elinizde sarkan bir görünüm

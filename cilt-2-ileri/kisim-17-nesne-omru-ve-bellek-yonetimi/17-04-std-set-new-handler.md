@@ -8,8 +8,8 @@ son_kontrol: "2026-10 (C++23)"
 
 ## 17.4 `std::set_new_handler`
 
-`operator new` bellek ayıramadığında, hata göndermeden önce kurulu bir işlevi çağırır.
-Bu işleve *new handler* denir.
+`operator new` bellek ayıramadığında, hata göndermeden önce kurulu bir fonksiyonu çağırır.
+Bu fonksiyona *new handler* denir.
 
 ```cpp
 #include <new>

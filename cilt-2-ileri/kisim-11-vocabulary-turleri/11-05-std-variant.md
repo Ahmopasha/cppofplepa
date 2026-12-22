@@ -42,5 +42,5 @@ davranmak isterseniz aşırı yüklenmiş bir çağrılabilir kullanılabilir.
 Kısım 6.13'te, `std::variant`'ın kalıtıma alternatif olduğu söylenmişti. Tür kümesi kapalı
 ve önceden biliniyorsa, sanal gönderim yerine `std::visit` kullanılabilir. Değer
 `std::variant` nesnesinin içinde tutulur, `std::variant` onun için dinamik bellek ayırmaz;
-sınıflar sanal işlev taşımadığı için yaygın gerçeklemedeki `vptr` maliyeti de ortadan
+sınıflar sanal fonksiyon taşımadığı için yaygın gerçeklemedeki `vptr` maliyeti de ortadan
 kalkar. Bedeli, yeni tür eklemenin `std::variant` bildirimine dokunmayı gerektirmesidir.

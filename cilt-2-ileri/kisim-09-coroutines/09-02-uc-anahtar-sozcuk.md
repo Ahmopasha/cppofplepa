@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 9.2 Üç anahtar sözcük
 
-Bir işlevi eşyordam yapan şey, bildiriminde değil **gövdesindedir**. Gövdede şu üç
-anahtar sözcükten biri geçiyorsa, derleyici o işlevi eşyordam olarak ele alır.
+Bir fonksiyonu eşyordam yapan şey, bildiriminde değil **gövdesindedir**. Gövdede şu üç
+anahtar sözcükten biri geçiyorsa, derleyici o fonksiyonu eşyordam olarak ele alır.
 
 | Anahtar sözcük | Ne yapar |
 |---|---|
@@ -21,12 +21,12 @@ anahtar sözcükten biri geçiyorsa, derleyici o işlevi eşyordam olarak ele al
 `promise_type` nesnesidir (Kısım 9.3). Değerin nerede saklanacağına `yield_value`, akışın
 askıya alınıp alınmayacağına onun döndürdüğü nesne karar verir (Kısım 9.5).
 
-Bunun bir sonucu, eşyordam olup olmamanın **arayüzden görünmemesidir.** İşlevin
+Bunun bir sonucu, eşyordam olup olmamanın **arayüzden görünmemesidir.** Fonksiyonun
 bildirimine bakarak anlayamazsınız; tanımını görmeniz gerekir. Notlarda bu durum
 *opaque* olarak nitelendirilmiş.
 
-Ayrıca bazı işlevler eşyordam olamaz: `main`, kurucu ve sonlandırıcı işlevler, dönüş türü
-`auto` ya da `decltype(auto)` (Kısım 1.2.8) ile çıkarılan işlevler ve C tarzı değişken
-sayıda argüman alan (`...`) işlevler. Şablonlu olmayan (bkz. Kısım 7.2) bir `constexpr` ya
-da `consteval` işlev de eşyordam olamaz. Eşyordamın gövdesinde `return` deyimi bulunamaz;
-dönüş `co_return` ile yapılır.
+Ayrıca bazı fonksiyonlar eşyordam olamaz: `main`, kurucu ve sonlandırıcı işlevler, dönüş
+türü `auto` ya da `decltype(auto)` (Kısım 1.2.8) ile çıkarılan fonksiyonlar ve C tarzı
+değişken sayıda argüman alan (`...`) fonksiyonlar. Şablonlu olmayan (bkz. Kısım 7.2) bir
+`constexpr` ya da `consteval` fonksiyon da eşyordam olamaz. Eşyordamın gövdesinde `return`
+deyimi bulunamaz; dönüş `co_return` ile yapılır.

@@ -14,8 +14,8 @@ Eşittir işaretiyle yazılır. İsmi yanıltıcıdır: ortada mutlaka bir kopya
 Myclass mx = 10;
 ```
 
-Aynı ilk değer verme eşittir yazılmadan da olur: bir işleve argüman geçirmek ve bir
-işlevden değer döndürmek de copy-initialization'dır.
+Aynı ilk değer verme eşittir yazılmadan da olur: bir fonksiyona argüman geçirmek ve bir
+fonksiyondan değer döndürmek de copy-initialization'dır.
 
 Direct-initialization'dan en önemli farkı şudur:
 **`explicit` kurucu işlevler bu yazımda devreye giremez.** Kurucu işlev `explicit` ise bu

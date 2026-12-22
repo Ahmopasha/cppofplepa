@@ -9,5 +9,5 @@ son_kontrol: "2026-10 (C++20)"
 ---
 
 Hata yönetiminin ardından kalıtıma geri dönülüyor. Kısım 17'deki çok biçimlilik, nesnenin
-gerçek türünü bilmeden doğru işlevi çağırmayı sağlıyordu; bu bölüm, o türü çalışma
+gerçek türünü bilmeden doğru fonksiyonu çağırmayı sağlıyordu; bu bölüm, o türü çalışma
 zamanında sorgulamanın araçlarını ele alıyor.

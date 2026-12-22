@@ -470,14 +470,23 @@ def terimleri_denetle(birimler):
         return
     yasaklar = []
     for satir in bolum[1].split("\n"):
-        m = re.match(r"^\|\s*([^|*-][^|]*?)\s*\|\s*([^|]+?)\s*\|$", satir)
+        m = re.match(r"^\|\s*([^|*-][^|]*?)\s*\|\s*([^|]+?)\s*\|(?:\s*([^|]*?)\s*\|)?$", satir)
         if m and m.group(1) != "Kullanılmaz":
-            yasaklar.append((m.group(1), m.group(2)))
+            istisnalar = [i.strip() for i in (m.group(3) or "").split(",") if i.strip()]
+            yasaklar.append((m.group(1), m.group(2), istisnalar))
     for u in birimler:
-        for no, satir in kod_disi_satirlar(u["govde"]):
-            for kotu, iyi in yasaklar:
-                if re.search(rf"(?<!\w){re.escape(kotu)}", satir, re.I):
+        # İstisna iki satıra bölünmüş olabilir ("kurucu" / "işlev"); metin bütün olarak aranır.
+        metin = "\n".join(satir for _, satir in kod_disi_satirlar(u["govde"]))
+        for kotu, iyi, istisnalar in yasaklar:
+            for m in re.finditer(rf"(?<!\w){re.escape(kotu)}", metin, re.I):
+                if not any(istisna_mi(metin, m, kotu, i) for i in istisnalar):
                     uyar(f"{goreli(u['yol'])}: '{kotu}' yerine '{iyi}' kullanın (terim_sozlugu.md, 6)")
+
+
+def istisna_mi(metin, m, kotu, istisna):
+    """Bulunan sözcük, istisna olan öbeğin son sözcüğü mü? (arada satır sonu, `>`, `*` olabilir)"""
+    on = istisna[: len(istisna) - len(kotu)].strip()
+    return bool(on) and re.search(rf"(?<!\w){re.escape(on)}[\s>*_`]+$", metin[max(0, m.start() - len(on) - 20) : m.start()], re.I) is not None
 
 
 def kutulari_denetle(birimler):

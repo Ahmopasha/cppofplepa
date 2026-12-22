@@ -108,9 +108,10 @@ while (!ad.empty()) {
 ```
 
 **`std::priority_queue`'nun (Kısım 23.16) davranışı standartta bu algoritmalarla
-tanımlanır.** Standart, `std::priority_queue`'nun `push` işlevini altta kullanılan kaba
-`push_back` ile ekleyip `std::push_heap` çağırmak, `pop` işlevini de `std::pop_heap`
-çağırıp `pop_back` ile silmek olarak tanımlar; bir kap ya da iteratör aralığı alan kurucu
-işlevleri de `std::make_heap` çağırır. `std::priority_queue` *heap* düzenini korur ama
-elemanlara yalnızca `top` üzerinden erişim verir. Elemanları dolaşmak ya da sonunda bütün
-elemanları sıralamak gerekiyorsa kap doğrudan *heap* algoritmalarıyla yönetilir.
+tanımlanır.** Standart, `std::priority_queue`'nun `push` fonksiyonunu altta kullanılan
+kaba `push_back` ile ekleyip `std::push_heap` çağırmak, `pop` fonksiyonunu da
+`std::pop_heap` çağırıp `pop_back` ile silmek olarak tanımlar; bir kap ya da iteratör
+aralığı alan kurucu işlevleri de `std::make_heap` çağırır. `std::priority_queue` *heap*
+düzenini korur ama elemanlara yalnızca `top` üzerinden erişim verir. Elemanları dolaşmak
+ya da sonunda bütün elemanları sıralamak gerekiyorsa kap doğrudan *heap* algoritmalarıyla
+yönetilir.

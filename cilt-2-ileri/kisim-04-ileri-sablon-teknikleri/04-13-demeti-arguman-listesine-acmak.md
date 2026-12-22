@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 4.13 Demeti argüman listesine açmak
 
-Elinizde bir `std::tuple` varsa ve onu bir işlevin argüman listesine dönüştürmek
+Elinizde bir `std::tuple` varsa ve onu bir fonksiyonun argüman listesine dönüştürmek
 istiyorsanız, paket açma sözdizimi işe yaramaz; demet bir paket değildir.
 
 `std::apply`, demetin öğelerini ayrı argümanlar olarak çağrıya geçirir.
@@ -32,8 +32,8 @@ std::apply([](const auto&... ogeler) {
 ```
 
 Yakın akrabası `std::invoke`'tur. O, bir çağrılabilir nesneyi **tek tip** biçimde
-çağırmaya yarar; sıradan işlevler, üye işlev göstericileri ve veri elemanı göstericileri
-farklı sözdizimleri gerektirir, `std::invoke` bu farkı gizler.
+çağırmaya yarar; sıradan fonksiyonlar, üye fonksiyon göstericileri ve veri elemanı
+göstericileri farklı sözdizimleri gerektirir, `std::invoke` bu farkı gizler.
 
 ```cpp
 struct S { int x; void f(); };

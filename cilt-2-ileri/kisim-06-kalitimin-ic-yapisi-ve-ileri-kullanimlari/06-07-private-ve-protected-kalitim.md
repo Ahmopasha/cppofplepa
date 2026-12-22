@@ -22,7 +22,7 @@ son_kontrol: "2026-11 (C++23)"
 Bu, composition'ın yaptığı işin aynısıdır. Dolayısıyla varsayılan tercih composition
 olmalıdır. `private` kalıtımın composition'a üstün geldiği iki durum vardır: taban
 sınıfın `protected` öğelerine erişmeniz gerekiyorsa, ya da taban sınıfın bir sanal
-işlevini geçersiz kılmanız gerekiyorsa.
+fonksiyonunu geçersiz kılmanız gerekiyorsa.
 
 Bir üçüncü durum daha vardır ve o Kısım 6.8'in konusudur.
 

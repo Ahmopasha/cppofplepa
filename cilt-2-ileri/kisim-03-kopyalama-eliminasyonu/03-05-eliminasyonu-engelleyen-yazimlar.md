@@ -11,9 +11,9 @@ son_kontrol: "2026-10 (C++23)"
 Üçü de iyi niyetle yazılır, üçü de zarar verir; biri eliminasyonu değil taşımayı engeller.
 Kuralları Cilt I, Kısım 13.12'de; burada sebepleri.
 
-**`return std::move(mx);`** — Dönüş ifadesi artık yerel nesnenin *ismi* değil, bir işlev
-çağrısıdır. NRVO'nun ön koşulu ortadan kalkar, eliminasyon yapılamaz ve taşıyan kurucu
-işlev çağrılır. Hiçbir şey yapmamak, taşımaktan ucuzdur.
+**`return std::move(mx);`** — Dönüş ifadesi artık yerel nesnenin *ismi* değil, bir
+fonksiyon çağrısıdır. NRVO'nun ön koşulu ortadan kalkar, eliminasyon yapılamaz ve taşıyan
+kurucu işlev çağrılır. Hiçbir şey yapmamak, taşımaktan ucuzdur.
 
 **Geri dönüş türünü `const T` yapmak** — Eliminasyonu engellemez: `Myclass m = foo();`
 yine zorunlu eliminasyondur, `foo` içindeki `return mx;` de NRVO'ya uygundur. Engellediği

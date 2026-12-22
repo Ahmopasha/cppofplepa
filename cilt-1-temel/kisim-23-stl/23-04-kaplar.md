@@ -56,11 +56,11 @@ istiyorsanız `find` veya `at` kullanın.
 
 Aynı dört kabın **karma tablosuna** *(hash table)* dayanan sürümleridir:
 `std::unordered_set`, `std::unordered_map`, `std::unordered_multiset`,
-`std::unordered_multimap`. Bir elemanın yeri, anahtara uygulanan **karma işlevinin**
+`std::unordered_multimap`. Bir elemanın yeri, anahtara uygulanan **karma fonksiyonunun**
 *(hash function)* sonucuna göre belirlenir.
 
 Arama ortalama sabit zamandadır ama elemanlar sıralı değildir. Sıraya ihtiyacınız yoksa ve
-anahtarlarınız karma işlevi olan türlerdense bunları tercih edin.
+anahtarlarınız karma fonksiyonu olan türlerdense bunları tercih edin.
 
 ### Kap uyumlandırıcıları
 

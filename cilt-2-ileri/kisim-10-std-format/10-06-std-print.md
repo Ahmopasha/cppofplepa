@@ -9,7 +9,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 10.6 `std::print`
 
-C++23, doğrudan yazdırmak için iki işlev ekledi:
+C++23, doğrudan yazdırmak için iki fonksiyon ekledi:
 
 ```cpp
 #include <print>

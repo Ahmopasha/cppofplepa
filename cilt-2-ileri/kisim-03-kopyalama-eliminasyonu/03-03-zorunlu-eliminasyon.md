@@ -25,7 +25,7 @@ ama kopyalayan kurucunun silinmemiş ve erişilebilir olması yine gerekir.
 Doğrudan kurma kuralının bir istisnası vardır: türün en az bir **uygun** *(eligible)*,
 yani silinmemiş, varsa kısıtları sağlanan ve aynı türden daha kısıtlı bir eşi bulunmayan
 kopyalayan ya da taşıyan kurucusu varsa, bunların hepsi trivial ve sonlandırıcısı trivial
-ya da silinmişse, gerçekleme işlev parametresi ya da dönüş nesnesi için ek bir geçici
+ya da silinmişse, gerçekleme fonksiyon parametresi ya da dönüş nesnesi için ek bir geçici
 nesne oluşturabilir.
 
 Kuralın en sık görüldüğü iki yer şunlardır.

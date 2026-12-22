@@ -9,10 +9,10 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 11.4 `inline` değişkenler
 
-C++17'ye kadar `inline` belirteci yalnızca işlevler içindi. Değişkenler için doğrudan bir
-çözüm yoktu: başlık dosyasında, işlev dışında tanımlanan sıradan bir değişkeni bütün
-çeviri birimlerinin paylaştığı tek değişken olarak tanımlayamazdınız. Bildirim başlığa
-`extern` ile, tanım ise bir kaynak dosyaya konurdu.
+C++17'ye kadar `inline` belirteci yalnızca fonksiyonlar içindi. Değişkenler için doğrudan
+bir çözüm yoktu: başlık dosyasında, fonksiyon dışında tanımlanan sıradan bir değişkeni
+bütün çeviri birimlerinin paylaştığı tek değişken olarak tanımlayamazdınız. Bildirim
+başlığa `extern` ile, tanım ise bir kaynak dosyaya konurdu.
 
 C++17 bunu değiştirdi:
 
@@ -36,7 +36,7 @@ public:
 ```
 
 > **Standart Notu — C++17**
-> **C++17 öncesi:** `inline` belirteci yalnızca işlevlere uygulanabilir. `static` veri
+> **C++17 öncesi:** `inline` belirteci yalnızca fonksiyonlara uygulanabilir. `static` veri
 > elemanları sınıf içinde bildirilir, bir kaynak dosyada ayrıca tanımlanır.
 > **C++17 ile:** `inline` belirteci değişkenlere de uygulanabilir. `inline` ile
 > bildirilen `static` veri elemanı sınıf içinde tanımlanabilir; ayrı tanım gerekmez.

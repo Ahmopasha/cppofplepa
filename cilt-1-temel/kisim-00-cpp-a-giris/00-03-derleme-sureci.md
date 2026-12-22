@@ -26,7 +26,7 @@ dosyayı üretir. Programın tamamına ilişkin **One Definition Rule** *(ODR)* 
 (Kısım 2.7) bir kısmını, örneğin eksik ya da çift tanımı, bu adım bildirebilir; ama
 standart, gerçeklemenin bunları bildirmesini istemez ve program yine de hatalıdır.
 
-Bu üç adımın ayrı olması, hata mesajlarını okumanın anahtarıdır. Kullanılan bir işlevin
-bildirimi olup tanımı yoksa, bağlayıcı genellikle "tanımlanmamış başvuru"
+Bu üç adımın ayrı olması, hata mesajlarını okumanın anahtarıdır. Kullanılan bir
+fonksiyonun bildirimi olup tanımı yoksa, bağlayıcı genellikle "tanımlanmamış başvuru"
 *(undefined reference)* benzeri bir hata verir. Sentaks hatalarını ise çoğunlukla
 derleyici bildirir.

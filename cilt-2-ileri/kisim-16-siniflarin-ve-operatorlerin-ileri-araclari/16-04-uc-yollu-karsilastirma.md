@@ -72,6 +72,6 @@ bildirilmez, gerekiyorsa `<=>` ile aynı ölçütle ayrıca yazılır.**
 > ile tutarlıdır; `==` ile `<=>`'nin tutarlılığı programcıya kalır. `<=>` `= default`
 > ile bildirilirse ve sınıf hiçbir `operator==` bildirmemişse `==` operatörü de örtülü
 > olarak bildirilir ve tek satır altısını birden sağlar.
-> **Neden değişti:** Önergenin (P0515R0) amacı, tür yazarının tek bir işlev yazarak
+> **Neden değişti:** Önergenin (P0515R0) amacı, tür yazarının tek bir fonksiyon yazarak
 > bütün karşılaştırmaları elde etmesi; varsayılanların doğru, sonucun da elle yazılmış
 > kadar verimli olmasıydı.

@@ -13,11 +13,11 @@ karakterlerle doğrudan çalışır.** `>>` varsayılan olarak baştaki boşluk 
 atlar; biçimsiz okuma işlemleri bu atlamayı kendiliğinden yapmaz. Kısım 26.2'deki
 `std::getline` ve `ignore` da biçimsiz işlemlerdir.
 
-**Karakter karakter okumak için `get`, yazmak için `put` üye işlevi kullanılır.** `get(c)`
-sıradaki karakteri, boşluk karakteri ya da satır sonu da olsa, `c`'ye atar ve akımı
-döndürür; okunacak karakter kalmamışsa `failbit` ve `eofbit` kurulur. Bu yüzden okuma
-döngüsü `>>` ile okumadaki gibi kurulur (Kısım 26.3). `put(c)` bir karakter yazar ve akımı
-döndürür:
+**Karakter karakter okumak için `get`, yazmak için `put` üye fonksiyonu kullanılır.**
+`get(c)` sıradaki karakteri, boşluk karakteri ya da satır sonu da olsa, `c`'ye atar ve
+akımı döndürür; okunacak karakter kalmamışsa `failbit` ve `eofbit` kurulur. Bu yüzden
+okuma döngüsü `>>` ile okumadaki gibi kurulur (Kısım 26.3). `put(c)` bir karakter yazar ve
+akımı döndürür:
 
 ```cpp
 std::istringstream giris{"a b\nc"};
@@ -49,7 +49,7 @@ aktarır.** `write(p, n)`, `p` adresinden başlayan `n` karakteri yazar (`char` 
 bu yüzden `sizeof` ile bulunan bayt sayısı doğrudan karakter sayısı olarak verilir).
 `read(p, n)`, `n` karakter okuyup `p` adresinden başlayarak saklar; girdi `n` karakter
 okunmadan biterse `failbit` ve `eofbit`'i kurar. İkisi de akımı döndürür. Aynı akımda son
-çağrılan biçimsiz okuma üye işlevinin (`get`, `read`, `ignore` gibi) kaç karakter
+çağrılan biçimsiz okuma üye fonksiyonunun (`get`, `read`, `ignore` gibi) kaç karakter
 okuduğunu `gcount()` verir; `std::getline` bu değeri değiştirmez. Parça parça okuyan bir
 `while (giris.read(...))` döngüsü, son parça eksik kaldığında o parçayı işlemez; döngüden
 sonra `gcount()` denetlenir.

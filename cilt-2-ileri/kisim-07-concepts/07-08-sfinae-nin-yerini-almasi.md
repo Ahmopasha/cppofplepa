@@ -16,7 +16,7 @@ kılar.
 |---|---|---|
 | Türü kısıtlamak | `std::enable_if_t` ile ek parametre | `requires` cümlesi |
 | Yükleme seçmek | Tag dispatching | Kısıt sıralaması |
-| Derleme zamanı dallanma | `std::enable_if` ile ikiz işlev | `if constexpr` (Kısım 5.4) |
+| Derleme zamanı dallanma | `std::enable_if` ile ikiz fonksiyon | `if constexpr` (Kısım 5.4) |
 | Kısıt ihlalini bildirmek | `static_assert` | Kavramın kendisi |
 
 SFINAE hâlâ dilde vardır ve mevcut kodda karşınıza çıkacaktır; ama yeni kod yazarken

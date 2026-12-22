@@ -10,15 +10,15 @@ son_kontrol: "2026-12 (C++23)"
 ## 8.6 Aralık uyumlandırıcıları ve fabrikaları
 
 **Aralık uyumlandırıcısı** *(range adaptor)*, bir aralık alıp yeni bir görünüm üreten
-işlev nesnesidir. **Aralık fabrikası** *(range factory)* ise girdi olarak aralık almadan
-görünüm üretir.
+fonksiyon nesnesidir. **Aralık fabrikası** *(range factory)* ise girdi olarak aralık
+almadan görünüm üretir.
 
 Sık kullanılan uyumlandırıcılar:
 
 | Uyumlandırıcı | Ne yapar |
 |---|---|
 | `std::views::filter` | Yüklemi sağlayan elemanları geçirir |
-| `std::views::transform` | Her elemana işlev uygular |
+| `std::views::transform` | Her elemana fonksiyon uygular |
 | `std::views::take` | İlk `n` elemanı alır |
 | `std::views::take_while` | Yüklem bozulana kadar alır |
 | `std::views::drop` | İlk `n` elemanı atlar |

@@ -8,7 +8,7 @@ kaynak: "derleyen"
 son_kontrol: "2026-10 (C++20)"
 ---
 
-C'de bir işlevin, çağıranın nesnesini değiştirebilmesi için ona o nesnenin adresi
+C'de bir fonksiyonun, çağıranın nesnesini değiştirebilmesi için ona o nesnenin adresi
 geçirilir. C++ bu iş için başka bir araç ekledi: referans. Kısım 2.4'te değer
 kategorileriyle birlikte tanıtılan bağlama kuralları, bu bölümde referansın kendisi
 üzerinden ayrıntılandırılıyor.

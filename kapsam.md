@@ -104,7 +104,7 @@ parameter*, *propagate const*, *proxy*, *virtual friend*, *local buffer optimiza
 (`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
 
 **C. Kapsam kararı gereken konular.** SOLID ilkeleri; `<cstdarg>` ile `printf` benzeri
-işlev; komut satırı argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca
+fonksiyon; komut satırı argümanları örneği; koşullu derleme (notlarda ders değil, yalnızca
 örneklerde). C++17'de kaldırılan dinamik hata belirtimi ve `std::unexpected` için karar
 verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
@@ -135,7 +135,7 @@ doğrulandı:
 
 - **Kütüphane:** `std::bitset`, `std::this_thread`.
 - **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), veri elemanı ve üye
-  işlev göstericileri.
+  fonksiyon göstericileri.
 - **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
   kopyalama ve taşıma.
 - **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
@@ -549,7 +549,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12); satır 35 ile aynı konu |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
 | veri elemanı göstericileri (data member pointers) | C++ 36275 (d. 32); İleri 20446 (d. 20) | II 4.1 (geçiyor) | yok | Veri elemanı göstericileri |
-| üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | II 8.9 (geçiyor) | yok | Üye işlev göstericileri |
+| üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | II 8.9 (geçiyor) | yok | Üye fonksiyon göstericileri |
 | ham string sabitleri (raw string literals) | İleri 6182 (d. 7) | I 2.8 | anlatılıyor |  |
 | ikilik sayı sisteminde yazılan sabitler (binary literals) | C++ 7975 (d. 12) (metin) | I 2.8 | anlatılıyor |  |
 | basamak ayırıcısı (digit seperator) | C++ 30227 (d. 28) | I 2.8 | anlatılıyor |  |
@@ -664,7 +664,7 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | decltype(auto) and perfect returning | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | deferred perfect_returning | — | — | yok | Notlarda bulunamadı |
 | perfect forwarding of return values | — | — | yok | Notlarda bulunamadı |
-| perfect forwarding in STL | C++ 23751 (d. 23) | I 23.5 | kısmen | `emplace` işlevleri var; STL'de mükemmel gönderim ayrıca anlatılmıyor |
+| perfect forwarding in STL | C++ 23751 (d. 23) | I 23.5 | kısmen | `emplace` fonksiyonları var; STL'de mükemmel gönderim ayrıca anlatılmıyor |
 | typical mistakes & misconceptions | — | — | yok | Notlarda bulunamadı |
 | guidelines | — | — | yok | Notlarda bulunamadı |
 | **type deduction (C++11/14/17/20/23)** | | | | |
@@ -693,7 +693,7 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | literal types | C++ 1331 (d. 4) | II 18.1, II 18.2 | anlatılıyor |  |
 | consteval & immediate functions | İleri 16575 (d. 16) | II 18.3 | anlatılıyor |  |
 | constinit | İleri 16592 (d. 16) | II 18.4 | anlatılıyor |  |
-| constexpr virtual functions | — | II 18.1 | kısmen | Tek cümle ("sanal işlev çağrıları") |
+| constexpr virtual functions | — | II 18.1 | kısmen | Tek cümle ("sanal fonksiyon çağrıları") |
 | constexpr lambda functions | İleri 12805 (d. 12) (metin) | — | yok | `constexpr` lambda anlatılmıyor |
 | user defined literals | İleri 5430 (d. 6); C++ 44985 (d. 38) | II 16.5 | anlatılıyor |  |
 | C++20/23 additions | İleri 16260 (d. 16) | II 18.1 | anlatılıyor |  |
@@ -707,7 +707,7 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | lambda expressions & STL algorithms | — | I 24; I 23.7 | anlatılıyor |  |
 | recursive lambda | İleri 33976 (d. 25) | II 12.6 | anlatılıyor |  |
 | lambda expressions in member functions | İleri 41599 (d. 44) (metin) | I 24.3; II 12.3 | anlatılıyor |  |
-| lambda expressions for functional programming | — | — | yok | Notlarda bulunamadı (işlevsel programlama yalnızca ranges bağlamında anılıyor) |
+| lambda expressions for functional programming | — | — | yok | Notlarda bulunamadı (fonksiyonel programlama yalnızca ranges bağlamında anılıyor) |
 | lambda expressions in (C++20/23) | İleri 13665 (d. 13) (metin) | II 12.4 | kısmen | C++20/23 lambda yenilikleri dağınık |
 | template parameter lists on lambdas (C++20) | İleri 13869 (d. 13) (metin) | II 12.4 | anlatılıyor |  |
 | new lambda captures (C++20) | İleri 14085 (d. 13) (metin) | I 24.3 | anlatılıyor |  |
@@ -917,7 +917,7 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | *Fragile Base Class Problem* | İleri 25460 (d. 25) | II 6.12 | anlatılıyor |  |
 | Numaralandırma türleri için `operator|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
 | Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | — | yok |  |
-| `printf` benzeri, `std::string` döndüren işlev (`<cstdarg>`) | İleri 33619 (d. 25) | — | yok |  |
+| `printf` benzeri, `std::string` döndüren fonksiyon (`<cstdarg>`) | İleri 33619 (d. 25) | — | yok |  |
 | `std::exchange` | İleri 34765 (d. 32) | — | yok |  |
 | Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | — | yok |  |
 | *Strategy* kalıbı | İleri 44168 (d. 44) | II 14.3 | anlatılıyor |  |

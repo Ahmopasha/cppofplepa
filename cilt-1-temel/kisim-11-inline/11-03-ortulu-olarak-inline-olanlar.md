@@ -10,9 +10,9 @@ son_kontrol: "2026-11 (C++20)"
 
 Bazı durumlarda anahtar sözcüğü yazmanıza gerek kalmaz; başlıcaları şunlardır.
 
-**Sınıf bloğu içinde tanımlanan üye işlevler.** Sınıflar Kısım 12'de anlatılır. Sınıf
+**Sınıf bloğu içinde tanımlanan üye fonksiyonlar.** Sınıflar Kısım 12'de anlatılır. Sınıf
 tanımı genellikle başlık dosyasında durur ve her yere dahil edilir; sınıf bloğu içinde
-tanımlanan üye işlevler örtülü olarak `inline`'dır (adlandırılmış bir modüle bağlı
+tanımlanan üye fonksiyonlar örtülü olarak `inline`'dır (adlandırılmış bir modüle bağlı
 sınıflar dışında).
 
 ```cpp
@@ -24,8 +24,8 @@ private:
 };
 ```
 
-**Derleyicinin yazdığı özel üye işlevler.** Kısım 13'teki altı işlevin örtülü olarak
-bildirilen hâlleri `inline`'dır.
+**Derleyicinin yazdığı özel üye fonksiyonlar.** Kısım 13'teki altı fonksiyonun örtülü
+olarak bildirilen hâlleri `inline`'dır.
 
-**`constexpr` ve `consteval` işlevler.** Kısım 6.6'daki bu belirteçlerle bildirilen
-işlevler örtülü olarak `inline`'dır.
+**`constexpr` ve `consteval` fonksiyonlar.** Kısım 6.6'daki bu belirteçlerle bildirilen
+fonksiyonlar örtülü olarak `inline`'dır.

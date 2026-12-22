@@ -35,7 +35,7 @@ Dizi<int, 10> d;
 `std::array` (Kısım 23) da bu parametre biçimiyle bildirilir; boyut tür bilgisinin
 parçasıdır.
 
-**Şablon parametrelerinin de varsayılanı olabilir.** İşlev parametrelerindeki gibi
+**Şablon parametrelerinin de varsayılanı olabilir.** Fonksiyon parametrelerindeki gibi
 (Kısım 7), parametrenin ardına `=` ile yazılan **varsayılan şablon argümanı**
 *(default template argument)*, o parametre için argüman açıkça verilmediğinde ve
 çıkarım ona hiçbir şablon argümanı bulmadığında kullanılır. Parametre paketleri dışında
@@ -71,7 +71,7 @@ template<typename T, typename U = T, typename V = Kutu<U>> class Uclu {};
 Uclu<long> u;  // U = long, V = Kutu<long>
 ```
 
-**İşlev şablonlarına da varsayılan şablon argümanı verilebilir.** İşlev şablonunda
+**Fonksiyon şablonlarına da varsayılan şablon argümanı verilebilir.** Fonksiyon şablonunda
 varsayılan şablon argümanı olan bir şablon parametresinden sonra varsayılansız bir şablon
 parametresi gelebilir:
 

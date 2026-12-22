@@ -38,10 +38,10 @@ yoktur.
 
 > **Standart Notu — C++17**
 > **C++17 öncesi:** Sınıf şablonlarında tür argümanları açıkça yazılmak zorundaydı.
-> Bunu aşmak için `std::make_pair` ve `std::make_tuple` gibi yardımcı işlev şablonları
-> yazılırdı; işlev şablonlarında çıkarım zaten vardı.
-> **C++17 ile:** Kurucu işlev argümanlarından çıkarım yapılabilir. `make_` işlevlerine
+> Bunu aşmak için `std::make_pair` ve `std::make_tuple` gibi yardımcı fonksiyon şablonları
+> yazılırdı; fonksiyon şablonlarında çıkarım zaten vardı.
+> **C++17 ile:** Kurucu işlev argümanlarından çıkarım yapılabilir. `make_` fonksiyonlarına
 > çoğu durumda gerek kalmadı.
-> **Neden değişti:** Tür argümanları, işlev şablonlarında olduğu gibi kurucu işlevin
-> argümanlarından çıkarılabilirdi; `make_` işlevleri sınıf şablonları için ayrıca
+> **Neden değişti:** Tür argümanları, fonksiyon şablonlarında olduğu gibi kurucu işlevin
+> argümanlarından çıkarılabilirdi; `make_` fonksiyonları sınıf şablonları için ayrıca
 > yazılan ve adlandırılışı tutarsız ek koddu.

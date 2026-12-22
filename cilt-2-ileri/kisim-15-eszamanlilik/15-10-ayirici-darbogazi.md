@@ -8,7 +8,7 @@ son_kontrol: "2026-12 (C++23)"
 
 ## 15.10 Ayırıcı darboğazı
 
-Standart, kütüphanenin global bellek ayırma ve bırakma işlevlerinin (`operator new`,
+Standart, kütüphanenin global bellek ayırma ve bırakma fonksiyonlarının (`operator new`,
 `operator delete`, `std::malloc`, `std::free` gibi) ve bunların yerine kullanıcının
 koyduğu `operator new`/`operator delete` sürümlerinin data race üretmemesini şart koşar;
 bunu nasıl sağlayacaklarını belirlemez. Birçok gerçeklemede genel amaçlı ayırıcı bütün iş

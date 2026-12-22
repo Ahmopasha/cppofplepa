@@ -11,13 +11,13 @@ son_kontrol: "2026-11 (C++20)"
 Varsayılan kurucu işlevle değişken tanımlarken **boş normal parantez kullanmayın.**
 
 ```cpp
-Myclass mx();      // nesne DEĞİL — parametresiz işlev bildirimi
+Myclass mx();      // nesne DEĞİL — parametresiz fonksiyon bildirimi
 Myclass my{};      // nesne
 Myclass mz;        // nesne
 ```
 
 Değişken tanımında boş normal parantez bir ilk değer verme ifadesi sayılmaz; bu yüzden ilk
-satır, geriye `Myclass` döndüren `mx` adlı bir işlevin bildirimidir.
+satır, geriye `Myclass` döndüren `mx` adlı bir fonksiyonun bildirimidir.
 
 Ayrıca standardın şu kuralı vardır: bir yazım hem bildirim hem ifade olarak
 okunabiliyorsa, standart onu bildirim sayar. Bu kuralın en bilinen tuzağına
@@ -27,9 +27,9 @@ okunabiliyorsa, standart onu bildirim sayar. Bu kuralın en bilinen tuzağına
 struct Diger { };
 struct Kutu { Kutu(Diger); };
 
-Kutu mx(Diger());   // nesne DEĞİL — işlev bildirimi
+Kutu mx(Diger());   // nesne DEĞİL — fonksiyon bildirimi
 Kutu my{Diger()};   // nesne
 ```
 
 Buradaki `Diger()` geçici bir nesne olarak değil, bir parametre türü olarak okunur: `mx`
-bir işlev bildirimidir. Küme parantezi iki tuzaktan da korur.
+bir fonksiyon bildirimidir. Küme parantezi iki tuzaktan da korur.

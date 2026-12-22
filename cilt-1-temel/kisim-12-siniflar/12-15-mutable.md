@@ -8,7 +8,8 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 12.15 `mutable`
 
-`const` üye işlevlerin bile değiştirebileceği bir veri elemanı tanımlamak için kullanılır.
+`const` üye fonksiyonların bile değiştirebileceği bir veri elemanı tanımlamak için
+kullanılır.
 
 ```cpp
 class Myclass {
@@ -17,7 +18,7 @@ class Myclass {
 public:
     int get() const
     {
-        ++erisim_sayisi;      // const üye işlevde değiştirilebiliyor
+        ++erisim_sayisi;      // const üye fonksiyonda değiştirilebiliyor
         return x;
     }
 };

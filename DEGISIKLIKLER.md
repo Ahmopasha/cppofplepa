@@ -319,6 +319,15 @@
     Kapsamda dört satır anlatılıyor oldu. Sözlüğe bir kayıt (*perfect returning*). AI
     hakem panelinden geçti (iki tur).
 
+### Terim
+
+- *function*'ın karşılığı "işlev" yerine "fonksiyon" oldu; yalnızca "kurucu işlev" ve
+  "sonlandırıcı işlev" kaldı (kullanıcı kararı, 2026-12-22). Ders notlarındaki kullanım
+  böyle: "üye fonksiyon" ve "sanal fonksiyon" geçiyor, "kurucu fonksiyon" hiç geçmiyor.
+  Kitapta 938 yer, 23 dosya ve klasör adı değişti; içerik değişmedi. `terim_sozlugu.md`
+  güncellendi; 6. bölümdeki kural tersine döndü ve istisna sütunu aldı, `derle.py` bu
+  sütunu okuyor. Daha eski kayıtlarda "işlev" olduğu gibi duruyor.
+
 ### Düzeltmeler
 
 - Cilt I 3.9: küme parantezli ilk değer vermede öncelik tanınan kurucu işlevin tanımı

@@ -67,20 +67,20 @@ class Vekil {
 
 ### Hidden Friend
 
-Sınıf içinde `friend` olarak **tanımlanan** ve başka hiçbir yerde bildirilmeyen bir işlev,
-sıradan isim aramada bulunmaz; yalnızca ADL yoluyla, argümanlarından biri o sınıfla
-ilişkili olduğunda bulunur (bkz. Cilt I Kısım 14.4).
+Sınıf içinde `friend` olarak **tanımlanan** ve başka hiçbir yerde bildirilmeyen bir
+fonksiyon, sıradan isim aramada bulunmaz; yalnızca ADL yoluyla, argümanlarından biri o
+sınıfla ilişkili olduğunda bulunur (bkz. Cilt I Kısım 14.4).
 
-Kazancı, işlevin yalnızca gerektiği yerde aday olmasıdır. Çağrıdaki argümanlardan hiçbiri
-o sınıfla ilişkili değilse işlev aday listesine girmez; başka türden argümanlarla, örtülü
-bir dönüşüm üzerinden seçilme ihtimali de böylece ortadan kalkar.
+Kazancı, fonksiyonun yalnızca gerektiği yerde aday olmasıdır. Çağrıdaki argümanlardan
+hiçbiri o sınıfla ilişkili değilse fonksiyon aday listesine girmez; başka türden
+argümanlarla, örtülü bir dönüşüm üzerinden seçilme ihtimali de böylece ortadan kalkar.
 
 ### Thread-Safe Interface
 
-Sınıfın `public` işlevleri kilidi alır (bkz. Kısım 15.3), `private` işlevleri almaz.
-`public` işlevler işi birbirini değil `private` işlevleri çağırarak yaptırır; böylece aynı
-kilit iki kez alınmaya çalışılmaz. Bir `std::mutex`'i zaten kilitlemiş bir iş parçacığının
-onu yeniden kilitlemesi tanımsız davranıştır.
+Sınıfın `public` fonksiyonları kilidi alır (bkz. Kısım 15.3), `private` fonksiyonları
+almaz. `public` fonksiyonlar işi birbirini değil `private` fonksiyonları çağırarak
+yaptırır; böylece aynı kilit iki kez alınmaya çalışılmaz. Bir `std::mutex`'i zaten
+kilitlemiş bir iş parçacığının onu yeniden kilitlemesi tanımsız davranıştır.
 
 ```cpp
 class Guvenli {
@@ -96,5 +96,5 @@ public:
 ```
 
 `std::lock_guard` kilidi oluşturulurken alır, kapsam bitince bırakır. `std::mutex`
-nesnesinin `mutable` olması gerekir; `const` üye işlevlerde de kilitlenebilmesi için (bkz.
-Cilt I Kısım 12.15).
+nesnesinin `mutable` olması gerekir; `const` üye fonksiyonlarda da kilitlenebilmesi için
+(bkz. Cilt I Kısım 12.15).

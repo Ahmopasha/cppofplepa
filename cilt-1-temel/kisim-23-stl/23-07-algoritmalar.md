@@ -8,7 +8,7 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 23.7 Algoritmalar
 
-`<algorithm>` başlığındaki işlevler, iteratör çiftiyle belirtilen bir aralık üzerinde
+`<algorithm>` başlığındaki fonksiyonlar, iteratör çiftiyle belirtilen bir aralık üzerinde
 çalışır.
 
 ```cpp
@@ -41,7 +41,7 @@ algoritmaları Kısım 23.22'de, sayısal algoritmalar Kısım 23.23'te ayrınt�
 **Algoritmalar eleman silmez.** `std::remove`, silinmeyecek elemanları aralığın başına
 doğru kaydırır ve yeni mantıksal sonu, yani korunan son elemandan sonraki konumu gösteren
 iteratörü döndürür. Kabın boyutu değişmez; mantıksal sondan itibaren elemanların değerine
-güvenilmez (gerekçesi: Cilt II, Kısım 2.5). Gerçek silmeyi kabın `erase` işlevi yapar:
+güvenilmez (gerekçesi: Cilt II, Kısım 2.5). Gerçek silmeyi kabın `erase` fonksiyonu yapar:
 
 ```cpp
 v.erase(std::remove(v.begin(), v.end(), 42), v.end());

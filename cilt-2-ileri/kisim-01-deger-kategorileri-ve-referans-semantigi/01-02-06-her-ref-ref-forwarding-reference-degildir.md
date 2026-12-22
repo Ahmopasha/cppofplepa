@@ -30,7 +30,7 @@ void f4(std::string&& arg);      // f4 şablon değil: çıkarım yok
 ```
 
 Üçüncüsü özellikle sinsidir: `Myclass<int>` nesnesi oluşturulduğunda `T` çoktan `int`
-olmuştur, dolayısıyla `f3`'ün parametresi `int&&`'dir. Aynı sınıfın üye işlevini
+olmuştur, dolayısıyla `f3`'ün parametresi `int&&`'dir. Aynı sınıfın üye fonksiyonunu
 forwarding reference yapmak için ona **kendi** şablon parametresi verilmelidir:
 
 ```cpp

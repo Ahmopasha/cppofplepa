@@ -12,8 +12,8 @@ Kısım 6.1'deki maliyet önem kazandığında ya da tür kümesi derleme zaman�
 üç alternatif vardır.
 
 **CRTP.** Türemiş sınıf, taban sınıf şablonuna kendisini şablon argümanı olarak geçirir.
-Çok biçimlilik derleme zamanında çözülür: sanal işlev yoktur, çağrılan işlev statik türe
-göre belirlenir ve satır içi yerleştirilebilir.
+Çok biçimlilik derleme zamanında çözülür: sanal fonksiyon yoktur, çağrılan fonksiyon
+statik türe göre belirlenir ve satır içi yerleştirilebilir.
 
 ```cpp
 template<typename Der>

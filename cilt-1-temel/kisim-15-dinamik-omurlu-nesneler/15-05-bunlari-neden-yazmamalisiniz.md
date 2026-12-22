@@ -27,5 +27,5 @@ auto v = std::vector<int>(100);             // new[] yerine
 > çalışacağını kanıtlamanız gerekir. Akıllı gösterici kullandığınızda bu yükümlülük
 > ortadan kalkar.**
 
-`operator new` ve `operator delete` işlevlerinin yüklenmesi, `placement new` ve
+`operator new` ve `operator delete` fonksiyonlarının yüklenmesi, `placement new` ve
 `std::set_new_handler`: **Cilt II, Kısım 17.**

@@ -37,8 +37,8 @@ eng.discard(9998);                   // 9998 çağrıyı atlar
 auto onbininci = eng();              // 4123659995
 ```
 
-Motor bir işlev nesnesidir: sayıyı çağrı operatörü (`eng()`) verir. `discard(z)` motorun
-durumunu `z` kez çağrılmış gibi ilerletir. Statik üye işlevler `min` ve `max`
+Motor bir fonksiyon nesnesidir: sayıyı çağrı operatörü (`eng()`) verir. `discard(z)`
+motorun durumunu `z` kez çağrılmış gibi ilerletir. Statik üye fonksiyonlar `min` ve `max`
 üretilebilecek en küçük ve en büyük değeri verir. Motorun ürettiği işaretsiz tamsayı türü,
 sınıfın `result_type` tür eş ismiyle verilir (örneğin `std::mt19937::result_type`).
 `<random>` başka motorlar da tanımlar; 64 bitlik sayılar için `std::mt19937_64` vardır.
@@ -46,7 +46,7 @@ sınıfın `result_type` tür eş ismiyle verilir (örneğin `std::mt19937::resu
 gerçeklemeye bağlıdır; bu yüzden ürettiği sayılar gerçeklemeden gerçeklemeye değişebilir.
 
 **Motorun ilk durumunu tohum değeri belirler.** Bir **tohum** *(seed)* değeri motorun
-kurucu işlevine ya da `seed` üye işlevine verilir. Tohum verilmezse motor, o türün
+kurucu işlevine ya da `seed` üye fonksiyonuna verilir. Tohum verilmezse motor, o türün
 varsayılan ilk durumuyla kurulur (`std::mt19937` için bu, `std::mt19937::default_seed`,
 yani 5489 tohumuyla kurulmak demektir). Aynı türden ve aynı tohumla kurulan iki motor aynı
 sayı dizisini üretir; program her çalıştığında aynı diziyi üretmek (örneğin bir testi
@@ -73,11 +73,11 @@ standart, değerlerin belirlenimci olmayan biçimde üretileceğine güvence ver
 nasıl üretildiği gerçeklemeye bağlıdır: gerçeklemenin olanakları yetmiyorsa
 `std::random_device` de bir motorla gerçeklenebilir ve o zaman her çalışmada aynı
 değerleri verebilir. `std::random_device` de bir motor gibi işaretsiz tamsayılar verir,
-ama bir motor değildir: tohum almaz, `discard` gibi motor üye işlevleri yoktur; bu bölümde
-motorlara tohum vermek için kullanılır. `std::random_device` kopyalanamaz; örnekteki
-`std::random_device{}()` geçici bir nesne kurar ve onun çağrı operatörünü çağırır.
-`std::random_device` kurulamazsa ya da bir sayı alamazsa `std::exception`'dan türemiş,
-gerçeklemeye bağlı türde bir hata gönderir (Kısım 18.4).
+ama bir motor değildir: tohum almaz, `discard` gibi motor üye fonksiyonları yoktur; bu
+bölümde motorlara tohum vermek için kullanılır. `std::random_device` kopyalanamaz;
+örnekteki `std::random_device{}()` geçici bir nesne kurar ve onun çağrı operatörünü
+çağırır. `std::random_device` kurulamazsa ya da bir sayı alamazsa `std::exception`'dan
+türemiş, gerçeklemeye bağlı türde bir hata gönderir (Kısım 18.4).
 
 **Aynı türden iki motor, gelecekte üretecekleri sayılar aynıysa eşittir.** `==` bunu
 karşılaştırır. Motorun durumu `<<` ile bir akıma yazılıp `>>` ile geri okunabilir; okunan
@@ -99,8 +99,9 @@ auto b = m1();                       // a ile aynı değer
 ```
 
 **Motor kopyalandığında durumu da kopyalanır.** Kopya, aslının üreteceği sayıların
-aynısını üretir. Bu yüzden bir motoru değerle alan bir işleve vermek, motorun kendisini
-ilerletmez. `std::generate` ve `std::generate_n` (Kısım 23.19) çağrılabiliri değerle alır:
+aynısını üretir. Bu yüzden bir motoru değerle alan bir fonksiyona vermek, motorun
+kendisini ilerletmez. `std::generate` ve `std::generate_n` (Kısım 23.19) çağrılabiliri
+değerle alır:
 
 ```cpp
 std::mt19937 m3;
@@ -118,7 +119,7 @@ Lambda ifadesi motoru referansla yakaladığı için (Kısım 24.3) `v3`'ü dold
 kendisinin üreteceği sayıları üretmişti. Motor değerle aktarılırsa her kopya, kopyalandığı
 andaki durumdan başlayarak aynı diziyi üretir; programın farklı yerlerinden tek bir
 dizinin devamını almak için tek bir motor paylaşılabilir. Bunun bir yolu, `static` ömürlü
-bir motoru referansla döndüren bir işlevdir (Kısım 8.6):
+bir motoru referansla döndüren bir fonksiyondur (Kısım 8.6):
 
 ```cpp
 std::mt19937& motor()

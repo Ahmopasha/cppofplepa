@@ -33,7 +33,7 @@ x--
 std::move(x)
 ```
 
-İşlev çağrısı ifadesinin kategorisi, geri dönüş türüne bakılarak belirlenir. Referans
+Fonksiyon çağrısı ifadesinin kategorisi, geri dönüş türüne bakılarak belirlenir. Referans
 döndürmeyen çağrı PR-Value, L-Value referans döndüren çağrı L-Value, bir nesneye R-Value
 referans (`T&&`) döndüren çağrı X-Value'dur (Kısım 8.6):
 

@@ -32,15 +32,16 @@ public:
 };
 ```
 
-**Taşıyan işlevlerinizi `noexcept` yazın.** Taşıyan kurucu `noexcept` değilse,
+**Taşıyan fonksiyonlarınızı `noexcept` yazın.** Taşıyan kurucu `noexcept` değilse,
 kopyalanabilen türlerde, güçlü garanti isteyen yerlerde (`std::vector`'ün `reserve`'ü ve
 tek öğeyi sona eklemesi gibi) yer değiştirirken var olan öğeler için taşıma kullanılmaz ve
 kazanç kaybolur; kod yine de geçerlidir ve standart, gerçeklemenin bunu bildirmesini
-istemez. `return`, atama ve `std::swap` ise taşıma yaptıklarında taşıyan işlevi
+istemez. `return`, atama ve `std::swap` ise taşıma yaptıklarında taşıyan fonksiyonu
 `noexcept`'ten bağımsız olarak kullanır. Örtülü bildirilen ya da ilk bildiriminde `=
-default` yapılan taşıyan işlevlerde `noexcept` yazılmamışsa kendiliğinden belirlenir:
-işlevin çağırdığı üye ve taban işlemleri `noexcept` ise işlev de `noexcept`'tir.
+default` yapılan taşıyan fonksiyonlarda `noexcept` yazılmamışsa kendiliğinden belirlenir:
+fonksiyonun çağırdığı üye ve taban işlemleri `noexcept` ise fonksiyon da `noexcept`'tir.
 
-Taşıyan işlev çoğu zaman kaynak ayırmaz, yalnızca gösterici aktarır; böyle bir işlevin
-`noexcept` olmaması için bir sebep yoktur. Bu her tür için geçerli değildir: standart
-kütüphanede bile `std::deque`'in taşıyan kurucusunun `noexcept` olması garanti edilmez.
+Taşıyan fonksiyon çoğu zaman kaynak ayırmaz, yalnızca gösterici aktarır; böyle bir
+fonksiyonun `noexcept` olmaması için bir sebep yoktur. Bu her tür için geçerli değildir:
+standart kütüphanede bile `std::deque`'in taşıyan kurucusunun `noexcept` olması garanti
+edilmez.

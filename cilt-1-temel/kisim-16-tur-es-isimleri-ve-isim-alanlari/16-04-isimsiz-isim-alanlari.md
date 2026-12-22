@@ -20,10 +20,10 @@ namespace {
 }
 ```
 
-C dilinde bu iş, değişken ve işlevlere uygulanan `static` anahtar sözcüğüyle yapılır;
+C dilinde bu iş, değişken ve fonksiyonlara uygulanan `static` anahtar sözcüğüyle yapılır;
 `static` C++'ta da bu anlamda geçerlidir, ama isimsiz isim alanı önerilen yoldur.
-Üstünlüğü, değişken ve işlevlerin yanı sıra **türleri** (sınıflar, numaralandırmalar) de
-kapsayabilmesidir.
+Üstünlüğü, değişken ve fonksiyonların yanı sıra **türleri** (sınıflar, numaralandırmalar)
+de kapsayabilmesidir.
 
 Kullanım amacı, bir kaynak dosyaya ait yardımcı öğelerin dışarıya sızmasını ve bağlayıcı
 düzeyinde çakışmasını engellemektir.

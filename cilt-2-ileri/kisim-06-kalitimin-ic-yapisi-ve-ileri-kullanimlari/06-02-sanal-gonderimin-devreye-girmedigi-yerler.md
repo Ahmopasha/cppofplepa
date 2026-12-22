@@ -8,11 +8,11 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 6.2 Sanal gönderimin devreye girmediği yerler
 
-Sanal işlev bildirmek, her çağrının dinamik olacağı anlamına gelmez.
+Sanal fonksiyon bildirmek, her çağrının dinamik olacağı anlamına gelmez.
 
 **Nesnenin kendisi üzerinden yapılan çağrılarda.** Gösterici ya da referans olmayan bir
-nesne değişkeninde dinamik tür statik türle aynıdır; çağrılan işlev zaten statik türün son
-geçersiz kılanıdır; yaygın gerçeklemede dolaylılığa da gerek kalmaz.
+nesne değişkeninde dinamik tür statik türle aynıdır; çağrılan fonksiyon zaten statik türün
+son geçersiz kılanıdır; yaygın gerçeklemede dolaylılığa da gerek kalmaz.
 
 **Nitelenmiş çağrılarda.** `p->Base::f()` yazdığınızda sanal gönderim baypas edilir.
 

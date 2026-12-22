@@ -18,7 +18,7 @@ using ulong = unsigned long;       // C++11 yazımı
 
 İkisi de aynı işi yapar. `using` yazımı iki yerde açıkça üstündür.
 
-**İşlev göstericisi ve dizi türlerinde okunabilir.** `typedef`'te tür ismi, bildirilen
+**Fonksiyon göstericisi ve dizi türlerinde okunabilir.** `typedef`'te tür ismi, bildirilen
 değişken gibi yazılır ve eş isim ortada kalır:
 
 ```cpp
@@ -34,5 +34,5 @@ using   Dizi = int[10];                // solda
 > Yeni kodda `using` kullanın. `typedef`, mevcut kodu okuyabilmek için bilmeniz gereken
 > bir yazımdır.
 
-Tür eş ismi **yeni bir tür oluşturmaz.** `ulong` ile `unsigned long` aynı türdür; işlev
-yüklemesinde ayırt edici değildir.
+Tür eş ismi **yeni bir tür oluşturmaz.** `ulong` ile `unsigned long` aynı türdür;
+fonksiyon yüklemesinde ayırt edici değildir.

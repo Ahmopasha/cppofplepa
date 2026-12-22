@@ -20,10 +20,10 @@ Myclass{12}.func();   // programcının oluşturduğu geçici nesne
 Geçici nesnelerin ömrü, **içinde bulundukları tam ifadenin sonunda** biter. Başlıca
 istisnası Kısım 8.3'teki *life extension*'dır.
 
-`Myclass{12}` ya da referans döndürmeyen bir işlevin çağrısı gibi ifadeler PR-Value (Kısım
-2.4.3) kategorisindedir; PR-Value'lar `const` olmayan L-Value referanslarına bağlanamaz.
-C++17'den beri bir PR-Value, ancak gerektiğinde bir geçici nesneye dönüşür (Cilt II, Kısım
-1.1.5).
+`Myclass{12}` ya da referans döndürmeyen bir fonksiyonun çağrısı gibi ifadeler PR-Value
+(Kısım 2.4.3) kategorisindedir; PR-Value'lar `const` olmayan L-Value referanslarına
+bağlanamaz. C++17'den beri bir PR-Value, ancak gerektiğinde bir geçici nesneye dönüşür
+(Cilt II, Kısım 1.1.5).
 
 Bir defaya mahsus kullanılacak bir nesne için isim uydurmak yerine geçici nesne kullanmak
 kodu kısaltır; C++17'den itibaren bir nesneye `=` ile aynı türden bir PR-Value'dan ilk

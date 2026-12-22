@@ -20,4 +20,4 @@ int a[10]{};    // hepsi 0
 
 Bu, Kısım 3.2'deki çöp değer sorununu ortadan kaldırır. `int()` gibi bir ifadede boş
 normal parantez de value-initialization yapar; değişken tanımında ise boş normal parantez
-değişken değil işlev bildirir (Kısım 3.8).
+değişken değil fonksiyon bildirir (Kısım 3.8).

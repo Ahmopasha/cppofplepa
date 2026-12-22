@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 5.2 `std::integral_constant`
 
-Değer döndüren meta işlevlerin ortak tabanıdır. Bir türü ve o türden bir değeri, tek bir
-tür içinde paketler.
+Değer döndüren meta fonksiyonların ortak tabanıdır. Bir türü ve o türden bir değeri, tek
+bir tür içinde paketler.
 
 ```cpp
 template<typename T, T v>

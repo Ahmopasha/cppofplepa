@@ -34,7 +34,7 @@ vardır.
 `std::cerr`'in tamponu varsayılan olarak her çıkış işleminden sonra boşaltılır;
 `std::cout` ve `std::clog` için standart bunu istemez.
 
-Hiyerarşinin varlığı pratik bir kazanç sağlar: `std::ostream&` parametreli bir işlev,
+Hiyerarşinin varlığı pratik bir kazanç sağlar: `std::ostream&` parametreli bir fonksiyon,
 ekrana da dosyaya da yazı akımına da yazabilir.
 
 <!-- kod-baglam

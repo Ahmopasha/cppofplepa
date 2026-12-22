@@ -34,7 +34,7 @@ std::visit(Overloader{
 Deyim, değişken sayıda parametreli kalıtımı ve `using` bildirimiyle paket açmayı (bkz.
 Kısım 4.5) birlikte kullanır. C++17'de bunlara bir deduction guide eklemek gerekir (bkz.
 Kısım 4.7). `Overloader` lambdalardan kurulduğunda kurucu işlev bildirmez ya da devralmaz,
-sanal işlevi yoktur, tabanları `public`'tir ve sanal değildir; bu yüzden bir
+sanal fonksiyonu yoktur, tabanları `public`'tir ve sanal değildir; bu yüzden bir
 **bileşik türdür** (Cilt I Kısım 3.10). C++17'den itibaren taban sınıfları olan sınıflar
 da bu koşullarla bileşik tür olabilir; küme parantezindeki değerler önce taban alt
 nesnelerine verilir. C++20'den itibaren, deduction guide yazılmamışsa, bileşik bir sınıf
@@ -44,8 +44,8 @@ yani C++20'de o satır gerekmez.
 
 ### ADL Fallback
 
-Kullanıcının kendi türü için özelleştirebileceği bir işlevi, özelleştirmediğinde varsayılan
-bir sürüme düşecek şekilde çağırmaktır.
+Kullanıcının kendi türü için özelleştirebileceği bir fonksiyonu, özelleştirmediğinde
+varsayılan bir sürüme düşecek şekilde çağırmaktır.
 
 ```cpp
 namespace detay {
@@ -61,7 +61,7 @@ namespace detay {
 ### Return Type Resolver
 
 Geri dönüş türünün, atandığı değişkenin türüne göre belirlenmesini sağlar. Normalde
-mümkün değildir; tür dönüştürme operatör işlevi şablonu ile kurulur (bkz. Kısım 16.1).
+mümkün değildir; tür dönüştürme operatör fonksiyonu şablonu ile kurulur (bkz. Kısım 16.1).
 
 ```cpp
 struct Olustur {

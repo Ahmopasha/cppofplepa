@@ -26,14 +26,14 @@ elemanlarıdır. C++17'den itibaren `inline` yazarak sınıf içinde tanımlayab
 değer verebilirsiniz; `constexpr` `static` veri elemanları da örtülü olarak `inline`'dır
 (Kısım 11.4).
 
-**`static` üye işlevlerin** `this` göstericisi yoktur (Kısım 12.6). Sonuçları:
+**`static` üye fonksiyonların** `this` göstericisi yoktur (Kısım 12.6). Sonuçları:
 
-- `const` üye işlev yapılamazlar (`const`luk `this`'in özelliğidir)
+- `const` üye fonksiyon yapılamazlar (`const`luk `this`'in özelliğidir)
 - Bir nesne belirtmeden `static` olmayan veri elemanlarına erişemezler
-- Bir nesne belirtmeden `static` olmayan üye işlev çağıramazlar
+- Bir nesne belirtmeden `static` olmayan üye fonksiyon çağıramazlar
 - `static` veri elemanlarına ve `private` bölüme erişebilirler, çünkü sınıfın üyesidirler
 
 Nesne üzerinden de çağrılabilirler, ama doğru yazım `Myclass::yardimci()` biçimidir.
 
-Aynı parametre yapısına sahip `static` ve `static` olmayan iki üye işlev bir arada
+Aynı parametre yapısına sahip `static` ve `static` olmayan iki üye fonksiyon bir arada
 bildirilemez.

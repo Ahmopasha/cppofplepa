@@ -17,8 +17,8 @@ int main()
 }
 ```
 
-`main` işlevinin geri dönüş türü `int` olmak zorundadır ve `void` olamaz. `main`'in sonuna
-`return`'e rastlamadan ulaşılması `return 0;` ile aynı etkiyi yapar; değer döndüren
-sıradan işlevler arasında bu ayrıcalık yalnızca `main`'indir.
+`main` fonksiyonunun geri dönüş türü `int` olmak zorundadır ve `void` olamaz. `main`'in
+sonuna `return`'e rastlamadan ulaşılması `return 0;` ile aynı etkiyi yapar; değer döndüren
+sıradan fonksiyonlar arasında bu ayrıcalık yalnızca `main`'indir.
 
 `std::cout` ve akım mekanizması Kısım 26'nın konusudur; buradaki kullanım yeterlidir.

@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 6.6 NVI — Non-Virtual Interface
 
-Taban sınıfın arayüzü ile özelleştirme noktalarını ayırmaya yarar. Arayüz işlevleri
+Taban sınıfın arayüzü ile özelleştirme noktalarını ayırmaya yarar. Arayüz fonksiyonları
 `public` ve sanal **değildir**; özelleştirme noktaları `private` ve sanaldır.
 
 ```cpp
@@ -31,10 +31,10 @@ Türemiş sınıf `govde`'yi geçersiz kılar ama `yazdir`'ın akışını deği
 sınıf, özelleştirmeden önce ve sonra kod çalıştırma hakkını elinde tutar; ön koşul ve
 son koşul denetimi, kilitleme, günlükleme buraya konur.
 
-`private` bir sanal işlevin türemiş sınıfta geçersiz kılınabilmesi, geçersiz kılmanın
+`private` bir sanal fonksiyonun türemiş sınıfta geçersiz kılınabilmesi, geçersiz kılmanın
 erişimden bağımsız olmasındandır: geçersiz kılma yalnızca ad, parametre listesi,
 `const`/`volatile` ve referans niteleyicisine bakar; erişime bakmaz. `yazdir`'ın içindeki
 `govde()` çağrısının çalışması ise Kısım 6.3'teki kuralın sonucudur: erişim kuralları
-işlevin bildirimine göre belirlenir, onu geçersiz kılan işlevden etkilenmez; erişim,
-geçersiz kılan işleve göre değil, çağrının yapıldığı yerdeki statik türün (`Rapor`)
-bildirimine göre denetlenir.
+fonksiyonun bildirimine göre belirlenir, onu geçersiz kılan fonksiyondan etkilenmez;
+erişim, geçersiz kılan fonksiyona göre değil, çağrının yapıldığı yerdeki statik türün
+(`Rapor`) bildirimine göre denetlenir.

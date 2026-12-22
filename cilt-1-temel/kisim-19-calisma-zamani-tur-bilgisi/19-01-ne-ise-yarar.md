@@ -9,7 +9,7 @@ son_kontrol: "2026-11 (C++20)"
 ## 19.1 Ne işe yarar
 
 Çok biçimli bir hiyerarşide elinizde taban sınıf göstericisi vardır ve ardındaki gerçek
-türü bilmezsiniz. Çoğu zaman bilmenize gerek de yoktur; sanal işlevler işi halleder.
+türü bilmezsiniz. Çoğu zaman bilmenize gerek de yoktur; sanal fonksiyonlar işi halleder.
 
 Bazen gerekir. Bir göstericinin ya da referansın gösterdiği asıl nesnenin türüne
 **dinamik tür** *(dynamic type)*, programın çalışması göz önüne alınmadan belirlenen türe
@@ -19,7 +19,7 @@ için `*s`'nin statik türü `Sekil`, dinamik türü `Daire`'dir. **RTTI**
 yoludur ve iki aracı vardır: `dynamic_cast` ve `typeid`.
 
 Dinamik türü sorgulamak için taban sınıfın **çok biçimli** (Kısım 17.6) olması, yani en az
-bir sanal işlev bildirmesi ya da devralması gerekir. Taban sınıf çok biçimli değilse
+bir sanal fonksiyon bildirmesi ya da devralması gerekir. Taban sınıf çok biçimli değilse
 `typeid` statik türü verir; `dynamic_cast` ile aşağı dönüşüm ise sentaks hatasıdır (Kısım
 10.5). Dinamik türün çalışma zamanında nasıl bulunduğunu standart belirtmez; yaygın
 gerçekleme yolu Cilt II, Kısım 6.1'de anlatılıyor.

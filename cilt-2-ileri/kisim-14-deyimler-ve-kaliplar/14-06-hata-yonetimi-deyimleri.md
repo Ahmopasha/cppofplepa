@@ -12,7 +12,7 @@ son_kontrol: "2026-11 (C++23)"
 kendi hata türünü ortak bir taban sınıftan türetir ve tür bilgisi hatayla birlikte taşınır.
 
 **Exception Dispatcher**, yakalama mantığını tek yerde toplar. Her `catch` zincirini
-tekrarlamak yerine, hata bir işleve devredilir:
+tekrarlamak yerine, hata bir fonksiyona devredilir:
 
 <!-- kod-baglam
 void riskli();
@@ -31,6 +31,6 @@ catch (...) { isle(); }
 ```
 
 Parametresiz `throw;` işlenmekte olan hatayı yeniden gönderir; yazıldığı yerin bir `catch`
-bloğu olması gerekmez. Bu yüzden bir `catch` bloğundan **çağrılan** bir işlevin içinde de
-çalışır; deyimin dayandığı nokta budur. İşlenmekte olan bir hata yokken çalışırsa
+bloğu olması gerekmez. Bu yüzden bir `catch` bloğundan **çağrılan** bir fonksiyonun içinde
+de çalışır; deyimin dayandığı nokta budur. İşlenmekte olan bir hata yokken çalışırsa
 `std::terminate` çağrılır.

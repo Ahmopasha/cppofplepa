@@ -40,15 +40,15 @@ public:
 };
 ```
 
-`Cizilebilir` nesnesi, `ciz()` üye işlevi olan **herhangi bir türü** tutabilir; o türün
-hiçbir taban sınıftan türemesi gerekmez.
+`Cizilebilir` nesnesi, `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o
+türün hiçbir taban sınıftan türemesi gerekmez.
 
 `std::function` bu deyimin standart kütüphanedeki uygulamasıdır; `std::any` de öyle.
 
 ### Strategy
 
 Bir algoritmanın değişken kısmını dışarıdan alınabilir hâle getirir. C++'ta üç yolla
-kurulur: sanal işlevle, şablon parametresiyle, veya çağrılabilir nesneyle.
+kurulur: sanal fonksiyonla, şablon parametresiyle, veya çağrılabilir nesneyle.
 
 ```cpp
 // Çağrılabilir ile — en esneği
@@ -59,9 +59,9 @@ public:
 };
 ```
 
-Şablon parametresiyle kurulan biçim derleme zamanında çözülür; çağrı için sanal işlev ya
-da `std::function` gibi bir sarmalayıcı gerekmez. STL kaplarının karşılaştırıcı ve ayırıcı
-(bkz. Kısım 17.7) parametreleri bu biçimdedir.
+Şablon parametresiyle kurulan biçim derleme zamanında çözülür; çağrı için sanal fonksiyon
+ya da `std::function` gibi bir sarmalayıcı gerekmez. STL kaplarının karşılaştırıcı ve
+ayırıcı (bkz. Kısım 17.7) parametreleri bu biçimdedir.
 
 ### Polymorphic Exception
 
@@ -69,7 +69,7 @@ Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu `throw 
 göndermek dilimlenmeye yol açar: yeni hata nesnesinin türü referansın statik türünden
 alınır (bkz. Cilt I Kısım 18.3). Parametresiz `throw;` dilimlemez, ama yalnızca işlenmekte
 olan hatayı yeniden gönderir (Kısım 14.6). Elinizdeki nesne işlenmekte olan hata değilse
-çözüm, hata sınıfına sanal bir `raise()` işlevi eklemektir:
+çözüm, hata sınıfına sanal bir `raise()` fonksiyonu eklemektir:
 
 ```cpp
 struct Hata {

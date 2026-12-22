@@ -25,6 +25,6 @@ dışındaki her şey derleme zamanında ve statik türe göre kararlaştırıl�
 
 Cilt I, Kısım 17.10'daki varsayılan argüman tuzağı bu tablonun bir sonucudur. Erişim
 kontrolünün statik türe bakması ise şunu mümkün kılar: taban sınıfta `public` olan bir
-sanal işlev, türemiş sınıfta `private` olarak geçersiz kılınabilir ve taban sınıf
+sanal fonksiyon, türemiş sınıfta `private` olarak geçersiz kılınabilir ve taban sınıf
 göstericisi üzerinden yine çağrılabilir. Kısım 6.6'daki NVI deyimi bu davranışın üzerine
 kurulur.

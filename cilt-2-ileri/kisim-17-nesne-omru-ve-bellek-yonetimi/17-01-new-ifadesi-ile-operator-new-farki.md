@@ -17,16 +17,16 @@ konusudur.
 | `new T` | *new ifadesi* — bellek ayırır **ve** kurucu işlevi çağırır |
 | `operator new` | Yalnızca ham bellek ayırır; kurucu işlev çağırmaz |
 
-`operator new`, imzası `void* operator new(std::size_t)` olan sıradan bir işlevdir.
+`operator new`, imzası `void* operator new(std::size_t)` olan sıradan bir fonksiyondur.
 `new` ifadesi arka planda onu çağırır. `std::malloc`'a benzer, ama ondan başlıca üç farkı
 vardır: ayırma başarısız olursa, kurulu bir *new handler* varsa onu çağırıp yeniden dener;
 new handler yoksa boş gösterici döndürmez, `std::bad_alloc` gönderir (bkz. Kısım 17.4);
 program da kendi tanımıyla onun yerini alabilir.
 
 Aynı şekilde `delete` ifadesi önce sonlandırıcı işlevi çağırır, sonra bir
-`operator delete` işlevini çağırır: `void operator delete(void*)` ya da boyutu da alan
+`operator delete` fonksiyonunu çağırır: `void operator delete(void*)` ya da boyutu da alan
 `void operator delete(void*, std::size_t)`. Global boyutlu biçim C++14'ten itibaren
-vardır. Global işlevlerde, tür tamsa tek nesne silinirken boyutlu biçim seçilir; dizi
+vardır. Global fonksiyonlarda, tür tamsa tek nesne silinirken boyutlu biçim seçilir; dizi
 silmede (`operator delete[]` biçimleri arasında) bu, elemanlar trivial olmayan
 sonlandırıcı işlevli bir sınıf türündense geçerlidir. Diğer durumlarda (ör. bir `int`
 dizisinin `delete[]` ile silinmesi) hangisinin seçileceği belirtilmemiştir. Sınıf

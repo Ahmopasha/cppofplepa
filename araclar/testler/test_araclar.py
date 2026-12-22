@@ -7,6 +7,8 @@
 3. Derleyici farkı: çalışma zamanı bulgusu muaf tutulmaz; derleme farkı yalnızca bloğun özetine
    ve derleyici sürümüne bağlı gerekçeli kayıtla geçer. Kayıt, aynı sonuçtaki çalışma zamanı
    bulgusunu kapatmaz.
+4. Terim uyarısı: "İstisna" sütunundaki öbek satır sonunda bölünse de uyarı vermez, başka
+   kullanım uyarı verir.
 """
 import os
 import shutil
@@ -19,6 +21,7 @@ ARACLAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KOK = os.path.dirname(ARACLAR)
 sys.path.insert(0, ARACLAR)
 
+import derle  # noqa: E402
 import kod_denetimi as kd  # noqa: E402
 
 DERLEYICI = shutil.which("clang++") or shutil.which("g++")
@@ -46,6 +49,26 @@ class TestDerleCikisKodu(unittest.TestCase):
     def test_kati_is_passed_to_code_check(self):
         with open(os.path.join(ARACLAR, "derle.py"), encoding="utf-8") as f:
             self.assertIn('*(["--kati"] if arg.kati else [])', f.read())
+
+
+class TestTerimUyarisi(unittest.TestCase):
+    def uyarilar(self, govde):
+        bulunan = []
+        eski, derle.uyar = derle.uyar, bulunan.append
+        try:
+            derle.terimleri_denetle([{"yol": os.path.join(KOK, "ornek.md"), "govde": govde}])
+        finally:
+            derle.uyar = eski
+        return len(bulunan)
+
+    def test_exception_phrases_are_allowed(self):
+        for metin in ("Kurucu işlevler çalışır.", "taşıyan kurucu\nişlevin", "> **sonlandırıcı\n> işlev**",
+                      "```cpp\nint x;   // işlev\n```", "fonksiyon"):
+            self.assertEqual(self.uyarilar(metin), 0, metin)
+
+    def test_other_uses_are_reported(self):
+        for metin in ("üye işlev", "İşlev çağrılır.", "kurucu ve atama işlevi", "kurucunun işlevi"):
+            self.assertEqual(self.uyarilar(metin), 1, metin)
 
 
 class TestBeklenenCikis(unittest.TestCase):

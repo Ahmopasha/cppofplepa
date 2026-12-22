@@ -12,12 +12,12 @@ son_kontrol: "2026-11 (C++20)"
 anlamsız olan bir öğe varsa o sınıftan kalıtım yapılmamalıdır. Bu duruma *improper
 inheritance* denir; doğru araç composition'dır.
 
-**Kurucu ve sonlandırıcı işlevlerin içinden sanal işlev çağırmayın.** Taban sınıfın
+**Kurucu ve sonlandırıcı işlevlerin içinden sanal fonksiyon çağırmayın.** Taban sınıfın
 kurucu işlevi çalışırken nesne henüz türemiş tür değildir; sanal çağrı türemiş sınıfa
 gitmez, taban sınıfta kalır. Sonlandırıcı işlevde durum simetriktir. Sebebi Cilt II,
 Kısım 6.2'de anlatılıyor; şimdilik kural olarak alın.
 
-**Geçersiz kılan işlevde farklı varsayılan argüman vermeyin.** Varsayılan argümanlar
+**Geçersiz kılan fonksiyonda farklı varsayılan argüman vermeyin.** Varsayılan argümanlar
 çalışma zamanında değil, derleme zamanında ve göstericinin **statik türüne** göre
 seçilir. Aşağıdaki kod, çağrılan gövde ile kullanılan argümanın uyuşmadığı, bulunması
 zor bir hata üretir:

@@ -131,8 +131,8 @@ std::remove_copy_if(k.begin(), k.end(), std::back_inserter(k4),
 yalnızca başlangıcı verilir; takas edilen eleman sayısını birinci aralık belirler; ikinci
 aralıkta en az bu kadar eleman olmalıdır. İkinci aralıkta takas edilen son elemandan
 sonraki konumu döndürür. Elemanları tek tek takas eder; aynı türden iki vektörün bütün
-içeriği ise `swap` üye işleviyle elemanlara dokunmadan sabit zamanda değiştirilir (Kısım
-23.8).
+içeriği ise `swap` üye fonksiyonuyla elemanlara dokunmadan sabit zamanda değiştirilir
+(Kısım 23.8).
 
 ```cpp
 std::vector<int> s1{1, 2, 3};
@@ -161,7 +161,7 @@ std::generate_n(std::back_inserter(g2), 3, [&n] { return n += 10; });  // g2: 60
 
 **Üç iteratör alan `std::move` algoritması, kaynak elemanları hedefe kopyalamak yerine
 taşır (Kısım 13.7).** Tek argüman alan `std::move` ile aynı adı taşır ama ayrı bir
-işlevdir; argüman sayısından ayırt edilir. Taşımadan sonra kaynak aralıktaki elemanlar
+fonksiyondur; argüman sayısından ayırt edilir. Taşımadan sonra kaynak aralıktaki elemanlar
 kaynağı devralınmış durumdadır: standart kütüphane türleri için bu, aksi belirtilmedikçe,
 geçerli ama belirtilmemiş bir durumdur. Böyle bir elemana yeni değer atanabilir, ama
 değerine güvenilmez (ayrıntısı Cilt II Kısım 2.5).

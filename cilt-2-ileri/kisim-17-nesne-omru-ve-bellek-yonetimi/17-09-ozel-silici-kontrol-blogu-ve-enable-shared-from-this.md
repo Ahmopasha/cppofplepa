@@ -15,7 +15,7 @@ bırakılmıştı. Üçü de akıllı göstericinin nesnenin ömrünü nasıl bi
 ### Özel silici
 
 Akıllı gösterici, sahip olduğu nesnenin ömrünü varsayılan olarak `delete` ile bitirir.
-Kaynak `delete` ile geri verilmiyorsa, örneğin bir C kütüphanesinin açma–kapama işlev
+Kaynak `delete` ile geri verilmiyorsa, örneğin bir C kütüphanesinin açma–kapama fonksiyon
 çiftiyle yönetiliyorsa, bu iş bir **özel silici** *(custom deleter)* ile yapılır:
 göstericiyi alıp kaynağı geri veren bir çağrılabilir.
 
@@ -30,8 +30,8 @@ struct DosyaKapat {
 std::unique_ptr<std::FILE, DosyaKapat> dosya{std::fopen("veri.txt", "r")};
 ```
 
-İşlev ya da lambda da silici olabilir; türü `decltype` ile yazılır ve silicinin kendisi
-kurucu işleve verilir:
+Fonksiyon ya da lambda da silici olabilir; türü `decltype` ile yazılır ve silicinin
+kendisi kurucu işleve verilir:
 
 ```cpp
 void kapat(std::FILE* f) { if (f) std::fclose(f); }
@@ -41,19 +41,19 @@ auto sil = [](std::FILE* f) { if (f) std::fclose(f); };
 std::unique_ptr<std::FILE, decltype(sil)> d2{std::fopen("b.txt", "r"), sil};
 ```
 
-İşlev göstericisinde silici kurucuya verilmek zorundadır, çünkü tür yalnızca imzayı
-belirtir, hangi işlevin çağrılacağını belirtmez. C++20'den itibaren yakalamasız bir
+Fonksiyon göstericisinde silici kurucuya verilmek zorundadır, çünkü tür yalnızca imzayı
+belirtir, hangi fonksiyonun çağrılacağını belirtmez. C++20'den itibaren yakalamasız bir
 lambdanın türü varsayılan olarak kurulabildiğinden `d2` silici verilmeden de kurulabilir.
 
 Silicinin türün parçası olmasının iki sonucu vardır. Silici türleri farklı iki
 `std::unique_ptr` farklı türlerdir; silici türü, tutulduğu kabın ve geçirildiği arayüzün
 türüne de girer. Taşıyarak atama silici türlerinin birbirine atanabilmesine bağlıdır:
-yakalamasız lambda işlev göstericisine dönüştüğü için `d1 = std::move(d2);` derlenir,
-`DosyaKapat` ile işlev göstericisi arasında böyle bir dönüşüm olmadığı için `d1 =
-std::move(dosya);` derlenmez. İkincisi, silici `std::unique_ptr` nesnesinin içinde
-saklanır. Yaygın gerçeklemelerde durumsuz bir işlev nesnesi ya da yakalamasız bir lambda
-`std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8), işlev göstericisi ise bir
-gösterici kadar büyütür.
+yakalamasız lambda fonksiyon göstericisine dönüştüğü için `d1 = std::move(d2);` derlenir,
+`DosyaKapat` ile fonksiyon göstericisi arasında böyle bir dönüşüm olmadığı için
+`d1 = std::move(dosya);` derlenmez. İkincisi, silici `std::unique_ptr` nesnesinin içinde
+saklanır. Yaygın gerçeklemelerde durumsuz bir fonksiyon nesnesi ya da yakalamasız bir
+lambda `std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8), fonksiyon göstericisi ise
+bir gösterici kadar büyütür.
 
 `std::shared_ptr`'da silici **türün parçası değildir**; şablon argümanı olarak değil,
 kurucu işleve argüman olarak verilir:
@@ -71,7 +71,7 @@ gerekiyorsa `std::shared_ptr` doğrudan kurulur.
 bir göstericiyi siliciye vermez; `std::shared_ptr` ise silicisini boş gösterici için de
 çağırır ve `std::fclose`'a boş gösterici vermek tanımsız davranıştır. Silici çağrısı hata
 göndermemelidir. Bu yüzden `std::fclose`'un bildirdiği kapatma hatası silicide kaybolur;
-hatanın kullanıcıya iletilmesi gerekiyorsa ayrıca açık bir kapatma işlevi sunulur.
+hatanın kullanıcıya iletilmesi gerekiyorsa ayrıca açık bir kapatma fonksiyonu sunulur.
 
 ### Kontrol bloğu
 
@@ -115,7 +115,7 @@ ile birlikte geri verilir.
 
 ### `enable_shared_from_this`
 
-Bir üye işlevin içinde, işlevin çağrıldığı nesneyi gösteren bir `std::shared_ptr`
+Bir üye fonksiyonun içinde, fonksiyonun çağrıldığı nesneyi gösteren bir `std::shared_ptr`
 gerekebilir; örneğin nesne kendisini, sonra çalışacak bir işe vermek istediğinde.
 `std::shared_ptr<Gorev>(this)` yazmak aynı adres için ikinci bir kontrol bloğu oluşturur
 ve çifte yıkıma yol açar.

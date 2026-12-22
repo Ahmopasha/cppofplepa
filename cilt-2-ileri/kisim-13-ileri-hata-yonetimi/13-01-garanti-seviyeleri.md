@@ -9,7 +9,7 @@ son_kontrol: "2026-11 (C++23)"
 ## 13.1 Garanti seviyeleri
 
 Cilt I Kısım 18'de hatanın nasıl gönderilip yakalandığı anlatılmıştı. Bu bölümün konusu,
-bir işlevin hata durumunda **ne vaat ettiğidir.**
+bir fonksiyonun hata durumunda **ne vaat ettiğidir.**
 
 Dört seviye vardır ve zayıftan güçlüye sıralanır.
 
@@ -23,9 +23,9 @@ geçerlidir. Ama hangi duruma geçildiği belirtilmemiştir; nesne değişmiş o
 oluşursa program, işlem hiç başlamamış gibi **eski durumuna döner.** İşlem ya tamamen
 yapılır ya hiç yapılmaz.
 
-**Hata göndermeme garantisi** *(nothrow guarantee)*. İşlevden hata ile çıkılmaz. Dilde
+**Hata göndermeme garantisi** *(nothrow guarantee)*. Fonksiyondan hata ile çıkılmaz. Dilde
 bunu bildirmenin yolu `noexcept` belirtecidir (Kısım 13.2); ama garanti belirtece bağlı
-değildir, belirteç taşımayan bir işlev de bu garantiyi verebilir.
+değildir, belirteç taşımayan bir fonksiyon da bu garantiyi verebilir.
 
 Kısım 2.6'daki `std::vector` örneği bu sıralamanın somut uygulamasıydı: `reserve` ve sona
 tek öğe ekleme gibi işlemlerde `std::vector` güçlü garanti verir; tek istisna aşağıdadır.
@@ -36,5 +36,5 @@ kurucu işlevi de kullanır, ama o durumda güçlü garanti yoktur.
 Güçlü garanti bedava değildir; genellikle geçici bir kopya oluşturup başarı hâlinde takas
 etmeyi gerektirir. Kısım 2.8'deki copy-and-swap deyimi tam olarak bu düzeni kurar.
 
-> Her işlev için **hangi garantiyi verdiğinizi belgeleyin.** Belgelenmemiş bir garanti,
-> çağıran kod tarafından varsayılamaz.
+> Her fonksiyon için **hangi garantiyi verdiğinizi belgeleyin.** Belgelenmemiş bir
+> garanti, çağıran kod tarafından varsayılamaz.

@@ -15,10 +15,10 @@ son_kontrol: "2026-11 (C++23)"
 şablonun **tanımlandığı** noktada aranır ve bağlanır.
 
 **Bağımlı isimler** *(dependent)* şablon parametresine bağlıdır; her özelleştirme için,
-argümanlar yerleştirildikten sonra aranır. Bağımlı çağrıdaki nitelenmemiş işlev adı olağan
-aramayla tanım noktasından, argümana bağlı isim aramayla (Cilt I Kısım 16.5) örnekleme
-noktasından da aranır. Şablondan sonra bildirilen işlevi yalnızca ikincisi, o da argüman
-türüyle ilişkili bir isim alanındaysa bulur.
+argümanlar yerleştirildikten sonra aranır. Bağımlı çağrıdaki nitelenmemiş fonksiyon adı
+olağan aramayla tanım noktasından, argümana bağlı isim aramayla (Cilt I Kısım 16.5)
+örnekleme noktasından da aranır. Şablondan sonra bildirilen fonksiyonu yalnızca ikincisi,
+o da argüman türüyle ilişkili bir isim alanındaysa bulur.
 
 Bunun iki pratik sonucu vardır.
 

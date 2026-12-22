@@ -8,9 +8,9 @@ son_kontrol: "2026-10 (C++23)"
 
 ### 1.2.1 `T&&`'nin şablondaki anlamı
 
-Cilt I'de iki referans türü tanıtılmıştı: `T&` ve `T&&`. Bir işlev şablonunda, çağrıdan
-çıkarılan ve cv nitelemesiz bir şablon parametresi için yazılan `T&&`, ikincisinin özel
-bir kullanımına karşılık gelir:
+Cilt I'de iki referans türü tanıtılmıştı: `T&` ve `T&&`. Bir fonksiyon şablonunda,
+çağrıdan çıkarılan ve cv nitelemesiz bir şablon parametresi için yazılan `T&&`,
+ikincisinin özel bir kullanımına karşılık gelir:
 
 <!-- kod-baglam
 class Myclass {};

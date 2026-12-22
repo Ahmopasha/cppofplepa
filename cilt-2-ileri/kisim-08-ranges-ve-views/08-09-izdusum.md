@@ -19,7 +19,7 @@ std::ranges::sort(kisiler, {}, &Kisi::yas);       // yaşa göre sırala
 ```
 
 İkinci parametre karşılaştırıcı (boş bırakıldı, varsayılan `std::ranges::less`),
-üçüncüsü izdüşümdür. Veri elemanı göstericisi, üye işlev göstericisi veya herhangi bir
+üçüncüsü izdüşümdür. Veri elemanı göstericisi, üye fonksiyon göstericisi veya herhangi bir
 çağrılabilir olabilir.
 
 Eski STL'de aynı iş için lambda yazmak gerekirdi:

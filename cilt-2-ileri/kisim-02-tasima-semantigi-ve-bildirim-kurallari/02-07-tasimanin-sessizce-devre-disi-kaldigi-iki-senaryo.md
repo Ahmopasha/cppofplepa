@@ -9,9 +9,9 @@ son_kontrol: "2026-10 (C++23)"
 ## 2.7 Taşımanın sessizce devre dışı kaldığı iki senaryo
 
 Cilt I, Kısım 13.12'deki iki kuralın sebebi burada. İkisinde de daha ucuz bir yol kapanır:
-ilkinde yükleme çözümlemesi taşıyan işlevi **seçemez** ve kopyalayan işleve düşer;
+ilkinde yükleme çözümlemesi taşıyan fonksiyonu **seçemez** ve kopyalayan fonksiyona düşer;
 ikincisinde taşıyan kurucu çağrılır, ama eliminasyon yapılamaz. İlk durumda, argümanı
-kabul eden, silinmemiş ve erişilebilir bir kopyalayan işlev varsa kod geçerlidir; aksi
+kabul eden, silinmemiş ve erişilebilir bir kopyalayan fonksiyon varsa kod geçerlidir; aksi
 hâlde sentaks hatasıdır (Kısım 2.1). Kod geçerliyse, iki durumda da standart,
 gerçeklemenin daha ucuz yolun kapandığını bildirmesini istemez.
 
@@ -24,8 +24,8 @@ Myclass mx;
 mx = foo(123);       // Move Assignment değil, Copy Assignment çağrılır
 ```
 
-Taşıyan işlevin parametresi `T&&`'dir ve `const T` bu türe bağlanamaz. Yükleme
-çözümlemesi `const T&` parametreli kopyalayan işlevi seçer. Sınıf türünden geri dönüş
+Taşıyan fonksiyonun parametresi `T&&`'dir ve `const T` bu türe bağlanamaz. Yükleme
+çözümlemesi `const T&` parametreli kopyalayan fonksiyonu seçer. Sınıf türünden geri dönüş
 değerlerini `const` yapmayın.
 
 **`return` ifadesinde `std::move` çağırmak.**

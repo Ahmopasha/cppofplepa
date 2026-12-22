@@ -10,5 +10,5 @@ son_kontrol: "2026-10 (C++20)"
 
 Buraya kadarki bölümler dilin temel kavramlarını ve C üzerine eklediği araçları tek tek
 tanıttı. Bu bölümle birlikte dilin merkezine, sınıflara geçiliyor. Sonraki bölümlerin
-neredeyse tamamı — özel üye işlevler, operatör yüklemesi, kalıtım, hata yönetimi, standart
-kütüphane — sınıf kavramının üzerine kurulur.
+neredeyse tamamı — özel üye fonksiyonlar, operatör yüklemesi, kalıtım, hata yönetimi,
+standart kütüphane — sınıf kavramının üzerine kurulur.

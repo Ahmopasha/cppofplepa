@@ -43,10 +43,11 @@ const decltype(auto) i = x;    // sentaks hatası
 decltype(auto) j = {x};        // sentaks hatası: {x} bir ifade değildir
 ```
 
-Bir işlevin geri dönüş türü olarak yazıldığında aynı kural `return` deyimindeki ifadeye
-uygulanır. Çıkarılan tür referanssa ve ifade otomatik ömürlü bir yerel nesneyi, değerle
-alınan bir parametreyi, geçici bir nesneyi ya da bunların bir parçasını (örneğin bir
-veri elemanını ya da dizi elemanını) gösteriyorsa işlev **sarkan referans** döndürür:
+Bir fonksiyonun geri dönüş türü olarak yazıldığında aynı kural `return` deyimindeki
+ifadeye uygulanır. Çıkarılan tür referanssa ve ifade otomatik ömürlü bir yerel nesneyi,
+değerle alınan bir parametreyi, geçici bir nesneyi ya da bunların bir parçasını (örneğin
+bir veri elemanını ya da dizi elemanını) gösteriyorsa fonksiyon **sarkan referans**
+döndürür:
 
 ```cpp
 struct Myclass { int i = 0; };
@@ -70,8 +71,8 @@ olduğu için `int` döndürürdü; parantezli biçim ise X-Value olduğu için 
 `return` deyimindeki tam ifadenin sonunda yok edilen geçici nesnenin üyesine referans
 döndürür. Geri dönüş türü `auto` olsaydı parantezin bir etkisi olmazdı.
 
-**Asıl kullanım yeri, başka bir işlevi çağırıp sonucunu olduğu gibi geri veren
-işlevlerdir.** Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir; sonucun
+**Asıl kullanım yeri, başka bir fonksiyonu çağırıp sonucunu olduğu gibi geri veren
+fonksiyonlardır.** Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir; sonucun
 türünü ve değer kategorisini bozmadan döndürmeye de *perfect returning* denir.
 (`Args&&... args` bir parametre paketidir; bkz. Kısım 4.5.)
 
@@ -121,7 +122,7 @@ Bu biçim `void` döndüren bir `f` için kullanılamaz: `sonuc` `void` türünd
 bir çağrı sentaks hatasıdır.
 
 **`decltype(auto)` geri dönüş türü, sonucu olduğu gibi iletmek için yazılmalı.** Yerel bir
-nesneyi ya da hesaplanan bir değeri döndüren işlevde `auto` ya da açıkça yazılan tür
+nesneyi ya da hesaplanan bir değeri döndüren fonksiyonda `auto` ya da açıkça yazılan tür
 yeterlidir.
 
 > **Standart Notu — C++23**

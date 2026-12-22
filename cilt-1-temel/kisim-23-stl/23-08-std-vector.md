@@ -42,7 +42,7 @@ std::vector<int> v7{std::move(v6)};           // taşıyan kurucu işlev
 value-initialization ile (Kısım 3.3) oluşturulur: `int` için 0; sınıf türlerinde bunun
 için varsayılan kurucu işlev kullanılır, bu yüzden sınıf türündeki elemanın varsayılan
 kurucu işlevi olmalıdır. Normal parantez ile küme parantezi arasındaki fark Kısım 3.9'da
-anlatıldı; `std::vector<int> v();` ise bir nesne değil, bir işlev bildirimidir
+anlatıldı; `std::vector<int> v();` ise bir nesne değil, bir fonksiyon bildirimidir
 (Kısım 3.8). Kopyalayan kurucu işlev aynı türden bir vektör ister. Başka bir kabın, bir C
 dizisinin ya da eleman türü farklı bir vektörün elemanlarıyla oluşturmak için iteratör
 alan kurucu işlev kullanılır; elemanlar gerekirse dönüştürülür; bunun için hedef eleman
@@ -67,8 +67,8 @@ sabit zamanda çalışır.
 sayısını verir.** Vektörün elemanları için başka bir (daha büyük ya da daha küçük) bellek
 alanı ayırıp elemanlarını oraya geçirmesine yeniden yer ayırma denir; eleman sayısı
 kapasiteyi aşacaksa yeniden yer ayrılır. Yeniden yer ayırma, bütün iteratörleri,
-göstericileri ve referansları geçersiz kılar (Kısım 23.6). Kapasiteyle ilgili üye işlevler
-şunlardır:
+göstericileri ve referansları geçersiz kılar (Kısım 23.6). Kapasiteyle ilgili üye
+fonksiyonlar şunlardır:
 
 - `reserve(n)`, kapasiteyi en az `n` yapar; eleman sayısını değiştirmez. `n` mevcut
   kapasiteden büyükse yeniden yer ayrılır; küçük ya da ona eşitse bir şey yapmaz. `n`,
@@ -101,7 +101,7 @@ tanımsız davranıştır. `front` ve `back`'i boş vektörde çağırmak, `pop_
 davranıştır. `const` bir vektörde `[]`, `at`, `front` ve `back` `const` referans, `data()`
 `const` elemana gösterici döndürür. `data()` elemanların tutulduğu dizinin adresini
 döndürür; boş vektörde boş gösterici olabilir; geçerli olan yalnızca `data()`'dan başlayan
-`size()` elemandır. Gösterici ve eleman sayısı bekleyen C tarzı işlevlere vektör böyle
+`size()` elemandır. Gösterici ve eleman sayısı bekleyen C tarzı fonksiyonlara vektör böyle
 verilir; yeniden yer ayrılınca bu adres de geçersizleşir:
 
 ```cpp
@@ -120,7 +120,7 @@ int main()
 }
 ```
 
-**Ekleme ve silme.** Kısım 23.5'teki işlevlerin vektördeki ayrıntıları şunlardır.
+**Ekleme ve silme.** Kısım 23.5'teki fonksiyonların vektördeki ayrıntıları şunlardır.
 `push_back`, L-Value argümanı kopyalar, R-Value argümanı taşır (Kısım 13.7). `insert`
 verilen konumun önüne tek bir eleman, aynı değerden `n` eleman, bir aralıktaki elemanları
 (aralığın iteratörleri, aralık boş olsa bile, aynı vektöre ait olamaz:

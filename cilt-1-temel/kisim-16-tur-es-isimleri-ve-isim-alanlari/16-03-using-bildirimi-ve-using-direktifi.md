@@ -30,5 +30,5 @@ using namespace std;
 > bakılmaksızın bütün isimleri kapsamına almış olur. Bu, isim alanlarının varlık
 > sebebini ortadan kaldırır ve çözülmesi zor çakışmalara yol açar.
 
-Kaynak dosyalarda ve işlev gövdelerinde kullanımı kabul edilebilir, ama `using` bildirimi
-neredeyse her zaman daha iyidir: neyi getirdiğiniz koddan okunur.
+Kaynak dosyalarda ve fonksiyon gövdelerinde kullanımı kabul edilebilir, ama `using`
+bildirimi neredeyse her zaman daha iyidir: neyi getirdiğiniz koddan okunur.

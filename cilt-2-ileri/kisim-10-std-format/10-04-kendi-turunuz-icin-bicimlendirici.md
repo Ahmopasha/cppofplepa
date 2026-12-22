@@ -12,9 +12,9 @@ Kullanıcı tanımlı bir türü `std::format` ile kullanmak için `std::formatt
 tür için özelleştirilmesi gerekir. Bu, Kısım 14.7'deki `std::hash` özelleştirmesiyle aynı
 mekanizmadır.
 
-İki üye işlev gerekir: `parse` biçim belirtecini okur, `format` çıktıyı üretir; bunlar bir
-taban sınıftan da gelebilir. `format`, `const` bir biçimlendirici (`std::formatter`
-nesnesi) üzerinde de çağrılabilmelidir; yani `const` üye işlev olarak yazılır.
+İki üye fonksiyon gerekir: `parse` biçim belirtecini okur, `format` çıktıyı üretir; bunlar
+bir taban sınıftan da gelebilir. `format`, `const` bir biçimlendirici (`std::formatter`
+nesnesi) üzerinde de çağrılabilmelidir; yani `const` üye fonksiyon olarak yazılır.
 
 ```cpp
 struct Kesir { int pay, payda; };
@@ -37,7 +37,7 @@ struct std::formatter<Kesir> {
 std::format("{}", Kesir{1, 2});      // "1/2"
 ```
 
-Kendi biçim belirtecinizi desteklemek isterseniz `parse` işlevinde onu okur ve
+Kendi biçim belirtecinizi desteklemek isterseniz `parse` fonksiyonunda onu okur ve
 saklarsınız. Daha kısa bir yol, mevcut bir biçimlendiriciden türemektir:
 
 ```cpp
@@ -53,6 +53,6 @@ struct std::formatter<Kesir> : std::formatter<std::string> {
 
 Bu yazımla `{:>10}` gibi yazı belirteçleri kendiliğinden çalışır.
 
-Akımlar için `operator<<` yüklemesiyle karşılaştırması (bkz. Cilt I Kısım 14.5): orada
-tek bir işlev yeterliydi, burada bir sınıf şablonu özelleştirmesi gerekiyor. Karşılığında
+Akımlar için `operator<<` yüklemesiyle karşılaştırması (bkz. Cilt I Kısım 14.5): orada tek
+bir fonksiyon yeterliydi, burada bir sınıf şablonu özelleştirmesi gerekiyor. Karşılığında
 biçim belirteci desteği kazanıyorsunuz.

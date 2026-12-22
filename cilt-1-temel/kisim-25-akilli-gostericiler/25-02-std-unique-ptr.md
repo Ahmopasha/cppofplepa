@@ -23,8 +23,8 @@ auto q = std::move(p);     // sahiplik q'ya geçti, p artık boş
 ```
 
 Kopyalanamaz oluşu tasarımın gereğidir: standart, kopyalayan kurucu işlevi ve kopyalayan
-atama işlevini silinmiş (`= delete`, Kısım 13.10) olarak bildirir. Böylece kopyalamayla
-ikinci bir sahip oluşturulamaz; sahiplik taşımayla devredilir.
+atama fonksiyonunu silinmiş (`= delete`, Kısım 13.10) olarak bildirir. Böylece
+kopyalamayla ikinci bir sahip oluşturulamaz; sahiplik taşımayla devredilir.
 
 Dizi için ayrı bir sürümü vardır:
 
@@ -37,7 +37,7 @@ a[5] = 42;
 kez yazılır ve kodda çıplak `new` kalmaz (Kısım 15.5).
 
 > **Standart Notu — C++17**
-> **C++17 öncesi:** Bir işlev çağrısının argümanları birbirine karışarak
+> **C++17 öncesi:** Bir fonksiyon çağrısının argümanları birbirine karışarak
 > değerlendirilebilirdi. `f(std::unique_ptr<Myclass>(new Myclass), g())` çağrısında
 > `new Myclass` ile `std::unique_ptr`'ın kurulması arasında `g()` çalışıp hata
 > gönderirse bellek sızardı; C++14'te gelen `std::make_unique` bunu önlerdi.

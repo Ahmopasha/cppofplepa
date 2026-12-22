@@ -25,7 +25,7 @@ auto b = {2.5, 3.5};       // std::initializer_list<double>
 auto c = {1, 2.0};         // sentaks hatası: eleman türü çıkarılamıyor
 ```
 
-**Elemanlara üç üye işlevle erişilir:** `size` eleman sayısını, `begin` ilk elemanın
+**Elemanlara üç üye fonksiyonla erişilir:** `size` eleman sayısını, `begin` ilk elemanın
 adresini, `end` son elemandan sonraki konumun adresini döndürür; adreslerin türü
 `const T*`'dır. Bu yüzden bir `std::initializer_list` aralık tabanlı `for` döngüsüyle
 (Kısım 23.3) dolaşılabilir. Nesne boşsa `size` 0 döndürür, `begin` ile `end` ise aynı
@@ -60,7 +60,7 @@ void f(int x, int y)
 **Bir `std::initializer_list` nesnesini kopyalamak elemanları kopyalamaz; kopya aynı
 diziyi gösterir.** Bu yüzden var olan bir `std::initializer_list` nesnesi değerle alınan
 bir parametreye verildiğinde elemanlar kopyalanmaz. Böyle bir parametreye küme parantezli
-bir liste argüman olarak verilebilir; işlev böylece istenen sayıda değer alır:
+bir liste argüman olarak verilebilir; fonksiyon böylece istenen sayıda değer alır:
 
 ```cpp
 int topla(std::initializer_list<int> lst)

@@ -36,5 +36,5 @@ int main()
 saklanır ve `get()` çağrısında yeniden gönderilir. Bu, Kısım 13.4'teki
 `std::exception_ptr` mekanizmasının hazır bir uygulamasıdır. Tek yol değildir:
 `std::exception_ptr`, senkronizasyonla korunan sıradan bir değişkenle de başka bir iş
-parçacığına aktarılabilir. `std::thread` ya da `std::jthread`'e verilen işlevden
+parçacığına aktarılabilir. `std::thread` ya da `std::jthread`'e verilen fonksiyondan
 yakalanmadan kaçan hatada ise `std::terminate` çağrılır.

@@ -28,8 +28,8 @@ ortada elenecek bir kopya yoktur; C++17'den beri PR-Value nesneyi doğrudan kura
 3.3).
 
 **Hayata gelmiş iki nesne arasındaki atamada söz konusu değildir.** Atamada taşıma
-işlevlerini kullanmak maliyeti düşürür, ama ortada zaten iki nesne olduğu için elenecek
-bir şey yoktur. Bu ayrım sürekli karıştırılır.
+fonksiyonlarını kullanmak maliyeti düşürür, ama ortada zaten iki nesne olduğu için
+elenecek bir şey yoktur. Bu ayrım sürekli karıştırılır.
 
 <!-- kod-baglam
 Myclass foo();

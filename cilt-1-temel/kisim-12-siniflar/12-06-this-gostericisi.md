@@ -8,9 +8,9 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 12.6 `this` göstericisi
 
-Her `static` (Kısım 12.14) olmayan üye işlevin gövdesinde `this` anahtar sözcüğü, işlevin
-çağrıldığı nesnenin adresini verir. Gerçeklemeler bunu çoğunlukla nesnenin adresini işleve
-gizli bir argüman olarak geçirerek sağlar.
+Her `static` (Kısım 12.14) olmayan üye fonksiyonun gövdesinde `this` anahtar sözcüğü,
+fonksiyonun çağrıldığı nesnenin adresini verir. Gerçeklemeler bunu çoğunlukla nesnenin
+adresini fonksiyona gizli bir argüman olarak geçirerek sağlar.
 
 ```cpp
 class Myclass {
@@ -23,5 +23,5 @@ public:
 };
 ```
 
-`this`'in türü, `const` olmayan üye işlevlerde `Myclass*`, `const` üye işlevlerde
+`this`'in türü, `const` olmayan üye fonksiyonlarda `Myclass*`, `const` üye fonksiyonlarda
 `const Myclass*`'tır.

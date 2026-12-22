@@ -25,8 +25,8 @@ void f3(std::integral auto t);
 ```
 
 Kısıtsız `void f4(auto t);` ise türe hiçbir kısıt koymaz; üçüncü biçim, Kısım 1.2.1'de
-değinilen `auto` parametreli işlevlerin kısıtlı hâlidir. En kısa ve en okunaklı olanıdır;
-birden fazla parametreye **aynı** türü dayatmanız gerekmiyorsa tercih edin.
+değinilen `auto` parametreli fonksiyonların kısıtlı hâlidir. En kısa ve en okunaklı
+olanıdır; birden fazla parametreye **aynı** türü dayatmanız gerekmiyorsa tercih edin.
 
 Dikkat edilecek nokta: `void f(std::integral auto a, std::integral auto b)` yazımında
 `a` ile `b` **farklı türlerden** olabilir. Aynı tür gerekiyorsa ikinci biçimi kullanın.

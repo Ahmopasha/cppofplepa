@@ -105,6 +105,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   yanında; biri `02-04-06-fonksiyon-parametresini-nasil-secersiniz.md` dosya adında).
   Yapıldı (2026-10-22): `terim_sozlugu.md`'nin 6. bölümü kullanılmayan karşılıkları
   listeler, `derle.py` bunları uyarır; 11 geçiş "işlev" oldu, iki dosya yeniden adlandırıldı.
+  Karşılık 2026-12-22'de "fonksiyon"a çevrildi; "kurucu işlev" ve "sonlandırıcı işlev" kaldı.
 
 ---
 

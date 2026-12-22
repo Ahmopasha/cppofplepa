@@ -13,7 +13,7 @@ son_kontrol: "2026-12 (C++20)"
 şablon parametresi eleman türü, ikincisi eleman sayısıdır (`std::size_t` türünden bir
 sabit; Kısım 22.3). `std::array<int, 3>` ile `std::array<int, 4>` ayrı türlerdir ve
 `size()` her zaman ikinci şablon argümanına eşittir. Eleman sayısı değişmediği için
-`push_back`, `insert`, `erase`, `resize` gibi eleman sayısını değiştiren üye işlevler
+`push_back`, `insert`, `erase`, `resize` gibi eleman sayısını değiştiren üye fonksiyonlar
 yoktur.
 
 **`std::array` bir bileşik türdür** (Kısım 3.10): kullanıcının bildirdiği kurucu işlevi
@@ -34,12 +34,12 @@ std::array<int, 3> d{1, 2, 3, 4};  // sentaks hatası: eleman fazla
 ```
 
 **C dizisinden farkı, sıradan bir nesne gibi davranmasıdır.** C dizisi bir ifadede
-çoğunlukla ilk elemanının adresine dönüşür, yani çürür (Kısım 4.3), atanamaz ve işlevden
-döndürülemez. `std::array` ise çürümez; aynı türden bir `std::array`'e atanabilir, işleve
-değerle geçirildiğinde bütün elemanlarıyla kopyalanır ve işlevden değerle döndürülebilir.
-Aynı türden bir `std::array`'den taşınarak ilk değer de alabilir, atanabilir de
-(Kısım 13.7); taşıma elemanları tek tek taşır, bu yüzden eleman sayısıyla orantılı zaman
-alır. Atamadaki fark:
+çoğunlukla ilk elemanının adresine dönüşür, yani çürür (Kısım 4.3), atanamaz ve
+fonksiyondan döndürülemez. `std::array` ise çürümez; aynı türden bir `std::array`'e
+atanabilir, fonksiyona değerle geçirildiğinde bütün elemanlarıyla kopyalanır ve
+fonksiyondan değerle döndürülebilir. Aynı türden bir `std::array`'den taşınarak ilk değer
+de alabilir, atanabilir de (Kısım 13.7); taşıma elemanları tek tek taşır, bu yüzden eleman
+sayısıyla orantılı zaman alır. Atamadaki fark:
 
 ```cpp
 int ca[3]{1, 2, 3};

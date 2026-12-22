@@ -19,7 +19,7 @@ topla(1.5, 2.5);
 topla(std::string{"a"}, std::string{"b"});
 ```
 
-Bu, `operator()` işlevini bir **şablon** hâline getirir; kapanış türü tek, çağrı
+Bu, `operator()` fonksiyonunu bir **şablon** hâline getirir; kapanış türü tek, çağrı
 operatörü şablondur.
 
 En sık kullanıldığı yer `std::visit` ziyaretçileridir (bkz. Kısım 11.5):

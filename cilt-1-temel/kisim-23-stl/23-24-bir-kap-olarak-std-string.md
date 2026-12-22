@@ -38,10 +38,10 @@ for (char& c : s)
         c = '-';                 // s: "3-25"
 ```
 
-**Kapasite işlevleri `std::vector`'dekilerle aynı adları ve aynı temel anlamı taşır (Kısım
-23.8).** `capacity()` yazı için ayrılmış yerin büyüklüğünü (karakter sayısı olarak) verir.
-`reserve(n)` kapasite `n`'den küçükse yeniden yer ayırıp kapasiteyi en az `n` yapar,
-değilse yeniden yer ayırmaz ve kapasiteyi değiştirmez; yazının uzunluğu önceden
+**Kapasite fonksiyonları `std::vector`'dekilerle aynı adları ve aynı temel anlamı taşır
+(Kısım 23.8).** `capacity()` yazı için ayrılmış yerin büyüklüğünü (karakter sayısı olarak)
+verir. `reserve(n)` kapasite `n`'den küçükse yeniden yer ayırıp kapasiteyi en az `n`
+yapar, değilse yeniden yer ayırmaz ve kapasiteyi değiştirmez; yazının uzunluğu önceden
 kestirilebiliyorsa yerin bir kerede ayrılması için çağrılır. `std::vector`'de
 `reserve`'den sonraki eklemeler kapasite aşılana kadar yeniden yer ayırmaz; standart
 `std::string` için böyle bir güvence vermez. `shrink_to_fit()`, kapasitenin `size()`'a
@@ -73,14 +73,14 @@ t.shrink_to_fit();      // kapasiteyi 5'e indirme isteği
 
 **İteratör geçersizleşmesi kuralları `std::string`'de `std::vector`'dekinden (Kısım 23.6)
 daha geniştir.** Bir yazının karakterlerini gösteren iteratörler, göstericiler ve
-referanslar, yazı `const` olmayan bir yazıya referans alan bir standart kütüphane işlevine
-(ör. `std::getline`) verildiğinde ya da yazının `const` olmayan bir üye işlevi
-çağrıldığında geçersizleşebilir. İstisna olan üye işlevler, kendileri yazıyı değiştirmeyen
-erişim işlevleridir: `[]`, `at`, `data`, `front`, `back`, `begin`, `end`, `rbegin` ve
-`rend`. Örneğin `shrink_to_fit` yeniden yer ayırırsa bütün iteratörler, göstericiler ve
-referanslar, `end()` iteratörü de dahil, geçersizleşir. Yani `push_back`, `+=`, `insert`
-gibi bir çağrıdan sonra elinizdeki iteratörlere güvenmeyin; Kısım 20.5'teki `c_str()`
-göstericisi için de kural budur.
+referanslar, yazı `const` olmayan bir yazıya referans alan bir standart kütüphane
+fonksiyonuna (ör. `std::getline`) verildiğinde ya da yazının `const` olmayan bir üye
+fonksiyonu çağrıldığında geçersizleşebilir. İstisna olan üye fonksiyonlar, kendileri
+yazıyı değiştirmeyen erişim fonksiyonlarıdır: `[]`, `at`, `data`, `front`, `back`,
+`begin`, `end`, `rbegin` ve `rend`. Örneğin `shrink_to_fit` yeniden yer ayırırsa bütün
+iteratörler, göstericiler ve referanslar, `end()` iteratörü de dahil, geçersizleşir. Yani
+`push_back`, `+=`, `insert` gibi bir çağrıdan sonra elinizdeki iteratörlere güvenmeyin;
+Kısım 20.5'teki `c_str()` göstericisi için de kural budur.
 
 **`insert` ve `erase`'in iteratör alan biçimleri de vardır.** Kısım 20.4'teki indis alan
 biçimler `*this`'i döndürür; iteratör alan biçimler ise kaplardaki gibi (Kısım 23.8)
