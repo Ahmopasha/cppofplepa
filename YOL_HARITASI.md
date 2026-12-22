@@ -109,29 +109,37 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 ## Aşama 3 — Kapsam tablosu ve Sürüm 1.2 içeriği
 
-- [ ] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
-  durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda).
+- [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
+  durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-22): C++ programı 367 anlatılıyor,
+  9 kısmen, 13 yok; İleri C++ programı 176 anlatılıyor, 20 kısmen, 57 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
   | Konu | C++ notları | İleri C++ notları | Kitapta |
   |---|---|---|---|
-  | `std::chrono` | 60 | 91 | yalnızca 16.5'te geçiyor |
-  | `std::regex` | 112 | 86 | yok |
-  | `<random>` | 59 | 27 | yok |
+  | `std::chrono` | 60 | 91 | eklendi: Cilt I Kısım 28 (2026-12) |
+  | `std::regex` | 112 | 86 | eklendi: Cilt I Kısım 30 (2026-12) |
+  | `<random>` | 59 | 27 | eklendi: Cilt I Kısım 29 (2026-12) |
   | Attribute'lar (`[[nodiscard]]` …) | 32 | 40 | yok |
   | `decltype(auto)` | — | 41 | yalnızca 0.2 tablosunda |
   | Semaforlar, `std::call_once` | — | 21 / 14 | yok |
 
   Bu tablo terim aramasıyla çıkarıldı; `kapsam.md` notlar → kitap yönünde, yazım varyantlarıyla
   yeniden doğrulanır. Taramada görülen ek konular: koşullu derleme (Cilt I'de anlatılmıyor).
-  Bilerek dışarıda bırakılan konu varsa tabloda öyle işaretlenir.
+  Bilerek dışarıda bırakılan konu varsa tabloda öyle işaretlenir. Sürüyor: kalan konuların
+  listesi `kapsam.md`'de, "A. Notlarda var, kitapta yok ya da eksik" başlığında.
 - [ ] **Kitapta kısmen anlatılan konular.** `kapsam.md`'de "kısmen" çıkan konular da bu
   aşamaya girer (kullanıcı kararı, 2026-12-03): ders notlarındaki konu kitapta eksik
   kalmaz, notlardakiyle aynı ya da yakın derinlikte anlatılır. En büyük grup STL'dir
-  (kaplar, algoritmalar, iteratörler; Cilt I Kısım 23 şu an genel bakış düzeyinde).
+  (kaplar, algoritmalar, iteratörler; Cilt I Kısım 23 başta genel bakış düzeyindeydi).
   BAKIM.md'deki türüyle bu bir derinlik farkıdır: kutu açılmaz, eksik ayrıntı ilgili
-  cilde eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır.
+  cilde eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır. Sürüyor;
+  yapılanlar (Cilt I, 2026-12): 2.2 ilk değer vermeli `if`/`switch`, 4.7 yapısal bağlama,
+  17.6 `final`, 18.4 ve 18.10 hata sınıfları ve `std::set_terminate`, 20.2, 22.2–22.4,
+  Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.27: kaplar, uyumlandırıcılar, algoritmalar,
+  `std::string`, `std::pair`, `std::tuple`, `std::initializer_list`), 26.9 biçimsiz
+  giriş–çıkış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`, çok
   boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve
