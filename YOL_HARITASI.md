@@ -74,9 +74,9 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 ## Aşama 2 — Sürekli teknik doğruluk taraması
 
-- [ ] **Ritim.** Her ay, `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; 46
-  kısım altı ayda bir dolaşılır. İlk turda riskli konulardan başlanır: nesne ömrü,
-  referanslar, taşıma, `constexpr`, ranges, eşzamanlılık.
+- [ ] **Ritim.** Her ay, `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; bütün
+  kısımlar (2026-12'de 49) yaklaşık altı ayda bir dolaşılır. İlk turda riskli konulardan
+  başlanır: nesne ömrü, referanslar, taşıma, `constexpr`, ranges, eşzamanlılık.
 - [x] **Klasör klasör tarama (kullanıcı kararı, 2026-11).** İlk turun on kısmından sonra Cilt I
   Kısım 0'dan başlanır, Cilt II'ye geçilir, işlenmiş kısımlar atlanır. Tek geçiştir: açık nokta
   bırakılmaz, tarama için geri dönülmez. Her klasörde normatif iddialar, atıflar, terimler ve
@@ -84,15 +84,16 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   dayanma, tanıtılmamış terim, anlatılanı göstermeyen örnek. Taranan dosyaların `son_kontrol`'ü
   değişmeseler de güncellenir. Tamamlandı (2026-12-02): 46 kısım tarandı, tarama sonu işleri
   `tarama/2026-12/tarama-sonu.md`'de.
-- [ ] **Yöntem.** Yapay zekâya "bu bölüm doğru mu?" diye sorulmaz; dosyadaki her normatif
+- [x] **Yöntem.** Yapay zekâya "bu bölüm doğru mu?" diye sorulmaz; dosyadaki her normatif
   iddia ("tanımsız davranıştır", "geçersizdir", "C++17'den beri") bir tabloya dökülür,
   her birine standarttaki bölüm adı ve iddiayı sınayan kısa bir kod eklenir. Kodlar
   Aşama 1'deki denetimden geçer. Kanıtı olmayan ya da derleyiciyle çelişen iddialar
   incelenir. Tablolar `tarama/<yıl-ay>/cilt-N-kisim-NN.md` dosyalarındadır; içlerindeki
-  test kodlarını kod denetimi de derler. İlk tablo: Cilt II Kısım 17 (2026-10).
-- [ ] **Kümülatif ilke sorusu.** Cilt I dosyalarında: "Bu dosyadaki hangi cümle C++23'te ya
+  test kodlarını kod denetimi de derler. İlk tablo: Cilt II Kısım 17 (2026-10). Klasör
+  taramasında bütün kısımlara uygulandı (2026-10 – 2026-12).
+- [x] **Kümülatif ilke sorusu.** Cilt I dosyalarında: "Bu dosyadaki hangi cümle C++23'te ya
   da Cilt II'deki anlatım karşısında yanlış kalır?"
-- [ ] **Bulguların işlenmesi.** Esaslı her düzeltme AI hakem panelinden (`cpp-kitap`
+- [x] **Bulguların işlenmesi.** Esaslı her düzeltme AI hakem panelinden (`cpp-kitap`
   ölçütü) geçer. Hakemlerin internet erişimi olmadığı için standart iddiaları birincil
   kaynaktan (önerge, cppreference) ve kod derlenerek panelin dışında doğrulanır. Gözden
   geçirme, metni yazan oturumdan bağımsız bir oturumda yapılır.
