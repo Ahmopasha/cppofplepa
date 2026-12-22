@@ -51,7 +51,7 @@ C++20'nin standart *attribute*'ları şunlardır:
 | `likely`, `unlikely` | C++20 | Bu yol daha olası ya da daha az olası |
 | `no_unique_address` | C++20 | Veri elemanı ayrı bir adres gerektirmeyebilir |
 
-Bu alt bölüm uyarılarla ilgili dört *attribute*'u anlatıyor; ötekiler bölümün devamında.
+Bu alt bölüm uyarılarla ilgili dört *attribute*'u anlatıyor; ötekiler Kısım 31.2'de.
 
 **Uyarılarla ilgili *attribute*'lar derleyiciye bir uyarı vermesini ya da vermemesini
 önerir; uyarı zorunlu değildir.** Standart bu dört *attribute* için derleyiciye bir uyarı

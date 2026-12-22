@@ -302,9 +302,15 @@
     standart *attribute* tablosu; `nodiscard` (gerekçe yazısı C++20, kurucu işlev ve
     nodiscard tür, P1771R1 kusur raporu), `maybe_unused` (yapısal bağlama, CWG2360),
     `deprecated` (isim alanı ve numaralandırıcı C++17'den itibaren), `fallthrough`.
-    Terim sözlüğüne *attribute* eklendi (çevrilmeden). Kapsamda attribute'lar kısmen oldu;
-    31.2 (`noreturn`, `likely`/`unlikely`, `no_unique_address`, `carries_dependency`)
-    sürüyor. AI hakem panelinden geçti (dört tur).
+    Terim sözlüğüne *attribute* eklendi (çevrilmeden). AI hakem panelinden geçti (dört
+    tur).
+  - Cilt I 31.2 Akış ve Yerleşimle İlgili *Attribute*'lar: `noreturn` (geri dönerse
+    tanımsız davranış, ilk bildirim kuralı, çeviri birimleri arasında tutarsızlık)
+    ([dcl.attr.noreturn]), `likely`/`unlikely` (yazıldığı yerler, birlikte yazılamaması,
+    etiketlerde yalnızca atlamanın sayılması) ([dcl.attr.likelihood]),
+    `no_unique_address` (boş veri elemanının boyutu ve adresi)
+    ([dcl.attr.nouniqueaddr], [intro.object]), `carries_dependency`. Kapsamda
+    attribute'lar anlatılıyor oldu. AI hakem panelinden geçti (iki tur).
 
 ### Düzeltmeler
 

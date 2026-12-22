@@ -64,7 +64,7 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 367 | 10 | 12 |
+| C++ | 389 | 368 | 9 | 12 |
 | İleri C++ | 253 | 176 | 20 | 57 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
@@ -80,10 +80,10 @@ Konu konu:
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), attribute'lar (sözdizimi
-  ve uyarılarla ilgili olanlar I 31.1'de), `decltype(auto)` ve *perfect returning*, üye
-  göstericileri, koşullu `explicit`, `thread_local`, dizilerle ilgili konular (diziye
-  gösterici, boyutu belirtilmemiş diziler, dizilerin şablonlarla kullanımı).
+- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7), `decltype(auto)` ve
+  *perfect returning*, üye göstericileri, koşullu `explicit`, `thread_local`, dizilerle
+  ilgili konular (diziye gösterici, boyutu belirtilmemiş diziler, dizilerin şablonlarla
+  kullanımı); attribute'lar I 31.1–31.2'de eklendi.
 - **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 367 anlatılıyor · 10 kısmen · 12 yok.
+**Özet (389 madde):** 368 anlatılıyor · 9 kısmen · 12 yok.
 
 ### Doğrulanan adaylar
 
@@ -558,7 +558,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | alignas belirteci (alignas specifier) | — | II 17.8 | anlatılıyor |  |
 | alignof operatörü (alignof operator) | İleri 37395 (d. 34) (metin) | II 17.8 | anlatılıyor |  |
 | yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 0.2 (tablo), I 4.7 | kısmen | Temel kullanım I 4.7'de (Aşama 3, 2026-12). Mekanizma Cilt II'de: arayüz (`std::tuple_size`/`std::tuple_element`/`get`), `get`'in değer döndürdüğü türler (ör. `std::ranges::subrange`), I 4.7'ye karşılıklı atıf |
-| attribute’lar (attributes) | C++ 51654 (d. 42) | I 31.1; II 6.8 (`[[no_unique_address]]`) | kısmen | Attribute'lar. Sözdizimi ve uyarılarla ilgili dört *attribute* I 31.1'de (Aşama 3, 2026-12); `noreturn`, `likely`/`unlikely`, `no_unique_address`, `carries_dependency` I 31.2'de eklenecek |
+| attribute’lar (attributes) | C++ 51654 (d. 42) | I 31.1–31.2; II 6.8 (`[[no_unique_address]]`) | anlatılıyor | Aşama 3'te eklendi (2026-12): I 31.1 sözdizimi ve uyarılarla ilgili olanlar, I 31.2 `noreturn`, `likely`/`unlikely`, `no_unique_address`, `carries_dependency` |
 | **Concurrency** | | | | |
 | memory model | İleri 42526 (d. 44) (metin) | II 15.1 | anlatılıyor |  |
 | thread’ler ve thread yönetimi | C++ 51713 (d. 42); İleri 39046 (d. 44) | I 27.1; II 15.2 | anlatılıyor |  |
