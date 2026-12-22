@@ -289,6 +289,12 @@
     `std::string` ile silinmiş biçimler (C++14) ve `std::cmatch` için yaşam süresi uyarısı.
     Terim sözlüğüne alt eşleşme eklendi. Kapsamda `std::regex` satırları güncellendi.
     AI hakem panelinden geçti (iki tur).
+  - Cilt I 30.3 Eşleşmeleri Gezme ve Değiştirme: `std::sregex_iterator` ([re.regiter];
+    `position`'ın aralığın başından sayması, `std::distance` ile sayma, geçici `std::regex`
+    alan silinmiş kurucu), `std::sregex_token_iterator` ([re.tokiter]; `0`, `n`, `{1, 2}`
+    ve `-1` ile parçalara ayırma), `std::regex_replace` ([re.alg.replace]; `$&`, `$n`,
+    `$$`, `format_first_only`). Notlardaki yinelenen kelime kalıbına sondaki `\b`
+    eklendi. Kapsamda `std::regex` anlatılıyor oldu. AI hakem panelinden geçti (bir tur).
 
 ### Düzeltmeler
 

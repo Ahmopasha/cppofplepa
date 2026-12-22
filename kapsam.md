@@ -64,19 +64,19 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 366 | 10 | 13 |
-| İleri C++ | 253 | 173 | 20 | 60 |
+| C++ | 389 | 367 | 9 | 13 |
+| İleri C++ | 253 | 176 | 20 | 57 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
 Konu konu:
 
-- **Kütüphane:** `std::regex` (bütün bileşenleriyle), `std::bitset`, `std::function`,
-  `std::bind`, `std::reference_wrapper`, `std::mem_fn`/`std::not_fn`, `std::exchange`,
-  `std::nested_exception` (`std::pair`, `std::tuple` ve `std::initializer_list`
-  I 23.25–23.27'de, `std::ratio` I 28.1'de, `std::chrono` I 28.2–28.3'te, `<random>`
-  I 29.1–29.2'de, `std::regex`'in notasyonu ile eşleme ve arama I 30.1–30.2'de eklendi).
+- **Kütüphane:** `std::bitset`, `std::function`, `std::bind`, `std::reference_wrapper`,
+  `std::mem_fn`/`std::not_fn`, `std::exchange`, `std::nested_exception` (`std::pair`,
+  `std::tuple` ve `std::initializer_list` I 23.25–23.27'de, `std::ratio` I 28.1'de,
+  `std::chrono` I 28.2–28.3'te, `<random>` I 29.1–29.2'de, `std::regex` I 30.1–30.3'te
+  eklendi).
 - **STL derinliği:** `std::views::slide` (kapların arayüzleri, uyumlandırıcıları ve tür
   üyeleri I 23.8–23.17'de, algoritma grupları I 23.18–23.23'te, `std::string`'in kap
   arayüzü I 23.24'te eklendi).
@@ -112,7 +112,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 366 anlatılıyor · 10 kısmen · 13 yok.
+**Özet (389 madde):** 367 anlatılıyor · 9 kısmen · 13 yok.
 
 ### Doğrulanan adaylar
 
@@ -529,7 +529,7 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
 | std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
 | std::bitset | C++ 34376 (d. 31) | — | yok | `std::bitset` |
-| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1–30.2 | kısmen | Notasyon I 30.1'de, eşleme ve arama I 30.2'de; iteratörler ve değiştirme I 30.3'e (yazılacak) |
+| std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1–30.3 | anlatılıyor | Notasyon I 30.1'de, eşleme ve arama I 30.2'de, iteratörler ve değiştirme I 30.3'te |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
 | std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 173 anlatılıyor · 20 kısmen · 60 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 30'u notlarda var.
+**Özet (253 madde):** 176 anlatılıyor · 20 kısmen · 57 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 27'si notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -838,9 +838,9 @@ notlarda karşılık bulunamadı; 30'u notlarda var.
 | std::match_results | İleri 19388 (d. 19) (metin) | I 30.2 | anlatılıyor |  |
 | regex_match | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
 | regex_search | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
-| regex_replace | İleri 37228 (d. 34) (metin) | — | yok |  |
-| std::regex_iterator | İleri 37073 (d. 34) (metin) | — | yok |  |
-| std::regex_token_iterator | İleri 37137 (d. 34) (metin) | — | yok |  |
+| regex_replace | İleri 37228 (d. 34) (metin) | I 30.3 | anlatılıyor |  |
+| std::regex_iterator | İleri 37073 (d. 34) (metin) | I 30.3 | anlatılıyor |  |
+| std::regex_token_iterator | İleri 37137 (d. 34) (metin) | I 30.3 | anlatılıyor |  |
 | **std::ranges (C++20)** | | | | |
 | basics | İleri 20386 (d. 20) | II 8.1–8.5 | anlatılıyor |  |
 | range access | İleri 20557 (d. 20) (metin) | II 8.2 | anlatılıyor |  |
