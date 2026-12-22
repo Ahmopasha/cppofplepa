@@ -9,5 +9,5 @@ son_kontrol: "2026-10 (C++20)"
 ## 27.4 Bundan sonrası
 
 Bellek modeli, `std::unique_lock`, `std::condition_variable`, `std::future` ve
-`std::promise`, `std::async`, `std::packaged_task`, atomik işlemler ve paralel STL:
-**Cilt II, Kısım 15.**
+`std::promise`, `std::async`, `std::packaged_task`, atomik işlemler, paralel STL,
+`std::call_once` ve semaforlar: **Cilt II, Kısım 15.**

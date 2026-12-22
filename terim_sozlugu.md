@@ -338,6 +338,10 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | execution policy | çalıştırma ilkesi | Cilt II 15.9 |
 | vectorization-unsafe | vektörleşmeye uygun olmayan | Cilt II 15.9 |
 | element access function | öğe erişim fonksiyonu | Cilt II 15.9 |
+| semaphore | semafor | Cilt II 15.12 |
+| counting semaphore | sayaçlı semafor | Cilt II 15.12 |
+| binary semaphore | ikili semafor | Cilt II 15.12 |
+| critical section | kritik bölge | Cilt II 15.12 |
 | false sharing | yanlış paylaşım | Cilt II 17.8 |
 | constant initialization | sabit ilk değer verme | Cilt II 3.1 (ayrıntısı Cilt II 17.5) |
 | eligible (special member function) | uygun | Cilt II 3.3 |

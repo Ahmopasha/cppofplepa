@@ -73,7 +73,8 @@ Ayarlar& ayarlar()
 
 Buna *Meyers singleton* denir. C++11'den itibaren bu ilk değer verme **iş parçacığı
 güvenlidir**: ilk değer verme sürerken başka bir iş parçacığı bildirime ulaşırsa, ilk
-değer verme bitene kadar bekler.
+değer verme bitene kadar bekler. Her nesne için ayrı ayrı bir kez yapılacak işlerde
+`std::call_once` kullanılır (Kısım 15.11).
 
 **Nifty Counter deyimini kullanın.** Nesnenin gerçekten global olması gerekiyorsa,
 Kısım 14.5'teki deyim uygulanır. Standart, `std::cout` ve öteki akım nesneleri için de

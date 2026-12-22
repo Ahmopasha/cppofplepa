@@ -318,6 +318,15 @@
     `return (m);` ve R-Value referans türünden yerel değişken). Kısım 9.2'ye atıf eklendi.
     Kapsamda dört satır anlatılıyor oldu. Sözlüğe bir kayıt (*perfect returning*). AI
     hakem panelinden geçti (iki tur).
+  - Cilt II 15.11 `std::call_once` (yeni): `std::once_flag`, eşzamanlı çağrıda bekleme ve
+    görünürlük, "bir kez"in bayrağa bağlı olması, hata gönderilince yeniden deneme
+    ([thread.once.callonce]); yerel `static` ile karşılaştırma ([stmt.dcl]/3) ve her nesne
+    için ayrı bayrak. Cilt II 15.12 Semaforlar (yeni): `std::counting_semaphore`,
+    `std::binary_semaphore`, başlangıç değeri ile `max()` farkı ve ön koşullar,
+    `std::mutex` ile fark, haber verme ve sırayla çalışma, `try_` biçimleri
+    ([thread.sema.cnt]). Cilt I 27.4 ve Cilt II 17.5'e atıf eklendi. Kapsamda üç satır
+    anlatılıyor oldu. Sözlüğe dört kayıt (semafor, sayaçlı semafor, ikili semafor, kritik
+    bölge). AI hakem panelinden geçti (tek tur).
 
 ### Terim
 

@@ -65,7 +65,7 @@ ve `yok` kararı bağlamıyla verildi.
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
 | C++ | 389 | 370 | 9 | 10 |
-| İleri C++ | 253 | 178 | 20 | 55 |
+| İleri C++ | 253 | 181 | 20 | 52 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -90,8 +90,8 @@ Konu konu:
   kurulması, *positive lambda*.
 - **Sınıflar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda kopyalama ve taşıma,
   *named constructor*, *fast pimpl*, fabrikalar, güçlü türler (*strong types*).
-- **Eşzamanlılık:** `std::this_thread`, `std::call_once`, semaforlar,
-  `std::atomic<std::shared_ptr>`, iş parçacığı havuzu.
+- **Eşzamanlılık:** `std::this_thread`, `std::atomic<std::shared_ptr>`, iş parçacığı
+  havuzu; `std::call_once` II 15.11'de, semaforlar II 15.12'de eklendi.
 
 **B. Programda var, notlarda yok.** Kaynağı ders notları olamaz; yazılırsa
 `derleyen (ders notlarında yok)` olur ve README provenans tablosuna girer. İçinde
@@ -614,8 +614,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 178 anlatılıyor · 20 kısmen · 55 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 25'i notlarda var.
+**Özet (253 madde):** 181 anlatılıyor · 20 kısmen · 52 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 22'si notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -886,7 +886,7 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | std::condition_variable | İleri 41324 (d. 44) (metin) | II 15.4 | anlatılıyor |  |
 | deadlocks | İleri 39882 (d. 44) | II 15.3 | kısmen | Ölümcül kilitlenme yalnızca `std::scoped_lock` bağlamında |
 | livelocks | — | — | yok |  |
-| std::once_flag & std::call_once | İleri 32701 (d. 25) (metin) | — | yok | `std::call_once` anlatılmıyor |
+| std::once_flag & std::call_once | İleri 32701 (d. 25), 42892 (d. 44) (metin) | II 15.11 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::promise | İleri 40223 (d. 44) | II 15.5 | anlatılıyor |  |
 | std::future, std::shared_future | İleri 40223 (d. 44) | II 15.5, II 15.6 | anlatılıyor |  |
 | std::async | İleri 40684 (d. 44) | II 15.6 | anlatılıyor |  |
@@ -898,8 +898,8 @@ notlarda karşılık bulunamadı; 25'i notlarda var.
 | thread pools | İleri 43645 (d. 44) | II 15.7 (geçiyor) | yok | İş parçacığı havuzu anlatılmıyor |
 | sequential consistency | İleri 44651 (d. 44) | II 15.1, II 15.8 | anlatılıyor |  |
 | acquire release semantics | C++ 37574 (d. 34) | II 15.8 | anlatılıyor |  |
-| std::counting_semaphore | İleri 43791 (d. 44) (metin) | — | yok | Semaforlar anlatılmıyor |
-| std::binary_semaphore | İleri 43816 (d. 44) (metin) | — | yok |  |
+| std::counting_semaphore | İleri 43791 (d. 44) (metin) | II 15.12 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| std::binary_semaphore | İleri 43816 (d. 44) (metin) | II 15.12 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | paralel STL algorithms | İleri 43058 (d. 44) (metin) | II 15.9 | anlatılıyor |  |
 | concurrency idioms & techniques | — | — | yok |  |
 
