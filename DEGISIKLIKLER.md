@@ -367,6 +367,14 @@
     Cilt II 4.7'ye boyutun argümandan çıkarılması eklendi. Cilt I 4.7 ve 12.13'e atıf
     eklendi. Kapsamda sekiz satır anlatılıyor oldu. Sözlüğe üç kayıt (*tuple-like*,
     diziye gösterici, boyutu belirtilmemiş dizi). AI hakem panelinden geçti (iki tur).
+  - Cilt II 4.15: tür olmayan parametrede `auto` (yeni): türün argümandan çıkarılması,
+    `decltype(auto)`, `auto` paketleri, C++20 ile lambda, `std::pair`, `std::array` ve
+    yazı argümanları ([temp.arg.nontype], [temp.param]/6–8, [temp.type]).
+  - Cilt II 4.16: şablonlarda `friend` bildirimi (yeni): tek özelleştirmeye, şablonun
+    tamamına ve şablon parametresine `friend`; sınıf içinde ve dışında tanımlanan
+    operatörler; CRTP'de `friend` ([temp.friend], [class.friend]/3). Cilt I 12.16,
+    Cilt II 4.1 ve 6.13'e atıf eklendi. Kapsamda iki satır anlatılıyor oldu; şablon
+    konuları tamamlandı. AI hakem panelinden geçti (üç tur).
 
 ### Terim
 

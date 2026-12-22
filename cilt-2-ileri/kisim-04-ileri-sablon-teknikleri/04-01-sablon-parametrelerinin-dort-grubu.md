@@ -22,8 +22,8 @@ tamsayı, `enum`, kayan noktalı tür, gösterici, üye göstericisi ve `std::nu
 skaler türler; sol taraf referansları; bütün taban sınıfları ve statik olmayan veri
 elemanları `public` olan ve `mutable` olmayan, bunların türleri de yapısal tür ya da
 yapısal türlerin (çok boyutlu olabilen) dizisi olan literal (Kısım 18.1) sınıf türleri.
-C++17'den itibaren tür yerine `auto` gibi bir yer tutucu da yazılabilir. Kayan noktalı ve
-sınıf türleri C++20 ile eklendi.
+C++17'den itibaren tür yerine `auto` gibi bir yer tutucu da yazılabilir (Kısım 4.15).
+Kayan noktalı ve sınıf türleri C++20 ile eklendi.
 
 ```cpp
 template<typename T, std::size_t N>

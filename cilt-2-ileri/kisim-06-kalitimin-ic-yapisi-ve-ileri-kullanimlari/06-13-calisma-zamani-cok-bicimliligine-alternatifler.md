@@ -39,4 +39,5 @@ kullanılmaz.
 yoludur; `std::function` bunun standart kütüphanedeki örneğidir.
 
 `std::variant` Kısım 11.5'te, type erasure Kısım 14.3'te ayrıntılı olarak ele alınıyor.
-CRTP'nin mixin sınıflarla karşılaştırması Kısım 14.8'dedir.
+CRTP'nin mixin sınıflarla karşılaştırması Kısım 14.8'de, yanlış türden türetmeye karşı
+`friend` ile alınan önlem Kısım 4.16'dadır.

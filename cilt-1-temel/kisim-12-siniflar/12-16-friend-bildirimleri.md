@@ -36,3 +36,5 @@ alanında (Kısım 16.2) ayrıca bildirilirse sıradan aramayla da bulunur.
 
 `friend`, kapsüllemeyi delen bir araçtır; ihtiyaç duyulan en dar biçimi tercih edin.
 Bütün bir sınıfa `friend` vermek yerine, yalnızca erişmesi gereken üye fonksiyona verin.
+
+Sınıf şablonlarında `friend` bildirimi: **Cilt II, Kısım 4.16.**

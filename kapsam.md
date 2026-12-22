@@ -65,7 +65,7 @@ ve `yok` kararı bağlamıyla verildi.
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
 | C++ | 389 | 375 | 8 | 6 |
-| İleri C++ | 253 | 192 | 20 | 41 |
+| İleri C++ | 253 | 194 | 19 | 40 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -86,7 +86,8 @@ Konu konu:
   ve dizilerin şablonlarla kullanımı II 4.4 ve II 4.7'de, attribute'lar I 31.1–31.2'de,
   üye göstericileri I 32.3'te, `decltype(auto)` ve *perfect returning* II 1.2.8'de
   eklendi.
-- **Şablonlar:** `template<auto>`, şablonlar ve `friend`.
+- **Şablonlar:** tamamlandı. `template<auto>` ve sınıf türünden argümanlar II 4.15'te,
+  şablonlarda `friend` bildirimi II 4.16'da eklendi.
 - **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
   paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
   kurulması, *positive lambda*.
@@ -615,8 +616,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 192 anlatılıyor · 20 kısmen · 41 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 11'i notlarda var.
+**Özet (253 madde):** 194 anlatılıyor · 19 kısmen · 40 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 10'u notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -729,7 +730,7 @@ notlarda karşılık bulunamadı; 11'i notlarda var.
 | template parameters | İleri 25887 (d. 25); C++ 22146 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ type parameters | İleri 27887 (d. 25); C++ 22072 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ non-type parameters | İleri 25901 (d. 25); C++ 22091 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
-| ↳ auto non-type parameters | İleri 16116 (d. 16) (metin) | — | yok | `template<auto>` anlatılmıyor |
+| ↳ auto non-type parameters | İleri 16116 (d. 16) (metin) | II 4.15 | anlatılıyor |  |
 | ↳ template template parameters | İleri 26402 (d. 25) | I 22.3; II 4.1 | anlatılıyor |  |
 | function templates & overloading | İleri 27141 (d. 25) (metin) | I 22.2 | anlatılıyor |  |
 | explicit specialization | C++ 24830 (d. 24) | II 4.3 | anlatılıyor |  |
@@ -738,7 +739,7 @@ notlarda karşılık bulunamadı; 11'i notlarda var.
 | ↳ explicit instantiation | İleri 30837 (d. 25) | I 22.5; II 4.2 | anlatılıyor |  |
 | template arguments | İleri 10922 (d. 10); C++ 22106 (d. 22) | I 22.2, I 22.5 | anlatılıyor |  |
 | template argument deduction | C++ 22266 (d. 22) | I 22.2; II 4.7 | anlatılıyor |  |
-| dependent & non-dependent names templates & friendship | İleri 819 (d. 2) (metin) | II 4.9 | kısmen | Şablonlar ve `friend` ilişkisi anlatılmıyor |
+| dependent & non-dependent names templates & friendship | İleri 819 (d. 2) (metin) | II 4.9, II 4.16 | anlatılıyor |  |
 | CTAD | İleri 9681 (d. 10) | II 4.7 | anlatılıyor |  |
 | meta functions and standard type_traits library | İleri 19681 (d. 19); C++ 24807 (d. 24) | II 5.1–5.3 | anlatılıyor |  |
 | static_assert declarations | İleri 2327 (d. 3) (metin) | II 5.6 | anlatılıyor |  |
