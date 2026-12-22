@@ -122,7 +122,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   | `std::chrono` | 60 | 91 | eklendi: Cilt I Kısım 28 (2026-12) |
   | `std::regex` | 112 | 86 | eklendi: Cilt I Kısım 30 (2026-12) |
   | `<random>` | 59 | 27 | eklendi: Cilt I Kısım 29 (2026-12) |
-  | Attribute'lar (`[[nodiscard]]` …) | 32 | 40 | yok |
+  | Attribute'lar (`[[nodiscard]]` …) | 32 | 40 | kısmen: Cilt I 31.1 eklendi (2026-12); 31.2 sürüyor |
   | `decltype(auto)` | — | 41 | yalnızca 0.2 tablosunda |
   | Semaforlar, `std::call_once` | — | 21 / 14 | yok |
 

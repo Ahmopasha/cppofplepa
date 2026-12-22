@@ -388,6 +388,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | vocabulary types | Bir tür ailesinin adı, kavram değil |
 | composition | Yerleşik; "bileşik" aggregate'in karşılığı (Cilt I 3.10), çakışmayı önlemek için çevrilmedi; Cilt I 17.1, 21 (yazar kararı) |
 | heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
+| attribute | Ders notlarında çevrilmeden kullanılıyor; metinde *heap* gibi italik yazılır (*attribute*'lar); Cilt I 31.1 (kullanıcı kararı, 2026-12-22) |
 
 ---
 

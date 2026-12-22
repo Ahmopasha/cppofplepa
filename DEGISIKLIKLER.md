@@ -295,6 +295,16 @@
     ve `-1` ile parçalara ayırma), `std::regex_replace` ([re.alg.replace]; `$&`, `$n`,
     `$$`, `format_first_only`). Notlardaki yinelenen kelime kalıbına sondaki `\b`
     eklendi. Kapsamda `std::regex` anlatılıyor oldu. AI hakem panelinden geçti (bir tur).
+  - Cilt I Kısım 31 (yeni): *Attribute*'lar; Kısım 30–31 geçişi. Cilt I artık 32 kısım.
+    31.1 Sözdizimi ve Uyarılarla İlgili *Attribute*'lar: `[[...]]` sözdizimi ve yazıldığı
+    yerler, yanlış yere yazılan *attribute*'un sentaks hatası olması, tanınmayan
+    *attribute*'un yok sayılması (C++17'den itibaren) ([dcl.attr.grammar]), C++20'nin
+    standart *attribute* tablosu; `nodiscard` (gerekçe yazısı C++20, kurucu işlev ve
+    nodiscard tür, P1771R1 kusur raporu), `maybe_unused` (yapısal bağlama, CWG2360),
+    `deprecated` (isim alanı ve numaralandırıcı C++17'den itibaren), `fallthrough`.
+    Terim sözlüğüne *attribute* eklendi (çevrilmeden). Kapsamda attribute'lar kısmen oldu;
+    31.2 (`noreturn`, `likely`/`unlikely`, `no_unique_address`, `carries_dependency`)
+    sürüyor. AI hakem panelinden geçti (dört tur).
 
 ### Düzeltmeler
 
