@@ -406,6 +406,20 @@
   - Sınıf konuları tamamlandı; kapsamda dokuz satır anlatılıyor oldu. "devralınan"
     yerine "kalıtımla alınan" yazıldı (Cilt I 18.4, Cilt II 14.4, 14.8, 16.6). Sözlüğe
     dört kayıt. AI hakem panelinden geçti (iki tur).
+  - Cilt II 4.5: paket açma desenleri, iç içe açma, açmaya izin verilen yerler
+    ([temp.variadic]/5, /7) ve katlama ifadesinden önceki dizi yöntemi.
+  - Cilt II 4.17: `std::index_sequence` (yeni): demet yazdırmak, diziden demet, tekrar
+    sayısı olarak paket, `std::apply`'ın yazılışı ([intseq], [tuple.apply]).
+  - Cilt II 15.1: *sequenced-before*, *synchronizes-with* ve *happens-before*
+    ([intro.execution]/8–9, [intro.races]/10–21). Cilt I 27.2'ye ve Cilt II 15.8'e atıf
+    eklendi.
+  - Cilt II 15.3: deadlock, `std::lock`, `std::adopt_lock`, `std::defer_lock`,
+    `std::recursive_mutex` ve `std::timed_mutex` ([thread.lock.algorithm],
+    [thread.mutex.recursive]); Standart Notu — C++17 (`std::scoped_lock`, P0156R2).
+  - "ölümcül kilitlenme" yerine *deadlock* yazıldı (kullanıcı kararı; Cilt I 27.2, Cilt II
+    15.3, 15.14, sözlük). Kapsam tablosunda eskimiş dokuz satır düzeltildi; SOLID, komut
+    satırı argümanları, koşullu derleme ve `<cstdarg>` için kapsam kararları yazıldı. AI
+    hakem panelinden geçti (iki tur).
 
 ### Terim
 

@@ -105,4 +105,4 @@ görevin hatası fark edilmeden kaybolur.
 
 Bir görev, aynı havuza eklediği başka bir görevin bitmesini beklememelidir. Bütün iş
 parçacıkları böyle beklerse kuyruktaki görevleri çalıştıracak iş parçacığı kalmaz:
-ölümcül kilitlenme oluşur.
+deadlock (Kısım 15.3) oluşur.

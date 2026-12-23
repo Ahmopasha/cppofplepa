@@ -14,7 +14,8 @@ Eşzamanlı programlamanın temel tehlikesi budur. Tanımı üç koşulun aynı 
 2. Bu iki erişimden **en az biri yazma**,
 3. Bu iki erişimden **en az biri atomik değil** (sıradan okuma ve yazmalar atomik
    değildir; atomik işlemler için bkz. Cilt II, Kısım 15.8) ve aralarında
-   **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3).
+   **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3; bu sıranın adı
+   *happens-before*'dur, ayrıntısı Cilt II, Kısım 15.1).
 
 Üçü birden sağlanıyorsa ortada bir **data race** vardır ve bu, **tanımsız davranıştır**
 (bkz. Kısım 2.5).
@@ -113,7 +114,7 @@ değiştirebilir.
 Kısım 27.3) ile sıralayın ya da atomik işlemler kullanın.
 
 Sıralama bilinçli olarak bu şekildedir: kilit, ilk iki strateji uygulanamadığında
-başvurulan son çözümdür. Kilit eklemek hem maliyet getirir hem yeni hata sınıfları açar
-(ölümcül kilitlenme gibi).
+başvurulan son çözümdür. Kilit eklemek hem maliyet getirir hem yeni hata sınıfları açar:
+örneğin **deadlock**, yani iş parçacıklarının birbirini sonsuza kadar beklemesi.
 
 Atomik işlemler ve bellek modelinin tamamı: **Cilt II, Kısım 15.**

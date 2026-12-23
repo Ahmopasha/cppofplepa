@@ -113,8 +113,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
-  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 378 anlatılıyor,
-  8 kısmen, 3 yok; İleri C++ programı 207 anlatılıyor, 17 kısmen, 29 yok.
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 381 anlatılıyor,
+  5 kısmen, 3 yok; İleri C++ programı 216 anlatılıyor, 8 kısmen, 29 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -143,12 +143,12 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   `std::set_terminate`, 20.2, 22.2–22.4, Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.28:
   kaplar, uyumlandırıcılar, algoritmalar, `std::string`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::bitset`), 26.9 biçimsiz giriş–çıkış, Kısım 32
-  çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.14 yapısal
-  bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda `friend`, 6.10 çoklu
-  kalıtım, 8.6 görünümler, 12.7–12.9 lambdalar, 13.6 `std::nested_exception`,
-  14.2 *fast pimpl*, 14.9 fabrika fonksiyonları, 14.10 *strong type*, 15.2, 15.8,
-  15.13–15.14
-  (eşzamanlılık), 16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
+  çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.5 paket açma
+  desenleri, 4.14 yapısal bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda
+  `friend`, 4.17 `std::index_sequence`, 6.10 çoklu kalıtım, 8.6 görünümler, 12.7–12.9
+  lambdalar, 13.6 `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları,
+  14.10 *strong type*, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık),
+  16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
   (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar

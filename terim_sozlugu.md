@@ -167,6 +167,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | more specialized | daha özel | Cilt I 22.2 |
 | member template | üye şablon | Cilt I 22.4 |
 | pack expansion | paket açma | Cilt II 4.5 |
+| pattern (pack expansion) | desen | Cilt II 4.5 |
 | fold expression | katlama ifadesi | Cilt II 4.6 |
 | deduction guide | çevrilmedi | Cilt II 4.7 |
 | dependent / non-dependent name | bağımlı / bağımsız isim | Cilt I 23.17 (Cilt II 4.9) |
@@ -334,10 +335,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | thread | iş parçacığı | Cilt I 27.1 |
 | data race | çevrilmedi | Cilt I 27.2 |
 | race condition | yarış koşulu | Cilt I 27.2 |
-| deadlock | ölümcül kilitlenme | Cilt II 15.3 |
+| deadlock | çevrilmedi | Cilt I 27.2 (ayrıntısı Cilt II 15.3) |
 | busy wait | meşgul bekleme | Cilt II 15.4 |
 | spurious wakeup | yalancı uyanma | Cilt II 15.4 |
 | sequential consistency | sıralı tutarlılık | Cilt II 15.1 |
+| sequenced-before, synchronizes-with, happens-before | çevrilmedi | Cilt II 15.1 |
 | abstract machine | soyut makine | Cilt II 15.1 |
 | observable behavior | gözlemlenebilir davranış | Cilt II 15.1 |
 | memory model | bellek modeli | Cilt II 15.1 |
@@ -400,6 +402,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | static binding, dynamic binding (late binding) | Yerleşik; Cilt I 17.6 (yazar kararı) |
 | sentinel | Ranges bağlamında teknik bir rol adı; "nöbetçi" yanıltıcı olurdu |
 | data race | Yarış koşulundan ayrılması gereken teknik bir terim; "veri yarışı" ikisini birbirine yaklaştırır |
+| deadlock | Ders notlarında çevrilmeden kullanılıyor; "ölümcül kilitlenme" bırakıldı (kullanıcı kararı, 2026-12-23) |
 | mixin, type erasure, deduction guide | Literatürde İngilizce dolaşıyor; çevirisi arama yapmayı zorlaştırır |
 | materialization, result object | C++17 tanımına ait; standart metnine bağlı kalındı |
 | pessimistic move | Kalıbın adı; betimleme değil |
@@ -450,3 +453,4 @@ sütunundaki öbekler uyarı vermez.
 | Kullanılmaz | Yerine | İstisna |
 |---|---|---|
 | işlev | fonksiyon | kurucu işlev, sonlandırıcı işlev |
+| ölümcül kilitlenme | deadlock | |

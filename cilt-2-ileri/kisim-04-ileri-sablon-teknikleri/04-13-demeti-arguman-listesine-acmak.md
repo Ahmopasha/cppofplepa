@@ -46,4 +46,4 @@ std::invoke(&S::x, s);       // s.x
 
 Çağrılabilirin türü bilinmeyen şablon kodunda `std::invoke` kullanılır. `std::apply` da
 çağrılabiliri demetin öğeleriyle aynı kurala göre çağırır: standart onu `std::invoke` ile
-aynı çağırma işlemiyle tanımlar.
+aynı çağırma işlemiyle tanımlar. `std::apply`'ın nasıl yazılabileceği Kısım 4.17'dedir.
