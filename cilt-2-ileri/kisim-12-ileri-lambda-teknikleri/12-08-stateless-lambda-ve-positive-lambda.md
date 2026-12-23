@@ -128,6 +128,8 @@ std::set<int, decltype([](int a, int b) { return a > b; })> y;
 static_assert(!std::is_same_v<decltype(x), decltype(y)>);
 ```
 
+Bu ayrımı bilerek kullanan bir örnek ve başlık dosyalarındaki sonucu Kısım 14.10'dadır.
+
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Kapanış türünün varsayılan kurucu işlevi yoktu, kopyalayan atama
 > fonksiyonu da silinmişti. Ölçüt nesnesi elle verilirdi:

@@ -63,11 +63,13 @@ Kendi hata sınıfınızı yazarken bu hiyerarşiden türetin:
 ```cpp
 class VeritabaniHatasi : public std::runtime_error {
 public:
-    using std::runtime_error::runtime_error;    // kurucu işlevleri devral
+    using std::runtime_error::runtime_error;    // kalıtımla alınan kurucu işlevler
 };
 ```
 
-Böylece sizin hatanız da `catch (const std::exception&)` ile yakalanabilir hâle gelir.
+`using` bildirimi taban sınıfın kurucu işlevlerini kullanılabilir yapar (Kısım 17.12).
+Türetme sayesinde sizin hatanız da `catch (const std::exception&)` ile yakalanabilir hâle
+gelir.
 
 Yerleşik türden değerleri (`int`, `const char*`) göndermek mümkündür ama yapılmamalıdır;
 bunlar `std::exception`'dan türemediği için `catch (const std::exception&)` bloğu onları

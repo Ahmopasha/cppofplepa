@@ -107,6 +107,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | access specifier | erişim belirleyicisi | Cilt I 12.3 |
 | delegation / delegating constructor | devretme / devreden kurucu işlev | Cilt I 12.12 |
 | converting constructor | dönüştüren kurucu işlev | Cilt I 12.13 |
+| inherited constructor | kalıtımla alınan kurucu işlev | Cilt I 17.12 |
 | target constructor | hedef kurucu işlev | Cilt I 12.12 |
 | ill-formed, no diagnostic required | derleyicinin bildirmek zorunda olmadığı hata | Cilt I 12.12 |
 | special member functions | özel üye fonksiyonlar | Cilt I 13.1 |
@@ -382,6 +383,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | user-defined type | kullanıcı tanımlı tür | Cilt I 14.2 |
 | binary compatibility | ikili uyumluluk | Cilt II 14.2 |
 | mixin | çevrilmedi | Cilt II 14.8 |
+| named constructor | çevrilmedi | Cilt II 14.9 |
+| factory function | fabrika fonksiyonu | Cilt II 14.9 |
+| strong type | çevrilmedi | Cilt II 14.10 |
 | type erasure | çevrilmedi | Cilt II 14.3 |
 | RAII | çevrilmedi, açılımı verilir | Cilt I 18.6 |
 

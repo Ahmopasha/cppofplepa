@@ -113,8 +113,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
-  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 375 anlatılıyor,
-  8 kısmen, 6 yok; İleri C++ programı 202 anlatılıyor, 19 kısmen, 32 yok.
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 378 anlatılıyor,
+  8 kısmen, 3 yok; İleri C++ programı 207 anlatılıyor, 17 kısmen, 29 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -138,18 +138,22 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   BAKIM.md'deki türüyle bu bir derinlik farkıdır: kutu açılmaz, eksik ayrıntı ilgili
   cilde eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır. Sürüyor;
   yapılanlar (Cilt I, 2026-12): 2.2 ilk değer vermeli `if`/`switch`, 4.7 yapısal bağlama,
-  8.8 diziye gösterici, 17.6 `final`, 18.4 ve 18.10 hata sınıfları ve
+  8.8 diziye gösterici, 17.6 `final`, 17.11 türemiş sınıfta kopyalama, 17.12 kalıtımla
+  alınan kurucu işlevler, 18.4 ve 18.10 hata sınıfları ve
   `std::set_terminate`, 20.2, 22.2–22.4, Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.28:
   kaplar, uyumlandırıcılar, algoritmalar, `std::string`, `std::pair`, `std::tuple`,
   `std::initializer_list`, `std::bitset`), 26.9 biçimsiz giriş–çıkış, Kısım 32
   çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.14 yapısal
-  bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda `friend`, 8.6 görünümler,
-  12.7–12.9 lambdalar, 13.6 `std::nested_exception`, 15.2, 15.8, 15.13–15.14
+  bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda `friend`, 6.10 çoklu
+  kalıtım, 8.6 görünümler, 12.7–12.9 lambdalar, 13.6 `std::nested_exception`,
+  14.2 *fast pimpl*, 14.9 fabrika fonksiyonları, 14.10 *strong type*, 15.2, 15.8,
+  15.13–15.14
   (eşzamanlılık), 16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
-  (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve
-  README'deki provenans tablosuna eklenir. Notlara dayanmayan pay büyüyeceği için
+  (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar
+  "derleyen (ders notlarında yok)" kaynağıyla yazılır ve README'deki provenans tablosuna
+  eklenir. Notlara dayanmayan pay büyüyeceği için
   Aşama 1 bunlardan önce bitmiş olmalıdır.
 - [ ] **Yöntem.** Her yeni alt başlık notlardan çıkarılır, kod örnekleri derlenir ve
   `cpp-kitap` ölçütüyle panelden geçer (Sürüm 1.1'deki Cilt II 17.9 gibi).

@@ -16,8 +16,8 @@ silinmiş (Kısım 13.10) sayılır; örneğin referans ya da `const` veri elema
 sınıfın kopyalayan atama fonksiyonu.
 
 Derleyicinin yazdığı kopyalama fonksiyonları, varsa önce taban sınıf kısımlarını (Kısım
-17), sonra her veri elemanını **bildirim sırasına göre** karşılıklı kopyalar. Buna **üye
-üye kopyalama** *(memberwise copy)* denir.
+17.11), sonra her veri elemanını **bildirim sırasına göre** karşılıklı kopyalar. Buna
+**üye üye kopyalama** *(memberwise copy)* denir.
 
 Çoğu sınıf için bu davranış doğrudur ve hiçbir şey yazmanız gerekmez. Yetmediği başlıca
 durumu Kısım 13.5'te göreceğiz.

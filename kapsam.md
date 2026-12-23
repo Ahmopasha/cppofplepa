@@ -64,8 +64,8 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 375 | 8 | 6 |
-| İleri C++ | 253 | 202 | 19 | 32 |
+| C++ | 389 | 378 | 8 | 3 |
+| İleri C++ | 253 | 207 | 17 | 29 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -92,8 +92,10 @@ Konu konu:
   *stateless lambda*'nın varsayılan kurulması ve değerlendirilmeyen operandda lambda
   II 12.8'de, lambdada paket açma II 12.9'da, sabit ifadede tanımsız davranış II 18.5'te
   eklendi. `std::is_constant_evaluated`, B grubundaki `if consteval` ile birlikte yazılacak.
-- **Sınıflar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda kopyalama ve taşıma,
-  *named constructor*, *fast pimpl*, fabrikalar, güçlü türler (*strong types*).
+- **Sınıflar:** tamamlandı. Türemiş sınıfta kopyalama ve taşıma I 17.11'de, kalıtımla
+  alınan kurucu işlevler I 17.12'de, ikisinin çoklu kalıtımdaki durumu II 6.10'da,
+  *fast pimpl* ve `const` erişim II 14.2'de, *named constructor* ve fabrika fonksiyonları
+  II 14.9'da, *strong type* II 14.10'da eklendi.
 - **Eşzamanlılık:** kalan konu yok; `std::this_thread` II 15.2'de,
   `std::atomic<std::shared_ptr>` II 15.8'de, `std::call_once` II 15.11'de, semaforlar
   II 15.12'de, `thread_local` II 15.13'te, iş parçacığı havuzu II 15.14'te eklendi.
@@ -104,7 +106,7 @@ YOL_HARITASI'nın ikinci adımı var: `std::expected`, `std::mdspan`,
 `std::flat_map`/`std::flat_set`, `std::stacktrace`, `if consteval`, çok boyutlu
 `operator[]`. Ayrıca İleri C++ programındaki bazı deyimler (*construction tracker*,
 *container idioms*, *gather*, *guarded suspension*, *implementation class*, *named
-parameter*, *propagate const*, *proxy*, *virtual friend*, *local buffer optimization*,
+parameter*, *proxy*, *virtual friend*, *local buffer optimization*,
 *lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi çoklu görev
 (`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
 
@@ -117,7 +119,7 @@ verildi (2026-12-07): Cilt II 13.2'ye Standart Notu olarak girer.
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 375 anlatılıyor · 8 kısmen · 6 yok.
+**Özet (389 madde):** 378 anlatılıyor · 8 kısmen · 3 yok.
 
 ### Doğrulanan adaylar
 
@@ -138,9 +140,6 @@ doğrulandı:
 
 `yok` satırları konu konu:
 
-- **Dil:** yapısal bağlamanın mekanizması (temel kullanım I 4.7).
-- **Sınıflar ve şablonlar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda
-  kopyalama ve taşıma.
 - **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
   Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
@@ -338,14 +337,14 @@ genel bakış düzeyinde, çoğunu bir tablo satırıyla veriyor.
 | ↳ çoklu kalıtımda sınıfın özel işlevleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | II 6.10 | anlatılıyor |  |
 | ↳ elmas formasyonu (diamond formation) | C++ 18128 (d. 19); İleri 27136 (d. 25) | II 6.11 | anlatılıyor |  |
 | ↳ sanal kalıtım (virtual inheritance) | C++ 18235 (d. 19) | II 6.11 | anlatılıyor |  |
-| ↳ çoklu kalıtım ve kalıtımla alınan kurucu işlevler | C++ 17433 (d. 19) | — | yok | Çoklu kalıtımda devralınan kurucu işlevler anlatılmıyor |
-| ↳ çoklu kalıtımda kopyalama ve taşıma işlemleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | — | yok | II 6.10 bu konuya girmiyor |
+| ↳ çoklu kalıtım ve kalıtımla alınan kurucu işlevler | C++ 17433 (d. 19) | II 6.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| ↳ çoklu kalıtımda kopyalama ve taşıma işlemleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | I 17.11; II 6.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | private kalıtımı (private inheritance) | C++ 13157 (d. 16) | II 6.7 | anlatılıyor |  |
 | ↳ implementaion inheritance | — | II 6.7 | kısmen | Terim geçmiyor |
 | ↳ empty base optimization | C++ 1130 (d. 3) | II 6.8 | anlatılıyor |  |
 | protected kalıtımı (protected inheritance) | C++ 13160 (d. 16) | II 6.7 | anlatılıyor |  |
 | sınıf içi using bildirimi | C++ 14842 (d. 17) | I 17.5 | anlatılıyor |  |
-| kalıtımla alınan kurucu işlevler (inherited constructors) | C++ 17433 (d. 19) | II 14.8 (yalnızca örnekte) | yok | `using Taban::Taban;` yalnızca mixin örneğinde; kural anlatılmıyor |
+| kalıtımla alınan kurucu işlevler (inherited constructors) | C++ 17433 (d. 19) | I 17.12; II 6.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | mixin sınıflar (mixin classes) | İleri 15614 (d. 15) (metin) | II 14.8 | anlatılıyor |  |
 | **Olağan Dışı Durumların İşlenmesi (Exception Handling)** | | | | |
 | exception güvenliği (exception safety) | C++ 20771 (d. 21) | I 18.6; II 13.1 | anlatılıyor |  |
@@ -596,7 +595,7 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |
 | Sınıf içi ilk değer verme (*default member initializer*) | C++ 3702 (d. 7) | I 12.11 | anlatılıyor |  |
 | *Singleton* | C++ 5984 (d. 10) | II 17.5 (Meyers singleton) | kısmen |  |
-| *Named constructor* deyimi | C++ 6042 (d. 10) | — | yok |  |
+| *Named constructor* deyimi | C++ 6042 (d. 10) | II 14.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Kısıtlı çok biçimlilik | C++ 17821 (d. 19) | II 6.9 | anlatılıyor |  |
 | CRTP | C++ 18570 (d. 19) | II 6.13 | anlatılıyor | İleri C++ programında da var |
 | *Exception Dispatcher* deyimi | C++ 20718 (d. 21) | II 14.6 | anlatılıyor |  |
@@ -617,8 +616,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 202 anlatılıyor · 19 kısmen · 32 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 2'si notlarda var.
+**Özet (253 madde):** 207 anlatılıyor · 17 kısmen · 29 yok. `yok` satırlarının hiçbirinde
+notlarda karşılık bulunamadı.
 
 ### Doğrulanan adaylar
 
@@ -720,7 +719,7 @@ notlarda karşılık bulunamadı; 2'si notlarda var.
 | multiple lambda | İleri 8687 (d. 9) | II 14.4 | anlatılıyor |  |
 | IIFE | İleri 12144 (d. 12); C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
 | lambda call once | — | — | yok | Notlarda bulunamadı |
-| type distinction through lambda | — | I 24.1; II 12.1 | kısmen | Her lambdanın ayrı tür olması geçiyor; bu ayrımı kullanan teknik yok |
+| type distinction through lambda | İleri 34473 (d. 32) | I 24.1; II 12.1, II 14.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **generic programming** | | | | |
 | template terminology | — | I 22.1 | kısmen | Şablon terimleri ayrıca toplanmamış |
 | function templates | C++ 23768 (d. 23) | I 22.2 | anlatılıyor |  |
@@ -804,7 +803,7 @@ notlarda karşılık bulunamadı; 2'si notlarda var.
 | copy & swap idiom | İleri 35561 (d. 32) | II 2.8 | anlatılıyor |  |
 | container idioms | — | — | yok |  |
 | exception dispatcher | İleri 24519 (d. 24) | II 14.6 | anlatılıyor |  |
-| factories | İleri 21630 (d. 22); C++ 6042 (d. 10) | — | yok | Fabrika deyimleri anlatılmıyor |
+| factories | İleri 21630 (d. 22); C++ 6042 (d. 10) | II 14.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | gather algorithm | — | — | yok |  |
 | guarded suspension | — | — | yok |  |
 | hidden friends | İleri 24835 (d. 25) | II 14.2 | anlatılıyor |  |
@@ -816,9 +815,9 @@ notlarda karşılık bulunamadı; 2'si notlarda var.
 | named parameter | — | — | yok |  |
 | nifty counter | İleri 37352 (d. 34) | II 14.5; II 17.5 | anlatılıyor |  |
 | non virtual interface (NVI) | İleri 25334 (d. 25) | II 6.6 | anlatılıyor |  |
-| pimpl & fast pimpl | İleri 34927 (d. 32); İleri 35476 (d. 32) | II 14.2 | kısmen | *Fast pimpl* anlatılmıyor |
+| pimpl & fast pimpl | İleri 34927 (d. 32); İleri 35476 (d. 32) | II 14.2 | anlatılıyor | *Fast pimpl* Aşama 3'te eklendi (2026-12) |
 | positive lambda | İleri 13220 (d. 13) (metin) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| propagate const | — | — | yok |  |
+| propagate const | İleri 35020 (d. 32) | II 14.2 | anlatılıyor | Aşama 3'te eklendi (2026-12); iki `impl()` fonksiyonuyla, notlardaki `const_ptr` şablonu alınmadı |
 | proxy | — | I 23.3; II 1.2.7 (geçiyor) | yok | Vekil (*proxy*) deyimi anlatılmıyor |
 | raii | C++ 1129 (d. 3) | I 18.6 | anlatılıyor |  |
 | scope guards | İleri 25053 (d. 25) | II 14.5 | anlatılıyor |  |
@@ -826,7 +825,7 @@ notlarda karşılık bulunamadı; 2'si notlarda var.
 | return type resolver | İleri 25241 (d. 25) | II 14.4 | anlatılıyor |  |
 | scope guard | İleri 25053 (d. 25) | II 14.5 | anlatılıyor |  |
 | slide algorithm | İleri 22859 (d. 23) | II 8.6 | kısmen | Notlarda yalnızca `std::views::slide` var; o eklendi (2026-12). Program, öğeleri `std::rotate` ile kaydıran algoritmayı kastediyor olabilir |
-| strong types | İleri 34473 (d. 32) | — | yok |  |
+| strong types | İleri 34473 (d. 32) | II 14.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | swap functions | İleri 35561 (d. 32); C++ 4181 (d. 8) | II 2.8, II 14.4, II 14.7 | anlatılıyor |  |
 | tag dispatch | İleri 25594 (d. 25) (metin) | II 5.2 | anlatılıyor |  |
 | threadsafe interface | İleri 44297 (d. 44) | II 14.2 | anlatılıyor |  |

@@ -17,7 +17,7 @@ template<typename Taban>
 class Sayilabilir : public Taban {
     mutable int erisim{};
 public:
-    using Taban::Taban;                        // kurucu işlevleri devral
+    using Taban::Taban;                        // kalıtımla alınan kurucu işlevler
     int erisim_sayisi() const { return erisim; }
 protected:
     void say() const { ++erisim; }

@@ -33,4 +33,5 @@ public:
 ```
 
 Taban sınıfın varsayılan kurucu işlevi yoksa ve siz de listede çağrı yapmazsanız
-sentaks hatası alırsınız.
+sentaks hatası alırsınız. Taban sınıfın kurucu işlevlerini tek bildirimle kullanmanın yolu
+Kısım 17.12'dedir.

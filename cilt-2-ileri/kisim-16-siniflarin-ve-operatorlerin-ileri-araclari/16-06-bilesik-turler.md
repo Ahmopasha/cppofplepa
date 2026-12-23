@@ -13,8 +13,8 @@ alabildiği söylenmiş ve tam koşullar buraya bırakılmıştı.
 
 Bir sınıfın bileşik tür sayılması için (C++20'den itibaren):
 
-- Kullanıcının **bildirdiği** ya da devralınan **kurucu işlevi olmamalı**; `= default` ya
-  da `= delete` ile bildirilen kurucu işlev de sayılır
+- Kullanıcının **bildirdiği** ya da kalıtımla alınan **kurucu işlevi olmamalı**;
+  `= default` ya da `= delete` ile bildirilen kurucu işlev de sayılır
 - Doğrudan `private` veya `protected` **static olmayan veri elemanı olmamalı**
 - **Sanal fonksiyonu** ve **sanal taban sınıfı olmamalı**
 - Doğrudan `private` veya `protected` **taban sınıfı olmamalı**
@@ -38,7 +38,7 @@ C++20 bileşik türlere başlıca üç değişiklik getirdi (şablon argümanı 
 Kısım 14.4). İlki koşulu bu kez sıkılaştırdı: kullanıcının bildirdiği bir kurucu işlev,
 `= default` ya da `= delete` ile bildirilse bile, sınıfı bileşik tür olmaktan çıkarır hâle
 geldi (C++17'de yalnızca **kullanıcının sağladığı** *(user-provided)*, `explicit` ya da
-devralınan kurucu işlev sınıfı bileşik tür olmaktan çıkarıyordu).
+kalıtımla alınan kurucu işlev sınıfı bileşik tür olmaktan çıkarıyordu).
 **Belirteçli ilk değer verme** *(designated initializers)* eklendi:
 
 ```cpp

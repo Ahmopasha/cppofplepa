@@ -390,6 +390,22 @@
     ve 24.5 ile Cilt II 12.1, 12.3, 17.9, 18.1'e atıf eklendi. Kapsamda sekiz satır
     anlatılıyor oldu; lambda ve `constexpr` konuları tamamlandı. Sözlüğe iki kayıt
     (*stateless lambda*, *positive lambda*). AI hakem panelinden geçti (iki tur).
+  - Cilt I 17.11: türemiş sınıfta kopyalama ve taşıma (yeni): elle yazılan fonksiyonlarda
+    taban sınıf kısmının sorumluluğu ([class.base.init]/9, [class.copy.assign]/12).
+  - Cilt I 17.12: kalıtımla alınan kurucu işlevler (yeni): `using Taban::Taban;`, veri
+    elemanlarının ilk değerleri, erişim, kopyalayan ve taşıyanın alınmaması
+    ([class.inhctor.init], [namespace.udecl]/3, /16, [over.match.funcs]/8). Cilt I 17.3 ve
+    18.4'e atıf eklendi.
+  - Cilt II 6.10: çoklu kalıtımda kopyalama, taşıma ve kalıtımla alınan kurucu işlevler.
+  - Cilt II 14.2: pimpl'de `const` erişim, *fast pimpl* kodu ve `std::launder`
+    ([intro.object]/3, [ptr.launder]); Standart Notu — C++23 (`std::aligned_storage`,
+    P1413R3).
+  - Cilt II 14.9: *named constructor* ve fabrika fonksiyonları (yeni). Cilt II 14.10:
+    *strong type* (yeni): etiket, lambdayla ayırma ve başlık dosyası sorunu, CRTP ile
+    işlem ekleme.
+  - Sınıf konuları tamamlandı; kapsamda dokuz satır anlatılıyor oldu. "devralınan"
+    yerine "kalıtımla alınan" yazıldı (Cilt I 18.4, Cilt II 14.4, 14.8, 16.6). Sözlüğe
+    dört kayıt. AI hakem panelinden geçti (iki tur).
 
 ### Terim
 

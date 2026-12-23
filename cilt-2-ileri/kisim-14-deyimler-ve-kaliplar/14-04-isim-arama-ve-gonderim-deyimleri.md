@@ -33,8 +33,8 @@ std::visit(Overloader{
 
 Deyim, değişken sayıda parametreli kalıtımı ve `using` bildirimiyle paket açmayı (bkz.
 Kısım 4.5) birlikte kullanır. C++17'de bunlara bir deduction guide eklemek gerekir (bkz.
-Kısım 4.7). `Overloader` lambdalardan kurulduğunda kurucu işlev bildirmez ya da devralmaz,
-sanal fonksiyonu yoktur, tabanları `public`'tir ve sanal değildir; bu yüzden bir
+Kısım 4.7). `Overloader` lambdalardan kurulduğunda kurucu işlev bildirmez, kalıtımla da
+almaz; sanal fonksiyonu yoktur, tabanları `public`'tir ve sanal değildir. Bu yüzden bir
 **bileşik türdür** (Cilt I Kısım 3.10). C++17'den itibaren taban sınıfları olan sınıflar
 da bu koşullarla bileşik tür olabilir; küme parantezindeki değerler önce taban alt
 nesnelerine verilir. C++20'den itibaren, deduction guide yazılmamışsa, bileşik bir sınıf
