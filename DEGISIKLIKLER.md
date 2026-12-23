@@ -375,6 +375,21 @@
     operatörler; CRTP'de `friend` ([temp.friend], [class.friend]/3). Cilt I 12.16,
     Cilt II 4.1 ve 6.13'e atıf eklendi. Kapsamda iki satır anlatılıyor oldu; şablon
     konuları tamamlandı. AI hakem panelinden geçti (üç tur).
+  - Cilt II 12.7: `constexpr` lambda (yeni): örtülü ve açık `constexpr`, önceden
+    oluşturulmuş kapanış nesnesinden okunan yakalama, `consteval` lambda
+    ([expr.prim.lambda.closure]/5–6, [expr.const]/5).
+  - Cilt II 12.8: *stateless lambda* ve *positive lambda* (yeni): tekli `+` ile fonksiyon
+    göstericisine dönüşüm ([expr.unary.op]/7), varsayılan kurma ve atama
+    ([expr.prim.lambda.closure]/14), `decltype` içinde lambda; Standart Notu — C++20
+    (P0624R2, P0315R4).
+  - Cilt II 12.9: lambdada paket açma (yeni): paketin yakalanması, ilk değerli yakalama
+    paketi ([expr.prim.lambda.capture]/17), `auto...` parametre, katlama deseninde lambda;
+    Standart Notu — C++20 (P0780R2). Cilt II 12.4'e `operator()<20>()` yazımı eklendi.
+  - Cilt II 18.5: sabit ifadede tanımsız davranış (yeni): `throw` ile ön koşul denetimi,
+    bellek hataları, `static_assert` ile sınama ve sınırları ([expr.const]/5). Cilt I 6.6
+    ve 24.5 ile Cilt II 12.1, 12.3, 17.9, 18.1'e atıf eklendi. Kapsamda sekiz satır
+    anlatılıyor oldu; lambda ve `constexpr` konuları tamamlandı. Sözlüğe iki kayıt
+    (*stateless lambda*, *positive lambda*). AI hakem panelinden geçti (iki tur).
 
 ### Terim
 

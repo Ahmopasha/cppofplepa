@@ -10,5 +10,5 @@ son_kontrol: "2026-11 (C++20)"
 
 Bu bölüm lambdayı **kullanmaya** yetecek kadarını verdi. Kapanış türünün anatomisi,
 `operator()`'ın nitelikleri, ilk değerli yakalama (`[x = ifade]`), genelleştirilmiş
-lambda (`auto` parametreli), özyinelemeli lambda ve hemen çağrılan lambda ifadeleri:
-**Cilt II, Kısım 12.**
+lambda (`auto` parametreli), özyinelemeli lambda, hemen çağrılan lambda ve `constexpr`
+lambda: **Cilt II, Kısım 12.**

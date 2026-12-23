@@ -114,7 +114,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
   eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 375 anlatılıyor,
-  8 kısmen, 6 yok; İleri C++ programı 194 anlatılıyor, 19 kısmen, 40 yok.
+  8 kısmen, 6 yok; İleri C++ programı 202 anlatılıyor, 19 kısmen, 32 yok.
 - [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -144,11 +144,11 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   `std::initializer_list`, `std::bitset`), 26.9 biçimsiz giriş–çıkış, Kısım 32
   çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.14 yapısal
   bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda `friend`, 8.6 görünümler,
-  13.6 `std::nested_exception`, 15.2, 15.8, 15.13–15.14 (eşzamanlılık), 16.7 koşullu
-  `explicit`.
+  12.7–12.9 lambdalar, 13.6 `std::nested_exception`, 15.2, 15.8, 15.13–15.14
+  (eşzamanlılık), 16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
-  `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`, çok
-  boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve
+  `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
+  (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve
   README'deki provenans tablosuna eklenir. Notlara dayanmayan pay büyüyeceği için
   Aşama 1 bunlardan önce bitmiş olmalıdır.
 - [ ] **Yöntem.** Her yeni alt başlık notlardan çıkarılır, kod örnekleri derlenir ve

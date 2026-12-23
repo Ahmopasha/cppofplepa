@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "6 — Sabitler"
 baslik: "6.6 `constexpr` fonksiyonlar"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 6.6 `constexpr` fonksiyonlar
@@ -32,6 +32,8 @@ ya da `consteval` olmayan bir fonksiyon çağrılamaz. `constexpr` bir fonksiyon
 içinde çağrıldığında ise o çağrıda yürütülen kodun yapabilecekleri de sınırlıdır.
 Giriş-çıkış gibi çalışma zamanına ait işler yapılamaz. C++20'den itibaren dinamik bellek
 de ayrılabilir, ama aynı sabit ifadenin değerlendirilmesi bitmeden geri verilmelidir.
+Tanımsız davranış (Kısım 2.5) içeren bir çağrı da sabit ifade olamaz (Cilt II, Kısım
+18.5).
 
 Bu sınırların C++11'den C++23'e kadar nasıl gevşediği ve `consteval` ile `constinit`
 anahtar sözcükleri: **Cilt II, Kısım 18.**

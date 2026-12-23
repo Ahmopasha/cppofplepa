@@ -26,7 +26,7 @@ fonksiyon bağlamı** *(immediate function context)* dışındaki çağrısı de
 sabite dönüşmek zorundadır; aksi hâlde sentaks hatası olur. Örneğin bir ivedi fonksiyonun
 gövdesi bu bağlamdadır; oradaki çağrı sabit ifade olmak zorunda değildir: parametresi `x`
 olan `consteval` bir fonksiyonun gövdesinde `kare(x)` geçerlidir. Ayrıca örneğin
-`constexpr` bir şablondan örneklenen fonksiyonda ya da bir lambdanın çağrı işlecinde,
+`constexpr` bir şablondan örneklenen fonksiyonda ya da bir lambdanın çağrı operatöründe,
 sabit ifade olmayan böyle bir çağrı sentaks hatası değildir; çağrıyı içeren fonksiyon
 ivedi fonksiyona dönüşür (C++20'ye de uygulanan bir kusur raporu).
 

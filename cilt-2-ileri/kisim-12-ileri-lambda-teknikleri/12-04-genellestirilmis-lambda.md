@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.4 Genelleştirilmiş lambda"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 12.4 Genelleştirilmiş lambda
@@ -48,3 +48,16 @@ Bu da genelleştirilmiş bir lambdadır. `T`'ye adıyla erişilir ve argümanın
 `std::vector` olması şart koşulur; `[](const auto& c)` gibi bir `auto` parametrede öğe
 türüne ise örneğin `decltype` ile (`typename std::decay_t<decltype(c)>::value_type`)
 ulaşılır; `std::vector` şartı kendiliğinden konmaz.
+
+Şablon parametresi çağrıdaki argümanlardan çıkarılamıyorsa açıkça verilmelidir. Şablon
+olan, kapanış türü değil çağrı operatörüdür; açık argüman bu yüzden `operator()` adının
+yanına yazılır:
+
+```cpp
+auto sifirlar = []<std::size_t N>() { return std::array<int, N>{}; };
+
+auto d = sifirlar.operator()<20>();     // d: std::array<int, 20>
+```
+
+Lambda, türü şablon parametresine bağlı bir `fn` parametresiyle gelmişse çağrı
+`fn.template operator()<20>()` biçiminde yazılır (Kısım 4.9).

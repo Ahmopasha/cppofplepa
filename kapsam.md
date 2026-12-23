@@ -65,7 +65,7 @@ ve `yok` kararı bağlamıyla verildi.
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
 | C++ | 389 | 375 | 8 | 6 |
-| İleri C++ | 253 | 194 | 19 | 40 |
+| İleri C++ | 253 | 202 | 19 | 32 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -88,9 +88,10 @@ Konu konu:
   eklendi.
 - **Şablonlar:** tamamlandı. `template<auto>` ve sınıf türünden argümanlar II 4.15'te,
   şablonlarda `friend` bildirimi II 4.16'da eklendi.
-- **Lambda ve `constexpr`:** `constexpr` lambda, sabit ifadede tanımsız davranış, lambdada
-  paket açılımı, değerlendirilmeyen bağlamda lambda, durumsuz lambdanın varsayılan
-  kurulması, *positive lambda*.
+- **Lambda ve `constexpr`:** tamamlandı. `constexpr` lambda II 12.7'de, *positive lambda*,
+  *stateless lambda*'nın varsayılan kurulması ve değerlendirilmeyen operandda lambda
+  II 12.8'de, lambdada paket açma II 12.9'da, sabit ifadede tanımsız davranış II 18.5'te
+  eklendi. `std::is_constant_evaluated`, B grubundaki `if consteval` ile birlikte yazılacak.
 - **Sınıflar:** kalıtımla alınan kurucu işlevler, çoklu kalıtımda kopyalama ve taşıma,
   *named constructor*, *fast pimpl*, fabrikalar, güçlü türler (*strong types*).
 - **Eşzamanlılık:** kalan konu yok; `std::this_thread` II 15.2'de,
@@ -616,8 +617,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 194 anlatılıyor · 19 kısmen · 40 yok. `yok` satırlarının 30'unda
-notlarda karşılık bulunamadı; 10'u notlarda var.
+**Özet (253 madde):** 202 anlatılıyor · 19 kısmen · 32 yok. `yok` satırlarının 30'unda
+notlarda karşılık bulunamadı; 2'si notlarda var.
 
 ### Doğrulanan adaylar
 
@@ -690,32 +691,32 @@ notlarda karşılık bulunamadı; 10'u notlarda var.
 | **constants & constant expressions** | | | | |
 | constexpr variables | İleri 1069 (d. 2) (metin) | I 6.5 | anlatılıyor |  |
 | constexpr functions | İleri 16260 (d. 16); C++ 1204 (d. 4) | I 6.6; II 18.1 | anlatılıyor |  |
-| constexpr functions & undefined behaviors | İleri 16324 (d. 16) | — | yok | Sabit ifadede tanımsız davranışın derleme hatası olması anlatılmıyor |
+| constexpr functions & undefined behaviors | İleri 16324 (d. 16) | II 18.5 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | constexpr constructors | — | II 18.2 | anlatılıyor |  |
 | literal types | C++ 1331 (d. 4) | II 18.1, II 18.2 | anlatılıyor |  |
 | consteval & immediate functions | İleri 16575 (d. 16) | II 18.3 | anlatılıyor |  |
 | constinit | İleri 16592 (d. 16) | II 18.4 | anlatılıyor |  |
 | constexpr virtual functions | — | II 18.1 | kısmen | Tek cümle ("sanal fonksiyon çağrıları") |
-| constexpr lambda functions | İleri 12805 (d. 12) (metin) | — | yok | `constexpr` lambda anlatılmıyor |
+| constexpr lambda functions | İleri 12805 (d. 12) (metin) | II 12.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | user defined literals | İleri 5430 (d. 6); C++ 44985 (d. 38) | II 16.5 | anlatılıyor |  |
 | C++20/23 additions | İleri 16260 (d. 16) | II 18.1 | anlatılıyor |  |
 | **lambda expressions C++11/14/17/20/23** | | | | |
 | lambda expressions and type deductions | — | I 24.2; II 12.1 | anlatılıyor |  |
-| lambda expressions & constexpr | İleri 12805 (d. 12) | — | yok | Satır 58 ile aynı |
+| lambda expressions & constexpr | İleri 12805 (d. 12) | II 12.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | generalized lambda expressions | C++ 27387 (d. 26) | II 12.4 | anlatılıyor |  |
 | lambda init capture | — | II 12.3 | anlatılıyor |  |
 | lambda expressions & perfect forwarding | — | II 12.4 | anlatılıyor |  |
-| pack expansions in lambda expressions | İleri 30301 (d. 25) (metin) | — | yok | Lambdada paket açılımı anlatılmıyor |
+| pack expansions in lambda expressions | İleri 30301 (d. 25) (metin) | II 12.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | lambda expressions & STL algorithms | — | I 24; I 23.7 | anlatılıyor |  |
 | recursive lambda | İleri 33976 (d. 25) | II 12.6 | anlatılıyor |  |
 | lambda expressions in member functions | İleri 41599 (d. 44) (metin) | I 24.3; II 12.3 | anlatılıyor |  |
 | lambda expressions for functional programming | — | — | yok | Notlarda bulunamadı (fonksiyonel programlama yalnızca ranges bağlamında anılıyor) |
-| lambda expressions in (C++20/23) | İleri 13665 (d. 13) (metin) | II 12.4 | kısmen | C++20/23 lambda yenilikleri dağınık |
+| lambda expressions in (C++20/23) | İleri 13665 (d. 13) (metin) | II 12.4, II 12.6–12.9 | kısmen | C++20 yenilikleri ve açık nesne parametresi anlatılıyor; C++23'ün `static` çağrı operatörü yok |
 | template parameter lists on lambdas (C++20) | İleri 13869 (d. 13) (metin) | II 12.4 | anlatılıyor |  |
 | new lambda captures (C++20) | İleri 14085 (d. 13) (metin) | I 24.3 | anlatılıyor |  |
-| lambda expressions in unevaluated context (C++20) | İleri 1099 (d. 2); C++ 21726 (d. 21) | — | yok | Değerlendirilmeyen bağlamda lambda anlatılmıyor |
-| lambda init capture pack expansions (C++20) | İleri 14150 (d. 13) (metin) | — | yok |  |
-| default constructible and assignable stateless lambdas (C++20) | İleri 13188 (d. 13) (metin) | — | yok | Durumsuz lambdanın varsayılan kurulabilmesi anlatılmıyor |
+| lambda expressions in unevaluated context (C++20) | İleri 1099 (d. 2); C++ 21726 (d. 21) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| lambda init capture pack expansions (C++20) | İleri 14150 (d. 13) (metin) | II 12.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| default constructible and assignable stateless lambdas (C++20) | İleri 13188 (d. 13) (metin) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | multiple lambda | İleri 8687 (d. 9) | II 14.4 | anlatılıyor |  |
 | IIFE | İleri 12144 (d. 12); C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
 | lambda call once | — | — | yok | Notlarda bulunamadı |
@@ -816,7 +817,7 @@ notlarda karşılık bulunamadı; 10'u notlarda var.
 | nifty counter | İleri 37352 (d. 34) | II 14.5; II 17.5 | anlatılıyor |  |
 | non virtual interface (NVI) | İleri 25334 (d. 25) | II 6.6 | anlatılıyor |  |
 | pimpl & fast pimpl | İleri 34927 (d. 32); İleri 35476 (d. 32) | II 14.2 | kısmen | *Fast pimpl* anlatılmıyor |
-| positive lambda | İleri 13220 (d. 13) (metin) | — | yok |  |
+| positive lambda | İleri 13220 (d. 13) (metin) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | propagate const | — | — | yok |  |
 | proxy | — | I 23.3; II 1.2.7 (geçiyor) | yok | Vekil (*proxy*) deyimi anlatılmıyor |
 | raii | C++ 1129 (d. 3) | I 18.6 | anlatılıyor |  |
@@ -923,3 +924,5 @@ notlarda karşılık bulunamadı; 10'u notlarda var.
 | `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | II 16.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | *Strategy* kalıbı | İleri 44168 (d. 44) | II 14.3 | anlatılıyor |  |
+| `std::is_constant_evaluated` | İleri 16281 (d. 16) | — | yok | `if consteval` ile birlikte yazılacak (karar: 2026-12-23) |
+| `std::integer_sequence`, `std::index_sequence` | İleri 30387–30716 (d. 25) | — | yok | 2026-12-23'te fark edildi; yeri kararlaştırılmadı |

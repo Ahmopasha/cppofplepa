@@ -42,18 +42,18 @@ std::unique_ptr<std::FILE, decltype(sil)> d2{std::fopen("b.txt", "r"), sil};
 ```
 
 Fonksiyon göstericisinde silici kurucuya verilmek zorundadır, çünkü tür yalnızca imzayı
-belirtir, hangi fonksiyonun çağrılacağını belirtmez. C++20'den itibaren yakalamasız bir
-lambdanın türü varsayılan olarak kurulabildiğinden `d2` silici verilmeden de kurulabilir.
+belirtir, hangi fonksiyonun çağrılacağını belirtmez. C++20'den itibaren *stateless lambda*
+(Kısım 12.8) varsayılan olarak kurulabildiğinden `d2` silici verilmeden de kurulabilir.
 
 Silicinin türün parçası olmasının iki sonucu vardır. Silici türleri farklı iki
 `std::unique_ptr` farklı türlerdir; silici türü, tutulduğu kabın ve geçirildiği arayüzün
 türüne de girer. Taşıyarak atama silici türlerinin birbirine atanabilmesine bağlıdır:
-yakalamasız lambda fonksiyon göstericisine dönüştüğü için `d1 = std::move(d2);` derlenir,
+*stateless lambda* fonksiyon göstericisine dönüştüğü için `d1 = std::move(d2);` derlenir,
 `DosyaKapat` ile fonksiyon göstericisi arasında böyle bir dönüşüm olmadığı için
 `d1 = std::move(dosya);` derlenmez. İkincisi, silici `std::unique_ptr` nesnesinin içinde
-saklanır. Yaygın gerçeklemelerde durumsuz bir fonksiyon nesnesi ya da yakalamasız bir
-lambda `std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8), fonksiyon göstericisi ise
-bir gösterici kadar büyütür.
+saklanır. Yaygın gerçeklemelerde durumsuz bir fonksiyon nesnesi ya da *stateless lambda*
+`std::unique_ptr`'ın boyutunu büyütmez (bkz. Kısım 6.8), fonksiyon göstericisi ise bir
+gösterici kadar büyütür.
 
 `std::shared_ptr`'da silici **türün parçası değildir**; şablon argümanı olarak değil,
 kurucu işleve argüman olarak verilir:

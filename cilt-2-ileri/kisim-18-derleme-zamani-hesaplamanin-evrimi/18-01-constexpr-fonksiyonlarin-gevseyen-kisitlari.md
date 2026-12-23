@@ -40,8 +40,8 @@ constexpr int faktoriyel(int n)          // C++14
 ```
 
 **C++17.** `if constexpr` gövdede kullanılabilir hâle geldi (Kısım 5.4). Lambda
-ifadelerinin çağrı işleci de `constexpr` fonksiyon şartlarını sağladığında örtülü olarak
-`constexpr` oldu.
+ifadelerinin çağrı operatörü de `constexpr` fonksiyon şartlarını sağladığında örtülü
+olarak `constexpr` oldu (Kısım 12.7).
 
 **C++20.** En büyük adım burada atıldı. `try`/`catch` blokları, sanal fonksiyon çağrıları,
 `union` üyesi değiştirme, `constexpr` sonlandırıcı işlevler ve — en önemlisi —

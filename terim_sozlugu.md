@@ -317,6 +317,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | capture default | varsayılan yakalama | Cilt I 24.3 |
 | closure type | kapanış türü | Cilt I 24.1 (ayrıntısı Cilt II 12.1) |
 | closure object | kapanış nesnesi | Cilt I 24.1 |
+| stateless lambda | çevrilmedi | Cilt II 12.8 |
+| positive lambda | çevrilmedi | Cilt II 12.8 |
 | function call operator | çağrı operatörü | Cilt I 24.1 |
 | init capture | ilk değerli yakalama | Cilt II 12.3 |
 | generic lambda | genelleştirilmiş lambda | Cilt II 12.4 |

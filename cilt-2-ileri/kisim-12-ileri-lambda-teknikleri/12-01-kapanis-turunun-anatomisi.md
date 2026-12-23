@@ -55,4 +55,5 @@ int (*fp)(int) = [](int x) { return x * 2; };     // yakalama listesi boş: geç
 
 Bu dönüşüm yakalama listesi boş genelleştirilmiş lambdalarda (Kısım 12.4) da vardır.
 Yakalama listesi doluysa, gövde hiçbir şey yakalamasa bile (`[=]` gibi), dönüşüm yoktur;
-veri taşıyabilen bir nesne fonksiyon göstericisine sığmaz.
+veri taşıyabilen bir nesne fonksiyon göstericisine sığmaz. Yakalama listesi boş
+lambdaların öbür özellikleri Kısım 12.8'dedir.
