@@ -67,8 +67,8 @@ bağlı sayıda sıfır değerli karakter eklenmesine izin verir; aşağıdaki s
 ekleme yapılmadığında geçerlidir). Nesnenin adresi yazarken `const char*`'a, okurken
 `char*`'a `reinterpret_cast` ile dönüştürülür; bir nesneye `char` üzerinden erişmek Kısım
 10.4'teki istisnalardandır. Böyle bir dosyanın biçimi (ör. `int`'in kaç bayt olduğu ve
-baytların sırası) gerçeklemeye bağlıdır; dosya başka bir gerçeklemeyle derlenmiş bir
-programda aynı değerleri vermeyebilir:
+baytların sırası; Cilt II, Kısım 11.8) gerçeklemeye bağlıdır; dosya başka bir
+gerçeklemeyle derlenmiş bir programda aynı değerleri vermeyebilir:
 
 ```cpp
 int asal[]{2, 3, 5, 7, 11};

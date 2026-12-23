@@ -3,7 +3,8 @@ cilt: "I — Temel"
 kisim: "14 — Operatör Yüklemesi"
 baslik: "14.5 Sık yüklenen operatörler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+kutular: ["Standart Notu — C++23"]
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 14.5 Sık yüklenen operatörler
@@ -37,6 +38,25 @@ public:
 int&       operator[](std::size_t i);
 const int& operator[](std::size_t i) const;
 ```
+
+Köşeli parantezin içine parantezsiz bir virgül operatörü yazmak C++20'de artık
+önerilmiyordu; C++23'te ise buradaki virgül argümanları ayırır. Virgül operatörü
+gerçekten isteniyorsa ifade parantez içine alınır:
+
+```cpp
+int a[5]{};
+
+a[(1, 2)] = 31;        // a[2]: C++20'de de C++23'te de geçerli
+```
+
+> **Standart Notu — C++23**
+> **C++23 öncesi:** `a[1, 2]` içindeki virgül, virgül operatörüydü; soldaki operandın
+> değerini atıp sağdakini verdiği için ifade `a[2]` demekti. C++20'de bu yazım artık
+> önerilmiyordu.
+> **C++23 ile:** Virgül argümanları ayırır; yerleşik `[]` ve tek parametreli bir
+> `operator[]` tek argüman aldığı için aynı ifade sentaks hatasıdır.
+> **Neden değişti:** Köşeli parantezdeki virgül operatörü kafa karıştırıyor ve hataya yol
+> açıyordu; bu yazım çok boyutlu erişim için daha yararlıydı (P1161R3, P2128R6).
 
 **Akım operatörleri.** Global olmak zorundadır. Akımı referansla alır ve referansla
 döndürür; zincirleme kullanım bu sayede çalışır.

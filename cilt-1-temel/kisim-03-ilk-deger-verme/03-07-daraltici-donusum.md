@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "3 — İlk Değer Verme"
 baslik: "3.7 Daraltıcı dönüşüm"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 3.7 Daraltıcı dönüşüm
@@ -35,3 +35,18 @@ arasında değerin tam gösterilemese de hedef türün aralığında olması yet
 tamsayılarda ve tamsayıdan gerçek sayıya dönüşümde değerin hedef türde tam gösterilmesi
 gerekir. `char c3{65};` ve `float f{0.1};` geçerlidir. Küme parantezi bu hataları derleme
 zamanına taşır.
+
+Göstericiden `bool`'a dönüşüm de daraltıcıdır; kaynağın sabit ifade (Kısım 6.5) olması
+bunu değiştirmez:
+
+```cpp
+int x = 5;
+int* p = &x;
+
+bool b1 = p;               // geçerli: true, çünkü p nullptr değil
+bool b2{p};                // sentaks hatası
+bool b3{p != nullptr};     // geçerli
+
+constexpr int* q = nullptr;
+bool b4{q};                // sentaks hatası: q sabit ifade olsa da
+```

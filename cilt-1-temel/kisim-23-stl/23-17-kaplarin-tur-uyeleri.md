@@ -120,3 +120,43 @@ Fonksiyon bloğundaki bu bildirimde başına `typename` yazılmazsa sentaks hata
 bağlamlarda `typename` gerektiği Cilt II Kısım 4.9'da anlatılır.
 `topla(std::vector<int>{1, 2, 3})` çağrısı `int` türünden 6, `topla(std::list<double>{0.5,
 1.5})` çağrısı `double` türünden 2 değerini döndürür.
+
+### `std::ssize`, `std::cmp_less` ve `std::in_range`
+
+**Aritmetik işlemlerde ve `<`, `==` gibi karşılaştırmalarda `int` ile `unsigned` ya da
+ondan küçük olmayan bir işaretsiz tür bir araya gelirse `int` operand önce o işaretsiz
+türe dönüştürülür;** negatif bir değer bu dönüşümde büyük bir pozitif değer olur.
+`size_type` işaretsiz olduğu için kapların boyutuyla yapılan hesaplarda bu tuzağa sık
+düşülür. İşaretsiz bir türde yapılan işlemin sonucu da negatif olamaz: boş bir vektörde
+`v.size() - 1` negatif değil, çok büyük bir sayıdır; `size_type` türünden bir `i` için de
+`i >= 0` her zaman doğrudur.
+
+C++20'de eklenen **`std::ssize(c)`, `c.size()` değerini işaretli bir tamsayı olarak
+döndürür.** `<iterator>` başlık dosyasındadır; `<vector>`, `<string>` gibi kap başlıkları
+da onu sağlar. C dizilerine de uygulanabilir. Döndürdüğü tür `std::ptrdiff_t`'nin bütün
+değerlerini tutabilir. Geriye doğru sayan bir döngü böylece boş kapta da doğru çalışır:
+
+```cpp
+std::vector<int> v{10, 20, 30};
+
+for (auto i = std::ssize(v) - 1; i >= 0; --i)
+    std::cout << v[i] << ' ';                      // 30 20 10
+```
+
+İşaretli ve işaretsiz iki tamsayıyı matematiksel değerlerine göre karşılaştırmak için
+`<utility>`'deki fonksiyon şablonları kullanılır (C++20): `std::cmp_equal`,
+`std::cmp_not_equal`, `std::cmp_less`, `std::cmp_greater`, `std::cmp_less_equal` ve
+`std::cmp_greater_equal`. `std::in_range<T>(x)` ise `x`'in değerinin `T` türüne sığıp
+sığmadığını söyler:
+
+```cpp
+std::cout << (-1 < 2u) << '\n';                    // 0: -1, unsigned'a dönüştürülür
+std::cout << std::cmp_less(-1, 2u) << '\n';        // 1
+
+std::vector<int> v(300);
+std::cout << std::in_range<std::int8_t>(v.size()); // 0: en çok 127
+```
+
+Bu fonksiyonlar yalnızca işaretli ve işaretsiz tamsayı türleriyle çağrılabilir; `bool`,
+`char` ya da `char8_t` gibi türlerden bir argüman sentaks hatasıdır;
+`std::in_range<T>`'deki `T` için de aynı koşul geçerlidir.

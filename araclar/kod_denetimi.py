@@ -116,6 +116,10 @@ DERLEYICI_FARKI_ISTISNALARI = [
      "gerekce": "Clang 18, C++23'te kaldırılan \"hiçbir zaman sabit ifade üretmeyen constexpr işlev\" "
                 "kuralını (P2448R2) hâlâ hata olarak uyguluyor; aynı blok static_assert ile sınanıyor "
                 "ve GCC 14'te geçiyor."},
+    {"yol": "cilt-2-ileri/kisim-04-ileri-sablon-teknikleri/04-07-ctad-ve-deduction-guide.md",
+     "ozet": "5ac5770083af", "derleyici": "clang++ 18",
+     "gerekce": "Clang 18, C++20'nin eş isim şablonlarıyla sınıf şablonu argümanı çıkarımını "
+                "([over.match.class.deduct]/2, P1814R0) desteklemiyor; GCC 14'te geçiyor."},
 ]
 
 # Derleyicinin bir adı bulamadığını söyleyen mesajlar (Clang ve GCC).

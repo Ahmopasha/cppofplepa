@@ -82,7 +82,9 @@ Konu konu:
   I 23.24'te, notlardaki eksik görünümler (`drop_while`, `slide`, `adjacent`, `pairwise`,
   `chunk_by`, `join_with`, `repeat`) II 8.6'da eklendi.
 - **Dil:** tamamlandı. Yapısal bağlamanın temel kullanımı I 4.7'de, arayüzü II 4.14'te,
-  koşullu `explicit` II 16.7'de, diziye gösterici I 8.8'de, boyutu belirtilmemiş diziler
+  C++20'nin küçük değişiklikleri konularına dağıtılarak (`<bit>` I 23.29'da,
+  `std::source_location` I 7.5'te, `std::bit_cast` II 11.8'de), koşullu `explicit`
+  II 16.7'de, diziye gösterici I 8.8'de, boyutu belirtilmemiş diziler
   ve dizilerin şablonlarla kullanımı II 4.4 ve II 4.7'de, attribute'lar I 31.1–31.2'de,
   üye göstericileri I 32.3'te, `decltype(auto)` ve *perfect returning* II 1.2.8'de
   eklendi.
@@ -912,7 +914,7 @@ notlarda karşılık bulunamadı.
 |---|---|---|---|---|
 | Fonksiyon parametresi nasıl seçilir (değerle mi, `const` referansla mı) | İleri 4664 (d. 6) | I 2.4.6 | anlatılıyor |  |
 | `std::copy`, `std::move`, `std::copy_backward`, `std::move_backward` | İleri 4863 (d. 6) | I 23.19 | anlatılıyor |  |
-| C++20 ile gelen küçük değişiklikler (işaretli tamsayı kaydırma vb.) | İleri 19339 (d. 19) | — | yok |  |
+| C++20 ile gelen küçük değişiklikler (işaretli tamsayı kaydırma, `<bit>`, `std::ssize`, `std::source_location` vb.) | İleri 19339 (d. 19) | I 3.7, I 7.5, I 12.11, I 14.5, I 15.2, I 16.6, I 23.17, I 23.29, II 4.7, II 11.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `std::iota` | İleri 20312 (d. 20) | I 23.7 (sayım), I 23.23 | anlatılıyor |  |
 | *Exception Tracker* deyimi | İleri 24422 (d. 24) | II 14.6 | anlatılıyor |  |
 | *Fragile Base Class Problem* | İleri 25460 (d. 25) | II 6.12 | anlatılıyor |  |

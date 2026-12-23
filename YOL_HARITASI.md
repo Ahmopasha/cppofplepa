@@ -142,13 +142,15 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   alınan kurucu işlevler, 18.4 ve 18.10 hata sınıfları ve
   `std::set_terminate`, 20.2, 22.2–22.4, Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.28:
   kaplar, uyumlandırıcılar, algoritmalar, `std::string`, `std::pair`, `std::tuple`,
-  `std::initializer_list`, `std::bitset`), 26.9 biçimsiz giriş–çıkış, Kısım 32
-  çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.5 paket açma
-  desenleri, 4.14 yapısal bağlamanın arayüzü, 4.15 `template<auto>`, 4.16 şablonlarda
-  `friend`, 4.17 `std::index_sequence`, 6.10 çoklu kalıtım, 8.6 görünümler, 12.7–12.9
-  lambdalar, 13.6 `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları,
-  14.10 *strong type*, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık),
-  16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
+  `std::initializer_list`, `std::bitset`), 7.5 `std::source_location`, 23.29 `<bit>` ve
+  C++20'nin öteki küçük değişiklikleri (3.7, 12.11, 14.5, 15.2, 16.6, 23.17), 26.9
+  biçimsiz giriş–çıkış, Kısım 32 çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4
+  ve 4.7 diziler, 4.5 paket açma desenleri, 4.14 yapısal bağlamanın arayüzü, 4.15
+  `template<auto>`, 4.16 şablonlarda `friend`, 4.17 `std::index_sequence`, 6.10 çoklu
+  kalıtım, 8.6 görünümler, 11.8 `std::bit_cast` ve `std::endian`, 12.7–12.9 lambdalar,
+  13.6 `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları, 14.10
+  *strong type*, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık), 16.7 koşullu `explicit`,
+  18.5 sabit ifadede tanımsız davranış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
   (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar

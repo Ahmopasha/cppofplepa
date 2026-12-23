@@ -127,6 +127,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | narrowing conversion | daraltıcı dönüşüm | Cilt I 3.7 |
 | most vexing parse | en can sıkıcı ayrıştırma | Cilt I 3.8 |
 | default member initializer | sınıf içi ilk değer | Cilt I 3.10 (ayrıntısı Cilt I 12.11) |
+| bit-field | bit alanı | Cilt I 12.11 |
 | top-level const | üst düzey `const` | Cilt I 4.2 |
 | decay | çürüme | Cilt I 4.3 |
 | structured binding | yapısal bağlama | Cilt I 4.7 (arayüzü Cilt II 4.14) |
@@ -277,6 +278,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | node handle | düğüm tutamacı | Cilt I 23.13 |
 | tuple | demet | Cilt I 23.26 (Cilt II 4.13) |
 | predicate | yüklem | Cilt I 23.18 |
+| two's complement | ikiye tümleyen gösterimi | Cilt I 23.29 |
+| rotate (bits) | dairesel kaydırma | Cilt I 23.29 |
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
 | view | görünüm | Cilt II 8.4 |
@@ -372,6 +375,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | locale-specific form | yerel ayara özgü biçim | Cilt II 10.3 |
 | ordinary literal encoding | sıradan yazı sabiti kodlaması | Cilt II 10.6 |
 | fixed underlying type | temel türü belli | Cilt II 11.7 |
+| trivially copyable | çevrilmedi | Cilt II 11.8 |
+| little-endian, big-endian | çevrilmedi | Cilt II 11.8 |
 | immediate function | ivedi fonksiyon | Cilt II 18.3 |
 | immediate function context | ivedi fonksiyon bağlamı | Cilt II 18.3 |
 

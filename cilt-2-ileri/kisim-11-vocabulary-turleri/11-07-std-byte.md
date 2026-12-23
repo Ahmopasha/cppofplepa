@@ -96,8 +96,9 @@ Myclass nesne;
 auto* p = reinterpret_cast<std::byte*>(&nesne);     // tanımlı
 ```
 
-Diğer türlerle aynı şeyi yapmak tanımsız davranıştır. Serileştirme, bellek kopyalama ve
-donanım erişimi gibi işlerde bu istisna kullanılır.
+Diğer türlerle aynı şeyi yapmak tanımsız davranıştır; bir nesnenin bitlerini başka bir
+türde okumak için `std::bit_cast` kullanılır (Kısım 11.8). Serileştirme, bellek kopyalama
+ve donanım erişimi gibi işlerde bu istisna kullanılır.
 
 ### Ne zaman kullanmalı
 

@@ -420,6 +420,21 @@
     15.3, 15.14, sözlük). Kapsam tablosunda eskimiş dokuz satır düzeltildi; SOLID, komut
     satırı argümanları, koşullu derleme ve `<cstdarg>` için kapsam kararları yazıldı. AI
     hakem panelinden geçti (iki tur).
+  - C++20'nin küçük değişiklikleri (notlar: İleri C++ d. 19) konularına dağıtıldı:
+    - Cilt I 7.5 (yeni): `std::source_location` ([support.srcloc]); Standart Notu — C++20.
+    - Cilt I 23.29 (yeni): ikiye tümleyen gösterimi, negatif değerleri kaydırmak
+      ([expr.shift]) ve `<bit>` fonksiyonları ([bit]); Standart Notu — C++20 (P0907R4,
+      P1236R1).
+    - Cilt II 11.8 (yeni): `std::bit_cast` ([bit.cast]) ve `std::endian`; Standart Notu —
+      C++20 (P0476R2).
+    - Cilt I 23.17: `std::ssize`, `std::cmp_less` ailesi, `std::in_range`. Cilt I 3.7:
+      göstericiden `bool`'a daraltıcı dönüşüm (P1957R2). Cilt I 12.11: bit alanları ve
+      sınıf içi ilk değerleri. Cilt I 14.5: köşeli parantez içinde virgül; Standart
+      Notu — C++23 (P1161R3, P2128R6). Cilt I 15.2: eleman sayısı yazılmayan `new T[]`.
+      Cilt I 16.6: iç içe yazımda `inline`. Cilt II 4.7: eş isim şablonlarıyla çıkarım
+      (P1814R0); clang 18 bunu desteklemediği için kod denetimine derleyici farkı kaydı.
+    - Cilt I 4.4, 10.4, 23.28, 26.9 ve Cilt II 11.7'ye atıf eklendi. Sözlüğe beş kayıt.
+      AI hakem panelinden geçti (üç tur).
 
 ### Terim
 

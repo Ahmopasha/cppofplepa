@@ -88,6 +88,8 @@ std::cout << a << 3 << '\n';      // 000011013: önce a, sonra 3 yazılır
 `to_ulong()` ve `to_ullong()` işaretsiz tamsayıya, `to_string()` yazıya dönüştürür. Değer
 hedef türe sığmazsa ilk ikisi `std::overflow_error` gönderir.
 
+Tamsayıların bitlerini doğrudan inceleyen `<bit>` fonksiyonları Kısım 23.29'dadır.
+
 `std::bitset` nesneleri `==` ile karşılaştırılır, ama `<` operatörü yoktur. Bu yüzden
 karşılaştırma ölçütü verilmeden `std::set`'in elemanı ya da `std::map`'in anahtarı olamaz;
 `std::unordered_set`'te ise doğrudan kullanılabilir, çünkü standart kütüphane

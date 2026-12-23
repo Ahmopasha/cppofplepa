@@ -26,4 +26,5 @@ gösterici ya da referans üzerinden erişmek, `char`, `unsigned char` ve `std::
 II, Kısım 11.7) gibi istisnalar dışında tanımsız davranıştır (**katı örtüşme kuralı**
 *(strict aliasing)*, Cilt II, Kısım 11.7); örnekteki `p` üzerinden `x`'i okumak bu
 istisnalardandır. Donanım kaydı erişimi, seri hâle getirme ve benzeri düşük seviyeli işler
-dışında gerekmez.
+dışında gerekmez; bir nesnenin bitlerini başka bir türde okumak için `std::bit_cast`
+kullanılır (Cilt II, Kısım 11.8).

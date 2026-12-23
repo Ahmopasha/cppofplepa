@@ -50,6 +50,18 @@ double olcumler[]{1.0, 2.0, 3.0, 4.0};
 Tampon t{olcumler};      // Tampon<double, 4>
 ```
 
+C++20'den itibaren çıkarım, bir sınıf şablonunu adlandıran eş isim şablonlarıyla
+(Kısım 4.10) da yapılır. Eş ismin sabitlediği argümanlar aynı kalır, yalnızca kendi
+parametreleri çıkarılır. Bunun için ayrı bir deduction guide yazılmaz; derleyici,
+adlandırılan sınıf şablonunun deduction guide'larından eş isim şablonununkileri türetir:
+
+```cpp
+template<typename T>
+using IntCifti = std::pair<int, T>;
+
+IntCifti c{'a', 1.5};    // std::pair<int, double>: int eş isimden gelir
+```
+
 > **Standart Notu — C++17**
 > **C++17 öncesi:** Sınıf şablonlarında tür argümanları açıkça yazılmak zorundaydı.
 > Bunu aşmak için `std::make_pair` ve `std::make_tuple` gibi yardımcı fonksiyon şablonları

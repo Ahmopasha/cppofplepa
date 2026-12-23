@@ -32,4 +32,5 @@ int  boyut2 = v.size();    // geçerli, ama değer int'e sığmayabilir
 `size_type` işaretsiz bir tamsayı türüdür; hangisi olduğu gerçeklemeye bağlıdır. Burada
 `auto` doğru türü verir; açıkça `int` yazmak, `int`'ten geniş olabilen işaretsiz bir
 türdeki değeri `int`'e daraltıcı bir dönüşümle çevirir (Kısım 3.7). Değer sığmazsa sonuç
-tanımsız davranış değildir, ama değer değişir (Kısım 3.7).
+tanımsız davranış değildir, ama değer değişir (Kısım 3.7). Boyutu işaretli bir tamsayı
+olarak almak için `std::ssize` kullanılır (Kısım 23.17).

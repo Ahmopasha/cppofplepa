@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "15 — Dinamik Ömürlü Nesneler"
 baslik: "15.2 `new` ve `delete`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 15.2 `new` ve `delete`
@@ -26,6 +26,17 @@ belirtilmezse elemanlara değer verilmez ve bu değerleri okumak tanımsız davr
 değer alır. `delete` de iki iş yapar: sınıf türünde sonlandırıcı işlevi çağırır ve belleği
 geri verir. `std::malloc` ve `std::free` bunlardan yalnızca bellekle ilgili olanı yapar;
 sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine kullanılmamalıdır.
+
+Küme parantezi içinde ilk değerler verilirse eleman sayısı yazılmayabilir; dizi
+bildiriminde olduğu gibi verilen değerlerden bulunur:
+
+```cpp
+int* b = new int[]{1, 2, 3};          // 3 eleman
+char* s = new char[]{"merhaba"};      // 8 eleman: sondaki '\0' dahil
+
+delete[] b;
+delete[] s;
+```
 
 **Eşleştirme kuralı kesindir.** `new` ile ayrılan `delete` ile, `new[]` ile ayrılan
 `delete[]` ile bırakılır. Karıştırmak tanımsız davranıştır.
