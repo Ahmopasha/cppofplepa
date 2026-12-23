@@ -23,7 +23,7 @@ son_kontrol: "2026-11 (C++23)"
 `std::forward_iterator`, `std::bidirectional_iterator`, `std::random_access_iterator`,
 `std::contiguous_iterator`. Bunlar Cilt I Kısım 23.2'deki iteratör kategorilerine karşılık
 gelir ama onlarla birebir aynı değildir: örneğin `std::input_iterator` eşitlik
-karşılaştırması istemez. Etiket türüne göre yükleme seçmek (Kısım 5.2) yerine doğrudan
+karşılaştırması istemez. Etiket türüne göre *overload* seçmek (Kısım 5.2) yerine doğrudan
 kısıt olarak kullanılırlar; `std::output_iterator` dışındakiler etiketi de denetler
 (örneğin `std::input_iterator`, bildirilen etiketin en az `std::input_iterator_tag`
 olmasını ister; etiket önce `iterator_concept`, o yoksa `iterator_category` üyesinden

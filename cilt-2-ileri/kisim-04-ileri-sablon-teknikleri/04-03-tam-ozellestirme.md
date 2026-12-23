@@ -28,9 +28,9 @@ public:
 `template<>` yazımındaki boş açılı parantez, "hiçbir parametre açıkta kalmadı" demektir.
 
 Fonksiyon şablonları da tam özelleştirilebilir, ama **yapılmamalıdır.** Fonksiyon
-özelleştirmeleri yükleme çözümlemesine normal fonksiyonlar gibi katılmaz; önce hangi
+özelleştirmeleri *overload resolution*'a normal fonksiyonlar gibi katılmaz; önce hangi
 şablonun seçileceğine karar verilir, sonra o şablonun özelleştirmesi aranır. Sonuç,
 sezgiye aykırı seçimler olur.
 
-> Fonksiyon şablonlarında özelleştirme yerine **yükleme** kullanın. Normal bir fonksiyon
-> yazmak, özelleştirme yazmaktan hem daha basit hem daha öngörülebilirdir.
+> Fonksiyon şablonlarında özelleştirme yerine **function overloading** kullanın. Normal
+> bir fonksiyon yazmak, özelleştirme yazmaktan hem daha basit hem daha öngörülebilirdir.

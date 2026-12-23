@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
+kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.6 Standart dönüşümlerin içindeki sıra"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"
@@ -31,8 +31,8 @@ aynı kuralla, belirtilmişse o türe (ve o türün yükseltildiği türe).
 göstericisine dönüşüm (Kısım 17).
 
 Pratikte en sık karşılaşılan sürpriz, `0`'ın hem tamsayı hem gösterici bağlamına
-uyabilmesidir: `func(int)` ile `func(char*)` varken `func(0)` `int` yüklemesini seçer
+uyabilmesidir: `func(int)` ile `func(char*)` varken `func(0)` `int` *overload*'unu seçer
 (`int` için tam uyum, `char*` için sıradan dönüşüm); `func(long)` ile `func(char*)` varken
 çağrı çift anlamlıdır (`int` → `long` de `0` → `char*` de sıradan dönüşümdür). `nullptr`
-ile ikisinde de gösterici yüklemesi seçilir (`nullptr`'dan tamsayı türündeki bir
+ile ikisinde de gösterici *overload*'u seçilir (`nullptr`'dan tamsayı türündeki bir
 parametreye örtülü dönüşüm yoktur; tek uygun aday odur).

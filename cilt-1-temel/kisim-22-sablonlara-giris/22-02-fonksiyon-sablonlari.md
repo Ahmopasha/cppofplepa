@@ -46,9 +46,9 @@ enbuyuk<double>(3, 5.2);   // açıkça belirtince çalışır
 dayanır.
 
 **Fonksiyon şablonları, aynı isimli şablon olmayan fonksiyonlarla ve başka fonksiyon
-şablonlarıyla yüklenebilir.** Derleyici her şablon için çıkarım yapar; başarılıysa
-üretilecek fonksiyon aday olur, değilse o şablondan aday çıkmaz. Seçimi yükleme
-çözümlemesi (Kısım 9) yapar:
+şablonlarıyla *overload* edilebilir.** Derleyici her şablon için çıkarım yapar;
+başarılıysa üretilecek fonksiyon aday olur, değilse o şablondan aday çıkmaz. Seçimi
+*overload resolution* (Kısım 9) yapar:
 
 ```cpp
 template<typename T>
@@ -125,9 +125,9 @@ sıralamada ise 2 ile 3'te iki yön de başarısızdır, çünkü orada dizi tü
 
 Fonksiyon şablonlarında geri dönüş türü ve `template<...>` başlığı da imzanın parçasıdır
 (Kısım 9.2'deki tablo). Bu yüzden fonksiyon parametreleri ve geri dönüş türleri aynı olsa
-da biri tür, öteki değer bekleyen iki fonksiyon şablonu birbirini yükler; aşağıdaki
-örnekte hangisinin kastedildiği, açıkça belirtilen şablon argümanının tür mü değer mi
-olduğundan anlaşılır:
+da biri tür, öteki değer bekleyen iki fonksiyon şablonu birbirini *overload* eder;
+aşağıdaki örnekte hangisinin kastedildiği, açıkça belirtilen şablon argümanının tür mü
+değer mi olduğundan anlaşılır:
 
 ```cpp
 template<typename T> int uret();   // 1

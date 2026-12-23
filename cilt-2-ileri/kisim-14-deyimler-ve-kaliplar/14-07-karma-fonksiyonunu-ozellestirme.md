@@ -31,7 +31,7 @@ yani standart kütüphanenin ya da gerçeklemenin tanımlamadığı bir sınıf 
 numaralandırma türüne bağlı olsun ve asıl şablonun gereklerini karşılasın.
 `std::hash<Nokta>` bu koşulları sağlar. İzin sınıf şablonları içindir; standart
 kütüphanenin fonksiyon şablonlarını özelleştirmek tanımsız davranıştır; örneğin
-`std::swap`'i özelleştirmek yerine türün kendi isim alanında bir `swap` aşırı yüklemesi
+`std::swap`'i özelleştirmek yerine türün kendi isim alanında bir `swap` *overload*'u
 yazılır ve `swap` nitelenmeden çağrılır (bkz. Kısım 14.4).
 
 > **Standart Notu — C++20** **C++20 öncesi:** Koşulları sağlayan her standart kütüphane

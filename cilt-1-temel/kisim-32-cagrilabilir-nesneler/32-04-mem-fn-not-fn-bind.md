@@ -46,7 +46,7 @@ Standart kütüphane sınıflarının üye fonksiyonlarını böyle kullanmayın
 > **C++20 ile:** Böyle bir gösterici oluşturan programın davranışı belirtilmemiştir;
 > program derlenmeyebilir de.
 > **Neden değişti:** Programlar kütüphane fonksiyonlarının imzasına bağımlı kalmasın ve
-> kütüphaneye ileride yeni yüklemeler ya da varsayılan argümanlar eklenebilsin diye
+> kütüphaneye ileride yeni *overload*'lar ya da varsayılan argümanlar eklenebilsin diye
 > (P0551R3, P0921R2).
 
 ### `std::not_fn`

@@ -23,7 +23,7 @@ class Cift<T*, T*> { };         // ikisi de aynı türden gösterici olanlar
 ```
 
 **Kısmi özelleştirme yalnızca sınıf şablonlarında ve değişken şablonlarında yapılabilir.**
-Fonksiyon şablonlarında mümkün değildir; orada yine yükleme kullanılır.
+Fonksiyon şablonlarında mümkün değildir; orada yine *function overloading* kullanılır.
 
 Bir türe birden fazla kısmi özelleştirme uyarsa daha özel olanı seçilir; hiçbiri
 ötekilerden daha özel değilse kullanım sentaks hatasıdır. Dizi türleri buna iyi bir

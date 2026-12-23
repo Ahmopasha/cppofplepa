@@ -154,8 +154,8 @@ const auto& [cx, cy] = o;       // cx: const int
 
 Üye `get`'lerin referans niteleyicisi (Kısım 16.2) olmadığı için `auto [x, y] = o;`
 bildirimi de çalışır; aynı iş referans döndüren serbest `get`'lerle yapılırsa `&&`
-yüklemesi de gerekir. Bu yükleme yoksa R-Value olarak verilen gizli değişken için
-`const &` yüklemesi seçilir ve `const` olmayan öğe türünün gizli referansı dönen
+*overload*'u da gerekir. Bu *overload* yoksa R-Value olarak verilen gizli değişken için
+`const &` *overload*'u seçilir ve `const` olmayan öğe türünün gizli referansı dönen
 `const` referansa bağlanamaz.
 
 **`get`'in döndürdüğü tür, `std::tuple_element`'in verdiği türle uyuşmalıdır.** `Kisi`

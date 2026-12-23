@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "14 — Operatör Yüklemesi"
+kisim: "14 — Operator Overloading"
 baslik: "14.4 `friend` ve ADL bağlantısı"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"
@@ -33,5 +33,5 @@ Yani `a + b` ya da `operator+(a, b)` yazınca bulunur; `::operator+(a, b)` gibi 
 bir çağrıyla bulunmaz. Sınıfın üyesi olmadığı için `Kesir::operator+` diye bir isim de
 yoktur.
 
-ADL'in operatör yüklemesindeki asıl rolü budur: Kısım 16.5'te göreceğiniz gibi ADL,
+ADL'in *operator overloading*'deki asıl rolü budur: Kısım 16.5'te göreceğiniz gibi ADL,
 operatörlerin `a + b` biçiminde, nitelenmeden yazılabilmesini sağlar.

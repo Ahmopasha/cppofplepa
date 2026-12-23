@@ -40,7 +40,7 @@ ortadan kaldırmaz; başlıcaları:
   olarak iletilir. Son alıcı parametreyi değerle alıyorsa ve argüman parametreyle (cv
   nitelemesi dışında) aynı sınıf türündense, doğrudan çağrıda PR-Value parametreyi
   doğrudan kurar (bkz. Kısım 1.1.5). İletilen çağrıda ise parametre bu X-Value'dan kurulur
-  ve kurucuyu aşırı yük çözümlemesi seçer (çoğu durumda taşıyan kurucu; taşıyan kurucu
+  ve kurucuyu *overload resolution* seçer (çoğu durumda taşıyan kurucu; taşıyan kurucu
   `const` olmayan bir R-Value referans alıyorsa ve X-Value `const` ise kopyalayan kurucu).
   Seçilen kurucu silinmiş ya da erişilemezse çağrı sentaks hatasıdır.
 - `0` sabiti iletildiğinde artık boş gösterici sabiti sayılmaz; iletilen ifade `arg`

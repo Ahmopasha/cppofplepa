@@ -35,4 +35,4 @@ using   Dizi = int[10];                // solda
 > bir yazımdır.
 
 Tür eş ismi **yeni bir tür oluşturmaz.** `ulong` ile `unsigned long` aynı türdür;
-fonksiyon yüklemesinde ayırt edici değildir.
+*function overloading*'de ayırt edici değildir.

@@ -65,7 +65,7 @@ ve `yok` kararı bağlamıyla verildi.
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
 | C++ | 389 | 384 | 4 | 1 |
-| İleri C++ | 253 | 218 | 6 | 29 |
+| İleri C++ | 253 | 228 | 6 | 19 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -94,7 +94,7 @@ ve `yok` kararı bağlamıyla verildi.
 - **Lambda ve `constexpr`:** tamamlandı. `constexpr` lambda II 12.7'de, *positive lambda*,
   *stateless lambda*'nın varsayılan kurulması ve değerlendirilmeyen operandda lambda
   II 12.8'de, lambdada paket açma II 12.9'da, sabit ifadede tanımsız davranış II 18.5'te
-  eklendi. `std::is_constant_evaluated`, B grubundaki `if consteval` ile birlikte yazılacak.
+  eklendi. `std::is_constant_evaluated`, B grubundaki `if consteval` ile II 18.6'da yazıldı.
 - **Temel konular ve hata yönetimi:** tamamlandı. Koşullu derleme I 0.6'da, birden çok
   `return` deyiminde tür çıkarımı I 4.6'da, `assert` I 18.11'de, dinamik hata belirtimi
   II 13.2'de, çıkış iteratörü yazmak II 4.12'de, komut satırı argümanları II 11.2'de
@@ -111,13 +111,14 @@ ve `yok` kararı bağlamıyla verildi.
 
 **B. Programda var, notlarda yok.** Kaynağı ders notları olamaz; yazılırsa
 `derleyen (ders notlarında yok)` olur ve README provenans tablosuna girer. İçinde
-YOL_HARITASI'nın ikinci adımı var: `std::expected`, `std::mdspan`,
-`std::flat_map`/`std::flat_set`, `std::stacktrace`, `if consteval`, çok boyutlu
-`operator[]`. Ayrıca İleri C++ programındaki bazı deyimler (*construction tracker*,
-*container idioms*, *gather*, *guarded suspension*, *implementation class*, *named
-parameter*, *proxy*, *virtual friend*, *local buffer optimization*,
-*lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi çoklu görev
-(`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
+YOL_HARITASI'nın ikinci adımı var: `std::expected` (II 11.9'da eklendi), `std::stacktrace`
+(II 13.7'de eklendi), `if consteval` (II 18.6'da eklendi), `std::mdspan` (II 11.10'da
+eklendi), `std::flat_map`/`std::flat_set` (II Kısım 19'da eklendi), çok boyutlu
+`operator[]` (II 16.8'de eklendi).
+Ayrıca İleri C++ programındaki bazı deyimler (*construction tracker*, *container idioms*,
+*gather*, *guarded suspension*, *implementation class*, *named parameter*, *proxy*,
+*virtual friend*, *lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi
+çoklu görev (`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
 
 **C. Kapsam kararı verilen konular.** Kullanıcı kararı (2026-12-23): SOLID ilkeleri, komut
 satırı argümanları ve koşullu derleme kitaba girdi; `<cstdarg>` ile `printf` benzeri
@@ -619,7 +620,7 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 216 anlatılıyor · 8 kısmen · 29 yok. `yok` satırlarının hiçbirinde
+**Özet (253 madde):** 228 anlatılıyor · 6 kısmen · 19 yok. `yok` satırlarının hiçbirinde
 notlarda karşılık bulunamadı.
 
 ### Doğrulanan adaylar
@@ -629,7 +630,7 @@ notlarda karşılık bulunamadı.
 | Semaforlar | İleri 43784, 43791, 43816 (d. 44) | Hiç geçmiyor | Doğrulandı: yok |
 | `std::call_once` | İleri 32701 (d. 25, *Singleton* örneğinde); d. 44 | Hiç geçmiyor | Doğrulandı: yok |
 | `std::regex` | Kendi başlığı: İleri 36293 (d. 34) | Hiç geçmiyor | Doğrulandı: yok |
-| `std::expected`, `std::mdspan`, `std::flat_map`/`std::flat_set`, `std::stacktrace`, `if consteval`, çok boyutlu `operator[]` | Geçmiyor | Yok | YOL_HARITASI'ndaki ikinci adım: notlarda yok, doğrulandı |
+| `std::expected`, `std::mdspan`, `std::flat_map`/`std::flat_set`, `std::stacktrace`, `if consteval`, çok boyutlu `operator[]` | Geçmiyor | `std::expected` II 11.9, `std::stacktrace` II 13.7, `if consteval` II 18.6, çok boyutlu `operator[]` II 16.8, `std::mdspan` II 11.10, `std::flat_map` ve `std::flat_set` II Kısım 19 | YOL_HARITASI'ndaki ikinci adım: notlarda yok, doğrulandı |
 | `std::generator` | Geçmiyor | II 9.7 | Programda ve kitapta var, notlarda yok |
 
 ### Programa göre tablo
@@ -653,7 +654,7 @@ notlarda karşılık bulunamadı.
 | ↳ return value optimization (rvo) | İleri 766 (d. 2) | II 3.2, II 3.3 | anlatılıyor |  |
 | ↳ named return value optimization (nrvo) | İleri 1643 (d. 3) (metin) | II 3.4 | anlatılıyor |  |
 | ↳ throwing by value | İleri 1107 (d. 3) (metin) | II 3.1–3.3, II 3.7; I 18.3 | anlatılıyor |  |
-| ↳ catching by value | — | — | yok | Değerle yakalamada eliminasyon anlatılmıyor |
+| ↳ catching by value | İleri 1107 (d. 3) (metin) | II 3.1 | anlatılıyor |  |
 | ↳ scenarios blocking copy elision | — | II 3.5 | anlatılıyor |  |
 | typical mistakes & misconceptions | İleri 884 (d. 2); C++ 84 (d. 2) | I 13.11; II 2.6, II 2.7, II 3.5 | anlatılıyor |  |
 | move semantics in STL | C++ 43329 (d. 37) | I 23.5, I 23.19; II 2.5, II 4.12 | anlatılıyor |  |
@@ -789,14 +790,14 @@ notlarda karşılık bulunamadı.
 | std::formatted_size | İleri 14599 (d. 14) (metin) | II 10.5 | anlatılıyor |  |
 | std::print (C++23) | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
 | **Selected C++23 Language and Library Additions** | | | | |
-| std::expected | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
+| std::expected | — | II 11.9 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | C++23 ranges adaptors & ranges::to | İleri 22683 (d. 23) | II 8.6, II 8.11 | anlatılıyor | `slide`, `adjacent`, `pairwise`, `chunk_by`, `join_with`, `repeat` 2026-12'de eklendi |
 | explicit object parameter / deducing this | İleri 33668 (d. 25) | II 16.3 | anlatılıyor |  |
 | std::print / std::format | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
-| std::mdspan | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
-| std::flat_set, std::flat_map | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
+| std::mdspan | — | II 11.10 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
+| std::flat_set, std::flat_map | — | II Kısım 19 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | std::generator ve coroutine connection | — | II 9.7 | anlatılıyor | Notlarda `std::generator` yok |
-| std::stacktrace, if consteval, multidimensional operator[] | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
+| std::stacktrace, if consteval, multidimensional operator[] | — | II 13.7, II 16.8, II 18.6 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | **C++ idioms and techniques** | | | | |
 | ADL + fallback | İleri 24747 (d. 25) | II 14.4 | anlatılıyor |  |
 | attorney - client | İleri 36208 (d. 32) | II 14.2 | anlatılıyor |  |
@@ -812,7 +813,7 @@ notlarda karşılık bulunamadı.
 | hidden friends | İleri 24835 (d. 25) | II 14.2 | anlatılıyor |  |
 | IIFE (immediatly invoked lambda expression) | C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
 | implementation class | — | — | yok |  |
-| local buffer optimization | — | — | yok | Notlarda bulunamadı |
+| local buffer optimization | C++ 8910 (d. 13); İleri 800 (d. 2) (metin) | I 20.6 | anlatılıyor | Notlarda SSO/SBO, kitapta küçük yazı optimizasyonu adıyla |
 | memory ownership | — | I 25.5 | kısmen | Sahiplik akıllı gösterici seçimi içinde |
 | mixin classes | İleri 15614 (d. 15) (metin) | II 14.8 | anlatılıyor |  |
 | named parameter | — | — | yok |  |
@@ -870,11 +871,11 @@ notlarda karşılık bulunamadı.
 | std::variant (C++ 17) | İleri 7805 (d. 8) | II 11.5 | anlatılıyor |  |
 | std::any (C++ 17) | İleri 8972 (d. 9) | II 11.6 | anlatılıyor |  |
 | std::span (C++20) | İleri 23741 (d. 24) | II 11.3 | anlatılıyor |  |
-| std::expected (C++23) | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
-| std::mdspan (C++23) | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
+| std::expected (C++23) | — | II 11.9 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
+| std::mdspan (C++23) | — | II 11.10 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | std::print(C++23) | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
-| std::flat_set (C++23) | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
-| std::flat_map (C++23) | — | — | yok | Notlarda yok (YOL_HARITASI ikinci adım) |
+| std::flat_set (C++23) | — | II Kısım 19 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
+| std::flat_map (C++23) | — | II Kısım 19 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | **concurrency in C++** | | | | |
 | memory model | İleri 37489 (d. 44) | II 15.1 | anlatılıyor |  |
 | std::thread | C++ 53331 (d. 48) | II 15.2; I 27.1 | anlatılıyor |  |
@@ -926,5 +927,5 @@ notlarda karşılık bulunamadı.
 | `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | II 16.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | *Strategy* kalıbı | İleri 44168 (d. 44) | II 14.3 | anlatılıyor |  |
-| `std::is_constant_evaluated` | İleri 16281 (d. 16) | — | yok | `if consteval` ile birlikte yazılacak (karar: 2026-12-23) |
+| `std::is_constant_evaluated` | İleri 16281 (d. 16) | II 18.6 (Standart Notu) | anlatılıyor | Aşama 3'te `if consteval` ile birlikte eklendi (2026-12) |
 | `std::integer_sequence`, `std::index_sequence` | İleri 30387–30716 (d. 25) | II 4.17 | anlatılıyor | Aşama 3'te eklendi (2026-12) |

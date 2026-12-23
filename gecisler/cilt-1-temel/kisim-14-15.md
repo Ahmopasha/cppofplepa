@@ -1,7 +1,7 @@
 ---
 tur: "kısım geçişi"
 cilt: "I — Temel"
-onceki: "Kısım 14 — Operatör Yüklemesi"
+onceki: "Kısım 14 — Operator Overloading"
 sonraki: "Kısım 15 — Dinamik Ömürlü Nesneler"
 yer: "Kısım 15 başlığının hemen altı, varsa kısım girişinden önce"
 kaynak: "derleyen"

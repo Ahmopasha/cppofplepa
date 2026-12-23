@@ -41,5 +41,5 @@ cm.set(10);    // sentaks hatası
 > ederseniz sınıfınız `const` nesnelerle ve `const` referanslarla kullanılamaz hâle gelir.
 > Sonradan eklemek, o sınıfı kullanan bütün kodu gözden geçirmeyi gerektirir.
 
-`const` ve `const` olmayan iki sürüm aynı anda bildirilebilir; `const`luk fonksiyon
-yüklemesinde ayırt edici bir özelliktir.
+`const` ve `const` olmayan iki sürüm aynı anda bildirilebilir; `const`luk
+*function overloading*'de ayırt edici bir özelliktir.

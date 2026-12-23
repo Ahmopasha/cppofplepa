@@ -13,15 +13,15 @@ C'de `NULL`, gerçeklemeye bağlı (bkz. Kısım 2.5) bir **boş gösterici sabi
 olabilir. C++'ta da gerçeklemeye bağlıdır, ama `(void*)0` olamaz (bkz. Kısım 1.4); `0` ya
 da `0L` gibi bir tanım alır.
 
-Bu, fonksiyon yüklemesinde (bkz. Kısım 9) sorun yaratır; sonuç `NULL`'ın tanımına bağlıdır
-ve niyet edilen `func(char*)` seçilmeyebilir. `NULL` `0` ise `func(NULL)` çağrısı
+Bu, *function overloading*'de (bkz. Kısım 9) sorun yaratır; sonuç `NULL`'ın tanımına
+bağlıdır ve niyet edilen `func(char*)` seçilmeyebilir. `NULL` `0` ise `func(NULL)` çağrısı
 `func(0)` gibi, `0L` ise `func(0L)` gibi davranır:
 
 ```cpp
 void func(int);
 void func(char*);
 
-func(0);           // func(int), gösterici yüklemesi değil
+func(0);           // func(int), gösterici overload'u değil
 func(0L);          // sentaks hatası: çağrı belirsiz
 ```
 

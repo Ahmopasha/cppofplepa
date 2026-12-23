@@ -1,13 +1,13 @@
 ---
 cilt: "I — Temel"
-kisim: "14 — Operatör Yüklemesi"
-baslik: "14.5 Sık yüklenen operatörler"
+kisim: "14 — Operator Overloading"
+baslik: "14.5 Sık overload edilen operatörler"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
 son_kontrol: "2026-12 (C++20)"
 ---
 
-## 14.5 Sık yüklenen operatörler
+## 14.5 Sık *overload* edilen operatörler
 
 **Aritmetik operatörler.** Global yazın, `const` referans alın, değer döndürün.
 
@@ -23,7 +23,7 @@ ayrı yazılırdı; `==` ve `<` yazıp diğerlerini bunlar cinsinden tanımlamak
 C++20'de `!=` ifadeleri `==` kullanılarak, sıralama ifadeleri de
 **üç yollu karşılaştırma operatörü** *(three-way comparison operator)* `<=>` tanımlıysa o
 kullanılarak yeniden yazılabilir; operatörü ayrıca yazdıysanız hangisinin kullanılacağına
-yükleme çözümlemesi (Kısım 9) karar verir: **Cilt II, Kısım 16.4.**
+*overload resolution* (Kısım 9) karar verir: **Cilt II, Kısım 16.4.**
 
 **İndisleme operatörü.** Üye fonksiyon olmak zorundadır. `const` ve `const` olmayan iki
 sürüm yazılır:

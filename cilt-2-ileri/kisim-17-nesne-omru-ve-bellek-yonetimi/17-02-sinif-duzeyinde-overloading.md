@@ -1,12 +1,12 @@
 ---
 cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
-baslik: "17.2 Sınıf düzeyinde yükleme"
+baslik: "17.2 Sınıf düzeyinde overloading"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"
 ---
 
-## 17.2 Sınıf düzeyinde yükleme
+## 17.2 Sınıf düzeyinde *overloading*
 
 Bir sınıf, kendi nesneleri için bellek ayırma biçimini değiştirebilir.
 
@@ -34,12 +34,13 @@ public:
 `operator new` nesne henüz yokken, `operator delete` ise nesne yok edildikten sonra
 çağrıldığı için `this` göstericileri olamaz.
 
-**İkisi eşleştirilmelidir.** Yalnızca `operator new` yükleyip `operator delete`
-yüklemezseniz, hem `delete` ifadesi hem de kurucu işlev hata gönderdiğinde yapılan
-temizlik global `operator delete`'i çağırır. Örnekteki gibi bellek `std::malloc` ile
-ayrılmışsa bu, eşleşmeyen ayırma ve bırakmadır; tanımsız davranıştır.
+**İkisi eşleştirilmelidir.** Yalnızca `operator new`'u *overload* edip `operator delete`'i
+etmezseniz, hem `delete` ifadesi hem de kurucu işlev hata gönderdiğinde yapılan temizlik
+global `operator delete`'i çağırır. Örnekteki gibi bellek `std::malloc` ile ayrılmışsa bu,
+eşleşmeyen ayırma ve bırakmadır; tanımsız davranıştır.
 
-**Dizi biçimleri ayrıdır.** `operator new[]` ve `operator delete[]` ayrıca yüklenmelidir.
+**Dizi biçimleri ayrıdır.** `operator new[]` ve `operator delete[]` ayrıca *overload*
+edilmelidir.
 
 Sınıf düzeyindeki `operator delete`, boyut bilgisini ikinci parametre olarak da alabilir:
 

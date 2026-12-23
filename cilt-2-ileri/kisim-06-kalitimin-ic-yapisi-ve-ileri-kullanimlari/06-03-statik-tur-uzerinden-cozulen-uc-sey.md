@@ -8,7 +8,7 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 6.3 Statik tür üzerinden çözülen üç şey
 
-Cilt I Kısım 2.3'te, isim arama / yükleme çözümlemesi / erişim kontrolü sıralaması
+Cilt I Kısım 2.3'te, isim arama / *overload resolution* / erişim kontrolü sıralaması
 verilmiş ve üçünün de derleme zamanında işlediği söylenmişti. Kalıtım, o sıralamanın en
 şaşırtıcı sonuçlarını doğurur.
 

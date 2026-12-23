@@ -29,10 +29,10 @@ using true_type  = std::integral_constant<bool, true>;
 using false_type = std::integral_constant<bool, false>;
 ```
 
-Önemi şudur: `true` ile `false` aynı türden **değerlerdir**; yükleme çözümlemesi onları
+Önemi şudur: `true` ile `false` aynı türden **değerlerdir**; *overload resolution* onları
 ayırt edemez. `std::true_type` ile `std::false_type` ise ayrı **türlerdir**; birbirinden
-ayrı yüklemeler seçebilirler. Derleme zamanında dallanmanın C++17 öncesindeki yollarından
-biri buydu.
+ayrı *overload*'lar seçebilirler. Derleme zamanında dallanmanın C++17 öncesindeki
+yollarından biri buydu.
 
 ```cpp
 void islem(std::true_type)  { /* tamsayı yolu */ }

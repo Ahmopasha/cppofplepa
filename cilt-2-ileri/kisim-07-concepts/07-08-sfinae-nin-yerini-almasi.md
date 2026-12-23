@@ -15,7 +15,7 @@ kılar.
 | İhtiyaç | C++20 öncesi | C++20 |
 |---|---|---|
 | Türü kısıtlamak | `std::enable_if_t` ile ek parametre | `requires` cümlesi |
-| Yükleme seçmek | Tag dispatching | Kısıt sıralaması |
+| *Overload* seçmek | Tag dispatching | Kısıt sıralaması |
 | Derleme zamanı dallanma | `std::enable_if` ile ikiz fonksiyon | `if constexpr` (Kısım 5.4) |
 | Kısıt ihlalini bildirmek | `static_assert` | Kavramın kendisi |
 

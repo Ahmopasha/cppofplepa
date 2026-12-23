@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "14 — Operatör Yüklemesi"
+kisim: "14 — Operator Overloading"
 baslik: "14.6 Önek ve sonek ayrımı"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"

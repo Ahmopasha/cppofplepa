@@ -37,7 +37,7 @@ Dönüş türü belirtilmeden çağrılan `std::visit`'te ziyaretçi her tür i�
 olmalı ve her türde aynı dönüş türünü vermelidir; değilse sentaks hatasıdır.
 Genelleştirilmiş lambda (bkz. Kısım 12.4) bütün türleri tek satırda karşılar; gövdesinin
 her türde geçerli olması ve aynı dönüş türünü vermesi ise gerekir. Türlere göre farklı
-davranmak isterseniz aşırı yüklenmiş bir çağrılabilir kullanılabilir.
+davranmak isterseniz *overload* edilmiş bir çağrılabilir kullanılabilir.
 
 Kısım 6.13'te, `std::variant`'ın kalıtıma alternatif olduğu söylenmişti. Tür kümesi kapalı
 ve önceden biliniyorsa, sanal gönderim yerine `std::visit` kullanılabilir. Değer

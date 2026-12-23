@@ -1,14 +1,14 @@
 ---
 cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
-baslik: "1.1.6 Fonksiyon yükleme çözümlemesindeki rolü"
+baslik: "1.1.6 Function overload resolution içindeki rolü"
 kaynak: "ders notları"
 son_kontrol: "2026-10 (C++23)"
 ---
 
-### 1.1.6 Fonksiyon yükleme çözümlemesindeki rolü
+### 1.1.6 *Function overload resolution* içindeki rolü
 
-Kategori, hangi yüklemenin seçileceğini belirler. Dört yüklemenin bulunduğu durumda
+Kategori, hangi *overload*'un seçileceğini belirler. Dört *overload*'un bulunduğu durumda
 tercih sırası (1 en yüksek, X bağlanamaz):
 
 | Argümanın kategorisi | `T&` | `const T&` | `T&&` | `const T&&` |
@@ -39,5 +39,5 @@ Tablodan çıkan tasarım kuralı, Cilt I, Kısım 2.4.6'daki tavsiyenin gerekç
 `const T&` her şeye bağlandığı için güvenli varsayılandır, `T&&` ise yalnızca kaynağı
 devralınabilir olanları yakalar.
 
-`const T&&` yüklemesi pratikte nadiren yazılır. Yazıldığı yer, `const` bir nesnenin
+`const T&&` *overload*'u pratikte nadiren yazılır. Yazıldığı yer, `const` bir nesnenin
 taşınmaya çalışıldığı durumu ayırt etmek istediğiniz zamandır.

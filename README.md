@@ -37,7 +37,7 @@ geri almak zorunda kalacağı hiçbir şey söylemez. Basitleştirme vardır, ya
 **Cilt I — Temel** (33 kısım). Yeni mezun bir C++ geliştiricisinin ilk yılında bilmesi
 gerekenler. Her konu, o aracı doğru kullanabilmeye yetecek kadar anlatılır.
 
-**Cilt II — İleri** (18 kısım). Kıdemli bir geliştiricinin bilmesi gerekenler: araçların
+**Cilt II — İleri** (19 kısım). Kıdemli bir geliştiricinin bilmesi gerekenler: araçların
 iç yapısı, tasarım gerekçeleri ve kütüphane yazarken gereken teknikler.
 
 ---
@@ -54,7 +54,7 @@ cilt-1-temel/                        Cilt I
     02-04-01-bu-konuyu-neden-...md   alt-alt başlık 2.4.1
     02-04-99-cilt-ii-ye-gecis.md     2.4'ün sonundaki "Cilt II'ye geçiş" kutusu
     ...
-  kisim-09-fonksiyon-yuklemesi-.../
+  kisim-09-function-overloading-.../
     09-99-cilt-ii-ye-gecis.md        kısmın sonundaki "Cilt II'ye geçiş" kutusu
 cilt-2-ileri/                        Cilt II, aynı düzen
 gecisler/                            kısımlar ve ciltler arasındaki geçiş paragrafları
@@ -152,8 +152,8 @@ otuz **Standart Notu** kutusu var.
 
 ## Provenans
 
-Kitabın **dört alt başlığı** iki not setinde de bulunmuyordu; bunlar dışarıdan yazıldı ve
-örnekleri bu çalışmaya aittir:
+Kitabın **on bir alt başlığı** iki not setinde de bulunmuyordu; bunlar dışarıdan yazıldı
+ve örnekleri bu çalışmaya aittir:
 
 | Başlık | Yeri |
 |---|---|
@@ -161,6 +161,15 @@ Kitabın **dört alt başlığı** iki not setinde de bulunmuyordu; bunlar dış
 | Data race | Cilt I 27.2 |
 | `std::byte` | Cilt II 11.7 |
 | Mixin sınıflar | Cilt II 14.8 |
+| `std::expected` | Cilt II 11.9 |
+| `std::stacktrace` | Cilt II 13.7 |
+| `if consteval` | Cilt II 18.6 |
+| Birden çok parametreli `operator[]` | Cilt II 16.8 |
+| `std::mdspan` | Cilt II 11.10 |
+| `std::flat_map` ve `std::flat_set` | Cilt II 19.1, 19.2 |
+
+Son yedisi C++23 ile geldi ve dersin güncel programında var; doğrudan standarttan yazıldı.
+Cilt II 11.4'te `std::optional`'ın C++23'te gelen fonksiyonları da böyledir.
 
 İki konunun da notlarda yalnızca bir bölümü vardı. SOLID ilkelerinden (Cilt II 14.11)
 notlar yalnızca tek sorumluluk ilkesini açıklıyor; öteki dördü, ilkeleri tanımlayan

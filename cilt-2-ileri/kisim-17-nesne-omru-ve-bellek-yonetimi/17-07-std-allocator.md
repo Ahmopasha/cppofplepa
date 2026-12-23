@@ -9,7 +9,7 @@ son_kontrol: "2026-10 (C++23)"
 ## 17.7 `std::allocator`
 
 Kapların bellek ayırma biçimini değiştirmeye yarayan ilke sınıfıdır. 17.2'deki
-`operator new` yüklemesinden farkı, **kap düzeyinde** çalışmasıdır; sınıfı değil, kabı
+`operator new` *overload*'undan farkı, **kap düzeyinde** çalışmasıdır; sınıfı değil, kabı
 özelleştirir.
 
 <!-- kod-baglam

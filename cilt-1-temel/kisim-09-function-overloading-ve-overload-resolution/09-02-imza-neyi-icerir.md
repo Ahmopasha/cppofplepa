@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
+kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.2 İmza neyi içerir"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"
@@ -22,9 +22,9 @@ int  func(int);
 double func(int);      // sentaks hatası — yalnızca geri dönüş türü farklı
 ```
 
-Değer parametrelerdeki üst düzey `const` da yok sayılır. Aşağıdaki iki bildirim yükleme
-oluşturmaz; ikisi de aynı fonksiyonu bildirir. **Bu örnekte sentaks hatası ancak aynı
-fonksiyon ikinci kez tanımlandığında çıkar:**
+Değer parametrelerdeki üst düzey `const` da yok sayılır. Aşağıdaki iki bildirim birbirinin
+*overload*'u değildir; ikisi de aynı fonksiyonu bildirir. **Bu örnekte sentaks hatası
+ancak aynı fonksiyon ikinci kez tanımlandığında çıkar:**
 
 ```cpp
 void func(int);
@@ -41,5 +41,5 @@ Ama referanslarda ve göstericinin gösterdiği nesnede `const` imzanın parças
 
 ```cpp
 void func(int&);
-void func(const int&); // geçerli yükleme
+void func(const int&); // geçerli overload
 ```

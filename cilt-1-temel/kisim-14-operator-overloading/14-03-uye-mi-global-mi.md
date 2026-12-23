@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "14 — Operatör Yüklemesi"
+kisim: "14 — Operator Overloading"
 baslik: "14.3 Üye mi, global mi"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"

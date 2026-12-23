@@ -25,7 +25,8 @@ işlenenler (ör. `sizeof` ve `decltype` işlenenleri) dışında, böyle bir fo
 fonksiyon bağlamı** *(immediate function context)* dışındaki çağrısı derleme zamanında bir
 sabite dönüşmek zorundadır; aksi hâlde sentaks hatası olur. Örneğin bir ivedi fonksiyonun
 gövdesi bu bağlamdadır; oradaki çağrı sabit ifade olmak zorunda değildir: parametresi `x`
-olan `consteval` bir fonksiyonun gövdesinde `kare(x)` geçerlidir. Ayrıca örneğin
+olan `consteval` bir fonksiyonun gövdesinde `kare(x)` geçerlidir. `constexpr` bir
+fonksiyonda böyle bir bağlam açmanın yolu Kısım 18.6'dadır. Ayrıca örneğin
 `constexpr` bir şablondan örneklenen fonksiyonda ya da bir lambdanın çağrı operatöründe,
 sabit ifade olmayan böyle bir çağrı sentaks hatası değildir; çağrıyı içeren fonksiyon
 ivedi fonksiyona dönüşür (C++20'ye de uygulanan bir kusur raporu).

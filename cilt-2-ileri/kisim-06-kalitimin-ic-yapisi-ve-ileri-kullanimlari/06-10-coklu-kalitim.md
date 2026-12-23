@@ -28,7 +28,7 @@ varsayılan `public`'tir.
 
 **İsim arama.** Ad önce türemiş sınıf kapsamında aranır. Bulunamazsa taban sınıfların
 hepsinde **aynı anda** aranır. Birden fazla tabanda bulunursa çift anlamlılık hatası
-oluşur; fonksiyon yüklemesi devreye girmez, çünkü kapsamlar farklıdır.
+oluşur; *function overloading* devreye girmez, çünkü kapsamlar farklıdır.
 
 ```cpp
 class A  { public: void func(int);    };

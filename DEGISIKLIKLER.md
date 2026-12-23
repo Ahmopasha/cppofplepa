@@ -449,6 +449,24 @@
       README'nin provenans bölümüne yazıldı.
     - Cilt I 0.4, 23.13, 23.25 ve Cilt II 5.6, 15.11, 17.5'te atıf ve terim uyarlandı.
       Sözlüğe altı kayıt. AI hakem panelinden geçti (üç tur).
+  - Dersin güncel programında olup notlarda olmayan C++23 konuları (birinci grup; kaynağı
+    standart, README'nin provenans tablosunda):
+    - Cilt II 11.9 (yeni): `std::expected` ve `std::unexpected` ([expected]). Cilt II
+      11.4'e `std::optional`'ın `and_then`, `transform` ve `or_else` fonksiyonları
+      ([optional.monadic]).
+    - Cilt II 13.7 (yeni): `std::stacktrace`; listeyi hata nesnesinde saklamak
+      ([stacktrace]).
+    - Cilt II 18.6 (yeni): `if consteval`; Standart Notu — C++23,
+      `std::is_constant_evaluated` (P1938R3).
+    - Cilt II 13.2 ve 18.3'te atıf. Sözlüğe üç kayıt. AI hakem panelinden geçti
+      (üç tur).
+  - Aynı konuların ikinci grubu:
+    - Cilt II 16.8 (yeni): birden çok parametreli `operator[]` ([over.sub], [expr.sub],
+      P2128R6).
+    - Cilt II 11.10 (yeni): `std::mdspan`; uzunluklar ve yerleşim ([mdspan]).
+    - Cilt II Kısım 19 (yeni): `std::flat_map` ve `std::flat_set`; kurmak ve seçmek
+      ([flat.map], [flat.set]). Kısım 18'den 19'a geçiş; Cilt II açılışındaki tablo.
+    - Cilt I 23.14'te atıf. Sözlüğe iki kayıt. AI hakem panelinden geçti (üç tur).
 
 ### Terim
 
@@ -458,9 +476,21 @@
   Kitapta 938 yer, 23 dosya ve klasör adı değişti; içerik değişmedi. `terim_sozlugu.md`
   güncellendi; 6. bölümdeki kural tersine döndü ve istisna sütunu aldı, `derle.py` bu
   sütunu okuyor. Daha eski kayıtlarda "işlev" olduğu gibi duruyor.
+- *overloading*'in karşılığı "yükleme" bırakıldı, terim çevrilmeden yazılıyor: *function
+  overloading*, *operator overloading*, *overload resolution*; tek tek fonksiyonlar için
+  *overload*, eylem için *overload* etmek (kullanıcı kararı, 2026-12-23). Ders notlarındaki
+  kullanım böyle. Cilt I Kısım 9 ve 14'ün, ayrıca Cilt I 9.1 ve 14.5 ile Cilt II 1.1.6 ve
+  17.2'nin başlıkları ve dosya adları da değişti; içerik değişmedi. Sözlükte olmayan "aşırı
+  yükleme" (Cilt II 1.2.5, 11.5, 14.7) da kalktı. `terim_sozlugu.md` güncellendi;
+  `derle.py` bırakılan öbekleri satır sonunda bölünmüş olsa da yakalıyor. `kapsam.md`'deki
+  program başlıkları ve daha eski kayıtlar olduğu gibi duruyor.
+- `derle.py`: Leanpub içindekiler listesinde italik başlıklar yıldız işaretiyle çıkıyordu,
+  artık `<em>` ile yazılıyor.
 
 ### Düzeltmeler
 
+- Cilt I 2.5: iki kez açılmış kod bloğu düzeltildi; aynı `sizeof(int)` örneğinin yinelenen
+  satırı silindi.
 - Cilt I 3.9: küme parantezli ilk değer vermede öncelik tanınan kurucu işlevin tanımı
   standarda göre daraltıldı: ilk parametresi `std::initializer_list` olan ve varsa öteki
   parametrelerinin hepsi varsayılan argümanlı kurucu işlev ([dcl.init.list]/2); boş küme

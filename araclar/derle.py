@@ -354,7 +354,7 @@ def satir_ici_html(metin):
         if p.startswith("`") and p.endswith("`") and len(p) >= 2:
             sonuc.append("<code>" + html.escape(p[1:-1], quote=False) + "</code>")
         else:
-            sonuc.append(html.escape(p, quote=False))
+            sonuc.append(re.sub(r"\*([^*]+)\*", r"<em>\1</em>", html.escape(p, quote=False)))
     return "".join(sonuc)
 
 
@@ -478,7 +478,7 @@ def terimleri_denetle(birimler):
         # İstisna iki satıra bölünmüş olabilir ("kurucu" / "işlev"); metin bütün olarak aranır.
         metin = "\n".join(satir for _, satir in kod_disi_satirlar(u["govde"]))
         for kotu, iyi, istisnalar in yasaklar:
-            for m in re.finditer(rf"(?<!\w){re.escape(kotu)}", metin, re.I):
+            for m in re.finditer(r"(?<!\w)" + r"[\s>*_`]+".join(map(re.escape, kotu.split())), metin, re.I):
                 if not any(istisna_mi(metin, m, kotu, i) for i in istisnalar):
                     uyar(f"{goreli(u['yol'])}: '{kotu}' yerine '{iyi}' kullanın (terim_sozlugu.md, 6)")
 

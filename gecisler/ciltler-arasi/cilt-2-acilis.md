@@ -30,5 +30,6 @@ kutuları aynı bağları ters yönden kurar.
 | Kısım 16 — Sınıfların ve Operatörlerin İleri Araçları | 3.10, Kısım 12 ve 14 |
 | Kısım 17 — Nesne Ömrü ve Bellek Yönetimi | Kısım 15 ve 25 |
 | Kısım 18 — Derleme Zamanı Hesaplamanın Evrimi | 6.6 |
+| Kısım 19 — Flat Container'lar | 23.13, 23.14 ve 23.16 |
 
 Tablo yalnızca ana bağları gösterir; daha ince bağlar metin içindeki atıflarla kurulur.

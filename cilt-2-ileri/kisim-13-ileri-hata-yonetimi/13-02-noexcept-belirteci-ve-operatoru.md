@@ -70,4 +70,4 @@ mi geri sarılmadığı gerçeklemeye bağlıdır. Belirteç bir dilek değil, b
 > parçası olduğu C++17'de tür sistemiyle uyumsuzluğu daha da belirginleşmişti (P0003R5).
 
 C++23'te gelen `std::unexpected`'in bu fonksiyonla ilgisi yoktur; o, bir değer ya da
-bir hata bilgisi tutan `std::expected` ile kullanılan bir sınıf şablonudur.
+bir hata bilgisi tutan `std::expected` (Kısım 11.9) ile kullanılan bir sınıf şablonudur.

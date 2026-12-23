@@ -10,11 +10,12 @@ son_kontrol: "2026-10 (C++23)"
 
 Altı özel üye fonksiyonun her biri, her sınıf için üç statüden **tam olarak birindedir.**
 
-**Not Declared.** Fonksiyon yoktur ve yükleme çözümlemesine hiç katılmaz. Çağrının
-sonucunu kalan yüklemeler belirler: uygun yükleme yoksa, belirsizlik varsa ya da seçilen
-yükleme silinmiş veya erişilemezse çağrı sentaks hatasıdır. Örneğin taşıyan kurucu
-bildirilmemişse X-Value (ör. `std::move(x)`) bir argüman, daha iyi eşleşen başka bir
-yükleme yoksa, onu kabul eden, silinmemiş ve erişilebilir bir kopyalayan kurucuya gider.
+**Not Declared.** Fonksiyon yoktur ve *overload resolution*'a hiç katılmaz. Çağrının
+sonucunu kalan *overload*'lar belirler: uygun *overload* yoksa, belirsizlik varsa ya da
+seçilen *overload* silinmiş veya erişilemezse çağrı sentaks hatasıdır. Örneğin taşıyan
+kurucu bildirilmemişse X-Value (ör. `std::move(x)`) bir argüman, daha iyi eşleşen başka
+bir *overload* yoksa, onu kabul eden, silinmemiş ve erişilebilir bir kopyalayan kurucuya
+gider.
 
 **Implicitly Declared.** Kullanıcı bildirmemiştir, derleyici durumdan vazife çıkarıp
 bildirmiştir. İki alt hâli vardır: *implicitly defaulted* (derleyici gövdesini de yazar)
@@ -25,9 +26,9 @@ kopyalanamıyorsa).
 (gövdeyi de kullanıcı yazmıştır), *defaulted* (`= default`), *deleted* (`= delete`).
 
 Bu ayrım önemlidir çünkü **Not Declared ile Deleted aynı şey değildir.** Silinmiş
-fonksiyon yükleme çözümlemesine katılır ve seçilirse hata verir; bildirilmemiş fonksiyon
-çözümlemeye hiç girmez, başka bir yükleme seçilebilir. Bir istisna vardır: örtülü
-bildirilen ya da ilk bildiriminde `= default` yapılan bir taşıyan kurucu ya da taşıyan
-atama silinmiş olarak tanımlanırsa yükleme çözümlemesinde yok sayılır. Böylece X-Value
-(ör. `std::move(x)`) argüman, bildirilmemiş durumdaki gibi, aynı koşulla kopyalayan
-fonksiyona gider.
+fonksiyon *overload resolution*'a katılır ve seçilirse hata verir; bildirilmemiş fonksiyon
+ona hiç girmez, başka bir *overload* seçilebilir. Bir istisna vardır: örtülü bildirilen ya
+da ilk bildiriminde `= default` yapılan bir taşıyan kurucu ya da taşıyan atama silinmiş
+olarak tanımlanırsa *overload resolution*'da yok sayılır. Böylece X-Value (ör.
+`std::move(x)`) argüman, bildirilmemiş durumdaki gibi, aynı koşulla kopyalayan fonksiyona
+gider.

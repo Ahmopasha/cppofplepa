@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
+kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.8 Varsayılan argümanlar ve çift anlamlılık"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"
@@ -8,8 +8,8 @@ son_kontrol: "2026-11 (C++20)"
 
 ## 9.8 Varsayılan argümanlar ve çift anlamlılık
 
-Varsayılan argüman, yüklemeyle birlikte kullanılınca çift anlamlılığa yol açabilir (Kısım
-7.3):
+Varsayılan argüman, *function overloading* ile birlikte kullanılınca çift anlamlılığa yol
+açabilir (Kısım 7.3):
 
 ```cpp
 void func(int);

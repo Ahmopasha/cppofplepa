@@ -95,13 +95,14 @@ for (auto it = ilk; it != son; ++it)
     std::cout << it->second << '\n';   // 111, 333
 ```
 
-Kap her zaman anahtara göre sıralıdır. Elemanlar değere göre sıralı istenirse örneğin
-`sayi`'nin elemanları, `sayi.begin()`–`sayi.end()` aralığından kurulan bir
+Kap her zaman anahtara göre sıralıdır. Elemanlarını yan yana tutan sıralı birleşik kaplar
+Cilt II, Kısım 19'dadır. Elemanlar değere göre sıralı istenirse örneğin `sayi`'nin
+elemanları, `sayi.begin()`–`sayi.end()` aralığından kurulan bir
 `std::vector<std::pair<std::string, int>>`'e kopyalanır ve `std::sort` çiftlerin `second`
-veri elemanlarını karşılaştıran bir ölçütle (örneğin büyükten küçüğe) çağrılır
-(Kısım 23.7; lambda ifadeleri Kısım 24). Vektörün eleman türü
-`std::pair<const std::string, int>` olursa `std::sort` kullanılamaz: `std::sort`
-elemanların taşınarak atanabilmesini ister, bu çift ise taşınarak atanamaz.
+veri elemanlarını karşılaştıran bir ölçütle (örneğin büyükten küçüğe) çağrılır (Kısım
+23.7; lambda ifadeleri Kısım 24). Vektörün eleman türü `std::pair<const std::string, int>`
+olursa `std::sort` kullanılamaz: `std::sort` elemanların taşınarak atanabilmesini ister,
+bu çift ise taşınarak atanamaz.
 
 Düğüm tutamacının (Kısım 23.13) bu kaplarda `value()` üye fonksiyonu yoktur; yerine
 `key()` anahtara, `mapped()` değere değiştirilebilir bir referans verir; tutamaç boşken

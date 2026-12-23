@@ -16,7 +16,7 @@ yönlüdür (Kısım 23.2): bir elemana indisle ulaşılamaz; eldeki bir iterat�
 yoktur; elemanlar bitişik tutulmadığı için `data` da yoktur. `capacity`, `reserve` ve
 `shrink_to_fit` de sunulmaz.
 
-Kurucu işlevler, `=` ve `assign`, `front` ve `back`, `insert` ve `erase` yüklemeleri,
+Kurucu işlevler, `=` ve `assign`, `front` ve `back`, `insert` ve `erase` *overload*'ları,
 `push_back`, `emplace_back`, `emplace`, `pop_back`, `resize`, `swap` ve karşılaştırma
 `std::vector`'deki gibi; `push_front`, `emplace_front` ve `pop_front` ise
 `std::deque`'teki gibi kullanılır (Kısım 23.8, 23.9). Tek bir elemanı eklemek ya da

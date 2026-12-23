@@ -26,11 +26,11 @@ int main()
 }
 ```
 
-Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama, fonksiyon yükleme
-çözümlemesinden **önce** ve ondan bağımsız yapılır. Sıra şudur:
+Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama,
+*function overload resolution*'dan **önce** ve ondan bağımsız yapılır. Sıra şudur:
 
 1. **İsim arama** — ismin hangi kapsamda olduğu bulunur
-2. **Yükleme çözümlemesi** — o kapsamdaki adaylar arasından uygun olan seçilir
+2. ***Overload resolution*** — o kapsamdaki adaylar arasından uygun olan seçilir
 3. **Erişim kontrolü** — seçilen adaya erişim hakkı var mı diye bakılır
 
 Üçünün bu sırada ve birbirinden bağımsız işlemesi, C++'ta şaşırtıcı görünen birçok

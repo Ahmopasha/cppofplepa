@@ -2,7 +2,7 @@
 tur: "kısım geçişi"
 cilt: "I — Temel"
 onceki: "Kısım 8 — Referanslar"
-sonraki: "Kısım 9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
+sonraki: "Kısım 9 — Function Overloading ve Overload Resolution"
 yer: "Kısım 9 başlığının hemen altı, varsa kısım girişinden önce"
 kaynak: "derleyen"
 son_kontrol: "2026-10 (C++20)"

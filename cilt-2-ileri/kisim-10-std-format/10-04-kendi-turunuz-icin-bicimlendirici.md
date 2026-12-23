@@ -53,6 +53,6 @@ struct std::formatter<Kesir> : std::formatter<std::string> {
 
 Bu yazımla `{:>10}` gibi yazı belirteçleri kendiliğinden çalışır.
 
-Akımlar için `operator<<` yüklemesiyle karşılaştırması (bkz. Cilt I Kısım 14.5): orada tek
-bir fonksiyon yeterliydi, burada bir sınıf şablonu özelleştirmesi gerekiyor. Karşılığında
-biçim belirteci desteği kazanıyorsunuz.
+Akımlar için `operator<<` *overload*'uyla karşılaştırması (bkz. Cilt I Kısım 14.5): orada
+tek bir fonksiyon yeterliydi, burada bir sınıf şablonu özelleştirmesi gerekiyor.
+Karşılığında biçim belirteci desteği kazanıyorsunuz.

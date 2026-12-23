@@ -41,7 +41,7 @@ ifadesine isim alanı yazılamaz. ADL, operatörlerin nitelenmeden yazılabilmes
 İki ek nokta. Sınıf içinde `friend` olarak bildirilen fonksiyonların isimleri de,
 argümanlardan biri o sınıf türündeyse, ADL yoluyla bulunur; operatör fonksiyonlarını sınıf
 içinde `friend` olarak tanımlamak bu sayede mümkündür (bkz. Kısım 12.16 ve 14.4). Ve ADL,
-fonksiyon yüklemesinin aday listesini genişletir; Kısım 9.3'teki birinci aşamanın bir
+*function overloading*'in aday listesini genişletir; Kısım 9.3'teki birinci aşamanın bir
 parçasıdır.
 
 ADL'i şablonlarla birlikte kullanan bir deyim: **Cilt II, Kısım 14.4.**

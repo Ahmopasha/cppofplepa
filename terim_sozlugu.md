@@ -89,6 +89,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | perfect forwarding | mükemmel gönderim | Cilt II 1.2.5 |
 | perfect returning | çevrilmedi | Cilt II 1.2.8 |
 | nested exception | çevrilmedi | Cilt II 13.6 |
+| stack trace | çevrilmedi | Cilt II 13.7 |
+| flat container | çevrilmedi | Cilt II 19.1 |
+| layout (mdspan) | yerleşim | Cilt II 11.10 |
 | life extension | ömrün uzatılması | Cilt I 8.3 |
 | dangling reference | sarkan referans | Cilt I 8.3 |
 | full-expression | tam ifade | Cilt I 8.3 |
@@ -142,10 +145,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
-| function overloading | fonksiyon yüklemesi | Cilt I 9.1 |
+| function overloading, overload | çevrilmedi | Cilt I 9.1 |
+| operator overloading | çevrilmedi | Cilt I 14.1 |
 | three-way comparison operator | üç yollu karşılaştırma operatörü | Cilt I 14.5 (ayrıntısı Cilt II 16.4) |
 | hash function | karma fonksiyonu | Cilt I 23.4 |
-| overload resolution | yükleme çözümlemesi | Cilt I 9.3 |
+| overload resolution | çevrilmedi | Cilt I 9.3 |
 | viable function | uygun aday | Cilt I 9.4 |
 | ambiguity | çift anlamlılık | Cilt I 9.4 |
 | exact match | tam uyum | Cilt I 9.6 |
@@ -293,6 +297,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | lazy evaluation | tembel değerlendirme | Cilt II 8.5 |
 | proxy | vekil nesne | Cilt I 23.3 |
 | vocabulary types | çevrilmedi | Cilt II 11.1 |
+| monadic | çevrilmedi | Cilt II 11.4 |
 | formatted / unformatted I/O | biçimli / biçimsiz giriş-çıkış | Cilt I 26.2, 26.9 |
 | binary mode / text mode | ikili kip / metin kipi | Cilt I 26.9 |
 | stream | akım | Cilt I 26.1 |
@@ -382,6 +387,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | little-endian, big-endian | çevrilmedi | Cilt II 11.8 |
 | immediate function | ivedi fonksiyon | Cilt II 18.3 |
 | immediate function context | ivedi fonksiyon bağlamı | Cilt II 18.3 |
+| manifestly constant-evaluated | derleme zamanında değerlendirildiği kesin olan | Cilt II 18.6 |
 
 ### Deyimler
 
@@ -421,6 +427,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | move-only | Ders notlarında çevrilmeden kullanılıyor; ilk geçtiği yerde "yalnızca taşınabilir" diye açıklanır (kullanıcı kararı, 2026-12-23) |
 | heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
 | attribute | Ders notlarında çevrilmeden kullanılıyor; metinde *heap* gibi italik yazılır (*attribute*'lar); Cilt I 31.1 (kullanıcı kararı, 2026-12-22) |
+| function overloading, operator overloading, overload resolution, overload | Ders notlarında çevrilmeden kullanılıyor; "yükleme" bırakıldı. Kavram *overloading*, tek tek fonksiyonlar *overload*, eylem *overload* etmek diye, italik yazılır; Cilt I 9, 14 (kullanıcı kararı, 2026-12-23) |
 
 ---
 
@@ -465,3 +472,8 @@ sütunundaki öbekler uyarı vermez.
 |---|---|---|
 | işlev | fonksiyon | kurucu işlev, sonlandırıcı işlev |
 | ölümcül kilitlenme | deadlock | |
+| fonksiyon yükleme | function overloading | |
+| operatör yükleme | operator overloading | |
+| yükleme çözümleme | overload resolution | |
+| aşırı yükle | overload, overloading | |
+| aşırı yük çözümleme | overload resolution | |

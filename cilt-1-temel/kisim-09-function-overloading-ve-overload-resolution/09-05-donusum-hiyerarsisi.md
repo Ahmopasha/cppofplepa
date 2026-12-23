@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
+kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.5 Dönüşüm hiyerarşisi"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"

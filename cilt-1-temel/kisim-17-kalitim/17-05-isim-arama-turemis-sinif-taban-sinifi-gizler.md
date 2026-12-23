@@ -30,7 +30,7 @@ int main()
 
 Üye ismi aranırken arama, ismi bulduğu ilk sınıfta durur. `func` ismi `Der` içinde
 bulunduğu için taban sınıfa hiç bakılmaz. **Taban sınıf ile türemiş sınıfın fonksiyonları
-arasında kendiliğinden fonksiyon yüklemesi olmaz**, çünkü farklı kapsamlardadırlar;
+arasında kendiliğinden *function overloading* olmaz**, çünkü farklı kapsamlardadırlar;
 `using` bildirimiyle (Kısım 16.3) aynı kapsama taşınabilirler.
 
 Bunu istemiyorsanız taban sınıftaki ismi türemiş sınıf kapsamına taşıyın:

@@ -75,8 +75,8 @@ Aralığın her elemanına sırayla değerin o anki hâli atanır ve değere ön
 uygulanır (`int`, `double` gibi sayısal türlerde bu, 1 eklemektir); aralık kaç elemanlıysa
 o kadar atama ve artırma yapılır. İleri iteratör ister. Değerin türü için önek `++`
 geçerli olmalı ve bu tür elemanın türüne dönüşebilmelidir; değilse çağrı sentaks
-hatasıdır. Önek `++` operatörünü yükleyen bir sınıf türü de kullanılabilir (Kısım 14.6).
-`int` ve `double` ile:
+hatasıdır. Önek `++` operatörünü *overload* eden bir sınıf türü de kullanılabilir (Kısım
+14.6). `int` ve `double` ile:
 
 ```cpp
 std::vector<int> n(5);

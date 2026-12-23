@@ -56,10 +56,10 @@ biri ötekinin baş kısmıysa kısa olan küçüktür. Standart bu karşılaşt
 `operator==` ve `operator<=>` fonksiyonları bildirir; `!=` ve dört sıralama operatörü
 (`<`, `<=`, `>`, `>=`) ve C yazısının sol işlenen olduğu karşılaştırmalar C++20'den
 itibaren bunlar kullanılarak yeniden yazılır; C yazısı soldaysa işlenenlerin yeri de
-değiştirilir (Kısım 14.5). `operator==` ve `operator<=>`'nin ikişer yüklemesi vardır: biri
-iki `std::string`, öteki solda `std::string`, sağda C yazısı alır. `==`, `!=`, `<`, `<=`,
-`>`, `>=` ifadelerinin sonucu `bool`'dur. Bir karakterle karşılaştırma için fonksiyon
-yoktur:
+değiştirilir (Kısım 14.5). `operator==` ve `operator<=>`'nin ikişer *overload*'u vardır:
+biri iki `std::string`, öteki solda `std::string`, sağda C yazısı alır. `==`, `!=`, `<`,
+`<=`, `>`, `>=` ifadelerinin sonucu `bool`'dur. Bir karakterle karşılaştırma için
+fonksiyon yoktur:
 
 ```cpp
 std::string s{"merhaba"};
@@ -71,7 +71,7 @@ s == 'm';                     // sentaks hatası: karakterle karşılaştırma f
 ```
 
 **`compare` üye fonksiyonu `int` döndürür:** `*this` küçükse negatif, eşitse sıfır,
-büyükse pozitif bir değer. Yazının bir bölümünü karşılaştıran yüklemeleri de vardır,
+büyükse pozitif bir değer. Yazının bir bölümünü karşılaştıran *overload*'ları da vardır,
 bunlarda sonucu seçilen bölüm belirler; verilen bir konum, ait olduğu yazının uzunluğundan
 büyükse `std::out_of_range` gönderilir:
 

@@ -47,8 +47,6 @@ yapar, ama seçimini **belgelemek zorundadır.**
 
 ```cpp
 sizeof(int)     // kaç bayt olduğu gerçeklemeye bağlı, ama belgelenmiş
-```cpp
-sizeof(int)     // 4 mü 8 mi: gerçeklemeye bağlı, ama belgelenmiş
 ```
 
 Farkı tek tabloda:

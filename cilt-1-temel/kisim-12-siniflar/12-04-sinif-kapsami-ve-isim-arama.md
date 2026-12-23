@@ -16,15 +16,15 @@ sağlayan üç operatör vardır: `.`, `->` ve `::`.
 1. **İsim arama** — isim önce fonksiyonun kendi kapsamında (yerel değişkenler ve
    parametreler), sonra sınıf kapsamında (taban sınıflar dahil, Kısım 17.5), bulunamazsa
    dış kapsamlarda aranır
-2. **Yükleme çözümlemesi** — isim bir fonksiyonsa, bulunan adaylar arasından seçim yapılır
-   (Kısım 9.3)
+2. ***Overload resolution*** — isim bir fonksiyonsa, bulunan adaylar arasından seçim
+   yapılır (Kısım 9.3)
 3. **Erişim kontrolü** — seçilen öğeye erişim hakkı var mı bakılır
 
 Sıranın önemi şuradadır. Sınıfın kendi üye fonksiyonunda kendi `private` öğelerine erişim
 geçerlidir. Türemiş sınıfın üye fonksiyonunda ise taban sınıfın `private` bir öğesi isim
 aramada **bulunur** ve dıştaki aynı adlı ismi gölgeler; seçilen öğe (isim bir fonksiyonsa
-yükleme çözümlemesinin seçtiği öğe) bu `private` öğeyse erişim kontrolünde reddedilir. Bu
-durumda dıştaki isim kullanılmaz; hata isim aramadan değil erişim kontrolünden doğar ve
+*overload resolution*'ın seçtiği öğe) bu `private` öğeyse erişim kontrolünde reddedilir.
+Bu durumda dıştaki isim kullanılmaz; hata isim aramadan değil erişim kontrolünden doğar ve
 sonuç sentaks hatasıdır.
 
 Üye fonksiyonlar yeniden bildirilemez: sınıf bloğu içinde bir kez bildirilir, sınıf

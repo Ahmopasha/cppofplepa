@@ -15,9 +15,9 @@ bir konuma tek eleman eklemek ya da oradan tek eleman silmek, o konumun başa ve
 uzaklığından küçük olanıyla orantılı zaman alır.
 
 Kurucu işlevler, `=` ve `assign`, `[]` ve `at`, `front` ve `back`, `insert` ve `erase`
-yüklemeleri, `push_back`, `emplace_back`, `emplace`, `pop_back`, `resize`, `swap` ve
-karşılaştırma `std::vector`'deki gibi kullanılır (Kısım 23.8; `emplace` ailesi için
-Kısım 23.5). Başa ekleme ve baştan silme için `std::vector`'de olmayan `push_front`,
+*overload*'ları, `push_back`, `emplace_back`, `emplace`, `pop_back`, `resize`, `swap` ve
+karşılaştırma `std::vector`'deki gibi kullanılır (Kısım 23.8; `emplace` ailesi için Kısım
+23.5). Başa ekleme ve baştan silme için `std::vector`'de olmayan `push_front`,
 `emplace_front` ve `pop_front` üye fonksiyonları vardır:
 
 ```cpp

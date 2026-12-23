@@ -8,7 +8,8 @@
    ve derleyici sürümüne bağlı gerekçeli kayıtla geçer. Kayıt, aynı sonuçtaki çalışma zamanı
    bulgusunu kapatmaz.
 4. Terim uyarısı: "İstisna" sütunundaki öbek satır sonunda bölünse de uyarı vermez, başka
-   kullanım uyarı verir.
+   kullanım uyarı verir; bırakılan öbek de satır sonunda bölünse bile yakalanır.
+5. Leanpub içindekiler listesinde italik ve kod yazımı HTML'e çevrilir.
 """
 import os
 import shutil
@@ -69,6 +70,17 @@ class TestTerimUyarisi(unittest.TestCase):
     def test_other_uses_are_reported(self):
         for metin in ("üye işlev", "İşlev çağrılır.", "kurucu ve atama işlevi", "kurucunun işlevi"):
             self.assertEqual(self.uyarilar(metin), 1, metin)
+
+    def test_phrase_split_over_lines_is_reported(self):
+        for metin in ("fonksiyon yüklemesi", "fonksiyon\nyüklemesi", "> *yükleme\n> çözümlemesi*"):
+            self.assertEqual(self.uyarilar(metin), 1, metin)
+        self.assertEqual(self.uyarilar("Aralık verilen yükleme göre bölünür; aşırı yüksek bir değer."), 0)
+
+
+class TestLeanpubBasligi(unittest.TestCase):
+    def test_inline_markup_becomes_html(self):
+        self.assertEqual(derle.satir_ici_html("Kısım 31 — *Attribute*'lar"), "Kısım 31 — <em>Attribute</em>'lar")
+        self.assertEqual(derle.satir_ici_html("`void*` ve `T*`"), "<code>void*</code> ve <code>T*</code>")
 
 
 class TestBeklenenCikis(unittest.TestCase):

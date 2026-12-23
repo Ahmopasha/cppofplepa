@@ -42,6 +42,6 @@ tanım noktasında bildirimi bulunmayan bağımsız bir ismi kullanmak (ör.
 > SFINAE, veya sınıf şablonu özelleştirmesi kullanılırdı. Üçü de niyeti gizleyen
 > dolaylı yöntemlerdi.
 > **C++17 ile:** `if constexpr` ile doğrudan yazılır.
-> **Neden değişti:** Derleme zamanında karar vermek için birden çok yükleme yazmak ve
-> yükleme çözümlemesiyle SFINAE'nin ayrıntılarını bilmek gerekiyordu; `if constexpr`
+> **Neden değişti:** Derleme zamanında karar vermek için birden çok *overload* yazmak ve
+> *overload resolution* ile SFINAE'nin ayrıntılarını bilmek gerekiyordu; `if constexpr`
 > kararı tek bir yerde, basit kodla yazdırır.

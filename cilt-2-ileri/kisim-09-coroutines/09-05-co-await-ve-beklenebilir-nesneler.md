@@ -37,4 +37,5 @@ değer `co_await` ifadesinin değeri olur.
 C++20 iki hazır beklenebilir sunar: `std::suspend_always` her zaman askıya alır,
 `std::suspend_never` hiç almaz.
 
-`operator co_await` yüklenerek, bir türün `co_await` operandı olması da sağlanabilir.
+`operator co_await` *overload* edilerek, bir türün `co_await` operandı olması da
+sağlanabilir.

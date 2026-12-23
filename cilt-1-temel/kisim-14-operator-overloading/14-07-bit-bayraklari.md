@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "14 — Operatör Yüklemesi"
+kisim: "14 — Operator Overloading"
 baslik: "14.7 Bit bayrakları"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"
@@ -17,7 +17,8 @@ enum Yetki { Oku = 1, Yaz = 2, Calistir = 4 };
 int y = Oku | Yaz;          // tamsayıya örtülü dönüşüm sayesinde çalışır
 ```
 
-`enum class` ile aynı şeyi yazmak, `|`, `&` ve `~` operatörlerini yüklemeyi gerektirir:
+`enum class` ile aynı şeyi yazmak, `|`, `&` ve `~` operatörlerini *overload* etmeyi
+gerektirir:
 
 ```cpp
 enum class Yetki : unsigned { Oku = 1, Yaz = 2, Calistir = 4 };
@@ -29,7 +30,7 @@ Yetki operator|(Yetki a, Yetki b)
 ```
 
 Karşılığında tür güvenliğini kazanırsınız; `Yetki` ile başka bir `enum class` yanlışlıkla
-birleştirilemez. Birkaç satır operatör yüklemesi, bunun makul bir bedelidir.
+birleştirilemez. Birkaç satır *operator overloading*, bunun makul bir bedelidir.
 
 Bit sayısı derleme zamanında belliyse standart kütüphanedeki `std::bitset` de
 kullanılabilir (Kısım 23.28).

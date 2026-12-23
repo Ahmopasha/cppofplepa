@@ -75,7 +75,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 ## Aşama 2 — Sürekli teknik doğruluk taraması
 
 - [ ] **Ritim.** Her ay, `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; bütün
-  kısımlar (2026-12'de 49) yaklaşık altı ayda bir dolaşılır. İlk turda riskli konulardan
+  kısımlar (2026-12'de 52) yaklaşık altı ayda bir dolaşılır. İlk turda riskli konulardan
   başlanır: nesne ömrü, referanslar, taşıma, `constexpr`, ranges, eşzamanlılık.
 - [x] **Klasör klasör tarama (kullanıcı kararı, 2026-11).** İlk turun on kısmından sonra Cilt I
   Kısım 0'dan başlanır, Cilt II'ye geçilir, işlenmiş kısımlar atlanır. Tek geçiştir: açık nokta
@@ -114,7 +114,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
   eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 384 anlatılıyor,
-  4 kısmen, 1 yok; İleri C++ programı 218 anlatılıyor, 6 kısmen, 29 yok.
+  4 kısmen, 1 yok; İleri C++ programı 228 anlatılıyor, 6 kısmen, 19 yok.
 - [x] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
@@ -153,12 +153,13 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları ve *Singleton*,
   14.10 *strong type*, 14.11 SOLID ilkeleri, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık),
   16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
-- [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
-  `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
-  (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar
-  "derleyen (ders notlarında yok)" kaynağıyla yazılır ve README'deki provenans tablosuna
-  eklenir. Notlara dayanmayan pay büyüyeceği için
-  Aşama 1 bunlardan önce bitmiş olmalıdır.
+- [x] **Sonra yalnızca hocanın güncel programında olanlar.** Yer kararı
+  (kullanıcı, 2026-12-23): konular Cilt II'de kendi kısımlarına, *flat container*'lar
+  yeni Cilt II Kısım 19'a yazılır. Yapılanlar (2026-12): 11.9 `std::expected` (11.4'te
+  `std::optional`'ın aynı adlı fonksiyonları), 13.7 `std::stacktrace`, 18.6 `if consteval`
+  ve `std::is_constant_evaluated`, 16.8 çok boyutlu `operator[]`, 11.10 `std::mdspan`,
+  Kısım 19 `std::flat_map` ve `std::flat_set`. Kalan yok. Bunlar "derleyen (ders
+  notlarında yok)" kaynağıyla yazılır ve README'deki provenans tablosuna eklenir.
 - [ ] **Yöntem.** Her yeni alt başlık notlardan çıkarılır, kod örnekleri derlenir ve
   `cpp-kitap` ölçütüyle panelden geçer (Sürüm 1.1'deki Cilt II 17.9 gibi).
 
