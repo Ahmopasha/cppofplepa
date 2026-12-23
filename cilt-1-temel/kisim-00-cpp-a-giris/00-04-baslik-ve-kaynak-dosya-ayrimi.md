@@ -17,7 +17,8 @@ Kısım 2.1'deki bildirim/tanım ayrımının pratik karşılığı budur.
 `static` veri elemanlarının tanımları (Kısım 12.14), yalnızca o dosyaya ait yardımcılar
 (bkz. Kısım 16.4).
 
-Başlık dosyalarının birden fazla kez dahil edilmesini engellemek için koruma kullanılır:
+Başlık dosyalarının birden fazla kez dahil edilmesini engellemek için koruma kullanılır
+(yönergeler Kısım 0.6'da anlatılıyor):
 
 ```cpp
 #ifndef MYCLASS_H

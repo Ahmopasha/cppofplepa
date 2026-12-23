@@ -162,6 +162,11 @@ Kitabın **dört alt başlığı** iki not setinde de bulunmuyordu; bunlar dış
 | `std::byte` | Cilt II 11.7 |
 | Mixin sınıflar | Cilt II 14.8 |
 
+İki konunun da notlarda yalnızca bir bölümü vardı. SOLID ilkelerinden (Cilt II 14.11)
+notlar yalnızca tek sorumluluk ilkesini açıklıyor; öteki dördü, ilkeleri tanımlayan
+makalelere dayanarak yazıldı. Koşullu derleme (Cilt I 0.6) notlarda yalnızca örneklerde
+geçiyor; açıklaması bu çalışmaya aittir.
+
 `gecisler/` klasöründeki geçiş paragrafları, ön metinler ve "Cilt II'ye geçiş" kutuları da
 derleyene aittir. Bu dosyaların üst bilgisinde `kaynak: "derleyen"` yazar. Kitabın geri
 kalanı ders notlarına dayanmaktadır.

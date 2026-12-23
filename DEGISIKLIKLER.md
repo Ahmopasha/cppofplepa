@@ -435,6 +435,20 @@
       (P1814R0); clang 18 bunu desteklemediği için kod denetimine derleyici farkı kaydı.
     - Cilt I 4.4, 10.4, 23.28, 26.9 ve Cilt II 11.7'ye atıf eklendi. Sözlüğe beş kayıt.
       AI hakem panelinden geçti (üç tur).
+  - Notlardaki kalan küçük konular eklendi; `kapsam.md`'nin A grubu tamamlandı:
+    - Cilt I 0.6 (yeni): koşullu derleme ([cpp.cond], [cpp.predefined]); 0.5'e `main`'in
+      parametreli biçimi, 9.9'a C ile C++'ın ortak başlığı, 16.6'ya sürüm seçimi.
+    - Cilt I 18.11 (yeni): `assert` ve `NDEBUG` ([assertions]). Cilt I 4.6: birden çok
+      `return` deyiminde tür çıkarımı ([dcl.spec.auto]); 24.2'ye atıf.
+    - Cilt II 2.3: *move-only* sınıflar. Cilt II 4.12: çıkış iteratörü yazmak
+      ([output.iterators]). Cilt II 11.2: komut satırı argümanları ([basic.start.main]).
+    - Cilt II 13.2: Standart Notu — C++17, dinamik hata belirtimi ve `std::unexpected`
+      (P0003R5).
+    - Cilt II 14.9: *Singleton*. Cilt II 14.11 (yeni): SOLID ilkeleri; notlarda yalnızca
+      S açıklandığı için öteki dördü Robert C. Martin'in makalelerinden doğrulandı.
+      README'nin provenans bölümüne yazıldı.
+    - Cilt I 0.4, 23.13, 23.25 ve Cilt II 5.6, 15.11, 17.5'te atıf ve terim uyarlandı.
+      Sözlüğe altı kayıt. AI hakem panelinden geçti (üç tur).
 
 ### Terim
 

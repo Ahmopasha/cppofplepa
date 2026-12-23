@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "4 — Tür Çıkarımı"
 baslik: "4.6 Sondan yazılan geri dönüş türü"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 4.6 Sondan yazılan geri dönüş türü
@@ -37,3 +37,20 @@ biriminde (Kısım 0.3) bulunması demektir. Başlık dosyasında yalnızca bild
 kaynak dosyada tanımladığınız bir fonksiyonda bu yazım işe yaramaz: fonksiyon başka kaynak
 dosyalardan çağrılamaz. Tanımı birden çok kaynak dosyanın dahil ettiği bir başlık
 dosyasına yazacaksanız fonksiyonu `inline` tanımlayın (Kısım 11.1).
+
+Birden çok `return` deyimi varsa geri dönüş türü her birinden ayrı ayrı çıkarılır ve hepsi
+aynı olmalıdır; türler arasında dönüşüm aranmaz (atılan `if constexpr` dallarındaki
+`return` deyimleri sayılmaz; Cilt II, Kısım 5.4):
+
+```cpp
+auto kirp(double x)
+{
+    if (x > 0.0)
+        return x;          // double
+    return 0;              // sentaks hatası: int çıkarılır, önceki double
+}
+```
+
+İkinci deyimi `return 0.0;` yapmak ya da geri dönüş türünü yazmak
+(`auto kirp(double x) -> double`) yeter. Kural, geri dönüş türü yazılmamış lambda
+ifadelerinde de aynıdır (Kısım 24.2).

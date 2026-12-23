@@ -8,7 +8,8 @@ son_kontrol: "2026-11 (C++23)"
 
 ## 5.6 `static_assert`
 
-Derleme zamanında bir koşulu denetler; sağlanmazsa derlemeyi durdurur.
+Derleme zamanında bir koşulu denetler; sağlanmazsa derlemeyi durdurur. Koşulu çalışma
+zamanında denetleyen `assert` makrosu Cilt I, Kısım 18.11'dedir.
 
 ```cpp
 template<typename T>

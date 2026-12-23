@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "9 — Fonksiyon Yüklemesi ve Yükleme Çözümlemesi"
 baslik: "9.9 `extern \"C\"`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 9.9 `extern "C"`
@@ -32,3 +32,23 @@ extern "C" {
 Belli bir isimde C dil bağlantılı en fazla bir fonksiyon olabilir; bu yüzden iki
 `extern "C"` fonksiyon birbirini yükleyemez. Aynı isimde C++ dil bağlantılı yüklemeler ise
 bildirilebilir: `extern "C" void f(int);` ile `void f(double);` bir arada bulunabilir.
+
+Bir başlık dosyasını hem C hem C++ kaynak dosyaları dahil edecekse `extern "C"` satırları
+koşullu derlemeyle (Kısım 0.6) yalnızca C++'a gösterilir, çünkü C'de böyle bir yazım
+yoktur:
+
+<!-- kod: c -->
+```cpp
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int kare(int x);
+
+#ifdef __cplusplus
+}
+#endif
+```
+
+C++ derlemesinde `kare`, `extern "C" { }` içinde bildirilmiş olur. C derlemesinde geriye
+yalnızca `int kare(int x);` kalır.

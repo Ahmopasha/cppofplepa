@@ -61,16 +61,16 @@ std::sort(v.begin(), v.end());    // {"ali", 1}, {"ali", 3}, {"alican", 1}
 da `std::swap(p, q)` ile karşılıklı takas edilir.** `first`'ü `const int` olan bir
 çift, örneğin `std::map<int, std::string>`'in bir elemanı, bu yüzden takas edilemez.
 
-**Elemanları karşılık gelen elemanların `const` hâllerinden kurulabildiği sürece bir
-çift, başka türlerden bir çiftten kurulabilir; karşılık gelen elemanların `const`
-hâlleri kendi elemanlarına atanabildiği sürece ona başka türlerden bir çift atanabilir.**
-Bunu sağlayan kurucu işlev ve atama fonksiyonu üye şablonlardır (Kısım 22.4). `const`
-olmayan kaynak çift geçici bir nesneyse (Kısım 12.17) ya da `std::move` ile verilmişse
-(Kısım 2.4.7) elemanları mümkünse taşınarak (Kısım 13.7), değilse kopyalanarak
-kullanılır; bu yüzden bu durumda yalnızca taşınabilen türden elemanlar da kullanılabilir.
-`std::pair<long, std::string>` nesnesine `std::pair<int, const char*>` nesnesi
-atanabilir, çünkü `long`'a `int`, `std::string`'e `const char*` atanabilir. Aşağıdaki
-son atama ise sentaks hatasıdır:
+**Elemanları karşılık gelen elemanların `const` hâllerinden kurulabildiği sürece bir çift,
+başka türlerden bir çiftten kurulabilir; karşılık gelen elemanların `const` hâlleri kendi
+elemanlarına atanabildiği sürece ona başka türlerden bir çift atanabilir.** Bunu sağlayan
+kurucu işlev ve atama fonksiyonu üye şablonlardır (Kısım 22.4). `const` olmayan kaynak
+çift geçici bir nesneyse (Kısım 12.17) ya da `std::move` ile verilmişse (Kısım 2.4.7)
+elemanları mümkünse taşınarak (Kısım 13.7), değilse kopyalanarak kullanılır; bu yüzden bu
+durumda *move-only* türden (Kısım 23.13) elemanlar da kullanılabilir. `std::pair<long,
+std::string>` nesnesine `std::pair<int, const char*>` nesnesi atanabilir, çünkü `long`'a
+`int`, `std::string`'e `const char*` atanabilir. Aşağıdaki son atama ise sentaks
+hatasıdır:
 
 ```cpp
 class Veri { };

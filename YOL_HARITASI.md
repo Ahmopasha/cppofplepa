@@ -113,9 +113,9 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 - [x] **`kapsam.md`.** Dört sütun: hocanın kurs programı, ders notları, kitaptaki dosya,
   durum (anlatılıyor / kısmen / yok / bilinçli olarak dışarıda). Yapıldı (2026-12-03); her
-  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 381 anlatılıyor,
-  5 kısmen, 3 yok; İleri C++ programı 216 anlatılıyor, 8 kısmen, 29 yok.
-- [ ] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
+  eklemeden sonra güncelleniyor. Güncel durum (2026-12-23): C++ programı 384 anlatılıyor,
+  4 kısmen, 1 yok; İleri C++ programı 218 anlatılıyor, 6 kısmen, 29 yok.
+- [x] **Önce notlarda olup kitapta olmayan konular.** Kaynağı ders notları olduğu için
   provenans değişmez. Notlardaki geçiş sayılarıyla (satır):
 
   | Konu | C++ notları | İleri C++ notları | Kitapta |
@@ -128,29 +128,31 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   | Semaforlar, `std::call_once` | — | 21 / 14 | eklendi: Cilt II 15.11–15.12 (2026-12) |
 
   Bu tablo terim aramasıyla çıkarıldı; `kapsam.md` notlar → kitap yönünde, yazım varyantlarıyla
-  yeniden doğrulanır. Taramada görülen ek konular: koşullu derleme (Cilt I'de anlatılmıyor).
-  Bilerek dışarıda bırakılan konu varsa tabloda öyle işaretlenir. Sürüyor: kalan konuların
-  listesi `kapsam.md`'de, "A. Notlarda var, kitapta yok ya da eksik" başlığında.
-- [ ] **Kitapta kısmen anlatılan konular.** `kapsam.md`'de "kısmen" çıkan konular da bu
+  yeniden doğrulanır. Taramada görülen ek konular: koşullu derleme (Cilt I 0.6'da eklendi).
+  Bilerek dışarıda bırakılan konu varsa tabloda öyle işaretlenir. Tamamlandı (2026-12);
+  konuların yerleri `kapsam.md`'de, "A. Notlarda var, kitapta yok ya da eksik" başlığında.
+- [x] **Kitapta kısmen anlatılan konular.** `kapsam.md`'de "kısmen" çıkan konular da bu
   aşamaya girer (kullanıcı kararı, 2026-12-03): ders notlarındaki konu kitapta eksik
   kalmaz, notlardakiyle aynı ya da yakın derinlikte anlatılır. En büyük grup STL'dir
   (kaplar, algoritmalar, iteratörler; Cilt I Kısım 23 başta genel bakış düzeyindeydi).
-  BAKIM.md'deki türüyle bu bir derinlik farkıdır: kutu açılmaz, eksik ayrıntı ilgili
-  cilde eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır. Sürüyor;
-  yapılanlar (Cilt I, 2026-12): 2.2 ilk değer vermeli `if`/`switch`, 4.7 yapısal bağlama,
-  8.8 diziye gösterici, 17.6 `final`, 17.11 türemiş sınıfta kopyalama, 17.12 kalıtımla
-  alınan kurucu işlevler, 18.4 ve 18.10 hata sınıfları ve
-  `std::set_terminate`, 20.2, 22.2–22.4, Kısım 23'ün derinleştirilmesi (23.2, 23.8–23.28:
-  kaplar, uyumlandırıcılar, algoritmalar, `std::string`, `std::pair`, `std::tuple`,
-  `std::initializer_list`, `std::bitset`), 7.5 `std::source_location`, 23.29 `<bit>` ve
-  C++20'nin öteki küçük değişiklikleri (3.7, 12.11, 14.5, 15.2, 16.6, 23.17), 26.9
-  biçimsiz giriş–çıkış, Kısım 32 çağrılabilir nesneler; Cilt II 2.9 `std::exchange`, 4.4
-  ve 4.7 diziler, 4.5 paket açma desenleri, 4.14 yapısal bağlamanın arayüzü, 4.15
+  BAKIM.md'deki türüyle bu bir derinlik farkıdır: kutu açılmaz, eksik ayrıntı ilgili cilde
+  eklenir. Notlardaki anlatım standartla çelişiyorsa standart esas alınır. Tamamlandı
+  (2026-12). Yapılanlar: Cilt I 0.6 koşullu derleme, 2.2 ilk değer vermeli `if`/`switch`,
+  4.6 birden çok `return`, 4.7 yapısal bağlama, 8.8 diziye gösterici, 17.6 `final`, 17.11
+  türemiş sınıfta kopyalama, 17.12 kalıtımla alınan kurucu işlevler, 18.4 ve 18.10 hata
+  sınıfları ve `std::set_terminate`, 18.11 `assert`, 20.2, 22.2–22.4, Kısım 23'ün
+  derinleştirilmesi (23.2, 23.8–23.28: kaplar, uyumlandırıcılar, algoritmalar,
+  `std::string`, `std::pair`, `std::tuple`, `std::initializer_list`, `std::bitset`), 7.5
+  `std::source_location`, 23.29 `<bit>` ve C++20'nin öteki küçük değişiklikleri (3.7,
+  12.11, 14.5, 15.2, 16.6, 23.17), 26.9 biçimsiz giriş–çıkış, Kısım 32 çağrılabilir
+  nesneler; Cilt II 2.3 *move-only* sınıflar, 2.9 `std::exchange`, 4.4 ve 4.7 diziler, 4.5
+  paket açma desenleri, 4.12 çıkış iteratörü yazmak, 4.14 yapısal bağlamanın arayüzü, 4.15
   `template<auto>`, 4.16 şablonlarda `friend`, 4.17 `std::index_sequence`, 6.10 çoklu
-  kalıtım, 8.6 görünümler, 11.8 `std::bit_cast` ve `std::endian`, 12.7–12.9 lambdalar,
-  13.6 `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları, 14.10
-  *strong type*, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık), 16.7 koşullu `explicit`,
-  18.5 sabit ifadede tanımsız davranış.
+  kalıtım, 8.6 görünümler, 11.2 komut satırı argümanları, 11.8 `std::bit_cast` ve
+  `std::endian`, 12.7–12.9 lambdalar, 13.2 dinamik hata belirtimi, 13.6
+  `std::nested_exception`, 14.2 *fast pimpl*, 14.9 fabrika fonksiyonları ve *Singleton*,
+  14.10 *strong type*, 14.11 SOLID ilkeleri, 15.1–15.3, 15.8, 15.13–15.14 (eşzamanlılık),
+  16.7 koşullu `explicit`, 18.5 sabit ifadede tanımsız davranış.
 - [ ] **Sonra yalnızca hocanın güncel programında olanlar.** `std::expected`,
   `std::mdspan`, `std::flat_map`/`flat_set`, `std::stacktrace`, `if consteval`
   (`std::is_constant_evaluated` ile birlikte), çok boyutlu `operator[]`. Bunlar

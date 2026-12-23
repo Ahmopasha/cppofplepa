@@ -56,6 +56,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | linker | bağlayıcı | Cilt I 0.3 |
 | object file | nesne dosyası | Cilt I 0.3 |
 | translation unit | çeviri birimi | Cilt I 0.3 |
+| conditional compilation | koşullu derleme | Cilt I 0.6 |
 | move constructor | taşıyan kurucu işlev | Cilt I 2.4.7 |
 | move assignment operator | taşıyan atama fonksiyonu | Cilt I 2.4.7 |
 | binary literal | ikilik sabit | Cilt I 2.8 |
@@ -233,10 +234,12 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | basic / strong guarantee | temel / güçlü garanti | Cilt II 13.1 |
 | nothrow guarantee | hata göndermeme garantisi | Cilt II 13.1 |
 | potentially-throwing expression | hata gönderebilen ifade | Cilt II 13.2 |
+| dynamic exception specification | dinamik hata belirtimi | Cilt II 13.2 |
 | function-try-block | fonksiyon `try` bloğu | Cilt II 13.5 |
 | moved-from state | kaynağı devralınmış nesne durumu | Cilt I 2.4.7 |
 | copy elision | kopyalama eliminasyonu | Cilt II 3.1 |
 | pessimistic move | çevrilmedi | Cilt II 2.7 |
+| move-only | çevrilmedi | Cilt I 23.13 (Cilt II 2.3) |
 | control block | kontrol bloğu | Cilt I 25.3 |
 | deleter | silici | Cilt I 25.5 (ayrıntısı Cilt II 17.9) |
 | reference cycle | döngüsel başvuru | Cilt I 25.4 |
@@ -393,6 +396,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | named constructor | çevrilmedi | Cilt II 14.9 |
 | factory function | fabrika fonksiyonu | Cilt II 14.9 |
 | strong type | çevrilmedi | Cilt II 14.10 |
+| Singleton | çevrilmedi | Cilt II 14.9 |
+| SOLID ve ilkelerinin adları (Single Responsibility, Open–Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) | çevrilmedi | Cilt II 14.11 |
 | type erasure | çevrilmedi | Cilt II 14.3 |
 | RAII | çevrilmedi, açılımı verilir | Cilt I 18.6 |
 
@@ -413,6 +418,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | pessimistic move | Kalıbın adı; betimleme değil |
 | vocabulary types | Bir tür ailesinin adı, kavram değil |
 | composition | Yerleşik; "bileşik" aggregate'in karşılığı (Cilt I 3.10), çakışmayı önlemek için çevrilmedi; Cilt I 17.1, 21 (yazar kararı) |
+| move-only | Ders notlarında çevrilmeden kullanılıyor; ilk geçtiği yerde "yalnızca taşınabilir" diye açıklanır (kullanıcı kararı, 2026-12-23) |
 | heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
 | attribute | Ders notlarında çevrilmeden kullanılıyor; metinde *heap* gibi italik yazılır (*attribute*'lar); Cilt I 31.1 (kullanıcı kararı, 2026-12-22) |
 

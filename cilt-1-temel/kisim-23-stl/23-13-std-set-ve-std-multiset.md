@@ -115,14 +115,14 @@ fonksiyonu elemana değiştirilebilir bir referans verir. Tutamaç boşken `valu
 tanımsız davranıştır; anahtarın kapta olduğu bilinmiyorsa önce `empty()` denetlenir.
 Tutamaç `insert(std::move(t))` ile aynı kaba ya da uyumlu başka bir kaba (örneğin bir
 `std::set<std::string>`'ten bir `std::multiset<std::string>`'e) eklenir; tutamaç
-kopyalanamaz, yalnızca taşınabilir (Kısım 13.7); eleman bu sırada kopyalanmaz ve taşınmaz.
-`std::set`'te bu `insert`'ün dönüş değeri `std::pair` değildir: `position` veri elemanı
-eklenen ya da eklemeyi engelleyen eşdeğer elemanı (tutamaç boşsa `end()`'i) gösterir,
-`inserted` veri elemanı eklemenin yapılıp yapılmadığını bildirir; eşdeğer bir eleman varsa
-ekleme yapılmaz ve eleman `node` veri elemanındaki tutamaçta kalır. `std::multiset`'te ise
-eklenen elemanı gösteren iteratörü (tutamaç boşsa `end()`'i) döndürür. `x.merge(y)` de
-`y`'nin elemanlarını kopyalamadan ve taşımadan `x`'e aktarır; `std::set`'te `x`'te
-eşdeğeri bulunan elemanlar `y`'de kalır:
+*move-only*'dir, yani kopyalanamaz ama taşınabilir (Kısım 13.7); eleman bu sırada
+kopyalanmaz ve taşınmaz. `std::set`'te bu `insert`'ün dönüş değeri `std::pair` değildir:
+`position` veri elemanı eklenen ya da eklemeyi engelleyen eşdeğer elemanı (tutamaç boşsa
+`end()`'i) gösterir, `inserted` veri elemanı eklemenin yapılıp yapılmadığını bildirir;
+eşdeğer bir eleman varsa ekleme yapılmaz ve eleman `node` veri elemanındaki tutamaçta
+kalır. `std::multiset`'te ise eklenen elemanı gösteren iteratörü (tutamaç boşsa `end()`'i)
+döndürür. `x.merge(y)` de `y`'nin elemanlarını kopyalamadan ve taşımadan `x`'e aktarır;
+`std::set`'te `x`'te eşdeğeri bulunan elemanlar `y`'de kalır:
 
 ```cpp
 std::set<std::string> sehir{"ankara", "bursa", "izmir"};

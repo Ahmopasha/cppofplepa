@@ -60,8 +60,8 @@ int main()
 
 Kısım 17.5'te anlatılan yerel `static` nesne de iş parçacığı güvenli biçimde, bir kez ilk
 değer alır; ilk değer verme sırasında hata gönderilirse bir sonraki geçişte yeniden
-denenir. Program boyunca tek olan bir nesne için, örneğin *Singleton*'da, bu yeter;
-`std::call_once` gerekmez. Aynı garanti bir fonksiyonu bir kez çağırmak için de
+denenir. Program boyunca tek olan bir nesne için, örneğin *Singleton*'da (Kısım 14.9), bu
+yeter; `std::call_once` gerekmez. Aynı garanti bir fonksiyonu bir kez çağırmak için de
 kullanılabilir (hemen çağrılan lambda: Kısım 12.5):
 
 ```cpp

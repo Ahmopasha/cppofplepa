@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.2 `std::string_view`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 11.2 `std::string_view`
@@ -48,3 +48,30 @@ izlemeniz gerekir.
 İkinci bir incelik: `std::string_view`'ün gösterdiği dizi **sonlandırıcı boş
 karakter içermek zorunda değildir.** `data()` döndürdüğü göstericiyi C arayüzlerine
 vermeyin; `std::string`'e çevirin.
+
+### Komut satırı argümanları
+
+`main`, `int main(int argc, char* argv[])` biçiminde tanımlanırsa `argc` argümanların
+sayısını, `argv[0]`'dan `argv[argc - 1]`'e kadar olan göstericiler de argümanların
+yazılarını verir. `argc` sıfırdan büyükse `argv[0]` programın çağrıldığı addır ya da
+boş yazıdır. `argv[argc]` her zaman boş göstericidir. Bütün argümanlar tek satırda bir
+`std::vector`'e alınabilir:
+
+```cpp
+int main(int argc, char* argv[])
+{
+    std::vector<std::string_view> args{argv, argv + argc};
+
+    for (auto a : args)
+        std::cout << a << '\n';
+
+    if (args.size() > 1 && args[1] == "--yardim")
+        std::cout << "kullanım: ...\n";
+}
+```
+
+`argv` ve `argv + argc` bir iteratör aralığıdır; her `char*`'dan bir `std::string_view`
+oluşturulur, yazılar kopyalanmaz. Görünümlerin sarkma tehlikesi yoktur: argüman yazıları
+`main` çalıştığı sürece geçerlidir, `args` da `main`'in yerel nesnesidir. Karşılaştırma
+da kolaylaşır: `args[1] == "--yardim"` yazıların içeriğini, `argv[1] == "--yardim"` ise
+iki göstericiyi karşılaştırır.

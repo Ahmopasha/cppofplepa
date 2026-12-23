@@ -21,4 +21,7 @@ int main()
 sonuna `return`'e rastlamadan ulaşılması `return 0;` ile aynı etkiyi yapar; değer döndüren
 sıradan fonksiyonlar arasında bu ayrıcalık yalnızca `main`'indir.
 
+`main` iki parametreyle de tanımlanabilir: `int main(int argc, char* argv[])`. Bu biçimde
+program, başlatılırken verilen komut satırı argümanlarını alır (Cilt II, Kısım 11.2).
+
 `std::cout` ve akım mekanizması Kısım 26'nın konusudur; buradaki kullanım yeterlidir.

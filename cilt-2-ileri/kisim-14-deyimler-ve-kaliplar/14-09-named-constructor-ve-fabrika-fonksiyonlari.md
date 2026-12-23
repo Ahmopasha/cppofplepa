@@ -1,12 +1,12 @@
 ---
 cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
-baslik: "14.9 Named constructor ve fabrika fonksiyonları"
+baslik: "14.9 Named constructor, fabrika fonksiyonları ve Singleton"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"
 ---
 
-## 14.9 *Named constructor* ve fabrika fonksiyonları
+## 14.9 *Named constructor*, fabrika fonksiyonları ve *Singleton*
 
 ### *Named constructor*
 
@@ -139,3 +139,103 @@ void kullan()
     tuket(std::move(s));                                  // s artık boş
 }
 ```
+
+### *Singleton*
+
+*Singleton*, bir sınıf türünden yalnızca tek bir nesne oluşturulabilmesini sağlayan
+kalıptır. Kurucu işlev `private` yapılır, tek nesneyi `static` bir üye fonksiyon verir.
+Eski kodda sık görülen biçimi bir gösterici kullanır:
+
+```cpp
+class Gunluk {
+public:
+    static Gunluk& ornek()
+    {
+        if (!p_)
+            p_ = new Gunluk;
+        return *p_;
+    }
+    Gunluk(const Gunluk&) = delete;
+    Gunluk& operator=(const Gunluk&) = delete;
+
+private:
+    Gunluk() = default;
+    static Gunluk* p_;
+};
+
+Gunluk* Gunluk::p_ = nullptr;
+```
+
+Bu biçimin iki kusuru vardır. Nesne hiç yok edilmez, sonlandırıcı işlevi çalışmaz. İki iş
+parçacığı `ornek`'i aynı anda ilk kez çağırırsa `p_` üzerinde data race oluşur (Cilt I,
+Kısım 27.2). Kısım 17.5'teki *Meyers singleton*, tek nesneyi yerel `static` nesne yaparak
+ikisini de giderir:
+
+```cpp
+class Gunluk {
+public:
+    static Gunluk& ornek()
+    {
+        static Gunluk g;                   // ilk çağrıda, bir kez oluşturulur
+        return g;
+    }
+    Gunluk(const Gunluk&) = delete;
+    Gunluk& operator=(const Gunluk&) = delete;
+    void yaz(std::string_view s) { std::cout << s << '\n'; }
+
+private:
+    Gunluk() = default;
+};
+
+void f()
+{
+    Gunluk::ornek().yaz("basladi");
+    auto& g = Gunluk::ornek();             // aynı nesne
+    auto k = Gunluk::ornek();              // sentaks hatası: kopyalama silinmiş
+    g.yaz("bitti");
+}
+```
+
+Kopyalayan fonksiyonlar silinmeseydi son `auto` satırı ikinci bir `Gunluk` nesnesi
+oluştururdu. Onları bildirmek taşıyan fonksiyonların bildirilmesini de engeller (Kısım
+2.2).
+
+Aynı kod birçok sınıf için gerekiyorsa CRTP (Kısım 6.13) ile bir kez yazılabilir:
+
+```cpp
+template<typename T>
+class Singleton {
+public:
+    static T& ornek()
+    {
+        static T nesne;
+        return nesne;
+    }
+    Singleton(const Singleton&) = delete;
+    Singleton& operator=(const Singleton&) = delete;
+
+protected:
+    Singleton() = default;
+};
+
+class Ayarlar : public Singleton<Ayarlar> {
+public:
+    int duzey() const { return duzey_; }
+
+private:
+    friend class Singleton<Ayarlar>;       // ornek, private kurucu işlevi çağırabilsin
+    Ayarlar() = default;
+    int duzey_ = 3;
+};
+
+int d = Ayarlar::ornek().duzey();          // 3
+```
+
+Türemiş sınıf, kurucu işlevini `private` yapmalı, `ornek` onu çağırabilsin diye de
+`Singleton<T>`'yi `friend` bildirmelidir; kurucu işlev `public` olsaydı ikinci bir nesne
+oluşturulabilirdi. Kopyalama yasağı taban sınıftan gelir.
+
+*Singleton* nesnesine programın her yerinden erişilebilir; bu yüzden global bir değişkenin
+sakıncalarını taşır. Bir fonksiyonun onu kullandığı bildiriminden anlaşılmaz ve sınamada
+yerine kolayca başka bir nesne konamaz. Nesneyi parametre olarak vermek bu bağımlılığı
+görünür kılar (Kısım 14.11).

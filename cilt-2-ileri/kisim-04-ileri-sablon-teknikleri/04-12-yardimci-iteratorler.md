@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.12 Yardımcı iteratörler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 4.12 Yardımcı iteratörler
@@ -44,3 +44,50 @@ std::vector<std::string> hedef{
 ```
 
 Kaynak kaptaki elemanlar artık kaynağı devralınmış durumdadır (bkz. Kısım 2.5).
+
+### Bir çıkış iteratörü yazmak
+
+`std::copy` gibi klasik algoritmaların bir çıkış iteratöründen istediği azdır:
+kopyalanabilmeli, atanabilmeli, `*it = deger`, `++it`, `it++` ve `*it++ = deger`
+işlemlerini sunmalıdır. Bu işlemlerin gerçekten bir kabın elemanına erişmesi gerekmez.
+`std::ostream_iterator`'ın sadeleştirilmiş bir benzeri şöyle yazılır:
+
+```cpp
+template<typename T>
+class AkimYazici {
+public:
+    using iterator_category = std::output_iterator_tag;
+    using value_type        = void;
+    using difference_type   = std::ptrdiff_t;
+    using pointer           = void;
+    using reference         = void;
+
+    explicit AkimYazici(std::ostream& os, const char* ayirici = "")
+        : os_{&os}, ayirici_{ayirici} { }
+
+    AkimYazici& operator=(const T& deger)
+    {
+        *os_ << deger << ayirici_;
+        return *this;
+    }
+    AkimYazici& operator*() { return *this; }
+    AkimYazici& operator++() { return *this; }
+    AkimYazici& operator++(int) { return *this; }
+
+private:
+    std::ostream* os_;
+    const char* ayirici_;
+};
+
+std::vector<int> v{3, 1, 2};
+std::copy(v.begin(), v.end(), AkimYazici<int>{std::cout, " | "});  // yazılan: 3 | 1 | 2 |
+```
+
+Bütün iş atama operatöründedir. `*` ve `++` nesnenin kendisini döndürür; `*it = 3`
+ifadesi bu yüzden `it = 3` ile aynıdır ve akıma yazar. Ayırıcı, sonuncusu dahil her
+değerden sonra yazılır; ayırıcı verilmiş bir `std::ostream_iterator` da böyle davranır.
+
+Akım, referans değil gösterici olarak saklanır: iteratörler atanabilir olmalıdır, referans
+türünden bir veri elemanı ise sınıfın örtülü bildirilen kopyalayan atama fonksiyonunun
+silinmesine yol açar. `os` bir dosya akımı da olabilir (Cilt I, Kısım 26.5); algoritma
+aradaki farkı görmez.

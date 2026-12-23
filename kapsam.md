@@ -64,13 +64,13 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok |
 |---|---|---|---|---|
-| C++ | 389 | 381 | 5 | 3 |
-| İleri C++ | 253 | 216 | 8 | 29 |
+| C++ | 389 | 384 | 4 | 1 |
+| İleri C++ | 253 | 218 | 6 | 29 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
-**A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları).
-Konu konu:
+**A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları);
+2026-12'de tamamlandı. Konu konu:
 
 - **Kütüphane:** tamamlandı. `std::pair`, `std::tuple` ve `std::initializer_list`
   I 23.25–23.27'de, `std::bitset` I 23.28'de, `std::ratio` I 28.1'de, `std::chrono`
@@ -95,10 +95,15 @@ Konu konu:
   *stateless lambda*'nın varsayılan kurulması ve değerlendirilmeyen operandda lambda
   II 12.8'de, lambdada paket açma II 12.9'da, sabit ifadede tanımsız davranış II 18.5'te
   eklendi. `std::is_constant_evaluated`, B grubundaki `if consteval` ile birlikte yazılacak.
+- **Temel konular ve hata yönetimi:** tamamlandı. Koşullu derleme I 0.6'da, birden çok
+  `return` deyiminde tür çıkarımı I 4.6'da, `assert` I 18.11'de, dinamik hata belirtimi
+  II 13.2'de, çıkış iteratörü yazmak II 4.12'de, komut satırı argümanları II 11.2'de
+  eklendi.
 - **Sınıflar:** tamamlandı. Türemiş sınıfta kopyalama ve taşıma I 17.11'de, kalıtımla
   alınan kurucu işlevler I 17.12'de, ikisinin çoklu kalıtımdaki durumu II 6.10'da,
   *fast pimpl* ve `const` erişim II 14.2'de, *named constructor* ve fabrika fonksiyonları
-  II 14.9'da, *strong type* II 14.10'da eklendi.
+  II 14.9'da, *Singleton* II 14.9'da, *strong type* II 14.10'da, SOLID ilkeleri
+  II 14.11'de, *move-only* sınıflar II 2.3'te eklendi.
 - **Eşzamanlılık:** kalan konu yok; *happens-before* II 15.1'de, deadlock,
   `std::recursive_mutex` ve `std::timed_mutex` II 15.3'te, `std::this_thread` II 15.2'de,
   `std::atomic<std::shared_ptr>` II 15.8'de, `std::call_once` II 15.11'de, semaforlar
@@ -115,16 +120,15 @@ parameter*, *proxy*, *virtual friend*, *local buffer optimization*,
 (`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
 
 **C. Kapsam kararı verilen konular.** Kullanıcı kararı (2026-12-23): SOLID ilkeleri, komut
-satırı argümanları ve koşullu derleme kitaba girer; `<cstdarg>` ile `printf` benzeri
+satırı argümanları ve koşullu derleme kitaba girdi; `<cstdarg>` ile `printf` benzeri
 fonksiyon girmez (aynı işi `std::format` yapıyor). C++17'de kaldırılan dinamik hata
-belirtimi ve `std::unexpected` Cilt II 13.2'ye Standart Notu olarak girer (2026-12-07).
-Girecek dördü henüz yazılmadı.
+belirtimi ve `std::unexpected` Cilt II 13.2'ye Standart Notu olarak girdi (2026-12-07).
 
 ---
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 381 anlatılıyor · 5 kısmen · 3 yok.
+**Özet (389 madde):** 384 anlatılıyor · 4 kısmen · 1 yok.
 
 ### Doğrulanan adaylar
 
@@ -139,14 +143,12 @@ doğrulandı:
 | Attribute'lar | Kendi başlığı: C++ 51654 (d. 42) | Ayrı başlık yok; `[[nodiscard]]` örnekleri d. 12–20 | Yalnızca `[[no_unique_address]]` (II 6.8, II 14.8) | Doğrulandı: yok |
 | `decltype(auto)` | Geçmiyor | İleri 4251 (d. 5), 41 satır | I 0.2 tablosunda, II 9.2'de geçiyor | Doğrulandı: yok |
 | Semaforlar, `std::call_once` | Geçmiyor | İleri 43784 vb. (d. 44) | — | İleri C++ tablosunda ele alınacak |
-| Koşullu derleme | Ayrı ders yok; yalnızca örneklerde | — | I 0.3, I 0.4 (başlık koruması) | Notlarda konu olarak işlenmiyor; programda da yok (ek tablo) |
+| Koşullu derleme | Ayrı ders yok; yalnızca örneklerde | — | I 0.3, I 0.4 (başlık koruması) | Notlarda konu olarak işlenmiyor; programda da yok (ek tablo); I 0.6'da eklendi (2026-12) |
 
 ### Kitapta olmayan konular
 
 `yok` satırları konu konu:
 
-- **Hata yönetimi:** dinamik hata belirtimi ve `std::unexpected` (C++17'de kaldırıldı;
-  Cilt II 13.2'ye not olarak girecek).
 - **Diğer:** derleyici eklentileri.
 
 ### Programa göre tablo
@@ -366,8 +368,8 @@ doğrulandı:
 | exception  güvenliği için akıllı göstericilerin kullanımı (exception handling & smart pointers) | C++ 1129 (d. 3) | I 18.6; I 25 | anlatılıyor |  |
 | işlev try blokları (function try block) | C++ 21055 (d. 21) (metin) | II 13.5 | anlatılıyor |  |
 | noexcept belirleyicisi (noexcept specifier) | C++ 20843 (d. 21); İleri 997 (d. 2) | II 13.2; I 18.8 | anlatılıyor |  |
-| beklenmeyen hata nesnesi (unexpected excetion) | C++ 20957 (d. 21) | — | yok | Dinamik hata belirtimi (C++17'de kaldırıldı); notlarda C++ 20957 "Exception Specification (Deprecated)". Kullanıcı kararı (2026-12-07): Cilt II 13.2'ye Standart Notu |
-| std::unexpected_exception | C++ 20967 (d. 21) (metin) | — | yok | `std::unexpected` C++17'de kaldırıldı. Kullanıcı kararı (2026-12-07): Cilt II 13.2'ye Standart Notu |
+| beklenmeyen hata nesnesi (unexpected excetion) | C++ 20957 (d. 21) | II 13.2 (Standart Notu) | anlatılıyor | Dinamik hata belirtimi (C++17'de kaldırıldı); Aşama 3'te eklendi (2026-12) |
+| std::unexpected_exception | C++ 20967 (d. 21) (metin) | II 13.2 (Standart Notu) | anlatılıyor | `std::unexpected` fonksiyonu C++17'de kaldırıldı; Aşama 3'te eklendi (2026-12) |
 | std::exception sınıfı ve hiyerarşisi | C++ 19136 (d. 20); İleri 35642 (d. 32) | I 18.4 | anlatılıyor |  |
 | ↳ std::exception sınıfı ve what sanal fonksiyonu | C++ 11925 (d. 16) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::logic_error | C++ 19141 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
@@ -454,7 +456,7 @@ doğrulandı:
 | ↳ std::advance | C++ 26635 (d. 26); İleri 12144 (d. 12) | I 23.2 | anlatılıyor |  |
 | ↳ std::distance | C++ 26774 (d. 26) | I 23.2 | anlatılıyor |  |
 | iterator uyumlandırıcıları (iterator adaptors) | İleri 5063 (d. 6) | II 4.12 | anlatılıyor |  |
-| ↳ akım iteratörleri (stream iterators) | C++ 27706 (d. 26) | II 4.12 | kısmen | Yalnızca örnekte |
+| ↳ akım iteratörleri (stream iterators) | C++ 27706 (d. 26) | II 4.12 | anlatılıyor | Çıkış iteratörü yazmak Aşama 3'te eklendi (2026-12) |
 | ↳ reverse iterators | C++ 29566 (d. 28); İleri 5063 (d. 6) | I 23.2 | anlatılıyor |  |
 | ↳ move iterators | İleri 5065 (d. 6) (metin) | II 4.12 | anlatılıyor |  |
 | ↳ insert iterators | İleri 5063 (d. 6) | II 4.12 | anlatılıyor |  |
@@ -595,15 +597,15 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |
 | Sınıf içi ilk değer verme (*default member initializer*) | C++ 3702 (d. 7) | I 12.11 | anlatılıyor |  |
-| *Singleton* | C++ 5984 (d. 10) | II 17.5 (Meyers singleton) | kısmen |  |
+| *Singleton* | C++ 5984 (d. 10) | II 14.9; II 17.5 (Meyers singleton) | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | *Named constructor* deyimi | C++ 6042 (d. 10) | II 14.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Kısıtlı çok biçimlilik | C++ 17821 (d. 19) | II 6.9 | anlatılıyor |  |
 | CRTP | C++ 18570 (d. 19) | II 6.13 | anlatılıyor | İleri C++ programında da var |
 | *Exception Dispatcher* deyimi | C++ 20718 (d. 21) | II 14.6 | anlatılıyor |  |
-| Dinamik hata belirtimi (*exception specification*) | C++ 20957 (d. 21) | — | yok | C++17'de kaldırıldı; program maddesi 200 ile aynı konu |
-| `assert` (çalışma zamanı doğrulaması) | C++ 18585 (d. 20) | — | yok |  |
-| SOLID ilkeleri | C++ 10162 (d. 14) | — | yok | Dilden bağımsız tasarım ilkeleri |
-| Koşullu derleme (`#if`, `#ifdef`) | C++ 6824 (d. 11) | I 0.3, I 0.4 (başlık koruması) | kısmen | Notlarda ayrı ders yok; yalnızca örneklerde: başlık koruması, `__cplusplus` (C++ 2262), sürüm seçimi (C++ 10901), hata ayıklama kipi (C++ 51903) |
+| Dinamik hata belirtimi (*exception specification*) | C++ 20957 (d. 21) | II 13.2 (Standart Notu) | anlatılıyor | C++17'de kaldırıldı; program maddesi 200 ile aynı konu; Aşama 3'te eklendi (2026-12) |
+| `assert` (çalışma zamanı doğrulaması) | C++ 18585 (d. 20) | I 18.11 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| SOLID ilkeleri | C++ 10162 (d. 14) | II 14.11 | anlatılıyor | Aşama 3'te eklendi (2026-12); notlarda yalnızca S açıklanıyor, ötekiler özgün makalelerden |
+| Koşullu derleme (`#if`, `#ifdef`) | C++ 6824 (d. 11) | I 0.4, I 0.6, I 9.9, I 16.6 | anlatılıyor | Aşama 3'te eklendi (2026-12). Notlarda ayrı ders yok; yalnızca örneklerde: başlık koruması, `__cplusplus` (C++ 2262), sürüm seçimi (C++ 10901), hata ayıklama kipi (C++ 51903) |
 
 ### Programda olup notlarda olmayan konular
 
@@ -642,7 +644,7 @@ notlarda karşılık bulunamadı.
 | reference qualifiers & move semantics | İleri 4664 (d. 6) | II 16.2 | anlatılıyor |  |
 | moved-from state | İleri 610 (d. 2) (metin) | II 2.5 | anlatılıyor |  |
 | move semantics & exception guarantees | İleri 401 (d. 1) (metin) | II 2.6 | anlatılıyor |  |
-| move only types | İleri 4773 (d. 6) | II 2.3 | kısmen | "Yalnızca taşınabilir tür" ayrı ele alınmıyor; kopyalanabilirlik tasarımı içinde |
+| move only types | İleri 4773 (d. 6) | II 2.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | copy elision | İleri 767 (d. 2); C++ 6091 (d. 10) | II 3 | anlatılıyor |  |
 | ↳ temporary materialization | — | II 1.1.5, II 3.3 | anlatılıyor | Kitapta *materialization* adıyla |
 | ↳ mandatory copy elision | — | II 3.3 | anlatılıyor |  |
@@ -675,7 +677,7 @@ notlarda karşılık bulunamadı.
 | decltype specifier | İleri 4247 (d. 5); C++ 834 (d. 3) | II 1.1.4 | anlatılıyor |  |
 | decltype(auto) | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | trailing return type | İleri 7156 (d. 7); C++ 1341 (d. 4) | I 4.6 | anlatılıyor |  |
-| auto return type type deduction in lambda expressions | C++ 29835 (d. 28) (metin) | I 24.2, I 4.6 | kısmen | Birden çok `return` deyiminde çıkarılan türün aynı olması gerektiği yazmıyor |
+| auto return type type deduction in lambda expressions | C++ 29835 (d. 28) (metin) | I 24.2, I 4.6 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | type deductions in function & class templates | İleri 3687 (d. 5); C++ 830 (d. 3) | I 22.2; II 4.7 | anlatılıyor |  |
 | deduction guides | İleri 10080 (d. 10) | II 4.7 | anlatılıyor |  |
 | **array type** | | | | |
@@ -919,7 +921,7 @@ notlarda karşılık bulunamadı.
 | *Exception Tracker* deyimi | İleri 24422 (d. 24) | II 14.6 | anlatılıyor |  |
 | *Fragile Base Class Problem* | İleri 25460 (d. 25) | II 6.12 | anlatılıyor |  |
 | Numaralandırma türleri için `operator|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
-| Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | — | yok |  |
+| Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | II 11.2; I 0.5 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `printf` benzeri, `std::string` döndüren fonksiyon (`<cstdarg>`) | İleri 33619 (d. 25) | — | bilinçli olarak dışarıda | Kullanıcı kararı (2026-12-23) |
 | `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Koşullu `explicit` (`explicit(bool)`, C++20) | İleri 37419 (d. 34) | II 16.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
