@@ -65,6 +65,7 @@ tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar
                                      sonuçları
 terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki
                                      "Terimler" bölümü buradan üretilir
+.github/ISSUE_TEMPLATE/bildirim.yml  okurların doldurduğu bildirim formu
 BAKIM.md                             güncellik kontrolü ve yazım kuralları
 DEGISIKLIKLER.md                     sürümler arası değişiklikler
 YOL_HARITASI.md                      bakım ve geliştirme için sıradaki işler
@@ -204,8 +205,9 @@ kararlar ve son onay çalışmanın sahibine aittir.
 
 ## Hata bildirimi
 
-Yanlış, eksik ya da güncelliğini yitirmiş bulduğunuz yerler için bir **issue**
-açabilirsiniz. İlgili dosyanın yolunu ya da cilt ve başlık numarasını belirtmeniz
-yeterli.
+Yanlış, eksik ya da güncelliğini yitirmiş bulduğunuz yerleri
+[bildirim formuyla](https://github.com/Ahmopasha/cppofplepa/issues/new/choose)
+bildirebilirsiniz. Cilt ve başlık numarasını, PDF'teki sayfayı ya da dosyanın yolunu
+belirtmeniz yeterli.
 
 Düzeltmeler sürüm numarası artırılarak yayımlanır; değişiklikler `DEGISIKLIKLER.md`'de.

@@ -58,6 +58,9 @@ bakımda karşılaşılan değişiklikler için de geçerlidir:
 | Terim farkı | Aynı kavram için iki terim | Standart terim birincildir; diğeri ilk geçtiği yerde parantez içinde verilir; `terim_sozlugu.md` güncellenir |
 | Bağlam farkı | Aynı konu iki yerde anlatılıyor | Tek yerde anlatılır, diğer yer oraya atıf yapar |
 
+Okur bildirimleri `.github/ISSUE_TEMPLATE/bildirim.yml` formuyla gelir. Formun ilk altı
+seçeneği bu tablonun satırlarıdır; tablo değişirse form da güncellenir.
+
 En sık yapılan hata, derinlik farkını standart değişikliği sanmaktır: bir anlatımın eski
 olması dilin değiştiği anlamına gelmez. Kutu açmadan önce değişikliğin hangi standartla
 geldiğini doğrulayın.

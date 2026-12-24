@@ -8,6 +8,8 @@
   - PDF'in sonuna "Terimler" bölümü: terim sözlüğünün İngilizce → Türkçe ve Türkçe →
     İngilizce, alfabetik iki listesi. Çevrilmeyen terimler yalnızca birinci listede;
     başlık numaraları tıklanabilir. Leanpub içindekiler listesine de eklendi.
+  - Okur bildirimleri için GitHub formu (`.github/ISSUE_TEMPLATE/`). Cilt I'in ön metni ve
+    README forma yönlendiriyor.
 - Aşama 3 (ders notlarında olup kitapta olmayan konular; envanter `kapsam.md`):
   - Cilt I 2.2: "İlk değer vermeli `if` ve `switch`" bölümü. Başlangıç deyimi, fazladan
     blokla tek farkla eşdeğerlik ([stmt.if]/3, [stmt.switch]/7), `else` dalında

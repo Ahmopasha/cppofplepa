@@ -1,0 +1,43 @@
+# İlk altı seçenek BAKIM.md'deki "Değişikliğin türüne göre ne yapılır" tablosunun
+# satırlarıdır, sırasıyla: hata, standart değişikliği, derinlik farkı, derleyici farkı,
+# terim farkı, bağlam farkı. Tablo değişirse form da güncellenir.
+name: Hata ya da öneri bildir
+description: Kitapta yanlış, eksik ya da eskimiş bulduğunuz bir yeri bildirin.
+body:
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Ne bildiriyorsunuz?
+      options:
+        - Yanlış bilgi ya da hatalı kod
+        - Yeni bir standartla eskimiş bilgi
+        - Eksik ya da yetersiz anlatım
+        - Kod, derleyiciden derleyiciye farklı davranıyor
+        - Terim tutarsız ya da anlaşılmıyor
+        - Aynı konu iki yerde farklı anlatılıyor
+        - Başka / emin değilim
+    validations:
+      required: true
+  - type: input
+    id: yer
+    attributes:
+      label: Kitabın neresinde?
+      description: Cilt ve başlık numarası, PDF'teki sayfa numarası ya da depodaki dosya yolu.
+      placeholder: Cilt I 12.13
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Ne yazıyor, ne olmalı?
+      description: Varsa kaynağınızı (standart maddesi, bağlantı) ya da sorunu gösteren kısa bir kodu da ekleyin.
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Hangi sürümü okuyorsunuz?
+      description: Sürüm numarası PDF'in kapağında yazar. Hata yeni sürümde düzeltilmiş olabilir.
+      placeholder: "1.1"
+    validations:
+      required: false

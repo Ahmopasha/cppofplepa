@@ -2,7 +2,7 @@
 cilt: "I — Temel"
 baslik: "Ön metin"
 kaynak: "derleyen"
-son_kontrol: "2026-10 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 # C++ — Cilt I
@@ -24,3 +24,7 @@ alınmaz. Basitleştirme vardır, yanıltma yoktur. Bu cilt C++20 ve önceki sta
 yazıldı; C++23 ile gelenlerden kitapta yer alanlar Cilt II'dedir.
 
 Bölüm sonlarındaki geçiş kutuları, o konunun Cilt II'de nereden devam ettiğini gösterir.
+
+Yanlış, eksik ya da eskimiş bir yer bulursanız
+<https://github.com/Ahmopasha/cppofplepa/issues/new/choose> adresindeki formla
+bildirebilirsiniz (GitHub hesabı gerekir).
