@@ -13,9 +13,12 @@
 \definecolor{shadecolor}{HTML}{F2F2EF}
 % kod bloklarina hafif zemin
 \usepackage{mdframed}
+% pandoc'un kendi zemini (Shaded) kapatilir: mdframed onun icindeyken sayfaya bolunemiyor,
+% bir sayfadan uzun kod blogunda TeX "capacity exceeded" hatasiyla duruyor
+\makeatletter\@ifundefined{Shaded}{}{\renewenvironment{Shaded}{}{}}\makeatother
 \surroundwithmdframed[linewidth=0.4pt,linecolor=kutucerceve,backgroundcolor=kodzemin,
   innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=5pt,innerbottommargin=5pt,
-  skipabove=6pt,skipbelow=6pt]{Highlighting}
+  skipabove=10pt,skipbelow=10pt]{Highlighting}
 % tablolar kucuk punto
 \let\eskilongtable\longtable
 \def\longtable{\small\eskilongtable}

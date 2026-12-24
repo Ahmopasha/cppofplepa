@@ -10,8 +10,12 @@
 4. Terim uyarısı: "İstisna" sütunundaki öbek satır sonunda bölünse de uyarı vermez, başka
    kullanım uyarı verir; bırakılan öbek de satır sonunda bölünse bile yakalanır.
 5. Leanpub içindekiler listesinde italik ve kod yazımı HTML'e çevrilir.
+6. Terim sözlüğü: Türk alfabesiyle sıralanır, çevrilmeyen terim yalnızca birinci listeye girer,
+   başlık numaraları birleşik kitapta var olan başlıklara bağlanır; hatalı satır uyarı verir.
+7. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler (pandoc ve xelatex varsa).
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -81,6 +85,88 @@ class TestLeanpubBasligi(unittest.TestCase):
     def test_inline_markup_becomes_html(self):
         self.assertEqual(derle.satir_ici_html("Kısım 31 — *Attribute*'lar"), "Kısım 31 — <em>Attribute</em>'lar")
         self.assertEqual(derle.satir_ici_html("`void*` ve `T*`"), "<code>void*</code> ve <code>T*</code>")
+
+
+def terim(ing, tr="karşılık", yer="Cilt I 2.1", satir=1):
+    return {"ing": ing, "tr": tr, "yer": yer, "satir": satir}
+
+
+class TestTerimSozlugu(unittest.TestCase):
+    NUMARALAR = {"I": {"2", "2.1", "2.4.1"}, "II": {"9.8"}}
+
+    def uyarilar(self, *terimler):
+        bulunan = []
+        eski, derle.uyar = derle.uyar, bulunan.append
+        try:
+            derle.terim_yerlerini_denetle(terimler, self.NUMARALAR)
+        finally:
+            derle.uyar = eski
+        return bulunan
+
+    def test_turkish_alphabet_order(self):
+        dogru = ["akım", "akım iteratörü", "alt", "C yazısı", "çürüme", "dağılım", "gerçekleme", "gölgelenme",
+                 "ısı", "iteratör", "`requires` cümlesi", "saf", "şablonlu", "uygun", "üye"]
+        self.assertEqual(sorted(reversed(dogru), key=derle.siralama_anahtari), dogru)
+        self.assertEqual(derle.siralama_anahtari("İkili"), derle.siralama_anahtari("ikili"))
+
+    def test_english_capital_i_sorts_as_i(self):
+        metin = derle.terimler_bolumu([terim("IIFE"), terim("identifier"), terim("hint"), terim("iterator")])
+        self.assertEqual(re.findall(r"^\| (\w+) \| karşılık", metin, re.M), ["hint", "identifier", "IIFE", "iterator"])
+
+    def test_untranslated_terms_are_only_in_first_list(self):
+        ilk, ikinci = derle.terimler_bolumu([
+            terim("scope", "kapsam"), terim("deadlock", "çevrilmedi"),
+            terim("vptr", "çevrilmedi (gerçekleme kavramı)")]).split("## Türkçe → İngilizce")
+        for ing in ("scope", "deadlock", "vptr"):
+            self.assertIn(f"| {ing} |", ilk)
+        self.assertIn("| kapsam | scope |", ikinci)
+        self.assertNotIn("deadlock", ikinci)
+        self.assertNotIn("vptr", ikinci)
+
+    def test_places_become_links(self):
+        self.assertEqual(derle.yer_baglantilari("Cilt I 2.4.1 (ayrıntısı Cilt II 9.8)"),
+                         "[Cilt\u00a0I\u00a02.4.1](#c1-2-4-1) (ayrıntısı [Cilt\u00a0II\u00a09.8](#c2-9-8))")
+        self.assertEqual(derle.yer_baglantilari("Cilt I 2.1, 2.4.1"),
+                         "[Cilt\u00a0I\u00a02.1](#c1-2-1), [2.4.1](#c1-2-4-1)")
+
+    def test_headings_get_ids_outside_code(self):
+        self.assertEqual(derle.basliklari_indir("# Kısım 2 — Ad\n## 2.1 Ad\n### Ara başlık\n```\n# 2.1 x\n```", "II"),
+                         "## Kısım 2 — Ad {#c2-2}\n### 2.1 Ad {#c2-2-1}\n#### Ara başlık\n```\n# 2.1 x\n```")
+
+    def test_bad_rows_are_reported(self):
+        self.assertEqual(self.uyarilar(terim("scope"), terim("task", yer="Cilt I 2 (Cilt II 9.8)")), [])
+        for kotu in (terim("deep / shallow copy"), terim("x", yer="Cilt I 2.9"), terim("x", yer="Cilt II 2.1"),
+                     terim("x", yer="2.1"), terim("x", yer="—")):
+            self.assertEqual(len(self.uyarilar(kotu)), 1, kotu)
+        self.assertEqual(len(self.uyarilar(terim("Scope"), terim("scope", satir=2))), 1)
+
+    def test_every_link_in_book_has_one_target(self):
+        cikti = tempfile.mkdtemp(prefix="derle-cikti-")
+        try:
+            subprocess.run([sys.executable, os.path.join(ARACLAR, "derle.py"), "--cikti", cikti],
+                           cwd=KOK, capture_output=True, check=True)
+            with open(os.path.join(cikti, "kitap_birlesik.md"), encoding="utf-8") as f:
+                metin = f.read()
+        finally:
+            shutil.rmtree(cikti, ignore_errors=True)
+        hedefler = re.findall(r"^#+ .* \{#(c[12]-[\d-]+)\}$", metin, re.M)
+        self.assertEqual(len(hedefler), len(set(hedefler)))
+        baglantilar = set(re.findall(r"\]\(#([^)]+)\)", metin))
+        self.assertGreater(len(baglantilar), 100)
+        self.assertEqual(baglantilar - set(hedefler), set())
+
+
+@unittest.skipUnless(shutil.which("pandoc") and shutil.which("xelatex"), "pandoc ya da xelatex yok")
+class TestPdfBicimi(unittest.TestCase):
+    def test_code_block_longer_than_a_page(self):
+        klasor = tempfile.mkdtemp(prefix="pdf-")
+        try:
+            with open(os.path.join(klasor, "a.md"), "w", encoding="utf-8") as f:
+                f.write("Metin.\n\n```cpp\n" + "int x = 0;   // yorum\n" * 150 + "```\n")
+            r = subprocess.run(derle.pandoc_komutu("a.md", "a.pdf"), cwd=klasor, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        finally:
+            shutil.rmtree(klasor, ignore_errors=True)
 
 
 class TestBeklenenCikis(unittest.TestCase):

@@ -36,6 +36,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 
 ## 2. İngilizce → Türkçe
 
+Bu bölümü `araclar/derle.py` okur: satırlar alfabetik sıraya dizilip kitabın sonundaki
+"Terimler" bölümüne, "çevrilmedi" ile başlayanlar dışındakiler Türkçe → İngilizce
+listeye de girer. Bu yüzden **her satırda tek terim** bulunur ve son sütun var olan bir
+başlığı gösterir.
+
 ### Temel kavramlar
 
 | İngilizce | Türkçe | İlk geçtiği yer |
@@ -68,7 +73,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | enumerator | numaralandırıcı | Cilt I 1.8 |
 | underlying type | temel tür | Cilt I 1.8 |
 | language linkage | dil bağlantısı | Cilt I 1.10 |
-| complete / incomplete type | tamamlanmış / tamamlanmamış tür | Cilt I 2.6 |
+| complete type | tamamlanmış tür | Cilt I 2.6 |
+| incomplete type | tamamlanmamış tür | Cilt I 2.6 |
 | padding | dolgu | Cilt II 17.8 |
 | alignment | hizalama | Cilt II 17.8 |
 | strict aliasing | katı örtüşme kuralı | Cilt II 11.7 |
@@ -77,13 +83,18 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | literal type | literal tür | Cilt II 18.1 |
 | explicit object parameter | açık nesne parametresi | Cilt II 12.6 |
 | defect report | kusur raporu | Cilt II 17.6 |
+| attribute | çevrilmedi | Cilt I 31.1 |
 
 ### Değer kategorileri ve referanslar
 
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
 | value category | değer kategorisi | Cilt I 2.4.1 |
-| L-Value / R-Value / PR-Value / X-Value / GL-Value | çevrilmedi, olduğu gibi kullanılır | Cilt I 2.4.2 (PR-Value, GL-Value: 2.4.3) |
+| L-Value | çevrilmedi | Cilt I 2.4.2 |
+| R-Value | çevrilmedi | Cilt I 2.4.2 |
+| X-Value | çevrilmedi | Cilt I 2.4.3 |
+| PR-Value | çevrilmedi | Cilt I 2.4.3 |
+| GL-Value | çevrilmedi | Cilt I 2.4.3 |
 | reference collapsing | referans çökmesi | Cilt II 1.2.2 |
 | forwarding reference *(universal reference)* | çevrilmedi | Cilt I 8.9 (ayrıntısı Cilt II 1.2.1) |
 | perfect forwarding | mükemmel gönderim | Cilt II 1.2.5 |
@@ -105,17 +116,20 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 |---|---|---|
 | data member | veri elemanı | Cilt I 12.2 |
 | member function | üye fonksiyon | Cilt I 12.2 |
-| type member / nested type | tür üyesi / içsel tür | Cilt I 12.2, 12.18 |
+| type member | tür üyesi | Cilt I 12.2 |
+| nested type | içsel tür | Cilt I 12.18 |
 | constructor | kurucu işlev | Cilt I 12.8 |
 | destructor | sonlandırıcı işlev | Cilt I 12.9 |
 | access specifier | erişim belirleyicisi | Cilt I 12.3 |
-| delegation / delegating constructor | devretme / devreden kurucu işlev | Cilt I 12.12 |
+| delegation | devretme | Cilt I 12.12 |
+| delegating constructor | devreden kurucu işlev | Cilt I 12.12 |
 | converting constructor | dönüştüren kurucu işlev | Cilt I 12.13 |
 | inherited constructor | kalıtımla alınan kurucu işlev | Cilt I 17.12 |
 | target constructor | hedef kurucu işlev | Cilt I 12.12 |
 | ill-formed, no diagnostic required | derleyicinin bildirmek zorunda olmadığı hata | Cilt I 12.12 |
 | special member functions | özel üye fonksiyonlar | Cilt I 13.1 |
-| shallow / deep copy | sığ / derin kopyalama | Cilt I 13.5 |
+| shallow copy | sığ kopyalama | Cilt I 13.5 |
+| deep copy | derin kopyalama | Cilt I 13.5 |
 | memberwise copy | üye üye kopyalama | Cilt I 13.2 |
 | object slicing | nesne dilimlenmesi | Cilt I 17.9 |
 | upcasting | çevrilmedi | Cilt I 17.4 |
@@ -124,7 +138,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | virtual inheritance | sanal kalıtım | Cilt II 6.11 |
 | covariant return type | çevrilmedi | Cilt II 6.4 |
 | final overrider | son geçersiz kılan | Cilt II 6.1 |
-| vtable, vptr | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
+| vtable | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
+| vptr | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
 | empty base optimization | çevrilmedi | Cilt II 6.8 |
 | standard-layout class | standart düzenli sınıf | Cilt II 6.8 |
 | aggregate | bileşik tür | Cilt I 3.10 |
@@ -145,7 +160,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
-| function overloading, overload | çevrilmedi | Cilt I 9.1 |
+| function overloading | çevrilmedi | Cilt I 9.1 |
+| overload | çevrilmedi | Cilt I 9.1 |
 | operator overloading | çevrilmedi | Cilt I 14.1 |
 | three-way comparison operator | üç yollu karşılaştırma operatörü | Cilt I 14.5 (ayrıntısı Cilt II 16.4) |
 | hash function | karma fonksiyonu | Cilt I 23.4 |
@@ -176,7 +192,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | pattern (pack expansion) | desen | Cilt II 4.5 |
 | fold expression | katlama ifadesi | Cilt II 4.6 |
 | deduction guide | çevrilmedi | Cilt II 4.7 |
-| dependent / non-dependent name | bağımlı / bağımsız isim | Cilt I 23.17 (Cilt II 4.9) |
+| dependent name | bağımlı isim | Cilt I 23.17 (Cilt II 4.9) |
+| non-dependent name | bağımsız isim | Cilt II 4.9 |
 | alias template | eş isim şablonu | Cilt II 4.10 |
 | variable template | değişken şablonu | Cilt II 4.10 |
 | immediate context | doğrudan bağlam | Cilt II 4.8 |
@@ -192,6 +209,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | partition point | bölme noktası | Cilt I 23.20 |
 | binary search | ikili arama | Cilt I 23.21 |
 | binary tree | ikili ağaç | Cilt I 23.22 |
+| heap (data structure) | çevrilmedi | Cilt I 23.22 |
 | non-deduced context | çıkarılmayan bağlam | Cilt II 5.7 |
 | metafunction | meta fonksiyon | Cilt II 5.1 |
 | tag dispatching | çevrilmedi | Cilt II 5.2 |
@@ -220,8 +238,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | inheritance | kalıtım | Cilt I 17.1 |
 | base class | taban sınıf | Cilt I 17.1 |
 | derived class | türemiş sınıf | Cilt I 17.1 |
+| composition | çevrilmedi | Cilt I 17.1 |
 | polymorphism | çok biçimlilik | Cilt I 17.6 |
 | virtual function | sanal fonksiyon | Cilt I 17.6 |
+| static binding | çevrilmedi | Cilt I 17.6 |
+| dynamic binding (late binding) | çevrilmedi | Cilt I 17.6 |
 | overriding | geçersiz kılma | Cilt I 17.6 |
 | polymorphic class | çok biçimli sınıf | Cilt I 17.6 |
 | identifier with special meaning | özel anlamlı isim | Cilt I 17.6 |
@@ -235,7 +256,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | dynamic type | dinamik tür | Cilt I 19.1 |
 | static type | statik tür | Cilt I 19.1 |
 | small string optimization | küçük yazı optimizasyonu | Cilt I 20.6 |
-| basic / strong guarantee | temel / güçlü garanti | Cilt II 13.1 |
+| basic guarantee | temel garanti | Cilt II 13.1 |
+| strong guarantee | güçlü garanti | Cilt II 13.1 |
 | nothrow guarantee | hata göndermeme garantisi | Cilt II 13.1 |
 | potentially-throwing expression | hata gönderebilen ifade | Cilt II 13.2 |
 | dynamic exception specification | dinamik hata belirtimi | Cilt II 13.2 |
@@ -258,7 +280,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | container | kap | Cilt I 23.1 |
 | algorithm | algoritma | Cilt I 23.1 |
 | iterator | iteratör | Cilt I 23.1 |
-| input / output iterator | girdi / çıktı iteratörü | Cilt I 23.2 |
+| input iterator | girdi iteratörü | Cilt I 23.2 |
+| output iterator | çıktı iteratörü | Cilt I 23.2 |
 | forward iterator | ileri iteratör | Cilt I 23.2 |
 | bidirectional iterator | çift yönlü iteratör | Cilt I 23.2 |
 | random access iterator | rastgele erişimli iteratör | Cilt I 23.2 |
@@ -292,7 +315,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | sentinel | çevrilmedi | Cilt II 8.3 |
 | range | aralık | Cilt II 8.2 |
 | view | görünüm | Cilt II 8.4 |
-| range adaptor / factory | aralık uyumlandırıcısı / fabrikası | Cilt II 8.6 |
+| range adaptor | aralık uyumlandırıcısı | Cilt II 8.6 |
+| range factory | aralık fabrikası | Cilt II 8.6 |
 | projection | izdüşüm | Cilt II 8.9 |
 | borrowed range | ödünç aralık | Cilt II 8.10 |
 | amortized constant time | amortize sabit zaman | Cilt II 8.2 |
@@ -300,8 +324,10 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | proxy | vekil nesne | Cilt I 23.3 |
 | vocabulary types | çevrilmedi | Cilt II 11.1 |
 | monadic | çevrilmedi | Cilt II 11.4 |
-| formatted / unformatted I/O | biçimli / biçimsiz giriş-çıkış | Cilt I 26.2, 26.9 |
-| binary mode / text mode | ikili kip / metin kipi | Cilt I 26.9 |
+| formatted I/O | biçimli giriş–çıkış | Cilt I 26.2 |
+| unformatted I/O | biçimsiz giriş–çıkış | Cilt I 26.9 |
+| binary mode | ikili kip | Cilt I 26.9 |
+| text mode | metin kipi | Cilt I 26.9 |
 | stream | akım | Cilt I 26.1 |
 | buffer | tampon | Cilt I 26.1 |
 | null-terminated string | C yazısı | Cilt I 20.2 |
@@ -346,7 +372,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
 | thread | iş parçacığı | Cilt I 27.1 |
-| concurrency, concurrent | çevrilmedi | Cilt I 27 |
+| concurrency | çevrilmedi | Cilt I 27 |
+| concurrent | çevrilmedi | Cilt I 27 |
 | data race | çevrilmedi | Cilt I 27.2 |
 | race condition | yarış koşulu | Cilt I 27.2 |
 | deadlock | çevrilmedi | Cilt I 27.2 (ayrıntısı Cilt II 15.3) |
@@ -355,7 +382,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | busy wait | meşgul bekleme | Cilt II 15.4 |
 | spurious wakeup | yalancı uyanma | Cilt II 15.4 |
 | sequential consistency | sıralı tutarlılık | Cilt II 15.1 |
-| sequenced-before, synchronizes-with, happens-before | çevrilmedi | Cilt II 15.1 |
+| sequenced-before | çevrilmedi | Cilt II 15.1 |
+| synchronizes-with | çevrilmedi | Cilt II 15.1 |
+| happens-before | çevrilmedi | Cilt II 15.1 |
 | abstract machine | soyut makine | Cilt II 15.1 |
 | observable behavior | gözlemlenebilir davranış | Cilt II 15.1 |
 | memory model | bellek modeli | Cilt II 15.1 |
@@ -375,7 +404,9 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | eligible (special member function) | uygun | Cilt II 3.3 |
 | zero-initialization | sıfırla ilk değer verme | Cilt II 17.5 |
 | odr-use | ODR kullanımı | Cilt II 17.5 |
-| ordered / partially-ordered / unordered initialization | sıralı / kısmen sıralı / sırasız | Cilt II 17.5 |
+| ordered (initialization) | sıralı | Cilt II 17.5 |
+| partially-ordered (initialization) | kısmen sıralı | Cilt II 17.5 |
+| unordered (initialization) | sırasız | Cilt II 17.5 |
 | interface dependency | arayüz bağımlılığı | Cilt II 17.5 |
 | extended alignment | genişletilmiş hizalama | Cilt II 17.8 |
 | coroutine | çevrilmedi | Cilt II 9.1 |
@@ -393,7 +424,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | ordinary literal encoding | sıradan yazı sabiti kodlaması | Cilt II 10.6 |
 | fixed underlying type | temel türü belli | Cilt II 11.7 |
 | trivially copyable | çevrilmedi | Cilt II 11.8 |
-| little-endian, big-endian | çevrilmedi | Cilt II 11.8 |
+| little-endian | çevrilmedi | Cilt II 11.8 |
+| big-endian | çevrilmedi | Cilt II 11.8 |
 | immediate function | ivedi fonksiyon | Cilt II 18.3 |
 | immediate function context | ivedi fonksiyon bağlamı | Cilt II 18.3 |
 | manifestly constant-evaluated | derleme zamanında değerlendirildiği kesin olan | Cilt II 18.6 |

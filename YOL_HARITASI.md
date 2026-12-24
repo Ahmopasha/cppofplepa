@@ -162,7 +162,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   türü, *cooperative multitasking*), 14.12–14.16 (deyimler), 15.3 livelock. Kalan yok.
   Bunlar "derleyen (ders notlarında yok)" kaynağıyla yazılır ve README'deki provenans
   tablosuna eklenir.
-- [ ] **Yöntem.** Her yeni alt başlık notlardan çıkarılır, kod örnekleri derlenir ve
+- [x] **Yöntem.** Her yeni alt başlık notlardan çıkarılır, kod örnekleri derlenir ve
   `cpp-kitap` ölçütüyle panelden geçer (Sürüm 1.1'deki Cilt II 17.9 gibi).
 
 ---
@@ -171,9 +171,9 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 | Öncelik | İş | Not |
 |---|---|---|
-| Yüksek | Terim sözlüğünü PDF'e eklemek (iki dilli dizin) | Sözlük depoda var ama `derle.py` kitaba katmıyor. Okur çoğu zaman İngilizce terimle ("copy elision") arar |
+| Yüksek | Terim sözlüğünü PDF'e eklemek (iki dilli dizin) | Sözlük depodaydı ama kitapta yoktu. Okur çoğu zaman İngilizce terimle ("copy elision") arar. **Yapıldı (2026-12-24):** kitabın sonunda, iki yönlü "Terimler" bölümü |
 | Yüksek | GitHub Issue formu | BAKIM.md'deki altı değişiklik türü açılır liste olarak; dosya yolu ya da başlık numarası alanı |
-| Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye işlevler, tür çıkarımı |
+| Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye fonksiyonlar, tür çıkarımı |
 | Orta | EPUB | Leanpub şu an yalnızca PDF sunuyor; `derle.py --epub` |
 | Orta | Web sürümü (MkDocs Material ya da mdBook, GitHub Pages) | Her alt başlık zaten ayrı dosya; arama ve kalıcı adres gelir. Her sayfaya dosya yolunu dolduran "bu sayfada hata bildir" bağlantısı |
 | Sonra | Kısım sonu soruları ("derlenir mi, tanımsız davranış mı?") | Aşama 1 bitmeden başlanmaz; cevaplar da derlenerek doğrulanır |

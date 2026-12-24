@@ -4,6 +4,10 @@
 
 ### Eklemeler
 
+- Aşama 4 (okur tarafı):
+  - PDF'in sonuna "Terimler" bölümü: terim sözlüğünün İngilizce → Türkçe ve Türkçe →
+    İngilizce, alfabetik iki listesi. Çevrilmeyen terimler yalnızca birinci listede;
+    başlık numaraları tıklanabilir. Leanpub içindekiler listesine de eklendi.
 - Aşama 3 (ders notlarında olup kitapta olmayan konular; envanter `kapsam.md`):
   - Cilt I 2.2: "İlk değer vermeli `if` ve `switch`" bölümü. Başlangıç deyimi, fazladan
     blokla tek farkla eşdeğerlik ([stmt.if]/3, [stmt.switch]/7), `else` dalında
@@ -1134,6 +1138,14 @@
 
 ### Bakım
 
+- PDF biçimi: bir sayfadan uzun kod bloğu (Cilt II 9.8) xelatex'i durduruyordu. İç içe iki
+  kutu tek kutuya indirildi; blok artık sayfalara bölünüyor (`araclar/pdf/baslik.tex`).
+- Terim sözlüğü: birden çok terim taşıyan 17 satır bölündü; *attribute*, *composition*,
+  *static binding*, *dynamic binding* ve *heap* 2. bölüme eklendi; X-Value'nun ilk
+  geçtiği yer 2.4.3 olarak düzeltildi. `derle.py` sözlükteki başlık numaralarını,
+  yinelenen terimi ve birden çok terimli satırı denetliyor.
+- README: Standart Notu kutularının sayısı ve hakem panelinde kararların nasıl verildiği
+  güncellendi; küçük TeX dağıtımları için paket listesi eklendi.
 - BAKIM.md'deki Standart Notu örneğinin "Neden değişti" satırı önergeye dayandırıldı
   (P0128R1, P0292R2).
 - README, Provenans: doğrulama ve hakem paneli süreci eklendi.

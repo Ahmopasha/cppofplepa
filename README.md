@@ -63,7 +63,8 @@ araclar/kod_denetimi.py              kod örneklerinin denetimi
 araclar/pdf/baslik.tex               PDF biçimlendirmesi
 tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
                                      sonuçları
-terim_sozlugu.md                     Türkçe karşılıkların dizini
+terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki
+                                     "Terimler" bölümü buradan üretilir
 BAKIM.md                             güncellik kontrolü ve yazım kuralları
 DEGISIKLIKLER.md                     sürümler arası değişiklikler
 YOL_HARITASI.md                      bakım ve geliştirme için sıradaki işler
@@ -104,22 +105,28 @@ python3 araclar/derle.py --kod      ayrıca kod örneklerini derle (Clang; rapor
 | Dosya | Ne |
 |---|---|
 | `CILT_I.md`, `CILT_II.md` | İki cilt, tek dosya hâlinde |
-| `kitap_birlesik.md` | İki cildin PDF için birleştirilmiş kaynağı |
+| `kitap_birlesik.md` | İki cildin ve "Terimler" bölümünün PDF için birleştirilmiş kaynağı |
 | `CPP_Kitabi.pdf` | Kitabın PDF hâli (`--pdf` ile) |
 | `leanpub_icindekiler.html` | Leanpub'ın içindekiler alanına yapıştırılacak liste |
 | `bakim_durumu.md` | Dosyaların son kontrol tarihleri ve kutu içeren dosyalar |
 
 Betik derlerken denetim de yapar: dosya adlarıyla başlık numaralarının uyuşmasını, metin
-içindeki **"Kısım N.M" atıflarının var olan bir başlığa gitmesini** ve üst bilgideki kutu
-listesinin metinle tutarlılığını. Sorunları `UYARI` / `HATA` satırlarıyla bildirir.
-GitHub aynı denetimi her gönderimde kendiliğinden çalıştırır
-(`.github/workflows/denetim.yml`); bir sorun varsa gönderimin yanında kırmızı işaret
-görünür. Bir iş daha vardır: `kod-denetimi.yml` kod örneklerini GCC ve Clang ile derleyip
-raporunu işin özetine koyar; sorunlu blok varsa iş başarısız olur.
+içindeki **"Kısım N.M" atıflarının ve terim sözlüğündeki yerlerin var olan bir başlığa
+gitmesini** ve üst bilgideki kutu listesinin metinle tutarlılığını. Sorunları `UYARI` /
+`HATA` satırlarıyla bildirir. GitHub aynı denetimi her gönderimde kendiliğinden
+çalıştırır (`.github/workflows/denetim.yml`); bir sorun varsa gönderimin yanında kırmızı
+işaret görünür. Bir iş daha vardır: `kod-denetimi.yml` kod örneklerini GCC ve Clang ile
+derleyip raporunu işin özetine koyar; sorunlu blok varsa iş başarısız olur.
 
 Gerekenler: Python 3.8 veya üstü (Windows'ta `python3` yerine `py` yazın). PDF için
 ayrıca [pandoc](https://pandoc.org), bir TeX dağıtımı (TeX Live ya da MiKTeX; `xelatex`
-kullanılır) ve DejaVu yazı tipleri.
+kullanılır) ve DejaVu yazı tipleri. BasicTeX gibi küçük bir dağıtımda şu paketler ayrıca
+kurulur:
+
+```
+sudo tlmgr install babel-turkish hyphen-turkish fvextra framed mdframed zref needspace \
+                   titlesec titling lineno upquote
+```
 
 ---
 
@@ -146,7 +153,7 @@ yerlerinde bırakılıp bölüme atıf verildi.
 
 **Çakışmaların çözülmesi.** İki not farklı şey söylediğinde kaynağı araştırıldı. Dilin
 davranışının gerçekten değiştiği yerlerde eski ve yeni anlatım birlikte korundu; kitapta
-otuz **Standart Notu** kutusu var.
+54 **Standart Notu** kutusu var.
 
 ---
 
@@ -189,7 +196,9 @@ kurulması, cilt ayrımının ölçütü ve hangi notun nereye gideceği kararla
 sahibine aittir.
 
 Normatif iddialar standart metniyle doğrulanır. Esaslı metin değişiklikleri birden çok
-yapay zekâ hakeminin gözden geçirmesinden geçer; kararları çalışmanın sahibi verir.
+yapay zekâ hakeminin gözden geçirmesinden geçer. Hakem önerilerinden hangilerinin
+uygulanacağına Claude karar verir ve gerekçesini kaydeder; kitabın genelini ilgilendiren
+kararlar ve son onay çalışmanın sahibine aittir.
 
 ---
 

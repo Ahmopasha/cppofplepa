@@ -2,7 +2,8 @@
 """C++ Başvuru Kitabı — derleme betiği.
 
 Alt başlık dosyalarından iki cildi, birleşik kitap kaynağını, Leanpub içindekiler
-listesini ve bakım durumu tablosunu kurar. İstenirse PDF'i de üretir.
+listesini ve bakım durumu tablosunu kurar. Birleşik kitabın sonuna terim sözlüğünü iki
+yönlü dizin olarak ekler. İstenirse PDF'i de üretir.
 
 Yalnızca Python 3.8+ standart kütüphanesi kullanılır. PDF için pandoc, xelatex ve
 DejaVu yazı tipleri gerekir.
@@ -26,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -296,19 +298,29 @@ def kunye_bilgisi(on_metin):
             "surum": derleyen.group(2), "tarih": derleyen.group(3)}
 
 
-def basliklari_indir(metin):
-    """# -> ##, ## -> ###, ### -> #### (kod blokları hariç)."""
+def baslik_kimligi(cilt_kodu, numara):
+    """Birleşik kitapta bir başlığın kimliği: ("II", "2.4.1") -> "c2-2-4-1"."""
+    return f"c{len(cilt_kodu)}-{numara.replace('.', '-')}"
+
+
+NUMARALI_BASLIK = re.compile(r"^#{1,3} (?:Kısım )?(\d+(?:\.\d+)*) ")
+
+
+def basliklari_indir(metin, cilt_kodu):
+    """# -> ##, ## -> ###, ### -> #### (kod blokları hariç); numaralı başlığa kimlik ekler."""
     satirlar = metin.split("\n")
     kodda = False
     for i, satir in enumerate(satirlar):
         if satir.startswith("```"):
             kodda = not kodda
         elif not kodda and re.match(r"^#{1,3} ", satir):
-            satirlar[i] = "#" + satir
+            m = NUMARALI_BASLIK.match(satir)
+            kimlik = f" {{#{baslik_kimligi(cilt_kodu, m.group(1))}}}" if m else ""
+            satirlar[i] = "#" + satir.rstrip() + kimlik
     return "\n".join(satirlar)
 
 
-def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi):
+def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi, terimler):
     meta = f"""---
 title: "{KITAP_BASLIGI}"
 subtitle: "{KITAP_ALT_BASLIGI}"
@@ -343,7 +355,8 @@ numbersections: false
         if gecisli and kod == "II" and "acilis" in cilt_gecisleri:
             kapak += "\n\n" + cilt_gecisleri["acilis"]["govde"]
         govde = "\n" + "\n\n---\n\n\n".join(govdeler[kod]) + "\n\n---\n"
-        parcalar.append(f"# {ad}\n\n*{alt}*\n\n{kapak}\n\n{basliklari_indir(govde)}")
+        parcalar.append(f"# {ad}\n\n*{alt}*\n\n{kapak}\n\n{basliklari_indir(govde, kod)}")
+    parcalar.append(terimler_bolumu(terimler))
     return meta + "\n\n\\newpage\n\n".join(parcalar)
 
 
@@ -372,8 +385,122 @@ def leanpub_icindekiler(ciltler, cilt_gecisleri, gecisli):
         if gecisli and kod == "I" and "kapanis" in cilt_gecisleri:
             baslik = cilt_gecisleri["kapanis"]["govde"].split("\n", 1)[0][2:]
             satirlar.append(f"  <li>{satir_ici_html(baslik)}</li>")
+    satirlar.append(f"  <li><strong>{TERIMLER_ETIKETI}</strong></li>")
+    satirlar += [f"  <li>{baslik}</li>" for baslik in TERIM_LISTELERI]
     satirlar.append("</ul>")
     return "\n".join(satirlar) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Terim sözlüğü
+# ---------------------------------------------------------------------------
+
+TERIM_SOZLUGU = os.path.join(KOK, "terim_sozlugu.md")
+TERIMLER_BASLIGI = "Terimler"
+TERIMLER_ETIKETI = "TERİMLER"
+TERIM_LISTELERI = ("İngilizce → Türkçe", "Türkçe → İngilizce")
+CEVRILMEDI = "çevrilmedi"
+TERIMLER_GIRISI = f"""\
+Bu bölümdeki iki liste, kitapta geçen terimleri alfabetik sırayla verir. Son sütun, terimin
+ilk geçtiği başlığı gösterir; numaralar o başlığa giden bağlantılardır. "{CEVRILMEDI}" yazan
+terimler kitapta İngilizce adlarıyla kullanılır; bu yüzden yalnızca birinci listede yer alırlar."""
+
+ALFABE = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
+YER = re.compile(r"(?:Cilt (II|I) )?(\d+(?:\.\d+)*)")
+
+
+def terimleri_yukle(yol=TERIM_SOZLUGU):
+    """Sözlüğün 2. bölümündeki satırlar: {"ing", "tr", "yer", "satir"}."""
+    with open(yol, encoding="utf-8") as f:
+        satirlar = f.read().split("\n")
+    terimler, bolumde = [], False
+    for no, satir in enumerate(satirlar, 1):
+        if satir.startswith("## "):
+            bolumde = satir.startswith("## 2. ")
+        elif bolumde and satir.startswith("|") and not satir.startswith("|---"):
+            hucreler = [h.strip() for h in satir.strip().strip("|").split("|")]
+            if hucreler[0] == "İngilizce":
+                continue
+            if len(hucreler) != 3 or not all(hucreler):
+                uyar(f"{goreli(yol)}:{no}: satırda üç dolu sütun olmalı (İngilizce, Türkçe, ilk geçtiği yer)")
+                continue
+            terimler.append(dict(zip(("ing", "tr", "yer"), hucreler), satir=no))
+    if not terimler:
+        hata(f"{goreli(yol)}: '## 2.' bölümünde terim bulunamadı")
+    return terimler
+
+
+def yer_parcalari(yer):
+    """"Cilt I 23.17 (Cilt II 4.9)" -> eşleşmeler ve ciltleri; cilt yazılmamışsa önceki geçerlidir."""
+    kod = None
+    for m in YER.finditer(yer):
+        kod = m.group(1) or kod
+        yield m, kod
+
+
+def terim_yerlerini_denetle(terimler, numaralar, yol=TERIM_SOZLUGU):
+    gorulen = {}
+    for t in terimler:
+        konum = f"{goreli(yol)}:{t['satir']}: '{t['ing']}'"
+        if " / " in t["ing"]:
+            uyar(f"{konum}: her satırda tek terim olmalı")
+        if t["ing"].lower() in gorulen:
+            uyar(f"{konum}: aynı terim {gorulen[t['ing'].lower()]}. satırda da var")
+        gorulen.setdefault(t["ing"].lower(), t["satir"])
+        parcalar = list(yer_parcalari(t["yer"]))
+        if not parcalar:
+            uyar(f"{konum}: ilk geçtiği yer 'Cilt I 2.1' biçiminde olmalı")
+        for m, kod in parcalar:
+            if kod is None or m.group(2) not in numaralar[kod]:
+                uyar(f"{konum}: Cilt {kod or '?'} içinde {m.group(2)} numaralı başlık yok")
+
+
+def siralama_anahtari(terim):
+    """Sözcük sözcük sıralama; harf sırası Türk alfabesi (q, w, x Latin alfabesindeki yerinde)."""
+    kucuk = terim.replace("I", "ı").replace("İ", "i").lower()
+    sozcukler = [[]]
+    for harf in kucuk:
+        if harf not in ALFABE:
+            harf = unicodedata.normalize("NFD", harf)[0]
+        if harf in ALFABE:
+            sozcukler[-1].append(100 + ALFABE.index(harf))
+        elif harf.isdigit():
+            sozcukler[-1].append(int(harf))
+        elif harf not in "`*'’" and sozcukler[-1]:
+            sozcukler.append([])
+    return [s for s in sozcukler if s]
+
+
+def yer_baglantilari(yer):
+    """Her başlık numarasını, birleşik kitaptaki başlığa giden bir bağlantıya çevirir.
+
+    "Cilt II 4.2" satır sonunda bölünmesin diye bağlantının içindeki boşluklar bölünmez boşluktur.
+    """
+    sonuc, son = [], 0
+    for m, kod in yer_parcalari(yer):
+        metin = m.group(0).replace(" ", "\u00a0")
+        sonuc += [yer[son:m.start()], f"[{metin}](#{baslik_kimligi(kod, m.group(2))})"]
+        son = m.end()
+    return "".join(sonuc) + yer[son:]
+
+
+def terim_tablosu(basliklar, satirlar):
+    # Çizgi sayıları sütun genişliklerinin oranıdır (pandoc, uzun satırlı tablolarda bunu kullanır).
+    return "\n".join([f"| {' | '.join(basliklar)} |", f"|{'-' * 36}|{'-' * 36}|{'-' * 28}|"]
+                     + [f"| {a} | {b} | {yer_baglantilari(yer)} |" for a, b, yer in satirlar])
+
+
+def terimler_bolumu(terimler):
+    """Birleşik kitabın son bölümü: İngilizce → Türkçe ve Türkçe → İngilizce listeler."""
+    # İngilizce sütunda "I", Türkçe küçük harf kuralıyla "ı" olmasın diye önce küçültülür.
+    ing_tr = sorted(((t["ing"], t["tr"], t["yer"]) for t in terimler),
+                    key=lambda s: siralama_anahtari(s[0].lower()))
+    tr_ing = sorted(((t["tr"], t["ing"], t["yer"]) for t in terimler if not t["tr"].startswith(CEVRILMEDI)),
+                    key=lambda s: siralama_anahtari(s[0]))
+    return "\n\n".join([
+        f"# {TERIMLER_BASLIGI}", f"## {TERIM_LISTELERI[0]}", TERIMLER_GIRISI,
+        terim_tablosu(("İngilizce", "Türkçe", "İlk geçtiği yer"), ing_tr),
+        f"## {TERIM_LISTELERI[1]}", terim_tablosu(("Türkçe", "İngilizce", "İlk geçtiği yer"), tr_ing)]) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -460,10 +587,7 @@ KUTU = re.compile(r"^> \*\*(Standart Notu — [^*]+|Derleyici Notu[^*]*)\*\*", r
 
 def terimleri_denetle(birimler):
     """terim_sozlugu.md'nin "Kullanılmayan karşılıklar" tablosundaki sözcükleri arar."""
-    yol = os.path.join(KOK, "terim_sozlugu.md")
-    if not os.path.exists(yol):
-        return
-    with open(yol, encoding="utf-8") as f:
+    with open(TERIM_SOZLUGU, encoding="utf-8") as f:
         metin = f.read()
     bolum = metin.split("## 6. Kullanılmayan karşılıklar", 1)
     if len(bolum) < 2:
@@ -536,13 +660,16 @@ def bakim_durumu(birimler):
 # PDF
 # ---------------------------------------------------------------------------
 
+def pandoc_komutu(kaynak, hedef, baslik=os.path.join(KOK, "araclar", "pdf", "baslik.tex")):
+    return ["pandoc", kaynak, "-o", hedef, "--pdf-engine=xelatex", "--include-in-header=" + baslik,
+            "--top-level-division=part", "--highlight-style=tango", "-V", "linestretch=1.08"]
+
+
 def pdf_uret(cikti):
     if not shutil.which("pandoc"):
         hata("PDF için pandoc bulunamadı")
         return
-    komut = ["pandoc", "kitap_birlesik.md", "-o", PDF_DOSYASI, "--pdf-engine=xelatex",
-             "--include-in-header=" + os.path.join(KOK, "araclar", "pdf", "baslik.tex"),
-             "--top-level-division=part", "--highlight-style=tango", "-V", "linestretch=1.08"]
+    komut = pandoc_komutu("kitap_birlesik.md", PDF_DOSYASI)
     # Bazı TeX kurulumlarında lmodern paketi yoktur; o durumda varsayılan şablon,
     # lmodern satırı çıkarılarak kullanılır (yazı tipleri zaten fontspec ile seçiliyor).
     lmodern_var = False
@@ -584,6 +711,7 @@ def main():
     ciltler = [cilt_yukle(kod, klasor) for kod, klasor, *_ in CILTLER]
     cilt_gecisleri = cilt_gecisleri_yukle()
     kisim_gecisleri = {c["kod"]: gecisleri_yukle(c) for c in ciltler}
+    terimler = terimleri_yukle()
 
     # bilgi satırları iki ciltte aynı olmalı
     bilgiler = [kunye_bilgisi(c["on_metin"]["govde"]) for c in ciltler]
@@ -609,7 +737,7 @@ def main():
             f.write(metin)
 
     with open(os.path.join(arg.cikti, "kitap_birlesik.md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgiler[0]))
+        f.write(birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgiler[0], terimler))
     with open(os.path.join(arg.cikti, "leanpub_icindekiler.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(leanpub_icindekiler(ciltler, cilt_gecisleri, gecisli))
 
@@ -621,7 +749,9 @@ def main():
         denetlenecek += [(u, "II" if a == "acilis" else "I") for a, u in cilt_gecisleri.items()]
     atif_sayisi = atiflari_denetle(denetlenecek, numaralar)
     kutulari_denetle([u for u, _ in denetlenecek])
-    terimleri_denetle([u for u, _ in denetlenecek])
+    terim_yerlerini_denetle(terimler, numaralar)
+    terimleri_denetle([u for u, _ in denetlenecek]
+                      + [{"yol": TERIM_SOZLUGU, "govde": "\n".join(t["tr"] for t in terimler)}])
     with open(os.path.join(arg.cikti, "bakim_durumu.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(bakim_durumu([u for u, _ in denetlenecek]))
 
@@ -630,7 +760,8 @@ def main():
 
     dosya_sayisi = sum(1 for _ in denetlenecek)
     print(f"Derlendi ({'geçişli' if gecisli else 'geçişsiz'}): {dosya_sayisi} dosya, "
-          f"{sum(len(c['kisimlar']) for c in ciltler)} kısım, {atif_sayisi} kısım atfı denetlendi.")
+          f"{sum(len(c['kisimlar']) for c in ciltler)} kısım, {atif_sayisi} kısım atfı ve "
+          f"{len(terimler)} terim denetlendi.")
     print(f"Çıktılar: {goreli(arg.cikti) if arg.cikti.startswith(KOK) else arg.cikti}/")
     for u in uyarilar:
         print("UYARI:", u)

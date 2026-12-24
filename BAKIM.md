@@ -185,7 +185,9 @@ da öneklidir. İç isim alanındaki adlar tam nitelenir (`std::ranges::forward_
 
 **Terimler.** Yeni bir terim ilk geçtiği yerde `**Türkçe karşılık** *(İngilizce terim)*`
 biçiminde tanıtılır ve `terim_sozlugu.md`'ye eklenir. Sözlüğün sonundaki üç soru,
-karşılık seçerken sorulacak sorulardır.
+karşılık seçerken sorulacak sorulardır. Sözlüğün 2. bölümü kitabın sonundaki "Terimler"
+bölümüne girer: her satıra tek terim yazılır, son sütun terimin ilk geçtiği başlıktır.
+Betik birden çok terimli satırı, yinelenen terimi ve var olmayan başlığı uyarır.
 
 **Satır uzunluğu.** Metin satırları yaklaşık 90 karakterde kırılır. Zorunlu değildir;
 Markdown satır içi kırılmaları birleştirir.
