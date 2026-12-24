@@ -192,6 +192,12 @@ karşılık seçerken sorulacak sorulardır. Sözlüğün 2. bölümü kitabın 
 bölümüne girer: her satıra tek terim yazılır, son sütun terimin ilk geçtiği başlıktır.
 Betik birden çok terimli satırı, yinelenen terimi ve var olmayan başlığı uyarır.
 
+**Karar ve başvuru tabloları.** Tablo, konusunun anlatıldığı başlıkta durur; kuralı yeniden
+anlatmaz, özetler ve ayrıntısına atıf verir. Okurun arayacağı her tablo
+`basvuru_tablolari.md`'ye bir satırla eklenir; kitabın sonundaki "Başvuru Tabloları" bölümü
+oradan üretilir. Betik, var olmayan ya da içinde tablo bulunmayan başlığı uyarır. Uzun
+hücreli tablolarda ayraç satırındaki çizgi sayıları PDF'teki sütun genişliklerinin oranıdır.
+
 **Satır uzunluğu.** Metin satırları yaklaşık 90 karakterde kırılır. Zorunlu değildir;
 Markdown satır içi kırılmaları birleştirir.
 

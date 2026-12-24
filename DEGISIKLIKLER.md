@@ -1,5 +1,22 @@
 # Değişiklik kaydı
 
+## Yayımlanmamış
+
+### Eklemeler
+
+- Aşama 4 (okur tarafı): dört karar tablosu. Kaynakları ve test kodları
+  `tarama/2026-12/cilt-1-karar-tablolari.md`'de. AI hakem panelinden geçti (beş tur).
+  - Cilt I 4.2: `auto` kalıplarının verdiği türler.
+  - Cilt I 8.7: fonksiyon parametresi değer mi, referans mı, gösterici mi olmalı.
+  - Cilt I 23.4: ihtiyaca göre kap seçimi.
+  - Cilt I 23.6: ekleme ve silmenin geçersiz kıldığı iteratörler, referanslar ve
+    göstericiler; `std::deque`, `std::forward_list` ve sırasız birleşik kaplar da eklendi.
+- Cilt I 23.8: `assign`'ın elemanları gösteren iteratörleri, göstericileri ve referansları
+  geçersiz kılması ([sequence.reqmts]); `=` ile atamadan sonra eski iteratörlere
+  güvenilmemesi öğüdü. Aynı panel çalışmasında geçti.
+- PDF'in sonuna "Başvuru Tabloları" bölümü: kitaptaki 22 karar ve başvuru tablosunun
+  bağlantılı listesi (`basvuru_tablolari.md`). Leanpub içindekiler listesine de eklendi.
+
 ## Sürüm 1.2 — Aralık 2026
 
 ### Eklemeler

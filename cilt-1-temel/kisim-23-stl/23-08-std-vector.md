@@ -146,10 +146,16 @@ v.pop_back();                                  // v: 7 8 10 15 20 30 0
 ya da bir küme parantezi listesinden atar. `assign`, eski elemanların yerine aynı değerden
 `n` eleman (`b.assign(3, b[0])` gibi aynı vektörün bir elemanını vermek tanımsız
 davranıştır), bir aralıktaki elemanları (burada da aralığın iteratörleri aynı vektöre ait
-olamaz) ya da bir küme parantezi listesini koyar. `swap` iki vektörün içeriğini ve
-kapasitesini sabit zamanda değiştirir; elemanlar tek tek kopyalanmaz, taşınmaz ya da takas
-edilmez; elemanları gösteren iteratörler, göstericiler ve referanslar geçerli kalır, ama
-artık öteki vektördeki aynı elemanları gösterir:
+olamaz) ya da bir küme parantezi listesini koyar. `assign`, yeniden yer ayrılmasa bile
+elemanları gösteren bütün iteratörleri, göstericileri ve referansları geçersiz kılar; bu,
+`std::deque`, `std::list` ve `std::forward_list`'in `assign`'ı için de geçerlidir.
+`std::vector`'de ve `std::deque`'te `end()` iteratörü de geçersizleşir. `=` ile atamadan
+sonra da sol taraftaki vektörün eski iteratörlerine, göstericilerine ve referanslarına
+güvenmeyin; eski elemanlar yok edilmiş olabilir. Bu öğüt `std::deque`, `std::list` ve
+`std::forward_list` için de geçerlidir. `swap` iki vektörün içeriğini ve kapasitesini
+sabit zamanda değiştirir; elemanlar tek tek kopyalanmaz, taşınmaz ya da takas edilmez;
+elemanları gösteren iteratörler, göstericiler ve referanslar geçerli kalır, ama artık
+öteki vektördeki aynı elemanları gösterir:
 
 ```cpp
 std::vector<int> a{1, 2, 3};

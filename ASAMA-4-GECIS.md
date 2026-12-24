@@ -15,9 +15,9 @@ yayımlandı. Yeni bir oturum buradan sürer:
 
 1. `git status` ve `git log` ile aşağıdaki durumun hâlâ geçerli olduğunu, GitHub
    Actions'ta son iki işin geçtiğini denetle. Geçmediyse önce onu bildir.
-2. Önerilen sıradaki iş, orta önceliklilerden **karar ve başvuru tabloları**: onu bekleten
-   bir karar yok. Kullanıcı sırayı henüz onaylamadı; önce kısa bir tasarım öner, onayla
-   başla.
+2. **Karar ve başvuru tabloları** bitti (2026-12-24): standarttan doğrulandı, panelden
+   geçti, tek commit olarak `main`'de. Sıradaki orta öncelikli işi kullanıcı seçer; önce
+   kısa bir tasarım öner, onayla başla.
 3. EPUB ve web sürümünü bekleten izin sorusu kapandı ("Kullanıcının vereceği kararlar");
    onlara da önce tasarım önerilip onay alınarak başlanır.
 
@@ -30,14 +30,14 @@ yayımlandı. Yeni bir oturum buradan sürer:
   - `ca18538`: okur bildirimleri için GitHub formu.
   - `04c414c`: PDF biçimi (taşan satırlar, Standart Notu kutuları, sayfa başlıkları).
   - `fbb34db`: Sürüm 1.2; `v1.2` etiketi bu commit'te.
-- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 955 kod bloğundan 927'si geçti, 20'si
+- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 959 kod bloğundan 931'i geçti, 20'si
   atlandı, 8'i derleyicinin kütüphane eksiği, sorunlu blok yok.
 - **Kapsam:** iki kurs programında 623 başlık anlatılıyor, 10 kısmen, 8 yok, 1 kullanıcı
   kararıyla dışarıda. "Yok" olanların notlarda karşılığı bulunamadı (`kapsam.md`).
 - **Sürüm:** yayındaki sürüm 1.2 (Aralık 2026, 476 sayfa). GitHub Release'deki PDF yerel
   dosyayla aynı; Leanpub'da PDF, içindekiler ve tanıtım metni yenilendi, okurlara sürüm
-  notu gönderildi. Sonraki değişiklikler için `DEGISIKLIKLER.md`'nin başına yeniden
-  "Yayımlanmamış" başlığı açılır.
+  notu gönderildi. Sonraki değişiklikler `DEGISIKLIKLER.md`'nin başındaki
+  "Yayımlanmamış" başlığına yazılıyor; karar tabloları orada, bir sonraki sürüme girer.
 - **Aşama 2'nin aylık ritmi sürüyor** (ayda yaklaşık 8 kısım, `son_kontrol`'ü en eski
   olanlardan). Aşama 4 onun yerine geçmez.
 
@@ -47,7 +47,7 @@ yayımlandı. Yeni bir oturum buradan sürer:
 |---|---|---|
 | Yüksek | Terim sözlüğü PDF'te (iki dilli dizin) | **Bitti** (`7e4caf9`) |
 | Yüksek | GitHub Issue formu | **Bitti** (`ca18538`); GitHub formu tanıyor |
-| Orta | Karar ve başvuru tabloları | **Sırada (öneri).** Dayanacakları bölümler var, tablolar yok (aşağıda) |
+| Orta | Karar ve başvuru tabloları | **Bitti** (2026-12-24), panelden geçti (aşağıda) |
 | Orta | EPUB | `derle.py`'de `--epub` yok |
 | Orta | Web sürümü | GitHub Pages kapalı; MkDocs ya da mdBook seçilmedi |
 | Sonra | Kısım sonu soruları | Aşama 1 bittiği için engeli yok; yanıtlar derlenerek doğrulanır |
@@ -72,11 +72,15 @@ yayımlandı. Yeni bir oturum buradan sürer:
 
 ### Karar ve başvuru tabloları
 
-Bir konu tek yerde anlatılır: tablo kuralı yeniden anlatmaz, özetler ve atıf verir. Var
-olan dayanaklar: Cilt I 2.4.6 (fonksiyon parametresi seçimi), Kısım 4 (tür çıkarımı),
-Kısım 13 (özel üye fonksiyonlar), 23.6 (iteratör geçersizleşmesi; düz metin), 25.5 (akıllı
-gösterici seçimi); Cilt II 1.2.3. "Hangi kabı seçmeli?" için ayrı bir başlık yok. Bu
-tablolar esaslı metindir: her hücre standarttan doğrulanır ve panelden geçer.
+- Dört yeni tablo: Cilt I 4.2 (`auto` kalıpları), 8.7 (parametre seçimi), 23.4 (kap
+  seçimi), 23.6 (iteratör geçersizleşmesi). Özel üye fonksiyonların tablosu zaten vardı
+  (Cilt I 13.1, Cilt II 2.2).
+- Kitabın sonundaki "Başvuru Tabloları" bölümü `basvuru_tablolari.md`'den üretilir.
+- Kaynaklar ve test kodları: `tarama/2026-12/cilt-1-karar-tablolari.md`.
+- Cilt I 23.8'e `assign` ve `=` sonrasında iteratörlerin durumu eklendi (kullanıcı
+  kararı).
+- Panel çalışması: `2026-12-24_karar-tablolari`, beş tur, 41 kayıt (31 kabul, 10 ret). Üç
+  hakem de Claude modeliydi (Gemini ve Codex kotası doluydu).
 
 ### Sıra için bir öneri
 
@@ -86,11 +90,7 @@ dışarıdan verilen bağlantılar kırılır.
 
 ## Kullanıcının vereceği kararlar
 
-Bekleyen:
-
-1. **Karar tablolarının tasarımı.** 2026-12-24'te önerildi: dört tablo (Cilt I 4.2, 8.7,
-   23.4, 23.6), her biri kendi konusunun yanında; PDF'in sonunda hepsine bağlantı veren
-   kısa bir liste. Özel üye fonksiyonların tablosu zaten var (Cilt I 13.1, Cilt II 2.2).
+Bekleyen karar yok.
 
 Verilmiş (2026-12-24):
 
@@ -100,6 +100,8 @@ Verilmiş (2026-12-24):
 - PDF bu Mac'te üretilir: pandoc, BasicTeX ve DejaVu kuruldu. BasicTeX'e eklenecek
   paketlerin listesi `README.md`, "Derleme" bölümünde.
 - Sürüm 1.2, orta öncelikli işler beklenmeden yayımlandı.
+- Karar tabloları kendi konularının yanında durur, kitabın sonunda bağlantılı listeleri
+  olur; bütün iş tek commit'tir.
 - README'deki eskimiş iki cümle (kutu sayısı, panel kararları) güncellendi.
 - `ASAMA-3-GECIS.md` depoda kalır.
 

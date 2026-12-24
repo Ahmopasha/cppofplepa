@@ -12,8 +12,9 @@
 5. Leanpub içindekiler listesinde italik ve kod yazımı HTML'e çevrilir.
 6. Terim sözlüğü: Türk alfabesiyle sıralanır, çevrilmeyen terim yalnızca birinci listeye girer,
    başlık numaraları birleşik kitapta var olan başlıklara bağlanır; hatalı satır uyarı verir.
-7. Standart Notu kutusunda her etiket yeni paragraftan başlar; öteki kutular değişmez.
-8. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler; metin içindeki uzun kod satır
+7. Başvuru tabloları listesi: her yer var olan ve içinde tablo bulunan bir başlığı gösterir.
+8. Standart Notu kutusunda her etiket yeni paragraftan başlar; öteki kutular değişmez.
+9. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler; metin içindeki uzun kod satır
    sonunda bölünebilir, başlıktaki ve kısa kod olduğu gibi kalır (pandoc ve xelatex varsa).
 """
 import os
@@ -156,6 +157,33 @@ class TestTerimSozlugu(unittest.TestCase):
         baglantilar = set(re.findall(r"\]\(#([^)]+)\)", metin))
         self.assertGreater(len(baglantilar), 100)
         self.assertEqual(baglantilar - set(hedefler), set())
+
+
+class TestBasvuruTablolari(unittest.TestCase):
+    CILTLER = [{"kod": "I", "on_metin": {"govde": ""}, "kisimlar": [{
+        "baslik": None, "kapanis": None, "bolumler": [
+            {"ust": {"anahtar": "2.1", "govde": "## 2.1 Ad\n\n| a | b |\n|---|---|\n| 1 | 2 |"},
+             "cocuklar": [{"anahtar": "2.1.1", "govde": "### 2.1.1 Ad\n\nmetin"}], "kapanis": None}]}]}]
+
+    def uyarilar(self, yer):
+        bulunan = []
+        eski, derle.uyar = derle.uyar, bulunan.append
+        try:
+            derle.tablo_yerlerini_denetle([{"ad": "x", "yer": yer, "satir": 1}], self.CILTLER)
+        finally:
+            derle.uyar = eski
+        return bulunan
+
+    def test_places_must_contain_a_table(self):
+        self.assertEqual(self.uyarilar("Cilt I 2.1"), [])
+        for yer, parca in (("Cilt I 2.1.1", "tablo yok"), ("Cilt I 2.9", "başlık yok"),
+                           ("2.1", "başlık yok"), ("—", "biçiminde")):
+            self.assertEqual(len(self.uyarilar(yer)), 1, yer)
+            self.assertIn(parca, self.uyarilar(yer)[0])
+
+    def test_list_links_to_headings(self):
+        self.assertIn("| Hangi kap? | [Cilt\u00a0I\u00a023.4](#c1-23-4) |",
+                      derle.tablolar_bolumu([{"ad": "Hangi kap?", "yer": "Cilt I 23.4", "satir": 1}]))
 
 
 class TestStandartNotuKutusu(unittest.TestCase):

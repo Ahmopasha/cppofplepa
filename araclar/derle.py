@@ -331,7 +331,7 @@ def kutu_bolumlerini_ayir(metin):
     return STANDART_NOTU.sub(lambda m: re.sub(r"\n(?=> \*\*[^*\n]+:\*\*)", "\n>\n", m.group(0)), metin)
 
 
-def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi, terimler):
+def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi, terimler, tablolar):
     meta = f"""---
 title: "{KITAP_BASLIGI}"
 subtitle: "{KITAP_ALT_BASLIGI}"
@@ -367,6 +367,7 @@ numbersections: false
             kapak += "\n\n" + cilt_gecisleri["acilis"]["govde"]
         govde = "\n" + "\n\n---\n\n\n".join(govdeler[kod]) + "\n\n---\n"
         parcalar.append(f"# {ad}\n\n*{alt}*\n\n{kapak}\n\n{basliklari_indir(govde, kod)}")
+    parcalar.append(tablolar_bolumu(tablolar))
     parcalar.append(terimler_bolumu(terimler))
     return meta + kutu_bolumlerini_ayir("\n\n\\newpage\n\n".join(parcalar))
 
@@ -396,6 +397,7 @@ def leanpub_icindekiler(ciltler, cilt_gecisleri, gecisli):
         if gecisli and kod == "I" and "kapanis" in cilt_gecisleri:
             baslik = cilt_gecisleri["kapanis"]["govde"].split("\n", 1)[0][2:]
             satirlar.append(f"  <li>{satir_ici_html(baslik)}</li>")
+    satirlar.append(f"  <li><strong>{TABLOLAR_ETIKETI}</strong></li>")
     satirlar.append(f"  <li><strong>{TERIMLER_ETIKETI}</strong></li>")
     satirlar += [f"  <li>{baslik}</li>" for baslik in TERIM_LISTELERI]
     satirlar.append("</ul>")
@@ -512,6 +514,57 @@ def terimler_bolumu(terimler):
         f"# {TERIMLER_BASLIGI}", f"## {TERIM_LISTELERI[0]}", TERIMLER_GIRISI,
         terim_tablosu(("İngilizce", "Türkçe", "İlk geçtiği yer"), ing_tr),
         f"## {TERIM_LISTELERI[1]}", terim_tablosu(("Türkçe", "İngilizce", "İlk geçtiği yer"), tr_ing)]) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Başvuru tabloları
+# ---------------------------------------------------------------------------
+
+TABLO_LISTESI = os.path.join(KOK, "basvuru_tablolari.md")
+TABLOLAR_BASLIGI = "Başvuru Tabloları"
+TABLOLAR_ETIKETI = "BAŞVURU TABLOLARI"
+TABLOLAR_GIRISI = """\
+Kitaptaki karar ve başvuru tabloları, bulundukları başlıklarla. Numaralar o başlığa giden
+bağlantılardır."""
+
+
+def tablolari_yukle(yol=TABLO_LISTESI):
+    """Listedeki satırlar: {"ad", "yer", "satir"}."""
+    with open(yol, encoding="utf-8") as f:
+        satirlar = f.read().split("\n")
+    tablolar = []
+    for no, satir in enumerate(satirlar, 1):
+        if not satir.startswith("|") or satir.startswith("|---") or satir.startswith("| Aradığınız |"):
+            continue
+        hucreler = [h.strip() for h in satir.strip().strip("|").split("|")]
+        if len(hucreler) != 2 or not all(hucreler):
+            uyar(f"{goreli(yol)}:{no}: satırda iki dolu sütun olmalı (aradığınız, yer)")
+            continue
+        tablolar.append({"ad": hucreler[0], "yer": hucreler[1], "satir": no})
+    if not tablolar:
+        hata(f"{goreli(yol)}: tablo bulunamadı")
+    return tablolar
+
+
+def tablo_yerlerini_denetle(tablolar, ciltler, yol=TABLO_LISTESI):
+    """Her yer var olan bir başlığı göstermeli ve o başlığın altında gerçekten bir tablo olmalı."""
+    govdeler = {(c["kod"], u["anahtar"]): u["govde"] for c in ciltler for u in tum_birimler(c) if u.get("anahtar")}
+    for t in tablolar:
+        konum = f"{goreli(yol)}:{t['satir']}: '{t['ad']}'"
+        parcalar = [(kod, m.group(2)) for m, kod in yer_parcalari(t["yer"])]
+        if not parcalar:
+            uyar(f"{konum}: yer 'Cilt I 2.1' biçiminde olmalı")
+        for kod, numara in parcalar:
+            if (kod, numara) not in govdeler:
+                uyar(f"{konum}: Cilt {kod or '?'} içinde {numara} numaralı başlık yok")
+            elif not re.search(r"^\|[ :|-]+\|$", govdeler[kod, numara], re.M):
+                uyar(f"{konum}: Cilt {kod} {numara} içinde tablo yok")
+
+
+def tablolar_bolumu(tablolar):
+    return "\n".join([f"# {TABLOLAR_BASLIGI}", "", TABLOLAR_GIRISI, "", "| Aradığınız | Yer |",
+                      f"|{'-' * 80}|{'-' * 20}|"]
+                     + [f"| {t['ad']} | {yer_baglantilari(t['yer'])} |" for t in tablolar]) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -724,6 +777,7 @@ def main():
     cilt_gecisleri = cilt_gecisleri_yukle()
     kisim_gecisleri = {c["kod"]: gecisleri_yukle(c) for c in ciltler}
     terimler = terimleri_yukle()
+    tablolar = tablolari_yukle()
 
     # bilgi satırları iki ciltte aynı olmalı
     bilgiler = [kunye_bilgisi(c["on_metin"]["govde"]) for c in ciltler]
@@ -749,7 +803,7 @@ def main():
             f.write(metin)
 
     with open(os.path.join(arg.cikti, "kitap_birlesik.md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgiler[0], terimler))
+        f.write(birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgiler[0], terimler, tablolar))
     with open(os.path.join(arg.cikti, "leanpub_icindekiler.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(leanpub_icindekiler(ciltler, cilt_gecisleri, gecisli))
 
@@ -762,6 +816,7 @@ def main():
     atif_sayisi = atiflari_denetle(denetlenecek, numaralar)
     kutulari_denetle([u for u, _ in denetlenecek])
     terim_yerlerini_denetle(terimler, numaralar)
+    tablo_yerlerini_denetle(tablolar, ciltler)
     terimleri_denetle([u for u, _ in denetlenecek]
                       + [{"yol": TERIM_SOZLUGU, "govde": "\n".join(t["tr"] for t in terimler)}])
     with open(os.path.join(arg.cikti, "bakim_durumu.md"), "w", encoding="utf-8", newline="\n") as f:

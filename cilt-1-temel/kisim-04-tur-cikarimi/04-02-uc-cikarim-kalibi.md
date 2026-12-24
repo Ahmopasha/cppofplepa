@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "4 — Tür Çıkarımı"
 baslik: "4.2 Üç çıkarım kalıbı"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 4.2 Üç çıkarım kalıbı
@@ -54,3 +54,20 @@ okuma amaçlı en yaygın kullanımdır.
 Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding
 reference'tır (Kısım 8.9). Cilt I için bilmeniz gereken, bunun aralık tabanlı `for`
 döngülerinde güvenli tercih olduğudur (Kısım 23.3). Ayrıntısı: **Cilt II, Kısım 1.2.**
+
+### Kalıpların özeti
+
+Tablo, `x`'in türünü şu bildirimlere göre gösterir: `int a = 10;`,
+`const int ca = 20;`, `int d[5];`. Dizinin `auto x` kalıbında göstericiye dönüşmesi
+Kısım 4.3'te anlatılır. `int(&)[5]`, beş elemanlı bir `int` dizisine referanstır
+(Kısım 8.8).
+
+| İlk değer | `auto x` | `auto& x` | `const auto& x` | `auto&& x` |
+|---|---|---|---|---|
+| `a` | `int` | `int&` | `const int&` | `int&` |
+| `ca` | `int` | `const int&` | `const int&` | `const int&` |
+| `10` | `int` | sentaks hatası | `const int&` | `int&&` |
+| `d` | `int*` | `int(&)[5]` | `const int(&)[5]` | `int(&)[5]` |
+
+`int& r = a;` bildirilirse `r` için sonuçlar `a` satırıyla aynıdır; `auto x` kalıbında
+referanslık düşer.

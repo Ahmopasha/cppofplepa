@@ -173,7 +173,7 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 |---|---|---|
 | Yüksek | Terim sözlüğünü PDF'e eklemek (iki dilli dizin) | Sözlük depodaydı ama kitapta yoktu. Okur çoğu zaman İngilizce terimle ("copy elision") arar. **Yapıldı (2026-12-24):** kitabın sonunda, iki yönlü "Terimler" bölümü |
 | Yüksek | GitHub Issue formu | BAKIM.md'deki altı değişiklik türü açılır liste olarak; dosya yolu ya da başlık numarası alanı. **Yapıldı (2026-12-24):** `.github/ISSUE_TEMPLATE/bildirim.yml` |
-| Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye fonksiyonlar, tür çıkarımı |
+| Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye fonksiyonlar, tür çıkarımı. **Bitti, panelden geçti (2026-12-24):** dört yeni tablo ve kitabın sonunda "Başvuru Tabloları" listesi; özel üye fonksiyonların tablosu zaten vardı |
 | Orta | EPUB | Leanpub şu an yalnızca PDF sunuyor; `derle.py --epub` |
 | Orta | Web sürümü (MkDocs Material ya da mdBook, GitHub Pages) | Her alt başlık zaten ayrı dosya; arama ve kalıcı adres gelir. Her sayfaya dosya yolunu dolduran "bu sayfada hata bildir" bağlantısı |
 | Sonra | Kısım sonu soruları ("derlenir mi, tanımsız davranış mı?") | Aşama 1 bitmeden başlanmaz; cevaplar da derlenerek doğrulanır |

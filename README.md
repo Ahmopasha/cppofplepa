@@ -65,6 +65,8 @@ tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar
                                      sonuçları
 terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki
                                      "Terimler" bölümü buradan üretilir
+basvuru_tablolari.md                 karar ve başvuru tablolarının listesi; kitabın
+                                     sonundaki "Başvuru Tabloları" bölümü buradan üretilir
 .github/ISSUE_TEMPLATE/bildirim.yml  okurların doldurduğu bildirim formu
 BAKIM.md                             güncellik kontrolü ve yazım kuralları
 DEGISIKLIKLER.md                     sürümler arası değişiklikler
@@ -106,7 +108,7 @@ python3 araclar/derle.py --kod      ayrıca kod örneklerini derle (Clang; rapor
 | Dosya | Ne |
 |---|---|
 | `CILT_I.md`, `CILT_II.md` | İki cilt, tek dosya hâlinde |
-| `kitap_birlesik.md` | İki cildin ve "Terimler" bölümünün PDF için birleştirilmiş kaynağı |
+| `kitap_birlesik.md` | İki cildin, "Başvuru Tabloları" ve "Terimler" bölümlerinin PDF için birleştirilmiş kaynağı |
 | `CPP_Kitabi.pdf` | Kitabın PDF hâli (`--pdf` ile) |
 | `leanpub_icindekiler.html` | Leanpub'ın içindekiler alanına yapıştırılacak liste |
 | `bakim_durumu.md` | Dosyaların son kontrol tarihleri ve kutu içeren dosyalar |
