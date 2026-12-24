@@ -10,29 +10,34 @@ program kurulması ve commit'ler ayrıca sorulur.
 
 ## İlk adım
 
-Yüksek öncelikli iki iş (terim sözlüğü, Issue formu) 2026-12-24'te bitti. Yeni bir oturum
-buradan sürer:
+Yüksek öncelikli iki iş (terim sözlüğü, Issue formu) bitti ve Sürüm 1.2 2026-12-24'te
+yayımlandı. Yeni bir oturum buradan sürer:
 
 1. `git status` ve `git log` ile aşağıdaki durumun hâlâ geçerli olduğunu, GitHub
    Actions'ta son iki işin geçtiğini denetle. Geçmediyse önce onu bildir.
-2. Push yapıldıysa Issue formunun GitHub'daki görünüşünü denetle:
-   <https://github.com/Ahmopasha/cppofplepa/issues/new/choose>.
-3. Sürüm 1.2'yi hazırla (`BAKIM.md`, "Sürüm yayımlamak") ve onaya sun. Orta öncelikli
-   işler ondan sonra gelir; her biri için önce kısa bir tasarım önerilir.
+2. Önerilen sıradaki iş, orta önceliklilerden **karar ve başvuru tabloları**: onu bekleten
+   bir karar yok. Kullanıcı sırayı henüz onaylamadı; önce kısa bir tasarım öner, onayla
+   başla.
+3. EPUB ve web sürümünü bekleten izin sorusu kapandı ("Kullanıcının vereceği kararlar");
+   onlara da önce tasarım önerilip onay alınarak başlanır.
 
 ## Durum (2026-12-24)
 
 - **Aşama 3 bitti** ve push edildi (`0915ebf`, `47e9566`); GitHub'daki iki iş de geçti.
-- **Aşama 4'ün ilk iki işi commit edildi:**
+- **Aşama 4'te push edilenler** (GitHub'daki iki iş `fbb34db` için geçti):
   - `7e4caf9`: terim sözlüğü PDF'te; bir sayfadan uzun kod bloğunun PDF'i durdurması
     düzeltildi.
   - `ca18538`: okur bildirimleri için GitHub formu.
+  - `04c414c`: PDF biçimi (taşan satırlar, Standart Notu kutuları, sayfa başlıkları).
+  - `fbb34db`: Sürüm 1.2; `v1.2` etiketi bu commit'te.
 - **Yerel denetimler temiz:** 546 dosya, 52 kısım; 955 kod bloğundan 927'si geçti, 20'si
   atlandı, 8'i derleyicinin kütüphane eksiği, sorunlu blok yok.
 - **Kapsam:** iki kurs programında 623 başlık anlatılıyor, 10 kısmen, 8 yok, 1 kullanıcı
   kararıyla dışarıda. "Yok" olanların notlarda karşılığı bulunamadı (`kapsam.md`).
-- **Sürüm:** yayındaki sürüm 1.1 (Ekim 2026). Aşama 2 ve 3'ün bütün değişiklikleri ile
-  Aşama 4'ün ilk iki işi `DEGISIKLIKLER.md`'de "Yayımlanmamış" başlığında duruyor.
+- **Sürüm:** yayındaki sürüm 1.2 (Aralık 2026, 476 sayfa). GitHub Release'deki PDF yerel
+  dosyayla aynı; Leanpub'da PDF, içindekiler ve tanıtım metni yenilendi, okurlara sürüm
+  notu gönderildi. Sonraki değişiklikler için `DEGISIKLIKLER.md`'nin başına yeniden
+  "Yayımlanmamış" başlığı açılır.
 - **Aşama 2'nin aylık ritmi sürüyor** (ayda yaklaşık 8 kısım, `son_kontrol`'ü en eski
   olanlardan). Aşama 4 onun yerine geçmez.
 
@@ -41,8 +46,8 @@ buradan sürer:
 | Öncelik | İş | Bilinen durum |
 |---|---|---|
 | Yüksek | Terim sözlüğü PDF'te (iki dilli dizin) | **Bitti** (`7e4caf9`) |
-| Yüksek | GitHub Issue formu | **Bitti** (`ca18538`); GitHub'daki görünüşü push'tan sonra denetlenecek |
-| Orta | Karar ve başvuru tabloları | Dayanacakları bölümler var, tablolar yok (aşağıda) |
+| Yüksek | GitHub Issue formu | **Bitti** (`ca18538`); GitHub formu tanıyor |
+| Orta | Karar ve başvuru tabloları | **Sırada (öneri).** Dayanacakları bölümler var, tablolar yok (aşağıda) |
 | Orta | EPUB | `derle.py`'de `--epub` yok |
 | Orta | Web sürümü | GitHub Pages kapalı; MkDocs ya da mdBook seçilmedi |
 | Sonra | Kısım sonu soruları | Aşama 1 bittiği için engeli yok; yanıtlar derlenerek doğrulanır |
@@ -83,14 +88,18 @@ dışarıdan verilen bağlantılar kırılır.
 
 Bekleyen:
 
-1. **Web ve EPUB için izin.** README, türev çalışmalar için hocaya danışılmasını istiyor;
-   yeni yayın biçimlerinin hocanın verdiği izne girip girmediğini kullanıcı bilir.
+1. **Karar tablolarının tasarımı.** 2026-12-24'te önerildi: dört tablo (Cilt I 4.2, 8.7,
+   23.4, 23.6), her biri kendi konusunun yanında; PDF'in sonunda hepsine bağlantı veren
+   kısa bir liste. Özel üye fonksiyonların tablosu zaten var (Cilt I 13.1, Cilt II 2.2).
 
 Verilmiş (2026-12-24):
 
+- **Web ve EPUB için izin yeterli.** Hocanın izni kitabın çeşitli platformlarda ücretsiz
+  paylaşılmasını kapsıyor. Ücretli satış, basım ya da çeviri bu iznin dışındadır; öyle bir
+  durumda hocaya yeniden sorulur.
 - PDF bu Mac'te üretilir: pandoc, BasicTeX ve DejaVu kuruldu. BasicTeX'e eklenecek
   paketlerin listesi `README.md`, "Derleme" bölümünde.
-- Sürüm 1.2, sözlük ve Issue formundan sonra yayımlanır; orta öncelikli işleri beklemez.
+- Sürüm 1.2, orta öncelikli işler beklenmeden yayımlandı.
 - README'deki eskimiş iki cümle (kutu sayısı, panel kararları) güncellendi.
 - `ASAMA-3-GECIS.md` depoda kalır.
 
@@ -129,4 +138,10 @@ Verilmiş (2026-12-24):
 - **Panel betikleri** yaml için `~/ai-panel/.venv/bin/python3` ister. Uzun panel komutları
   arka planda çalıştırılır.
 - **`gh` kurulu değil.** Deponun herkese açık bilgileri `api.github.com`'dan okunabilir.
+- **Bu Mac'te PDF:** gereken paketlerin hepsi kurulu; `--pdf` 2026-12-24'te sınandı.
+  `xelatex` bulunamazsa `PATH`'e `/Library/TeX/texbin` eklenir.
+- **Leanpub:** yüklenen PDF eskisinin yerine kendiliğinden geçer. "Publish" sayfası
+  okurlara sürüm notu e-postası göndermek içindir; gönderme kararı kullanıcınındır.
+- **Yayın metinleri:** Release açıklaması ayrı bir dosyada hazırlanır (`cikti/`); başka
+  notlarla aynı dosyada olunca tamamı yapıştırılabiliyor.
 - **Satır sınırı** 90 karakter; Python `len()` ile ölçülür (macOS `awk` bayt sayar).
