@@ -25,12 +25,13 @@ seçilir (Kısım 6.3). Taban sınıf "hata göndermem" demişse çağıran kod 
 türemiş sınıf bu vaadi bozamaz. Tersi serbesttir: daha güçlü bir vaat, çağıranın güvendiği
 vaadi bozmaz.
 
-> **Standart Notu — C++17** **C++17 öncesi:** `noexcept` bir fonksiyonun türünün parçası
-> değildi. Geçersiz kılmadaki kural ve fonksiyon göstericisine atamadaki benzer denetim
-> yine vardı: `noexcept` bir göstericiye `noexcept` olmayan bir fonksiyon atanamazdı. Ama
-> göstericiyi gösteren gösterici gibi dolaylı durumlar denetlenmiyordu. **C++17 ile:**
-> `noexcept` fonksiyon türünün parçası oldu. `void(*)() noexcept` ile `void(*)()` artık
-> farklı türlerdir; `noexcept` fonksiyonun göstericisi `noexcept` olmayan göstericiye
-> dönüşür, tersi olmaz. **Neden değişti:** Belirtecin türün parçası olmaması tür
-> sisteminde boşluklar bırakıyordu; önerge (P0012R1) bunları kapatmak için belirteci türe
-> kattı.
+> **Standart Notu — C++17**
+> **C++17 öncesi:** `noexcept` bir fonksiyonun türünün parçası değildi. Geçersiz kılmadaki
+> kural ve fonksiyon göstericisine atamadaki benzer denetim yine vardı: `noexcept` bir
+> göstericiye `noexcept` olmayan bir fonksiyon atanamazdı. Ama göstericiyi gösteren
+> gösterici gibi dolaylı durumlar denetlenmiyordu.
+> **C++17 ile:** `noexcept` fonksiyon türünün parçası oldu. `void(*)() noexcept` ile
+> `void(*)()` artık farklı türlerdir; `noexcept` fonksiyonun göstericisi `noexcept`
+> olmayan göstericiye dönüşür, tersi olmaz.
+> **Neden değişti:** Belirtecin türün parçası olmaması tür sisteminde boşluklar
+> bırakıyordu; önerge (P0012R1) bunları kapatmak için belirteci türe kattı.

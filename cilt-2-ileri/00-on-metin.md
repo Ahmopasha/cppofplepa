@@ -24,4 +24,4 @@ kapsar. C++23 ile gelen bir özellik, ilk geçtiği yerde **Standart Notu — C+
 işaretlenir; asıl anlatıldığı yerde de bu kutu yer alabilir.
 
 Her bölüm, Cilt I'deki karşılığının bilindiğini varsayar. Karşılığı olmayan bölümler de
-vardır: kavramlar, aralıklar, eşyordamlar ve deyimler yalnızca bu ciltte bulunur.
+vardır: kavramlar, aralıklar, *coroutine*'ler ve deyimler yalnızca bu ciltte bulunur.

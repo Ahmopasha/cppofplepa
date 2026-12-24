@@ -1,7 +1,7 @@
 ---
 tur: "kısım geçişi"
 cilt: "II — İleri"
-onceki: "Kısım 15 — Eşzamanlılık"
+onceki: "Kısım 15 — Concurrency"
 sonraki: "Kısım 16 — Sınıfların ve Operatörlerin İleri Araçları"
 yer: "Kısım 16 başlığının hemen altı, varsa kısım girişinden önce"
 kaynak: "derleyen"

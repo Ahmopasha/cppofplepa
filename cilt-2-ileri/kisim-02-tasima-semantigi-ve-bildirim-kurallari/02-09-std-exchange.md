@@ -35,6 +35,8 @@ public:
 };
 ```
 
+`if (this != &other)` denetimi *self-move assignment* içindir (Kısım 2.5).
+
 `p{std::move(other.p)}` aynı işi görmez: göstericiler ve aritmetik türler için taşıma
 kopyalamadır, `other.p` eski değerinde kalır ve bellek iki kez serbest bırakılır.
 

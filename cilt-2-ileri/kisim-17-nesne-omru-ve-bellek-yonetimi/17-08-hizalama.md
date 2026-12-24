@@ -49,7 +49,7 @@ alignas(Myclass) unsigned char tampon[sizeof(Myclass)];
 Myclass* p = new (tampon) Myclass{10};
 ```
 
-**Yanlış paylaşımdan kaçınmak.** Eşzamanlı kodda, farklı iş parçacıklarının sık yazdığı
+**Yanlış paylaşımdan kaçınmak.** *Concurrent* kodda, farklı iş parçacıklarının sık yazdığı
 iki değişken aynı önbellek satırına düşerse, mantıksal olarak bağımsız oldukları hâlde
 birbirlerini yavaşlatırlar. Buna *false sharing* denir.
 

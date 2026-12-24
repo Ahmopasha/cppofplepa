@@ -467,6 +467,15 @@
     - Cilt II Kısım 19 (yeni): `std::flat_map` ve `std::flat_set`; kurmak ve seçmek
       ([flat.map], [flat.set]). Kısım 18'den 19'a geçiş; Cilt II açılışındaki tablo.
     - Cilt I 23.14'te atıf. Sözlüğe iki kayıt. AI hakem panelinden geçti (üç tur).
+  - Dersin güncel programındaki öteki konular:
+    - Cilt II 9.8 (yeni): *coroutine* tabanlı *task* türü ve *cooperative multitasking*
+      ([dcl.fct.def.coroutine], [expr.await], [coroutine.noop]); 9.7'de atıf.
+    - Cilt II 14.12–14.16 (yeni): kap deyimleri, *gather*, *named parameter*, vekil nesne,
+      *virtual friend*.
+    - Cilt II 15.3: livelock. Cilt II 15.4: *guarded suspension* adı.
+    - Cilt II 2.5: *self-move assignment* ([lib.types.movedfrom]/2, LWG 2839);
+      2.9'da atıf.
+    - Sözlüğe on dört kayıt. AI hakem panelinden geçti (üç tur).
 
 ### Terim
 
@@ -486,6 +495,11 @@
   program başlıkları ve daha eski kayıtlar olduğu gibi duruyor.
 - `derle.py`: Leanpub içindekiler listesinde italik başlıklar yıldız işaretiyle çıkıyordu,
   artık `<em>` ile yazılıyor.
+- "Eşzamanlılık" yerine *concurrency*, "eşzamanlı" yerine *concurrent* (kullanıcı kararı,
+  2026-12-23): Cilt I Kısım 27 ve Cilt II Kısım 15'in adları, klasörleri ve metin.
+- "Eşyordam" yerine *coroutine* (*coroutine state*, *coroutine frame*), "eşzamansız"
+  yerine *asynchronous*, "kendine atama" yerine *self-assignment* (kullanıcı kararı,
+  2026-12-23); Cilt II 9.4'ün adı ve dosyası da değişti.
 
 ### Düzeltmeler
 
@@ -1112,6 +1126,11 @@
     örneğine eksik `<iostream>` eklendi; standart `exp` adını gölgeleyen makro `EXP` oldu.
   - Cilt II 17.6: Clang'ın davranışını anlatan kutu kaldırıldı; standardın hükmü (CWG
     1696) ana metinde duruyor.
+- Cilt II 14.6: *Exception Tracker* notlardaki yönteme göre yeniden yazıldı (kurulmakta
+  olan elemanı virgül operatörüyle parametrede tutmak). Önceki metin deyimi yanlış
+  anlatıyordu. AI hakem panelinden geçti.
+- Beş Standart Notu kutusunda aynı satıra taşmış bölümler kendi satırlarına ayrıldı
+  (Cilt II 1.1.2, 9.7, 13.3, 14.7, 18.1); metin değişmedi.
 
 ### Bakım
 

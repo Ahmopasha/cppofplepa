@@ -241,6 +241,8 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | dynamic exception specification | dinamik hata belirtimi | Cilt II 13.2 |
 | function-try-block | fonksiyon `try` bloğu | Cilt II 13.5 |
 | moved-from state | kaynağı devralınmış nesne durumu | Cilt I 2.4.7 |
+| self-assignment | çevrilmedi | Cilt I 13.11 |
+| self-move assignment | çevrilmedi | Cilt II 2.5 |
 | copy elision | kopyalama eliminasyonu | Cilt II 3.1 |
 | pessimistic move | çevrilmedi | Cilt II 2.7 |
 | move-only | çevrilmedi | Cilt I 23.13 (Cilt II 2.3) |
@@ -339,14 +341,17 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | pointer to member | üye göstericisi | Cilt I 32.3 |
 | placeholder (std::bind) | yer tutucu | Cilt I 32.4 |
 
-### Eşzamanlılık
+### Concurrency
 
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
 | thread | iş parçacığı | Cilt I 27.1 |
+| concurrency, concurrent | çevrilmedi | Cilt I 27 |
 | data race | çevrilmedi | Cilt I 27.2 |
 | race condition | yarış koşulu | Cilt I 27.2 |
 | deadlock | çevrilmedi | Cilt I 27.2 (ayrıntısı Cilt II 15.3) |
+| livelock | çevrilmedi | Cilt II 15.3 |
+| guarded suspension | çevrilmedi | Cilt II 15.4 |
 | busy wait | meşgul bekleme | Cilt II 15.4 |
 | spurious wakeup | yalancı uyanma | Cilt II 15.4 |
 | sequential consistency | sıralı tutarlılık | Cilt II 15.1 |
@@ -373,9 +378,13 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | ordered / partially-ordered / unordered initialization | sıralı / kısmen sıralı / sırasız | Cilt II 17.5 |
 | interface dependency | arayüz bağımlılığı | Cilt II 17.5 |
 | extended alignment | genişletilmiş hizalama | Cilt II 17.8 |
-| coroutine | eşyordam | Cilt II 9.1 |
-| coroutine state | eşyordam durumu | Cilt II 9.4 |
-| coroutine frame | eşyordam çerçevesi | Cilt II 9.4 |
+| coroutine | çevrilmedi | Cilt II 9.1 |
+| coroutine state | çevrilmedi | Cilt II 9.4 |
+| coroutine frame | çevrilmedi | Cilt II 9.4 |
+| asynchronous | çevrilmedi | Cilt II 9.1 |
+| task (coroutine) | çevrilmedi | Cilt II 9.8 |
+| cooperative multitasking | çevrilmedi | Cilt II 9.8 |
+| scheduler | zamanlayıcı | Cilt II 9.8 |
 | final suspend point | son askıya alma noktası | Cilt II 9.4 |
 | awaitable | beklenebilir | Cilt II 9.5 |
 | format string | biçim dizgisi | Cilt II 10.1 |
@@ -394,6 +403,11 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | İngilizce | Türkçe | İlk geçtiği yer |
 |---|---|---|
 | idiom | deyim | Cilt II 14.1 |
+| container idiom | kap deyimi | Cilt II 14.12 |
+| gather | çevrilmedi | Cilt II 14.13 |
+| named parameter | çevrilmedi | Cilt II 14.14 |
+| fluent API | çevrilmedi | Cilt II 14.14 |
+| virtual friend | çevrilmedi | Cilt II 14.16 |
 | policy class | ilke sınıfı | Cilt II 14.8 |
 | program-defined type | program tanımlı tür | Cilt II 14.7 |
 | user-defined type | kullanıcı tanımlı tür | Cilt I 14.2 |
@@ -419,6 +433,7 @@ terimi olmayan nitelemeler yerinde bırakıldı (Cilt II 9.2). Bunlar terim değ
 | sentinel | Ranges bağlamında teknik bir rol adı; "nöbetçi" yanıltıcı olurdu |
 | data race | Yarış koşulundan ayrılması gereken teknik bir terim; "veri yarışı" ikisini birbirine yaklaştırır |
 | deadlock | Ders notlarında çevrilmeden kullanılıyor; "ölümcül kilitlenme" bırakıldı (kullanıcı kararı, 2026-12-23) |
+| concurrency, coroutine, asynchronous, task, cooperative multitasking, self-assignment, self-move assignment | İngilizce adlarıyla kullanılır (kullanıcı kararı, 2026-12-23). *Concurrency* ve *coroutine* standardın da kullandığı adlardır; notlarda "eşzamanlılık" ve "eşyordam" hiç geçmiyor |
 | mixin, type erasure, deduction guide | Literatürde İngilizce dolaşıyor; çevirisi arama yapmayı zorlaştırır |
 | materialization, result object | C++17 tanımına ait; standart metnine bağlı kalındı |
 | pessimistic move | Kalıbın adı; betimleme değil |
@@ -477,3 +492,8 @@ sütunundaki öbekler uyarı vermez.
 | yükleme çözümleme | overload resolution | |
 | aşırı yükle | overload, overloading | |
 | aşırı yük çözümleme | overload resolution | |
+| eşzamanlılık | concurrency | |
+| eşzamanlı | concurrent | |
+| eşyordam | coroutine | |
+| eşzamansız | asynchronous | |
+| kendine atama | self-assignment | |

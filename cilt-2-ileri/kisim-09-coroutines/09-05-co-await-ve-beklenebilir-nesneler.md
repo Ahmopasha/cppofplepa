@@ -24,15 +24,15 @@ struct Bekleyici {
 ```
 
 Sıra şudur. Önce `await_ready` çağrılır; doğru dönerse askıya alma hiç olmaz. Yanlış
-dönerse eşyordam askıya alınmış sayılır ve ardından `await_suspend` çağrılır; tutamak bu
-fonksiyona verilir, eşyordam askıda kaldığı sürece daha sonra bu tutamakla devam
-ettirilebilir; son askıya alma noktasındaki bir eşyordamı devam ettirmek tanımsız
+dönerse *coroutine* askıya alınmış sayılır ve ardından `await_suspend` çağrılır; tutamak
+bu fonksiyona verilir, *coroutine* askıda kaldığı sürece daha sonra bu tutamakla devam
+ettirilebilir; son askıya alma noktasındaki bir *coroutine*'i devam ettirmek tanımsız
 davranıştır. `await_suspend` `void`, `bool` ya da bir `std::coroutine_handle`
-döndürebilir: `void` döndürürse ya da `bool` olarak `true` verirse denetim eşyordamı
-çağırana ya da devam ettirene döner; `bool` döndürür ve `false` verirse eşyordam hemen
-devam eder; tutamak döndürürse o tutamağın gösterdiği eşyordam devam ettirilir. Eşyordam
-devam ettiğinde (ya da hiç askıya alınmadıysa hemen) `await_resume` çağrılır ve döndürdüğü
-değer `co_await` ifadesinin değeri olur.
+döndürebilir: `void` döndürürse ya da `bool` olarak `true` verirse denetim *coroutine*'i
+çağırana ya da devam ettirene döner; `bool` döndürür ve `false` verirse *coroutine* hemen
+devam eder; tutamak döndürürse o tutamağın gösterdiği *coroutine* devam ettirilir.
+*Coroutine* devam ettiğinde (ya da hiç askıya alınmadıysa hemen) `await_resume` çağrılır
+ve döndürdüğü değer `co_await` ifadesinin değeri olur.
 
 C++20 iki hazır beklenebilir sunar: `std::suspend_always` her zaman askıya alır,
 `std::suspend_never` hiç almaz.

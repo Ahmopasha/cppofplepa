@@ -1,7 +1,7 @@
 ---
 tur: "kısım geçişi"
 cilt: "I — Temel"
-onceki: "Kısım 27 — Eşzamanlılığa Giriş"
+onceki: "Kısım 27 — Concurrency'ye Giriş"
 sonraki: "Kısım 28 — Zaman Kütüphanesi"
 yer: "Kısım 28 başlığının hemen altı, varsa kısım girişinden önce"
 kaynak: "derleyen"

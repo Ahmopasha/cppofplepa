@@ -2,7 +2,7 @@
 tur: "kısım geçişi"
 cilt: "I — Temel"
 onceki: "Kısım 26 — Giriş–Çıkış Akımları"
-sonraki: "Kısım 27 — Eşzamanlılığa Giriş"
+sonraki: "Kısım 27 — Concurrency'ye Giriş"
 yer: "Kısım 27 başlığının hemen altı, varsa kısım girişinden önce"
 kaynak: "derleyen"
 son_kontrol: "2026-12 (C++20)"

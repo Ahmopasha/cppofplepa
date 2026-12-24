@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.6 `std::async`"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"
@@ -25,7 +25,7 @@ yazılmalıdır**:
 | `std::launch::deferred` | İlk `get()` ya da `wait()` çağrısına kadar çalışmaz, sonra o çağrıyı yapan iş parçacığında çalışır; `wait_for` ve `wait_until` onu çalıştırmaz |
 
 İlke yazılmazsa çağrı `std::launch::async | std::launch::deferred` ile aynıdır ve seçim
-**gerçeklemeye bırakılır**. Seçim çalışma anında da yapılabilir; kodunuz eşzamanlı
+**gerçeklemeye bırakılır**. Seçim çalışma anında da yapılabilir; kodunuz *concurrent*
 çalışmayabilir.
 
 Bir tuzağı daha vardır: `std::launch::async` ile (ya da birden çok ilke verildiğinde veya
@@ -40,6 +40,6 @@ geçici `std::future` hemen yok olur ve satır, iş bitene kadar bekler:
 void is();
 -->
 ```cpp
-std::async(std::launch::async, is);     // eşzamanlı DEĞİL — bu satır bekler
+std::async(std::launch::async, is);     // concurrent DEĞİL — bu satır bekler
 auto f = std::async(std::launch::async, is);   // doğrusu
 ```

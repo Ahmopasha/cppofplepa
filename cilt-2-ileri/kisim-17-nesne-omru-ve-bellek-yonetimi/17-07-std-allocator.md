@@ -38,5 +38,5 @@ durumsuz bir ayırıcıyı bu yolla tutarak boyutunu artırmayabilir. Standart b
 kılmaz.
 
 Özel ayırıcı yazmanın üç tipik gerekçesi vardır: çok sayıda küçük nesne için havuz
-kurmak, gömülü sistemlerde sabit bir bellek bölgesiyle çalışmak, ve eşzamanlı kodda
+kurmak, gömülü sistemlerde sabit bir bellek bölgesiyle çalışmak, ve *concurrent* kodda
 genel amaçlı ayırıcının oluşturduğu darboğazı kaldırmak (bkz. Kısım 15.10).

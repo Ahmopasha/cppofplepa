@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "27 — Eşzamanlılığa Giriş"
+kisim: "27 — Concurrency'ye Giriş"
 baslik: "27.2 Data race"
 kaynak: "derleyen (ders notlarında yok)"
 son_kontrol: "2026-12 (C++20)"
@@ -8,7 +8,8 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 27.2 Data race
 
-Eşzamanlı programlamanın temel tehlikesi budur. Tanımı üç koşulun aynı anda sağlanmasıdır:
+*Concurrent* programlamanın temel tehlikesi budur. Tanımı üç koşulun aynı anda
+sağlanmasıdır:
 
 1. Farklı iş parçacıklarından iki erişim **aynı bellek konumuna** yapılıyor,
 2. Bu iki erişimden **en az biri yazma**,

@@ -62,10 +62,10 @@ ve `yok` kararı bağlamıyla verildi.
 
 İki programın 642 maddesi (bazı konular iki programda da geçiyor):
 
-| Program | Madde | anlatılıyor | kısmen | yok |
-|---|---|---|---|---|
-| C++ | 389 | 384 | 4 | 1 |
-| İleri C++ | 253 | 228 | 6 | 19 |
+| Program | Madde | anlatılıyor | kısmen | yok | bilinçli olarak dışarıda |
+|---|---|---|---|---|---|
+| C++ | 389 | 384 | 4 | 1 | 0 |
+| İleri C++ | 253 | 239 | 6 | 7 | 1 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
@@ -104,7 +104,7 @@ ve `yok` kararı bağlamıyla verildi.
   *fast pimpl* ve `const` erişim II 14.2'de, *named constructor* ve fabrika fonksiyonları
   II 14.9'da, *Singleton* II 14.9'da, *strong type* II 14.10'da, SOLID ilkeleri
   II 14.11'de, *move-only* sınıflar II 2.3'te eklendi.
-- **Eşzamanlılık:** kalan konu yok; *happens-before* II 15.1'de, deadlock,
+- ***Concurrency*:** kalan konu yok; *happens-before* II 15.1'de, deadlock,
   `std::recursive_mutex` ve `std::timed_mutex` II 15.3'te, `std::this_thread` II 15.2'de,
   `std::atomic<std::shared_ptr>` II 15.8'de, `std::call_once` II 15.11'de, semaforlar
   II 15.12'de, `thread_local` II 15.13'te, iş parçacığı havuzu II 15.14'te eklendi.
@@ -115,10 +115,12 @@ YOL_HARITASI'nın ikinci adımı var: `std::expected` (II 11.9'da eklendi), `std
 (II 13.7'de eklendi), `if consteval` (II 18.6'da eklendi), `std::mdspan` (II 11.10'da
 eklendi), `std::flat_map`/`std::flat_set` (II Kısım 19'da eklendi), çok boyutlu
 `operator[]` (II 16.8'de eklendi).
-Ayrıca İleri C++ programındaki bazı deyimler (*construction tracker*, *container idioms*,
-*gather*, *guarded suspension*, *implementation class*, *named parameter*, *proxy*,
-*virtual friend*, *lambda call once*), *livelock*, eşyordam tabanlı görev türü, işbirlikçi
-çoklu görev (`std::sub_match` ve `std::regex_error` I 30.2'de eklendi).
+Ayrıca İleri C++ programındaki deyimlerden *container idioms*, *gather*, *named
+parameter*, *proxy* ve *virtual friend* (II 14.12–14.16'da eklendi), *guarded suspension*
+(II 15.4), livelock (II 15.3), *coroutine* tabanlı *task* türü ve *cooperative
+multitasking* (II 9.8); `std::sub_match` ve `std::regex_error` I 30.2'de eklendi.
+*Construction tracker* ile *lambda call once* notlarda başka adla var (II 14.6, II 15.11).
+*Implementation class* kullanıcı kararıyla dışarıda.
 
 **C. Kapsam kararı verilen konular.** Kullanıcı kararı (2026-12-23): SOLID ilkeleri, komut
 satırı argümanları ve koşullu derleme kitaba girdi; `<cstdarg>` ile `printf` benzeri
@@ -138,7 +140,7 @@ doğrulandı:
 
 | Konu | C++ notları | İleri C++ notları | Kitapta | Sonuç |
 |---|---|---|---|---|
-| `std::chrono` | Kendi başlığı: C++ 45569 (d. 38–39) | Ayrı başlık yok; 91 satırın 66'sı eşzamanlılık örneklerinde süre olarak (d. 44) | II 16.5'te bir kez geçiyor | Doğrulandı: yok |
+| `std::chrono` | Kendi başlığı: C++ 45569 (d. 38–39) | Ayrı başlık yok; 91 satırın 66'sı *concurrency* örneklerinde süre olarak (d. 44) | II 16.5'te bir kez geçiyor | Doğrulandı: yok |
 | `std::regex` | Kendi başlığı: C++ 47082, 47550 (d. 39–40) | Kendi başlığı: İleri 36293 (d. 34) | Hiç geçmiyor | Doğrulandı: yok |
 | `<random>` | Kendi başlığı: C++ 46224, 46445 (d. 38–39) | Ayrı başlık yok | Hiç geçmiyor | Doğrulandı: yok |
 | Attribute'lar | Kendi başlığı: C++ 51654 (d. 42) | Ayrı başlık yok; `[[nodiscard]]` örnekleri d. 12–20 | Yalnızca `[[no_unique_address]]` (II 6.8, II 14.8) | Doğrulandı: yok |
@@ -613,14 +615,15 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 Şu program maddeleri notlarda geniş aramayla da bulunamadı: C++ dilinin tarihçesi,
 derleyici eklentileri, `std::regex_error`, `std::byte`, `alignas`, "görev tabanlı
 programlama" ve "data race" terimleri. Son ikisinin araçları (`std::async`,
-`std::packaged_task`; eşzamanlı erişim) notlarda işleniyor, terimin kendisi geçmiyor.
+`std::packaged_task`; *concurrent* erişim) notlarda işleniyor, terimin kendisi geçmiyor.
 Kitaptaki durumları yukarıdaki tabloda.
 
 ---
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 228 anlatılıyor · 6 kısmen · 19 yok. `yok` satırlarının hiçbirinde
+**Özet (253 madde):** 239 anlatılıyor · 6 kısmen · 7 yok · 1 bilinçli olarak
+dışarıda. `yok` satırlarının hiçbirinde
 notlarda karşılık bulunamadı.
 
 ### Doğrulanan adaylar
@@ -722,7 +725,7 @@ notlarda karşılık bulunamadı.
 | default constructible and assignable stateless lambdas (C++20) | İleri 13188 (d. 13) (metin) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | multiple lambda | İleri 8687 (d. 9) | II 14.4 | anlatılıyor |  |
 | IIFE | İleri 12144 (d. 12); C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
-| lambda call once | — | — | yok | Notlarda bulunamadı |
+| lambda call once | İleri 42868 (d. 44) | II 15.11 | anlatılıyor | Hemen çağrılan lambda ile `static` değişken; kitapta zaten vardı |
 | type distinction through lambda | İleri 34473 (d. 32) | I 24.1; II 12.1, II 14.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **generic programming** | | | | |
 | template terminology | — | I 22.1 | kısmen | Şablon terimleri ayrıca toplanmamış |
@@ -803,26 +806,26 @@ notlarda karşılık bulunamadı.
 | attorney - client | İleri 36208 (d. 32) | II 14.2 | anlatılıyor |  |
 | biased distribution (std::discrete_distribution) | C++ 46703 (d. 39) (metin) | I 29.2 | anlatılıyor | Hileli zar örneği |
 | clamp | İleri 34876 (d. 32) | I 23.18 | anlatılıyor | `std::clamp` (notlarda kendi başlığı) |
-| construction tracker | — | — | yok |  |
+| construction tracker | İleri 24422 (d. 24) | II 14.6 | anlatılıyor | Notlardaki adı *Exception Tracker*; anlatımı Aşama 3'te düzeltildi (2026-12) |
 | copy & swap idiom | İleri 35561 (d. 32) | II 2.8 | anlatılıyor |  |
-| container idioms | — | — | yok |  |
+| container idioms | — | II 14.12; I 23.7, 23.19, 23.21 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | exception dispatcher | İleri 24519 (d. 24) | II 14.6 | anlatılıyor |  |
 | factories | İleri 21630 (d. 22); C++ 6042 (d. 10) | II 14.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| gather algorithm | — | — | yok |  |
-| guarded suspension | — | — | yok |  |
+| gather algorithm | — | II 14.13 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| guarded suspension | — | II 15.4 | anlatılıyor | Teknik `std::condition_variable` ile anlatılıyor; adı eklendi (2026-12) |
 | hidden friends | İleri 24835 (d. 25) | II 14.2 | anlatılıyor |  |
 | IIFE (immediatly invoked lambda expression) | C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
-| implementation class | — | — | yok |  |
+| implementation class | — | — | bilinçli olarak dışarıda | Kullanıcı kararı (2026-12-23); ne kastedildiği doğrulanamadı |
 | local buffer optimization | C++ 8910 (d. 13); İleri 800 (d. 2) (metin) | I 20.6 | anlatılıyor | Notlarda SSO/SBO, kitapta küçük yazı optimizasyonu adıyla |
 | memory ownership | — | I 25.5 | kısmen | Sahiplik akıllı gösterici seçimi içinde |
 | mixin classes | İleri 15614 (d. 15) (metin) | II 14.8 | anlatılıyor |  |
-| named parameter | — | — | yok |  |
+| named parameter | C++ 2789 (*fluent api*) | II 14.14 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | nifty counter | İleri 37352 (d. 34) | II 14.5; II 17.5 | anlatılıyor |  |
 | non virtual interface (NVI) | İleri 25334 (d. 25) | II 6.6 | anlatılıyor |  |
 | pimpl & fast pimpl | İleri 34927 (d. 32); İleri 35476 (d. 32) | II 14.2 | anlatılıyor | *Fast pimpl* Aşama 3'te eklendi (2026-12) |
 | positive lambda | İleri 13220 (d. 13) (metin) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | propagate const | İleri 35020 (d. 32) | II 14.2 | anlatılıyor | Aşama 3'te eklendi (2026-12); iki `impl()` fonksiyonuyla, notlardaki `const_ptr` şablonu alınmadı |
-| proxy | — | I 23.3; II 1.2.7 (geçiyor) | yok | Vekil (*proxy*) deyimi anlatılmıyor |
+| proxy | — | II 14.15; I 23.3, 23.28; II 1.2.7 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | raii | C++ 1129 (d. 3) | I 18.6 | anlatılıyor |  |
 | scope guards | İleri 25053 (d. 25) | II 14.5 | anlatılıyor |  |
 | reference counting | C++ 38239 (d. 34) (metin) | I 25.3; II 17.9 | anlatılıyor |  |
@@ -836,7 +839,7 @@ notlarda karşılık bulunamadı.
 | type erasure | İleri 44372 (d. 44) | II 14.3; II 6.13 | anlatılıyor |  |
 | variant overloader | İleri 8687 (d. 9) | II 14.4 | anlatılıyor |  |
 | virtual constructor | C++ 15639 (d. 18) | II 6.5 | anlatılıyor |  |
-| virtual friend | — | — | yok |  |
+| virtual friend | C++ 16260 (d. 18), adı geçmeden | II 14.16 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **std::regex** | | | | |
 | regex grammer | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.1 | anlatılıyor | Notasyon (ECMAScript dilbilgisi) |
 | std::basic_regex | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.2 | anlatılıyor |  |
@@ -863,8 +866,8 @@ notlarda karşılık bulunamadı.
 | co_return | İleri 44807 (d. 49) | II 9.2, II 9.3 | anlatılıyor |  |
 | promise | İleri 44703 (d. 49) | II 9.3 | anlatılıyor |  |
 | generators | — | II 9.7 | anlatılıyor |  |
-| tasks | — | — | yok | Notlarda bulunamadı (notlardaki *task* örnekleri `std::packaged_task`) |
-| cooperative multitasking | — | — | yok |  |
+| tasks | — | II 9.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| cooperative multitasking | — | II 9.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **new library components** | | | | |
 | std::string_view (C++17) | İleri 6326 (d. 7) | II 11.2 | anlatılıyor |  |
 | std::optional (C++ 17) | İleri 7078 (d. 7) | II 11.4 | anlatılıyor |  |
@@ -891,7 +894,7 @@ notlarda karşılık bulunamadı.
 | std::shared_lock | İleri 40056 (d. 44) | II 15.3 | anlatılıyor |  |
 | std::condition_variable | İleri 41324 (d. 44) (metin) | II 15.4 | anlatılıyor |  |
 | deadlocks | İleri 39882 (d. 44) | II 15.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| livelocks | — | — | yok |  |
+| livelocks | — | II 15.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::once_flag & std::call_once | İleri 32701 (d. 25), 42892 (d. 44) (metin) | II 15.11 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::promise | İleri 40223 (d. 44) | II 15.5 | anlatılıyor |  |
 | std::future, std::shared_future | İleri 40223 (d. 44) | II 15.5, II 15.6 | anlatılıyor |  |

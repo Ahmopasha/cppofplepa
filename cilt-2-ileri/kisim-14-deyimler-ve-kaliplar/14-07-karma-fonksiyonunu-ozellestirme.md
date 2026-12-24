@@ -34,12 +34,14 @@ kütüphanenin fonksiyon şablonlarını özelleştirmek tanımsız davranışt�
 `std::swap`'i özelleştirmek yerine türün kendi isim alanında bir `swap` *overload*'u
 yazılır ve `swap` nitelenmeden çağrılır (bkz. Kısım 14.4).
 
-> **Standart Notu — C++20** **C++20 öncesi:** Koşulları sağlayan her standart kütüphane
-> şablonu, fonksiyon şablonları da (ör. `std::swap`) dahil, kullanıcı tanımlı bir türe
-> bağlı olarak özelleştirilebilirdi. **C++20 ile:** İzin yalnızca sınıf şablonları
-> içindir; standart kütüphanenin fonksiyon şablonlarını özelleştirmek tanımsız
-> davranıştır. **Neden değişti:** Fonksiyon şablonlarını, özellikle `std` içinde,
-> özelleştirmenin pratikte sorunlu olduğu görüldü (P0551R3).
+> **Standart Notu — C++20**
+> **C++20 öncesi:** Koşulları sağlayan her standart kütüphane şablonu, fonksiyon
+> şablonları da (ör. `std::swap`) dahil, kullanıcı tanımlı bir türe bağlı olarak
+> özelleştirilebilirdi.
+> **C++20 ile:** İzin yalnızca sınıf şablonları içindir; standart kütüphanenin fonksiyon
+> şablonlarını özelleştirmek tanımsız davranıştır.
+> **Neden değişti:** Fonksiyon şablonlarını, özellikle `std` içinde, özelleştirmenin
+> pratikte sorunlu olduğu görüldü (P0551R3).
 
 İkinci gereklilik anahtarların eşitliğidir. Kap, iki anahtarın eşdeğer olup olmadığına
 eşitlik karşılaştırıcısıyla karar verir; varsayılanı `std::equal_to`, yani `operator==`.

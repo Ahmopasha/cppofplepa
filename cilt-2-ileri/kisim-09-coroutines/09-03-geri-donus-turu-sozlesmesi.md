@@ -8,10 +8,10 @@ son_kontrol: "2026-12 (C++23)"
 
 ## 9.3 Geri dönüş türü sözleşmesi
 
-Eşyordamın geri dönüş türü sıradan bir tür olamaz. Derleyicinin makineyi kurabilmesi
+*Coroutine*'in geri dönüş türü sıradan bir tür olamaz. Derleyicinin makineyi kurabilmesi
 için, o türün **belirli bir sözleşmeyi** sağlaması gerekir.
 
-Eşyordamın davranışını `promise_type` adlı bir tür belirler. Bu tür
+*Coroutine*'in davranışını `promise_type` adlı bir tür belirler. Bu tür
 `std::coroutine_traits<R, P...>::promise_type` ile bulunur (`R` dönüş türü, `P...`
 parametre türleridir; statik olmayan üye fonksiyonlarda `P...` listesinin başına,
 fonksiyonun `const`, `volatile` ve referans niteleyicisine göre `Myclass&`,
@@ -45,7 +45,7 @@ Her üyenin bir görevi vardır:
 
 | Üye | Ne zaman çağrılır |
 |---|---|
-| `get_return_object` | Eşyordam çağrıldığında, çağırana dönecek nesneyi oluşturmak için; `initial_suspend`'den önce ve en çok bir kez |
+| `get_return_object` | *Coroutine* çağrıldığında, çağırana dönecek nesneyi oluşturmak için; `initial_suspend`'den önce ve en çok bir kez |
 | `initial_suspend` | Gövde çalışmaya başlamadan önce |
 | `final_suspend` | Gövde bittikten sonra |
 | `unhandled_exception` | Gövdede yakalanmamış hata oluştuğunda |
@@ -56,10 +56,10 @@ Her üyenin bir görevi vardır:
 sentaks hatasıdır. `return_void` yoksa akışın gövdenin sonuna ulaşması tanımsız
 davranıştır.
 
-`initial_suspend`'ın `std::suspend_always` döndürmesi, eşyordamın **tembel** çalışacağı
-anlamına gelir; ilk `resume` çağrısına kadar gövde işlemez. `std::suspend_never`
-döndürürse hemen başlar.
+`initial_suspend`'ın `std::suspend_always` döndürmesi, *coroutine*'in **tembel**
+çalışacağı anlamına gelir; ilk `resume` çağrısına kadar gövde işlemez.
+`std::suspend_never` döndürürse hemen başlar.
 
 Bu sözleşme, C++'ın "kütüphane yazarına mekanizma ver, politikayı ona bırak" yaklaşımının
-belki en uç örneğidir. Dil eşyordam makinesini sağlar; o makinenin nasıl davranacağını
+belki en uç örneğidir. Dil *coroutine* makinesini sağlar; o makinenin nasıl davranacağını
 `promise_type` belirler.

@@ -19,7 +19,7 @@ izin verir:
 - `throw` ifadelerinde
 - Hatanın yakalandığı `catch` bildiriminde, yakalayıcı nesnenin hata nesnesinden
   kurulmasında
-- Bir eşyordamın parametrelerinin kopyalanmasında (bkz. Kısım 9)
+- Bir *coroutine*'in parametrelerinin kopyalanmasında (bkz. Kısım 9)
 
 Sabit ifade gerektiren bağlamlarda ve **sabit ilk değer vermede**
 *(constant initialization)* (bkz. Kısım 17.5) bu izin yoktur. Bunlardan ayrı olarak, aynı

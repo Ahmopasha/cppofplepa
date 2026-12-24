@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "27 — Eşzamanlılığa Giriş"
+kisim: "27 — Concurrency'ye Giriş"
 baslik: "27.1 İş parçacığı"
 kaynak: "ders notları"
 son_kontrol: "2026-11 (C++20)"

@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.11 `std::call_once`"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"

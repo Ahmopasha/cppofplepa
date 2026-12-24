@@ -43,7 +43,7 @@ C++20'nin standart *attribute*'ları şunlardır:
 | *Attribute* | Sürüm | Ne söyler |
 |---|---|---|
 | `noreturn` | C++11 | Fonksiyon çağırana geri dönmez |
-| `carries_dependency` | C++11 | Eşzamanlı programlamada parametre ya da geri dönüş değeri bir bağımlılık zinciri taşır |
+| `carries_dependency` | C++11 | *Concurrent* programlamada parametre ya da geri dönüş değeri bir bağımlılık zinciri taşır |
 | `deprecated` | C++14 | Adın kullanılması artık önerilmiyor |
 | `fallthrough` | C++17 | `case`/`default` bilerek sonrakine geçiyor |
 | `maybe_unused` | C++17 | Ad bilerek kullanılmamış olabilir |

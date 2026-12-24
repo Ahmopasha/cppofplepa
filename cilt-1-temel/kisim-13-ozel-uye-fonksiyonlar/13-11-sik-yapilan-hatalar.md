@@ -16,10 +16,10 @@ kurucuda, eleman Kısım 12.10'daki kurala göre ilk değer alabiliyorsa) ve sta
 istemez; program sessizce yanlış çalışır. Belirsiz değerli bir `int` elemanı okumak ise
 tanımsız davranıştır.
 
-**Kendine atamayı düşünmemek.** Kaynak yöneten bir sınıfta kopyalayan atama fonksiyonu,
-önce eski kaynağı serbest bırakıp sonra yenisini kopyalıyorsa, `a = a;` durumunda kendi
-kaynağını serbest bırakıp ardından serbest bırakılmış bellekten kopyalamaya çalışır; bu
-tanımsız davranıştır.
+***Self-assignment*'ı düşünmemek.** Kaynak yöneten bir sınıfta kopyalayan atama
+fonksiyonu, önce eski kaynağı serbest bırakıp sonra yenisini kopyalıyorsa, `a = a;`
+durumunda kendi kaynağını serbest bırakıp ardından serbest bırakılmış bellekten
+kopyalamaya çalışır; bu tanımsız davranıştır.
 
 **Taşıyan fonksiyonda kaynağı devralınmış nesneyi kaynağın sahibi olarak bırakmak.** Kısım
 13.7'de anlatıldı; çift serbest bırakmaya yol açar.

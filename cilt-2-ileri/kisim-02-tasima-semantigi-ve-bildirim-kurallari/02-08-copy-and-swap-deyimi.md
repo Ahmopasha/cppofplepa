@@ -8,7 +8,7 @@ son_kontrol: "2026-10 (C++23)"
 
 ## 2.8 Copy-and-Swap deyimi
 
-Kopyalayan atama fonksiyonunun iki zor tarafı vardır: kendine atama denetimi, ve işlem
+Kopyalayan atama fonksiyonunun iki zor tarafı vardır: *self-assignment* denetimi, ve işlem
 ortasında hata oluşursa nesnenin tutarsız kalması.
 
 Deyim ikisini birden çözer. Atama fonksiyonu parametresini **değerle** alır, böylece kopya
@@ -31,7 +31,7 @@ public:
 };
 ```
 
-Kazançları: kendine atama denetimi gerekmez, çünkü işlem ayrı bir parametre nesnesi
+Kazançları: *self-assignment* denetimi gerekmez, çünkü işlem ayrı bir parametre nesnesi
 üzerinden yürür. Güçlü garanti sağlanır, çünkü kopyalama sırasında hata olursa `*this`'e
 henüz dokunulmamıştır. Ve tek bir fonksiyon hem kopyalayan hem taşıyan atama görevini
 görür; argüman L-Value ise parametre kopyalayan, const olmayan bir X-Value ise (ör.

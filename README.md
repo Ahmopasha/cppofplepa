@@ -152,7 +152,7 @@ otuz **Standart Notu** kutusu var.
 
 ## Provenans
 
-Kitabın **on bir alt başlığı** iki not setinde de bulunmuyordu; bunlar dışarıdan yazıldı
+Kitabın **on altı alt başlığı** iki not setinde de bulunmuyordu; bunlar dışarıdan yazıldı
 ve örnekleri bu çalışmaya aittir:
 
 | Başlık | Yeri |
@@ -167,9 +167,13 @@ ve örnekleri bu çalışmaya aittir:
 | Birden çok parametreli `operator[]` | Cilt II 16.8 |
 | `std::mdspan` | Cilt II 11.10 |
 | `std::flat_map` ve `std::flat_set` | Cilt II 19.1, 19.2 |
+| *Coroutine* tabanlı *task* türü, *cooperative multitasking* | Cilt II 9.8 |
+| Kap deyimleri, *gather*, *named parameter*, vekil nesne | Cilt II 14.12–14.15 |
 
-Son yedisi C++23 ile geldi ve dersin güncel programında var; doğrudan standarttan yazıldı.
-Cilt II 11.4'te `std::optional`'ın C++23'te gelen fonksiyonları da böyledir.
+Tablodaki son sekiz satır dersin güncel programında var. İlk altısı C++23 ile geldi ve
+doğrudan standarttan yazıldı; Cilt II 11.4'te `std::optional`'ın C++23'te gelen
+fonksiyonları da böyledir. Cilt II 2.5'teki *self-move assignment* ve 15.3'teki livelock
+paragrafları da notlarda yoktu.
 
 İki konunun da notlarda yalnızca bir bölümü vardı. SOLID ilkelerinden (Cilt II 14.11)
 notlar yalnızca tek sorumluluk ilkesini açıklıyor; öteki dördü, ilkeleri tanımlayan

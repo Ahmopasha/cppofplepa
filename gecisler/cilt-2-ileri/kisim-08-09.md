@@ -10,4 +10,4 @@ son_kontrol: "2026-10 (C++23)"
 
 Görünümler, değerleri ancak istendiklerinde üretir. Aynı fikri bir fonksiyona uygulamak,
 fonksiyonun bir değer ürettikten sonra durup bir sonraki istekte kaldığı yerden devam
-etmesini gerektirir. C++20'nin eşyordamları bunu dilin kendisine ekler.
+etmesini gerektirir. C++20'nin *coroutine*'leri bunu dilin kendisine ekler.

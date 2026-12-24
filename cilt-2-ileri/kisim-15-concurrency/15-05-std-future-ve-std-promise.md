@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.5 `std::future` ve `std::promise`"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"

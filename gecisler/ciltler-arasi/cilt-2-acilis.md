@@ -26,7 +26,7 @@ kutuları aynı bağları ters yönden kurar.
 | Kısım 12 — İleri Lambda Teknikleri | Kısım 24 |
 | Kısım 13 — İleri Hata Yönetimi | Kısım 18 |
 | Kısım 14 — Deyimler ve Kalıplar | yok; Kısım 12 ve 18'e dayanır |
-| Kısım 15 — Eşzamanlılık | Kısım 27 |
+| Kısım 15 — *Concurrency* | Kısım 27 |
 | Kısım 16 — Sınıfların ve Operatörlerin İleri Araçları | 3.10, Kısım 12 ve 14 |
 | Kısım 17 — Nesne Ömrü ve Bellek Yönetimi | Kısım 15 ve 25 |
 | Kısım 18 — Derleme Zamanı Hesaplamanın Evrimi | 6.6 |

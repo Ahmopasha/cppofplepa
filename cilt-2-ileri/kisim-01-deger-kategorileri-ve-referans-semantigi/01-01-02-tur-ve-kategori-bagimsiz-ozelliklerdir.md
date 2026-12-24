@@ -56,8 +56,8 @@ değildir; örneğin bir numaralandırma sabitinin adı PR-Value'dur.) Bu yüzde
 parametreli bir fonksiyonun gövdesinde parametreyi başka bir fonksiyona R-Value olarak
 aktarmak için `std::move` (parametre forwarding reference ise, çağrıya R-Value geldiyse
 R-Value olarak iletmek için `std::forward`; bkz. Kısım 1.2.1 ve 1.2.5) yazmanız gerekir.
-`return` (ya da eşyordamlarda `co_return`; bkz. Kısım 9.2) ile döndürülen ya da `throw`
-ile atılan yalın bir ad, en içteki fonksiyonun ya da lambdanın içinde bildirilmiş,
+`return` (ya da *coroutine*'lerde `co_return`; bkz. Kısım 9.2) ile döndürülen ya da
+`throw` ile atılan yalın bir ad, en içteki fonksiyonun ya da lambdanın içinde bildirilmiş,
 otomatik ömürlü bir yerel değişkeni ya da parametreyi gösterebilir. Bu değişken `volatile`
 olmayan bir nesneyse ya da (C++20'den itibaren) `volatile` olmayan bir nesne türüne
 R-Value referanssa ad **taşınmaya uygundur** *(move-eligible)*. `throw`'da bir koşul daha
@@ -67,9 +67,11 @@ durumlarda `std::move` gerekmez; C++23'ten itibaren ifade X-Value'dur. L-Value r
 (L-Value argüman almış forwarding reference dahil) ve `static` yerel değişkenler bu
 kapsamda değildir.
 
-> **Standart Notu — C++23** **C++23 öncesi:** Taşınmaya uygun ad L-Value'dur; örtülü
-> taşıma kuralı uygulanır (bkz. Kısım 3.4). **C++23 ile:** Ad X-Value'dur. Bu yüzden
-> `int& f(int&& r) { return r; }` artık sentaks hatasıdır. **Neden değişti:** Eski kural
-> karmaşıktı ve referans döndüren fonksiyonlarda işlemiyordu; örneğin
-> `int&& g(int&& r) { return r; }` sentaks hatasıydı, C++23'te geçerlidir. Kural değer
-> kategorisiyle ifade edilerek sadeleştirildi.
+> **Standart Notu — C++23**
+> **C++23 öncesi:** Taşınmaya uygun ad L-Value'dur; örtülü taşıma kuralı uygulanır (bkz.
+> Kısım 3.4).
+> **C++23 ile:** Ad X-Value'dur. Bu yüzden `int& f(int&& r) { return r; }` artık sentaks
+> hatasıdır.
+> **Neden değişti:** Eski kural karmaşıktı ve referans döndüren fonksiyonlarda
+> işlemiyordu; örneğin `int&& g(int&& r) { return r; }` sentaks hatasıydı, C++23'te
+> geçerlidir. Kural değer kategorisiyle ifade edilerek sadeleştirildi.

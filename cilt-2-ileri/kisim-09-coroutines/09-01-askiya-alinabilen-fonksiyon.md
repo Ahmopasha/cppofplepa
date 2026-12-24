@@ -13,7 +13,7 @@ değişkenlerinin ömrü fonksiyondan çıkılınca biter ve çalışma noktası
 gerçeklemede bu değişkenler çağrı yığınındaki bir çerçevede tutulur; standart bunu
 belirtmez.
 
-**Eşyordam** *(coroutine)*, çalışmasının ortasında **askıya alınabilen** ve daha sonra
+***Coroutine***, çalışmasının ortasında **askıya alınabilen** ve daha sonra
 kaldığı yerden devam edebilen bir fonksiyondur. Askıya alındığında yerel değişkenleri ve
 çalışma noktası korunur.
 
@@ -28,7 +28,7 @@ Generator sayilar()
 ```
 
 Kullanım alanları iki gruptur. **Üreteçler**: değerleri talep edildikçe üretmek, hepsini
-önceden hesaplayıp bir kaba doldurmak yerine. **Eşzamansız işlemler**: bir kaynağı
+önceden hesaplayıp bir kaba doldurmak yerine. ***Asynchronous* işlemler**: bir kaynağı
 beklerken iş parçacığını bloklamamak.
 
 C++20'de dile eklendi. `<coroutine>` başlığının dahil edilmesi gerekir.

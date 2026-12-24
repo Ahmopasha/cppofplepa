@@ -1,6 +1,6 @@
 ---
 cilt: "I — Temel"
-kisim: "27 — Eşzamanlılığa Giriş"
+kisim: "27 — Concurrency'ye Giriş"
 baslik: "27.3 `mutex` ve `lock_guard`"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++20)"

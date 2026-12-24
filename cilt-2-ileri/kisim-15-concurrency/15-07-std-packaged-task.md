@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.7 `std::packaged_task`"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"

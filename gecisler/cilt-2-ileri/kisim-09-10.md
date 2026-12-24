@@ -8,6 +8,6 @@ kaynak: "derleyen"
 son_kontrol: "2026-10 (C++23)"
 ---
 
-Kısım 7'den bu yana ele alınan kavramlar, aralıklar ve eşyordamlar, C++20'nin dili ve
+Kısım 7'den bu yana ele alınan kavramlar, aralıklar ve *coroutine*'ler, C++20'nin dili ve
 kütüphaneyi en çok değiştiren eklemeleri arasındaydı. Aynı standart daha küçük ama günlük
 kodda çok sık karşılaşılan bir kütüphane de getirdi: metin biçimlendirme.

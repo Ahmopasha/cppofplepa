@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.3 Kilit türleri"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
@@ -120,6 +120,44 @@ void sonra_al()
 > de çalışır; ikinci bir kilit gerektiğinde sarmalayıcıyı değiştirmeden onu listeye
 > eklersiniz. Argümansız `std::scoped_lock kilit;` satırı da derlenir, ama hiçbir şeyi
 > kilitlemez.
+
+### Livelock
+
+**Livelock**'ta iş parçacıkları bloklanmaz, ama sürekli birbirlerine yer verdikleri için
+hiçbiri işini yapamaz. Dar bir koridorda karşılaşan iki kişinin hep aynı yana çekilmesi
+gibidir. Çoğu zaman deadlock'tan kaçınmak için elle yazılan "alamazsan bırak, yeniden
+dene" döngüsünden doğar:
+
+```cpp
+std::mutex m1, m2;
+
+void calis(std::mutex& ilk, std::mutex& ikinci)
+{
+    while (true) {
+        std::lock_guard k1{ilk};
+        if (ikinci.try_lock()) {
+            std::lock_guard k2{ikinci, std::adopt_lock};
+            // iki kilit de alındı; işi yap
+            return;
+        }
+    }                                       // alınamadı: ilk bırakılır, yeniden denenir
+}
+```
+
+Bir iş parçacığı `calis(m1, m2)`, öteki `calis(m2, m1)` çağırırsa her biri ilk kilidini
+alıp ötekinin elindekini deneyebilir; ikisi de başaramaz, kilidini bırakır ve aynı şeyi
+yineler. Döngü zamanlama değişince kendiliğinden çözülebilir, ama bunun ne kadar süreceği
+bilinemez; bu arada iki iş parçacığı da işlemciyi boşuna çalıştırır.
+
+Kesin çözüm, kilitleri her yerde aynı sırayla almaktır: iş parçacıklarından biri ötekini
+bekler, geri çekilmek ve yeniden denemek gerekmez. Sıra, `calis`'teki gibi çağıranlara
+bağlıysa ve iki kilit aynı yerde alınıyorsa, elle döngü yazmak yerine önceki başlıktaki
+`std::scoped_lock` kullanılır; standart onun deadlock'a yol açmayacağını güvence altına
+alır. Bu güvence yalnızca deadlock içindir; kilitlerin hangi yöntemle alınacağı
+standartta belirtilmemiştir. Bir kilit alınamadığında yeniden denemek zorunluysa
+denemelerin arasına rastgele uzunlukta bir bekleme koymak livelock olasılığını azaltır,
+ama sıfırlamaz; bekleme, ilk kilit bırakıldıktan sonra, yani `k1`'in kapsamı dışında
+yapılmalıdır.
 
 ### `std::recursive_mutex`
 

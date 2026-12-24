@@ -1,6 +1,6 @@
 ---
 cilt: "II — İleri"
-kisim: "15 — Eşzamanlılık"
+kisim: "15 — Concurrency"
 baslik: "15.10 Ayırıcı darboğazı"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"
@@ -13,7 +13,7 @@ Standart, kütüphanenin global bellek ayırma ve bırakma fonksiyonlarının (`
 koyduğu `operator new`/`operator delete` sürümlerinin data race üretmemesini şart koşar;
 bunu nasıl sağlayacaklarını belirlemez. Birçok gerçeklemede genel amaçlı ayırıcı bütün iş
 parçacıklarınca paylaşılır ve kendi içinde senkronizasyon yapar. Çok sayıda küçük nesne
-ayıran eşzamanlı programlarda bu, ölçeklemeyi sınırlayan bir darboğaza dönüşebilir; iş
+ayıran *concurrent* programlarda bu, ölçeklemeyi sınırlayan bir darboğaza dönüşebilir; iş
 parçacığı sayısını artırmak hızı artırmayabilir.
 
 Çözümlerden biri, iş parçacığına özel havuzlar kullanan bir ayırıcı yazmaktır. Kapların

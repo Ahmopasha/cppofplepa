@@ -10,7 +10,7 @@ son_kontrol: "2026-12 (C++20)"
 
 Bu alt bölümdeki *attribute*'lar uyarılardan çok üretilen kodu ve nesnelerin yerleşimini
 ilgilendirir: `noreturn`, `likely` ve `unlikely` programın akışı, `no_unique_address`
-nesnelerin bellekteki yerleşimi, `carries_dependency` eşzamanlı programlama için bilgi
+nesnelerin bellekteki yerleşimi, `carries_dependency` *concurrent* programlama için bilgi
 verir.
 
 **`[[noreturn]]`, fonksiyonun kendisini çağırana geri dönmeyeceğini söyler.** Bir
@@ -127,7 +127,7 @@ bulunabilir. Aynı türden iki eleman, ikisine de `[[no_unique_address]]` yazıl
 adreste bulunamaz. Aynı işi kalıtımla yapan eski yol ve ikisinin farkı Cilt II'de
 anlatılıyor (Cilt II, Kısım 6.8).
 
-**`[[carries_dependency]]`, eşzamanlı programlamada alt düzey kod içindir ve ender
+**`[[carries_dependency]]`, *concurrent* programlamada alt düzey kod içindir ve ender
 kullanılır.** Bir fonksiyona ya da fonksiyon parametresine yazılır; atomik işlemlerin
 `std::memory_order::consume` sıralamasıyla (Cilt II, Kısım 15.8) birlikte kullanılır.
 Programın anlamını değiştirmez, derleyicinin daha verimli kod üretmesini sağlayabilir.
