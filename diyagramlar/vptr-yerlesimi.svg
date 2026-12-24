@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 176" width="620" height="176">
+<title>Sanal çağrının yolu: p, nesnedeki vptr, Derived'ın tablosu, fonksiyon</title>
+<rect x="0" y="0" width="620" height="176" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1f2933">
+<rect x="20" y="52" width="50" height="36" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="45" y="75" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">p</text>
+<polyline points="70,70 109,70" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="118,70 109,66 109,74" fill="#1f2933"/>
+<text x="120" y="34" font-weight="bold">d nesnesi</text>
+<rect x="120" y="52" width="130" height="36" fill="#fde8cf" stroke="#b5651d" stroke-width="1.5"/>
+<text x="185" y="75" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">vptr</text>
+<rect x="120" y="88" width="130" height="36" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="185" y="111" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">x (Base)</text>
+<rect x="120" y="124" width="130" height="36" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="185" y="147" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">y (Derived)</text>
+<polyline points="250,70 299,70" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="308,70 299,66 299,74" fill="#1f2933"/>
+<text x="310" y="34" font-weight="bold">Derived tablosu</text>
+<rect x="310" y="52" width="120" height="36" fill="#fde8cf" stroke="#b5651d" stroke-width="1.5"/>
+<text x="370" y="75" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">f</text>
+<rect x="310" y="88" width="120" height="36" fill="#fde8cf" stroke="#b5651d" stroke-width="1.5"/>
+<text x="370" y="111" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">g</text>
+<polyline points="430,70 469,70" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="478,70 469,66 469,74" fill="#1f2933"/>
+<polyline points="430,106 454,106 454,142 469,142" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="478,142 469,138 469,146" fill="#1f2933"/>
+<text x="480" y="34" font-weight="bold">Fonksiyonlar</text>
+<rect x="480" y="52" width="120" height="36" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="540" y="75" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">Derived::f</text>
+<rect x="480" y="124" width="120" height="36" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="540" y="147" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">Base::g</text>
+</g>
+</svg>

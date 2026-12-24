@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260">
+<title>Değer kategorileri: GL-Value ve R-Value kümeleri X-Value'da kesişir</title>
+<rect x="0" y="0" width="560" height="260" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1f2933">
+<rect x="20" y="45" width="350" height="150" fill="#dbe9f6" stroke="#2f6690" stroke-width="2"/>
+<rect x="190" y="70" width="350" height="150" fill="#fde8cf" stroke="#b5651d" stroke-width="2"/>
+<rect x="190" y="70" width="180" height="125" fill="#e6dcec" stroke="#5b4b8a" stroke-width="2"/>
+<text x="20" y="34" font-weight="bold">GL-Value: kimliği var</text>
+<text x="540" y="243" text-anchor="end" font-weight="bold">R-Value: kaynağı devralınabilir</text>
+<text x="105" y="125" text-anchor="middle" font-weight="bold" font-size="16">L-Value</text>
+<text x="105" y="152" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">x</text>
+<text x="280" y="125" text-anchor="middle" font-weight="bold" font-size="16">X-Value</text>
+<text x="280" y="152" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">std::move(x)</text>
+<text x="455" y="140" text-anchor="middle" font-weight="bold" font-size="16">PR-Value</text>
+<text x="455" y="167" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
+</g>
+</svg>

@@ -16,6 +16,8 @@
 8. Standart Notu kutusunda her etiket yeni paragraftan başlar; öteki kutular değişmez.
 9. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler; metin içindeki uzun kod satır
    sonunda bölünebilir, başlıktaki ve kısa kod olduğu gibi kalır (pandoc ve xelatex varsa).
+10. Diyagramlar: yol var olan bir SVG'yi gösterir ve alternatif metin taşır; kullanılmayan ya da
+    PDF'e çevrilemeyen SVG bildirilir; PDF'te şeklin yerini TikZ çizimi alır.
 """
 import os
 import re
@@ -31,6 +33,7 @@ sys.path.insert(0, ARACLAR)
 
 import derle  # noqa: E402
 import kod_denetimi as kd  # noqa: E402
+import svg_tikz  # noqa: E402
 
 DERLEYICI = shutil.which("clang++") or shutil.which("g++")
 
@@ -220,6 +223,76 @@ class TestPdfBicimi(unittest.TestCase):
         self.assertIn(r"{\texttt{std::chrono::system\_clock}}", metin)
         self.assertIn(r"\texttt{std::}\penalty300{}\texttt{chrono::}\penalty300{}\texttt{system\_}"
                       r"\penalty300{}\texttt{clock} ve \texttt{std::move}", metin)
+
+    def test_diagram_becomes_tikz(self):
+        klasor = tempfile.mkdtemp(prefix="pdf-")
+        try:
+            derle.diyagramlari_yaz([{"govde": f"![a](diyagramlar/{ad})"}
+                                    for ad in os.listdir(derle.DIYAGRAM_KLASORU)], klasor)
+            with open(os.path.join(klasor, "a.md"), "w", encoding="utf-8") as f:
+                f.write("".join(f"![Alternatif](diyagramlar/{ad})\n\n"
+                                for ad in sorted(os.listdir(derle.DIYAGRAM_KLASORU)) if ad.endswith(".svg")))
+            r = subprocess.run(derle.pandoc_komutu("a.md", "-") + ["-t", "latex"], cwd=klasor,
+                               capture_output=True, text=True, check=True)
+            self.assertIn(r"\begin{tikzpicture}", r.stdout)
+            self.assertNotIn("includegraphics", r.stdout)
+            self.assertNotIn("Alternatif", r.stdout)
+            r = subprocess.run(derle.pandoc_komutu("a.md", "a.pdf"), cwd=klasor, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        finally:
+            shutil.rmtree(klasor, ignore_errors=True)
+
+
+class TestDiyagramlar(unittest.TestCase):
+    SVG = '<svg xmlns="http://www.w3.org/2000/svg"><title>t</title>{}</svg>'
+
+    def hatalar(self, metin):
+        bulunan = []
+        eski, derle.hata = derle.hata, bulunan.append
+        try:
+            yol = os.path.join(KOK, "cilt-1-temel", "kisim-23-stl", "x.md")
+            return derle.diyagram_yollarini_duzelt(metin, yol), bulunan
+        finally:
+            derle.hata = eski
+
+    def test_path_must_be_an_existing_svg_with_alt_text(self):
+        self.assertEqual(self.hatalar("a\n\n![ad](../../diyagramlar/vector-buyumesi.svg)\n"),
+                         ("a\n\n![ad](diyagramlar/vector-buyumesi.svg)\n", []))
+        for kotu in ("![ad](../../diyagramlar/yok.svg)", "![ad](../diyagramlar/vector-buyumesi.svg)",
+                     "![](../../diyagramlar/vector-buyumesi.svg)", "![ad](https://example.com/a.svg)"):
+            self.assertEqual(len(self.hatalar(kotu)[1]), 1, kotu)
+
+    def test_unused_and_unconvertible_files_are_reported(self):
+        klasor = tempfile.mkdtemp(prefix="diyagram-")
+        uyarilar, hatalar = [], []
+        eski = derle.uyar, derle.hata
+        derle.uyar, derle.hata = uyarilar.append, hatalar.append
+        try:
+            for ad, icerik in (("a.svg", ""), ("b.svg", "<circle/>")):
+                with open(os.path.join(klasor, ad), "w", encoding="utf-8") as f:
+                    f.write(self.SVG.format(icerik))
+            derle.diyagramlari_yaz([{"govde": "![ad](diyagramlar/b.svg)"}], os.path.join(klasor, "c"), klasor)
+        finally:
+            derle.uyar, derle.hata = eski
+            shutil.rmtree(klasor, ignore_errors=True)
+        self.assertEqual((len(uyarilar), len(hatalar)), (1, 1))
+        self.assertIn("a.svg", uyarilar[0])
+        self.assertIn("<circle>", hatalar[0])
+
+    def test_svg_to_tikz(self):
+        tikz = svg_tikz.cevir(self.SVG.format(
+            '<g font-size="10" fill="#010203"><text x="1" y="2" text-anchor="middle">a_b--{c}</text>'
+            '<rect x="1" y="2" width="3" height="4" fill="none" stroke="#ff0000" stroke-dasharray="5 4"/></g>'))
+        self.assertIn(r"a\_b-{}-{}\{c\}", tikz)
+        self.assertIn("anchor=base,", tikz)
+        self.assertIn("text={rgb,255:red,1;green,2;blue,3}", tikz)
+        self.assertIn("(1,2) rectangle (4,6)", tikz)
+        self.assertNotIn("fill=", tikz)
+        for kotu in ('<circle r="1"/>', '<rect x="0" y="0" width="1" height="1" opacity="0.5"/>',
+                     '<rect x="0" y="0" width="1" height="1" fill="red"/>',
+                     '<text x="0" y="0">a<tspan>b</tspan></text>'):
+            with self.assertRaises(ValueError, msg=kotu):
+                svg_tikz.cevir(self.SVG.format(kotu))
 
 
 class TestBeklenenCikis(unittest.TestCase):

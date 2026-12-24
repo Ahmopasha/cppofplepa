@@ -29,6 +29,8 @@ import subprocess
 import sys
 import unicodedata
 
+import svg_tikz
+
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CILTLER = [
@@ -50,6 +52,8 @@ KISIM_KLASORU = re.compile(r"^kisim-(\d+)-")
 GECIS_DOSYASI = re.compile(r"^kisim-(\d+)-(\d+)\.md$")
 # Kod denetiminin işaretleri (araclar/kod_denetimi.py); kitabın metnine girmez.
 KOD_ISARETI = re.compile(r"^<!--\s*kod(?:-baglam)?\b.*?-->[ \t]*\n", re.S | re.M)
+DIYAGRAM_KLASORU = os.path.join(KOK, "diyagramlar")
+DIYAGRAM = re.compile(r"^!\[(.*)\]\(([^()\s]+)\)$", re.M)
 
 uyarilar = []
 hatalar = []
@@ -91,8 +95,21 @@ def oku(yol):
             except ValueError:
                 meta[anahtar.strip()] = deger.strip('"')
         metin = metin[son + 5:]
-    metin = KOD_ISARETI.sub("", metin)
+    metin = diyagram_yollarini_duzelt(KOD_ISARETI.sub("", metin), yol)
     return meta, metin.strip("\n").rstrip()
+
+
+def diyagram_yollarini_duzelt(metin, yol):
+    """Kaynak dosyaya göre yazılmış diyagram yolunu çıktı klasörüne göre yazar."""
+    def duzelt(m):
+        alternatif, hedef = m.groups()
+        tam = os.path.normpath(os.path.join(os.path.dirname(yol), hedef))
+        if os.path.dirname(tam) != DIYAGRAM_KLASORU or not tam.endswith(".svg") or not os.path.isfile(tam):
+            hata(f"{goreli(yol)}: '{hedef}' diyagramlar/ klasöründe var olan bir SVG dosyası değil")
+        if not alternatif.strip():
+            hata(f"{goreli(yol)}: '{hedef}' diyagramının alternatif metni yok")
+        return f"![{alternatif}](diyagramlar/{os.path.basename(tam)})"
+    return DIYAGRAM.sub(duzelt, metin)
 
 
 def kod_disi_satirlar(metin):
@@ -568,6 +585,32 @@ def tablolar_bolumu(tablolar):
 
 
 # ---------------------------------------------------------------------------
+# Diyagramlar
+# ---------------------------------------------------------------------------
+
+def diyagramlari_yaz(birimler, cikti, klasor=DIYAGRAM_KLASORU):
+    """Diyagramların SVG'sini ve PDF için TikZ çevirisini çıktı klasörüne koyar."""
+    kullanilan = {os.path.basename(m.group(2)) for u in birimler for m in DIYAGRAM.finditer(u["govde"])}
+    hedef = os.path.join(cikti, "diyagramlar")
+    os.makedirs(hedef, exist_ok=True)
+    for ad in sorted(a for a in os.listdir(klasor) if a.endswith(".svg")):
+        yol = os.path.join(klasor, ad)
+        if ad not in kullanilan:
+            uyar(f"{goreli(yol)}: diyagram hiçbir başlıkta kullanılmıyor")
+        with open(yol, encoding="utf-8") as f:
+            svg = f.read()
+        try:
+            tikz = svg_tikz.cevir(svg)
+        except (ValueError, KeyError, svg_tikz.ET.ParseError) as e:
+            hata(f"{goreli(yol)}: PDF'e çevrilemiyor ({e})")
+            continue
+        for dosya, metin in ((ad, svg), (ad[:-4] + ".tex", tikz)):
+            with open(os.path.join(hedef, dosya), "w", encoding="utf-8", newline="\n") as f:
+                f.write(metin)
+    return len(kullanilan)
+
+
+# ---------------------------------------------------------------------------
 # Denetimler
 # ---------------------------------------------------------------------------
 
@@ -727,6 +770,7 @@ def bakim_durumu(birimler):
 def pandoc_komutu(kaynak, hedef, baslik=os.path.join(KOK, "araclar", "pdf", "baslik.tex")):
     return ["pandoc", kaynak, "-o", hedef, "--pdf-engine=xelatex", "--include-in-header=" + baslik,
             "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "kod_bolme.lua"),
+            "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "diyagram.lua"),
             "--top-level-division=part", "--highlight-style=tango", "-V", "linestretch=1.08"]
 
 
@@ -815,6 +859,7 @@ def main():
         denetlenecek += [(u, "II" if a == "acilis" else "I") for a, u in cilt_gecisleri.items()]
     atif_sayisi = atiflari_denetle(denetlenecek, numaralar)
     kutulari_denetle([u for u, _ in denetlenecek])
+    diyagram_sayisi = diyagramlari_yaz([u for u, _ in denetlenecek], arg.cikti)
     terim_yerlerini_denetle(terimler, numaralar)
     tablo_yerlerini_denetle(tablolar, ciltler)
     terimleri_denetle([u for u, _ in denetlenecek]
@@ -822,13 +867,13 @@ def main():
     with open(os.path.join(arg.cikti, "bakim_durumu.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(bakim_durumu([u for u, _ in denetlenecek]))
 
-    if arg.pdf:
+    if arg.pdf and not hatalar:
         pdf_uret(arg.cikti)
 
     dosya_sayisi = sum(1 for _ in denetlenecek)
     print(f"Derlendi ({'geçişli' if gecisli else 'geçişsiz'}): {dosya_sayisi} dosya, "
-          f"{sum(len(c['kisimlar']) for c in ciltler)} kısım, {atif_sayisi} kısım atfı ve "
-          f"{len(terimler)} terim denetlendi.")
+          f"{sum(len(c['kisimlar']) for c in ciltler)} kısım, {atif_sayisi} kısım atfı, "
+          f"{len(terimler)} terim ve {diyagram_sayisi} diyagram denetlendi.")
     print(f"Çıktılar: {goreli(arg.cikti) if arg.cikti.startswith(KOK) else arg.cikti}/")
     for u in uyarilar:
         print("UYARI:", u)

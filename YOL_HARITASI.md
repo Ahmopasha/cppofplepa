@@ -174,11 +174,18 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 | Yüksek | Terim sözlüğünü PDF'e eklemek (iki dilli dizin) | Sözlük depodaydı ama kitapta yoktu. Okur çoğu zaman İngilizce terimle ("copy elision") arar. **Yapıldı (2026-12-24):** kitabın sonunda, iki yönlü "Terimler" bölümü |
 | Yüksek | GitHub Issue formu | BAKIM.md'deki altı değişiklik türü açılır liste olarak; dosya yolu ya da başlık numarası alanı. **Yapıldı (2026-12-24):** `.github/ISSUE_TEMPLATE/bildirim.yml` |
 | Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye fonksiyonlar, tür çıkarımı. **Bitti, panelden geçti (2026-12-24):** dört yeni tablo ve kitabın sonunda "Başvuru Tabloları" listesi; özel üye fonksiyonların tablosu zaten vardı |
-| Orta | EPUB | Leanpub şu an yalnızca PDF sunuyor; `derle.py --epub` |
-| Orta | Web sürümü (MkDocs Material ya da mdBook, GitHub Pages) | Her alt başlık zaten ayrı dosya; arama ve kalıcı adres gelir. Her sayfaya dosya yolunu dolduran "bu sayfada hata bildir" bağlantısı |
+| Okur isterse | Web sürümü (MkDocs Material ya da mdBook, GitHub Pages) | Kendiliğinden başlanmaz (karar aşağıda). Her alt başlık zaten ayrı dosya; arama ve kalıcı adres gelir. Her sayfaya dosya yolunu dolduran "bu sayfada hata bildir" bağlantısı |
 | Sonra | Kısım sonu soruları ("derlenir mi, tanımsız davranış mı?") | Aşama 1 bitmeden başlanmaz; cevaplar da derlenerek doğrulanır |
-| Sonra | Diyagramlar | Değer kategorileri, `vptr` yerleşimi, `vector` kapasite büyümesi |
+| Sonra | Diyagramlar | Değer kategorileri, `vptr` yerleşimi, `vector` kapasite büyümesi. **Bitti, panelden geçti (2026-12-25):** bunlara `std::shared_ptr` kontrol bloğu ve sanal kalıtım eklendi; beş şekil |
 | Sürekli | Görünürlük | Türkçe C++ toplulukları ve LinkedIn'de duyuru; hocaya kitabı öğrencileriyle paylaşmak isteyip istemeyeceğini sormak |
+
+**EPUB yapılmayacak, web sürümü okur isterse yapılacak** (kullanıcı kararı, 2026-12-25). C
+ve C++ kitaplarının yayın biçimlerine bakıldı: ücretsiz kitaplarda yalnızca PDF sunmak
+kabul gören bir yol, EPUB ise seyrek. Leanpub programlama kitaplarında yalnızca PDF'i
+yeterli buluyor; sitedeki bütün kitaplarda indirenlerin %90'ından fazlası PDF'i,
+%20'sinden azı EPUB'u almış. Uzun kod satırları da küçük ekranda bozuluyor. Web sürümünün
+kazancı arama motorlarında bulunmak ve başlıklara bağlantı verebilmektir; kitap o zamana
+kadar GitHub'da tarayıcıdan okunabilir.
 
 Atıfların kalıcılığı da bu aşamada ele alınabilir: alt başlıklara numaradan bağımsız
 kimlikler vermek, araya başlık eklenince bir atfın var olan ama yanlış bir başlığa gitmesini

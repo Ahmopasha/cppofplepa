@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.11 Elmas formasyonu ve sanal kalıtım"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 6.11 Elmas formasyonu ve sanal kalıtım
@@ -38,6 +38,14 @@ class Fax      : virtual public Device { };
 class Modem    : virtual public Device { };
 class FaxModem : public Fax, public Modem { };
 ```
+
+Aşağıdaki şekilde solda `Fax` ve `Modem`'in `Device`'tan `virtual` olmadan, sağda
+`virtual` ile türetildiği durumdaki `FaxModem` nesnesi vardır. Sağdaki oklar `Fax` ve
+`Modem`'in aynı `Device` alt nesnesini paylaştığını gösterir, nesnede saklanan bir
+gösterici anlamına gelmez. Şekil alt nesnelerin sayısını gösterir; bellekte hangi sırayla
+durdukları standartta belirtilmemiştir:
+
+![Solda, sanal kalıtım yokken, FaxModem nesnesinin içindeki Fax ve Modem alt nesnelerinin her birinde ayrı bir Device vardır. Sağda, sanal kalıtımla, doğrudan FaxModem'in içinde tek bir Device vardır; Fax ve Modem'den ona birer ok gider, ikisi bu alt nesneyi paylaşır.](../../diyagramlar/elmas-kalitim.svg)
 
 **Sanal kalıtımın getirdiği üçüncü problem.** Normal çoklu kalıtımda en alttaki sınıfın
 kurucu işlevi, doğrudan taban sınıflarının kurucu işlevlerini çağırır; onlar da kendi

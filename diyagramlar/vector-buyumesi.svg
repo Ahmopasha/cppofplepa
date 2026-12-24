@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" width="560" height="390">
+<title>std::vector yeniden yer ayırınca eski alanı gösteren iteratör geçersizleşir</title>
+<rect x="0" y="0" width="560" height="390" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1f2933">
+<text x="20" y="28" font-weight="bold">push_back(50) çağrısından önce</text>
+<rect x="20" y="46" width="50" height="34" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="45" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">v</text>
+<polyline points="70,63 109,63" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="118,63 109,59 109,67" fill="#1f2933"/>
+<rect x="120" y="46" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="143.0" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
+<rect x="166" y="46" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="189.0" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">20</text>
+<rect x="212" y="46" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="235.0" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">30</text>
+<rect x="258" y="46" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="281.0" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">40</text>
+<text x="322" y="68" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13">size() 4, capacity() 4</text>
+<polyline points="143,118 143,91" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="143,82 147,91 139,91" fill="#1f2933"/>
+<text x="143" y="135" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">it</text>
+<text x="20" y="180" font-weight="bold">push_back(50) yeniden yer ayırdıktan sonra</text>
+<rect x="120" y="198" width="184" height="34" fill="#ffffff" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="212" y="220" text-anchor="middle" font-size="13" fill="#5f6b76">geri verilen alan</text>
+<polyline points="143,270 143,243" fill="none" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="143,234 147,243 139,243" fill="#b42318"/>
+<text x="156" y="268" font-size="13" fill="#b42318">it: geçersiz</text>
+<rect x="20" y="300" width="50" height="34" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+<text x="45" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">v</text>
+<polyline points="70,317 109,317" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<polygon points="118,317 109,313 109,321" fill="#1f2933"/>
+<rect x="120" y="300" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="143.0" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
+<rect x="166" y="300" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="189.0" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">20</text>
+<rect x="212" y="300" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="235.0" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">30</text>
+<rect x="258" y="300" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="281.0" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">40</text>
+<rect x="304" y="300" width="46" height="34" fill="#dbe9f6" stroke="#2f6690" stroke-width="1.5"/>
+<text x="327.0" y="322" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">50</text>
+<rect x="350" y="300" width="46" height="34" fill="#ffffff" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="396" y="300" width="46" height="34" fill="#ffffff" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="442" y="300" width="46" height="34" fill="#ffffff" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="120" y="362" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13">size() 5, capacity() 8</text>
+</g>
+</svg>

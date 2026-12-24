@@ -16,6 +16,17 @@
   güvenilmemesi öğüdü. Aynı panel çalışmasında geçti.
 - PDF'in sonuna "Başvuru Tabloları" bölümü: kitaptaki 22 karar ve başvuru tablosunun
   bağlantılı listesi (`basvuru_tablolari.md`). Leanpub içindekiler listesine de eklendi.
+- Aşama 4: kitabın ilk beş şekli. Kaynakları ve test kodları
+  `tarama/2026-12/cilt-1-diyagramlar.md` ve `cilt-2-diyagramlar.md`'de. AI hakem
+  panelinden geçti (iki tur).
+  - Cilt I 23.8: `std::vector` yeniden yer ayırınca eski iteratörün geçersizleşmesi.
+  - Cilt I 25.3: iki `std::shared_ptr`, nesne ve ortak kontrol bloğu.
+  - Cilt II 1.1.1: GL-Value ve R-Value kümelerinin X-Value'da kesişmesi.
+  - Cilt II 6.1: sanal çağrının `vptr` üzerinden izlediği yol; yeni kod örneğiyle.
+  - Cilt II 6.11: sanal kalıtım olmadan iki, sanal kalıtımla bir taban alt nesnesi.
+- Şekillerin kaynağı `diyagramlar/` klasöründeki SVG dosyalarıdır; `derle.py` PDF için
+  TikZ'e çevirir (`araclar/svg_tikz.py`) ve eksik, kullanılmayan ya da alternatif metni
+  olmayan şekli bildirir.
 
 ## Sürüm 1.2 — Aralık 2026
 

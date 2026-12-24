@@ -16,28 +16,30 @@ yayımlandı. Yeni bir oturum buradan sürer:
 1. `git status` ve `git log` ile aşağıdaki durumun hâlâ geçerli olduğunu, GitHub
    Actions'ta son iki işin geçtiğini denetle. Geçmediyse önce onu bildir.
 2. **Karar ve başvuru tabloları** bitti (2026-12-24): standarttan doğrulandı, panelden
-   geçti, tek commit olarak `main`'de. Sıradaki orta öncelikli işi kullanıcı seçer; önce
-   kısa bir tasarım öner, onayla başla.
-3. EPUB ve web sürümünü bekleten izin sorusu kapandı ("Kullanıcının vereceği kararlar");
-   onlara da önce tasarım önerilip onay alınarak başlanır.
+   geçti, tek commit olarak `main`'de. **Diyagramlar** da bitti (2026-12-25).
+3. EPUB yapılmayacak, web sürümü okur isterse yapılacak ("Kullanıcının vereceği
+   kararlar"). Listede kalan iş **kısım sonu soruları**: önce kısa bir tasarım ve tek
+   kısımlık bir deneme öner, onayla başla.
 
-## Durum (2026-12-24)
+## Durum (2026-12-25)
 
 - **Aşama 3 bitti** ve push edildi (`0915ebf`, `47e9566`); GitHub'daki iki iş de geçti.
-- **Aşama 4'te push edilenler** (GitHub'daki iki iş `fbb34db` için geçti):
+- **Aşama 4'te push edilenler** (GitHub'daki iki iş `1b0337e` için geçti):
   - `7e4caf9`: terim sözlüğü PDF'te; bir sayfadan uzun kod bloğunun PDF'i durdurması
     düzeltildi.
   - `ca18538`: okur bildirimleri için GitHub formu.
   - `04c414c`: PDF biçimi (taşan satırlar, Standart Notu kutuları, sayfa başlıkları).
   - `fbb34db`: Sürüm 1.2; `v1.2` etiketi bu commit'te.
-- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 959 kod bloğundan 931'i geçti, 20'si
+  - `1b0337e`: karar ve başvuru tabloları.
+- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 963 kod bloğundan 935'i geçti, 20'si
   atlandı, 8'i derleyicinin kütüphane eksiği, sorunlu blok yok.
 - **Kapsam:** iki kurs programında 623 başlık anlatılıyor, 10 kısmen, 8 yok, 1 kullanıcı
   kararıyla dışarıda. "Yok" olanların notlarda karşılığı bulunamadı (`kapsam.md`).
 - **Sürüm:** yayındaki sürüm 1.2 (Aralık 2026, 476 sayfa). GitHub Release'deki PDF yerel
   dosyayla aynı; Leanpub'da PDF, içindekiler ve tanıtım metni yenilendi, okurlara sürüm
   notu gönderildi. Sonraki değişiklikler `DEGISIKLIKLER.md`'nin başındaki
-  "Yayımlanmamış" başlığına yazılıyor; karar tabloları orada, bir sonraki sürüme girer.
+  "Yayımlanmamış" başlığına yazılıyor; karar tabloları ve diyagramlar orada, bir sonraki
+  sürüme girer. Tek iş için ara sürüm çıkarılmaz (kullanıcı kararı, 2026-12-24).
 - **Aşama 2'nin aylık ritmi sürüyor** (ayda yaklaşık 8 kısım, `son_kontrol`'ü en eski
   olanlardan). Aşama 4 onun yerine geçmez.
 
@@ -48,10 +50,10 @@ yayımlandı. Yeni bir oturum buradan sürer:
 | Yüksek | Terim sözlüğü PDF'te (iki dilli dizin) | **Bitti** (`7e4caf9`) |
 | Yüksek | GitHub Issue formu | **Bitti** (`ca18538`); GitHub formu tanıyor |
 | Orta | Karar ve başvuru tabloları | **Bitti** (2026-12-24), panelden geçti (aşağıda) |
-| Orta | EPUB | `derle.py`'de `--epub` yok |
-| Orta | Web sürümü | GitHub Pages kapalı; MkDocs ya da mdBook seçilmedi |
+| — | EPUB | **Yapılmayacak** (kullanıcı kararı, 2026-12-25) |
+| Okur isterse | Web sürümü | Kendiliğinden başlanmaz (kullanıcı kararı, 2026-12-25) |
 | Sonra | Kısım sonu soruları | Aşama 1 bittiği için engeli yok; yanıtlar derlenerek doğrulanır |
-| Sonra | Diyagramlar | Değer kategorileri, `vptr` yerleşimi, `std::vector` kapasite büyümesi |
+| Sonra | Diyagramlar | **Bitti** (2026-12-25), panelden geçti (aşağıda) |
 | Sürekli | Görünürlük | Duyuruyu ve hocaya soruyu kullanıcı yapar |
 
 ### Terim sözlüğü (bitti)
@@ -82,15 +84,29 @@ yayımlandı. Yeni bir oturum buradan sürer:
 - Panel çalışması: `2026-12-24_karar-tablolari`, beş tur, 41 kayıt (31 kabul, 10 ret). Üç
   hakem de Claude modeliydi (Gemini ve Codex kotası doluydu).
 
+### Diyagramlar
+
+- Beş şekil: Cilt I 23.8 ve 25.3, Cilt II 1.1.1, 6.1 ve 6.11.
+- Kaynak `diyagramlar/*.svg`; PDF çevirisi `araclar/svg_tikz.py`. Ayrı program gerekmez.
+  Yazım kuralları `BAKIM.md`, "Diyagramlar".
+- Kaynaklar ve test kodları: `tarama/2026-12/cilt-1-diyagramlar.md`,
+  `cilt-2-diyagramlar.md`.
+- Panel çalışması: `2026-12-25_diyagramlar`, iki tur. Üç hakem de Claude modeliydi.
+
 ### Sıra için bir öneri
 
-Atıfların kalıcılığı (numaradan bağımsız başlık kimlikleri, YOL_HARITASI Aşama 4'ün son
-paragrafı) web sürümünden önce ele alınmalı: web adresleri yayımlandıktan sonra değişirse
-dışarıdan verilen bağlantılar kırılır.
+Web sürümü yapılırsa atıfların kalıcılığı (numaradan bağımsız başlık kimlikleri,
+YOL_HARITASI Aşama 4'ün son paragrafı) ondan önce ele alınmalı: web adresleri
+yayımlandıktan sonra değişirse dışarıdan verilen bağlantılar kırılır.
 
 ## Kullanıcının vereceği kararlar
 
 Bekleyen karar yok.
+
+Verilmiş (2026-12-25):
+
+- **EPUB yapılmayacak; web sürümü okur isterse yapılacak.** Gerekçesi `YOL_HARITASI.md`,
+  "Aşama 4".
 
 Verilmiş (2026-12-24):
 

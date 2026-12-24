@@ -22,6 +22,12 @@
 % tablolar kucuk punto
 \let\eskilongtable\longtable
 \def\longtable{\small\eskilongtable}
+% diyagramlar (araclar/svg_tikz.py)
+\usepackage{tikz}
+% sekil, onu tanitan cumleden ayri sayfaya dusmesin
+\makeatletter
+\newenvironment{diyagram}{\@beginparpenalty=10000\begin{center}}{\end{center}}
+\makeatother
 % baslik araliklari
 \usepackage{titlesec}
 \titlespacing*{\section}{0pt}{16pt}{6pt}

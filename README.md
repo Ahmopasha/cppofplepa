@@ -58,8 +58,10 @@ cilt-1-temel/                        Cilt I
     09-99-cilt-ii-ye-gecis.md        kısmın sonundaki "Cilt II'ye geçiş" kutusu
 cilt-2-ileri/                        Cilt II, aynı düzen
 gecisler/                            kısımlar ve ciltler arasındaki geçiş paragrafları
+diyagramlar/                         kitaptaki şekillerin SVG kaynakları
 araclar/derle.py                     derleme betiği
 araclar/kod_denetimi.py              kod örneklerinin denetimi
+araclar/svg_tikz.py                  şekilleri PDF için TikZ'e çeviren modül
 araclar/pdf/                         PDF biçimlendirmesi
 tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
                                      sonuçları

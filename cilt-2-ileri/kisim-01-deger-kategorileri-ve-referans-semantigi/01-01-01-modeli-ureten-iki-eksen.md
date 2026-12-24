@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.1 Modeli üreten iki eksen"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ### 1.1.1 Modeli üreten iki eksen
@@ -30,7 +30,10 @@ Cilt I'de "R-Value" diye tek kalemde geçen şey aslında bu tablonun **üst sat
 - **GL-Value** = L-Value ∪ X-Value — kimliği olanlar
 
 Bunlara **bileşik** kategoriler denir; ilk üçü ise **birincil** kategorilerdir. Bir
-ifade her an birincil kategorilerden tam olarak birine aittir.
+ifade her an birincil kategorilerden tam olarak birine aittir. Aşağıdaki şekil iki
+bileşik kategorinin nasıl kesiştiğini gösterir; örneklerdeki `x` bir `int` değişkenidir:
+
+![GL-Value kümesi (kimliği var) L-Value ile X-Value'yu, R-Value kümesi (kaynağı devralınabilir) X-Value ile PR-Value'yu içerir; X-Value iki kümenin kesişimindedir. Örnekler: L-Value için x, X-Value için std::move(x), PR-Value için 10.](../../diyagramlar/deger-kategorileri.svg)
 
 X-Value her iki bileşiğe de dahildir. Modelin gerilim noktası orasıdır ve taşıma
 semantiğinin tamamı o gözün üzerine kurulur.

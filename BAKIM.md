@@ -198,6 +198,17 @@ anlatmaz, özetler ve ayrıntısına atıf verir. Okurun arayacağı her tablo
 oradan üretilir. Betik, var olmayan ya da içinde tablo bulunmayan başlığı uyarır. Uzun
 hücreli tablolarda ayraç satırındaki çizgi sayıları PDF'teki sütun genişliklerinin oranıdır.
 
+**Diyagramlar.** Çizimin tek kaynağı `diyagramlar/` klasöründeki SVG dosyasıdır; GitHub
+onu doğrudan gösterir, PDF için `araclar/svg_tikz.py` TikZ'e çevirir. Bölüm dosyasına tek
+satır olarak `![Alternatif metin](../../diyagramlar/ad.svg)` biçiminde konur. Alternatif
+metin zorunludur, şekildeki bilgiyi sözle verir ve PDF'te basılmaz; şekli tanıtan cümle
+bölümün kendi metninde, şeklin hemen önünde durur. SVG'de yalnızca `g`, `rect`,
+`polyline`, `polygon`, `text` ve `title` öğeleri, `#rrggbb` renkleri ve en çok 620 birim
+genişlik kullanılır; ok ucu `polygon` ile çizilir. Anlam yalnızca renkle verilmez, yazıyla
+da söylenir. Standardın belirlemediği bir düzeni gösteren şeklin tanıtım cümlesi bunu
+söyler. Betik; var olmayan, kullanılmayan, alternatif metni olmayan ya da çevrilemeyen
+diyagramı bildirir.
+
 **Satır uzunluğu.** Metin satırları yaklaşık 90 karakterde kırılır. Zorunlu değildir;
 Markdown satır içi kırılmaları birleştirir.
 

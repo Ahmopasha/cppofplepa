@@ -67,8 +67,22 @@ sabit zamanda çalışır.
 sayısını verir.** Vektörün elemanları için başka bir (daha büyük ya da daha küçük) bellek
 alanı ayırıp elemanlarını oraya geçirmesine yeniden yer ayırma denir; eleman sayısı
 kapasiteyi aşacaksa yeniden yer ayrılır. Yeniden yer ayırma, bütün iteratörleri,
-göstericileri ve referansları geçersiz kılar (Kısım 23.6). Kapasiteyle ilgili üye
-fonksiyonlar şunlardır:
+göstericileri ve referansları geçersiz kılar (Kısım 23.6):
+
+```cpp
+std::vector<int> v{10, 20, 30, 40};
+auto it = v.begin();
+v.push_back(50);     // yeniden yer ayrılırsa it geçersizleşir
+```
+
+Aşağıdaki şekilde kapasitenin 4'ten 8'e çıktığı varsayılmıştır; yeni alandaki son üç yer
+ayrılmıştır, ama henüz eleman içermez. Elemanlar yeni alana geçirildikten sonra eski alan
+geri verilir; `it` bu yüzden geçersizleşir. Standart bu kapasite değerlerini belirlemez;
+ancak kapasite hiçbir zaman eleman sayısından küçük değildir:
+
+![push_back'ten önce v, 10 20 30 40 elemanlarının bulunduğu alanı, it ise ilk elemanı gösterir; size 4, capacity 4'tür. Yeniden yer ayrıldıktan sonra v, aynı elemanların ve 50'nin bulunduğu yeni alanı gösterir; alan sekiz elemana yeter, son üç yeri boştur; size 5, capacity 8'dir. Eski alan geri verildiği için it geçersizdir.](../../diyagramlar/vector-buyumesi.svg)
+
+Kapasiteyle ilgili üye fonksiyonlar şunlardır:
 
 - `reserve(n)`, kapasiteyi en az `n` yapar; eleman sayısını değiştirmez. `n` mevcut
   kapasiteden büyükse yeniden yer ayrılır; küçük ya da ona eşitse bir şey yapmaz. `n`,
