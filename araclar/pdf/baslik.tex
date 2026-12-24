@@ -28,6 +28,14 @@
 \titlespacing*{\subsection}{0pt}{12pt}{4pt}
 \setlength{\emergencystretch}{3em}
 \raggedbottom
+% sayfa ustu basliklari buyutulmez: Turkce buyutme kurali Ingilizce sozcukleri bozuyor
+% ("Coroutines" -> "COROUTİNES")
+\renewcommand{\chaptermark}[1]{\markright{#1}}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\tableofcontents}{\MakeUppercase\contentsname}{\contentsname}{}{}
+\patchcmd{\tableofcontents}{\MakeUppercase\contentsname}{\contentsname}{}{}
+\makeatother
 % kapak basligi
 \usepackage{titling}
 \pretitle{\vspace*{3cm}\begin{center}\fontsize{54}{60}\selectfont\bfseries}

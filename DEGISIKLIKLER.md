@@ -1142,6 +1142,10 @@
 
 - PDF biçimi: bir sayfadan uzun kod bloğu (Cilt II 9.8) xelatex'i durduruyordu. İç içe iki
   kutu tek kutuya indirildi; blok artık sayfalara bölünüyor (`araclar/pdf/baslik.tex`).
+- PDF biçimi: metin içindeki uzun kod satır sonunda bölünebiliyor; önceden 41 satır sayfa
+  kenarından taşıyordu (`araclar/pdf/kod_bolme.lua`).
+- PDF biçimi: Standart Notu kutularının bölümleri ayrı paragraflarda; sayfa üstü başlıkları
+  artık büyük harfe çevrilmiyor ("COROUTİNES" gibi yazımlar çıkıyordu).
 - Terim sözlüğü: birden çok terim taşıyan 17 satır bölündü; *attribute*, *composition*,
   *static binding*, *dynamic binding* ve *heap* 2. bölüme eklendi; X-Value'nun ilk
   geçtiği yer 2.4.3 olarak düzeltildi. `derle.py` sözlükteki başlık numaralarını,

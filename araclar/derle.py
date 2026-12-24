@@ -320,6 +320,17 @@ def basliklari_indir(metin, cilt_kodu):
     return "\n".join(satirlar)
 
 
+STANDART_NOTU = re.compile(r"^> \*\*Standart Notu — .*\n(?:>.*\n)+", re.M)
+
+
+def kutu_bolumlerini_ayir(metin):
+    """Standart Notu kutusunda "C++20 öncesi:" gibi her etiketi kendi paragrafından başlatır.
+
+    Kaynakta etiketler satır başındadır, ama Markdown art arda gelen satırları birleştirir.
+    """
+    return STANDART_NOTU.sub(lambda m: re.sub(r"\n(?=> \*\*[^*\n]+:\*\*)", "\n>\n", m.group(0)), metin)
+
+
 def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi, terimler):
     meta = f"""---
 title: "{KITAP_BASLIGI}"
@@ -357,7 +368,7 @@ numbersections: false
         govde = "\n" + "\n\n---\n\n\n".join(govdeler[kod]) + "\n\n---\n"
         parcalar.append(f"# {ad}\n\n*{alt}*\n\n{kapak}\n\n{basliklari_indir(govde, kod)}")
     parcalar.append(terimler_bolumu(terimler))
-    return meta + "\n\n\\newpage\n\n".join(parcalar)
+    return meta + kutu_bolumlerini_ayir("\n\n\\newpage\n\n".join(parcalar))
 
 
 def satir_ici_html(metin):
@@ -662,6 +673,7 @@ def bakim_durumu(birimler):
 
 def pandoc_komutu(kaynak, hedef, baslik=os.path.join(KOK, "araclar", "pdf", "baslik.tex")):
     return ["pandoc", kaynak, "-o", hedef, "--pdf-engine=xelatex", "--include-in-header=" + baslik,
+            "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "kod_bolme.lua"),
             "--top-level-division=part", "--highlight-style=tango", "-V", "linestretch=1.08"]
 
 

@@ -60,7 +60,7 @@ cilt-2-ileri/                        Cilt II, aynı düzen
 gecisler/                            kısımlar ve ciltler arasındaki geçiş paragrafları
 araclar/derle.py                     derleme betiği
 araclar/kod_denetimi.py              kod örneklerinin denetimi
-araclar/pdf/baslik.tex               PDF biçimlendirmesi
+araclar/pdf/                         PDF biçimlendirmesi
 tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
                                      sonuçları
 terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki

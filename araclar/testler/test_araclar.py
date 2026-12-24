@@ -12,7 +12,9 @@
 5. Leanpub içindekiler listesinde italik ve kod yazımı HTML'e çevrilir.
 6. Terim sözlüğü: Türk alfabesiyle sıralanır, çevrilmeyen terim yalnızca birinci listeye girer,
    başlık numaraları birleşik kitapta var olan başlıklara bağlanır; hatalı satır uyarı verir.
-7. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler (pandoc ve xelatex varsa).
+7. Standart Notu kutusunda her etiket yeni paragraftan başlar; öteki kutular değişmez.
+8. PDF biçimi bir sayfadan uzun kod bloğunu sayfalara böler; metin içindeki uzun kod satır
+   sonunda bölünebilir, başlıktaki ve kısa kod olduğu gibi kalır (pandoc ve xelatex varsa).
 """
 import os
 import re
@@ -156,6 +158,19 @@ class TestTerimSozlugu(unittest.TestCase):
         self.assertEqual(baglantilar - set(hedefler), set())
 
 
+class TestStandartNotuKutusu(unittest.TestCase):
+    def test_labels_start_new_paragraphs(self):
+        kutu = ("> **Standart Notu — C++20**\n> **C++20 öncesi:** Bir\n> **kalın** sözcük.\n"
+                "> **C++20 ile:** İki.\n> **Neden değişti:** Üç.\n\nMetin.\n")
+        self.assertEqual(derle.kutu_bolumlerini_ayir(kutu),
+                         "> **Standart Notu — C++20**\n>\n> **C++20 öncesi:** Bir\n> **kalın** sözcük.\n"
+                         ">\n> **C++20 ile:** İki.\n>\n> **Neden değişti:** Üç.\n\nMetin.\n")
+
+    def test_other_quotes_are_untouched(self):
+        for metin in ("> **Cilt II'ye geçiş**\n> **Kısım 4:** metin\n", "**C++20 öncesi:** metin\n"):
+            self.assertEqual(derle.kutu_bolumlerini_ayir(metin), metin)
+
+
 @unittest.skipUnless(shutil.which("pandoc") and shutil.which("xelatex"), "pandoc ya da xelatex yok")
 class TestPdfBicimi(unittest.TestCase):
     def test_code_block_longer_than_a_page(self):
@@ -167,6 +182,16 @@ class TestPdfBicimi(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr[-1500:])
         finally:
             shutil.rmtree(klasor, ignore_errors=True)
+
+
+    def test_long_inline_code_can_break(self):
+        metin = "## `std::chrono::system_clock`\n\n`std::chrono::system_clock` ve `std::move`"
+        r = subprocess.run(derle.pandoc_komutu("-", "-") + ["-t", "latex"], input=metin, cwd=KOK,
+                           capture_output=True, text=True, check=True)
+        metin = " ".join(r.stdout.split())
+        self.assertIn(r"{\texttt{std::chrono::system\_clock}}", metin)
+        self.assertIn(r"\texttt{std::}\penalty300{}\texttt{chrono::}\penalty300{}\texttt{system\_}"
+                      r"\penalty300{}\texttt{clock} ve \texttt{std::move}", metin)
 
 
 class TestBeklenenCikis(unittest.TestCase):
