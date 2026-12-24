@@ -11,7 +11,7 @@ son_kontrol: "2026-10 (C++23)"
 
 **Necati Ergin'in ders notlarından, izniyle derlenmiştir.**
 
-Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.1 · Ekim 2026
+Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.2 · Aralık 2026
 
 ---
 
