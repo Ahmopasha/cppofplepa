@@ -67,6 +67,7 @@ araclar/pdf/                         PDF biçimlendirmesi
 tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
                                      sonuçları
 tarama/tam-denetim/                  tam denetimin check-list'leri
+tarama/denetim-yonergesi.md          check-list'i işaretleyen denetçinin yönergesi
 terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki
                                      "Terimler" bölümü buradan üretilir
 basvuru_tablolari.md                 karar ve başvuru tablolarının listesi; kitabın

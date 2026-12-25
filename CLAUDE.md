@@ -30,8 +30,8 @@ Bu depoda çalışan yapay zekâ oturumları için kurallar. Kitabın bakım ve 
   doğrulanamıyorsa, kayıt kritik derecedeyse.
 - Bölüm sonunda bütün turların kararları gerekçeleriyle özetlenir. Denetimler temizse
   oturum commit'i onay beklemeden yapar (kullanıcı kararı, 2026-12-25); push kullanıcıdadır.
-  Oturum, bitirme planındaki durma noktalarında (`YOL_HARITASI.md`, "Aşama 5") ve yukarıdaki
-  dört durumda durur; sürüm yayımlamak ayrıca sorulur.
+  Bir adım bitince sormadan sonrakine geçilir (`YOL_HARITASI.md`, "Aşama 5"); oturum yalnızca
+  soracağı bir şey varsa ve yukarıdaki dört durumda durur. Sürüm yayımlamak ayrıca sorulur.
 - Hakemlerin internet erişimi yoktur: kaynak alıntıları ve derleme sonuçları brief'e
   konur.
 - Metni yazan oturum, aynı metnin bağımsız gözden geçirmesini yapmaz.

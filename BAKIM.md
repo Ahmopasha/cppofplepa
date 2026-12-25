@@ -30,20 +30,22 @@ yoludur.
 
 ## Doğruluk taraması
 
-Aylık taramada bir kısmın normatif iddiaları ("tanımsız davranıştır", "geçersizdir",
-"C++17'den beri") bir tabloya dökülür: iddia, standarttaki bölüm, sonuç ve iddiayı sınayan
-kod. Tablolar `tarama/<yıl-ay>/cilt-N-kisim-NN.md` dosyalarındadır; yöntemin tamamı
-`YOL_HARITASI.md`, "Aşama 2"dedir. Her tablo şu dört kurala uyar:
+Kitabın doğruluğu check-list ile denetlenir. `araclar/denetim_listesi.py` bir kısmın her
+cümlesini, tablo satırını, kod bloğunu, kutusunu ve atfını maddeye çevirir; listeler
+`tarama/tam-denetim/` altındadır. Maddelere nasıl bakılacağı, sonuçların anlamı ve kaynaklar
+`tarama/denetim-yonergesi.md`'de, sıra ve akış `YOL_HARITASI.md`, "Aşama 5"tedir. Temel
+kurallar:
 
-1. Her normatif cümlenin tabloda bir satırı olur.
+1. Neyin denetleneceğini denetleyen seçmez; her madde bir sonuç alır.
 2. "Doğru" sonucu, cümlenin bütün parçaları denetlenmeden verilmez.
-3. Bir bölümün panelden geçmiş olması, onu atlama nedeni sayılmaz.
-4. Her kısımda kusur raporu listesine de bakılır (çekirdek dil için CWG, kütüphane için
-   LWG): cildin dayandığı standart metninden sonra kabul edilenler ilgili satırda anılır.
+3. Bir bölümün panelden geçmiş ya da daha önce taranmış olması, onu atlama nedeni sayılmaz.
+4. Her kısımda kusur raporu listesine de bakılır (çekirdek dil için CWG, kütüphane için LWG).
+5. Denetçi önceki sonuçları görmez; "doğru"ların rastgele onda birine ikinci bir denetçi bakar.
 
-Kuralların nedeni: Cilt II Kısım 17'nin ikinci taramasında bulunan sorunlar ilk taramada da
-bulunabilirdi. Çoğunda cümle ilk tabloya yazılmamış, bir parçası denetlenmemiş ya da bölüm
-atlanmıştı.
+`tarama/<yıl-ay>/` altındaki iddia tabloları önceki yöntemin kaydıdır; yalnızca karşılaştırma
+için kullanılır. Yöntem değişti, çünkü o tablolarda bazı cümleler hiç yazılmamış, bazılarının
+bir parçası denetlenmemişti. Cilt II Kısım 17'deki deneme bunu gösterdi: check-list bilinen
+sorunları yeniden buldu, tablonun "doğru" dediği bir yanlışı da ortaya çıkardı.
 
 ---
 

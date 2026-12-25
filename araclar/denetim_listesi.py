@@ -29,14 +29,22 @@ SONUÇ. Son sütuna yazılır:
 
 "uygun" dışındaki her sonuç "Dayanak" sütununu ister.
 
+DURUM. "sürüyor"; "işaretlendi" (bütün maddeler işaretli, ikinci göz yapılmış, düzeltmeler
+bekliyor); "bitti" (düzeltme bekleyen madde de kalmamış).
+
 Kullanım (depo kökünden):
     python3 araclar/denetim_listesi.py cikar II-17     listeyi üret ya da güncelle
     python3 araclar/denetim_listesi.py cikar genel     ön metinler ve cilt geçişleri
+    python3 araclar/denetim_listesi.py yazdir II-17    maddeleri sonuçları göstermeden yazdır
+                                                       (denetleyene ve ikinci göze verilir)
+    python3 araclar/denetim_listesi.py isle II-17 a.json b.json
+                                                       {"özet": {"sonuc": "", "dayanak": ""}}
+                                                       biçimindeki sonuçları listeye yaz
     python3 araclar/denetim_listesi.py sec II-17       ikinci göz için rastgele seçim yap
     python3 araclar/denetim_listesi.py denetle         bütün listeleri kitapla karşılaştır;
                                                        açık madde ve hataları bildir
-    python3 araclar/denetim_listesi.py denetle --kati  "bitti" denen listede açık madde
-                                                       varsa ya da liste bozuksa hata koduyla çık
+    python3 araclar/denetim_listesi.py denetle --kati  liste bozuksa ya da durumu maddeleriyle
+                                                       uyuşmuyorsa hata koduyla çık
     python3 araclar/denetim_listesi.py say             kitabın madde sayıları
 
 Yalnızca Python 3.8+ standart kütüphanesi kullanılır.
@@ -44,6 +52,7 @@ Yalnızca Python 3.8+ standart kütüphanesi kullanılır.
 import argparse
 import glob
 import hashlib
+import json
 import os
 import random
 import re
@@ -59,6 +68,7 @@ SUTUNLAR = "| Özet | Tür | Madde | Dayanak | Sonuç |"
 
 SONUCLAR = {"doğru", "uygun", "düzeltilmeli", "eksik", "gerçekleme", "biçim", "sorun", "kapatıldı"}
 KAPALI = {"doğru", "uygun", "kapatıldı"}
+DURUMLAR = ("sürüyor", "işaretlendi", "bitti")
 IDDIA_TURLERI = {"cümle", "tablo", "not"}
 IKINCI_GOZ_ORANI, IKINCI_GOZ_EN_AZ = 0.10, 10
 
@@ -338,7 +348,7 @@ def cikar(ad):
             if k and (k["sonuc"] or k["dayanak"]):
                 m["dayanak"], m["sonuc"] = k["dayanak"], k["sonuc"]
                 korunan += 1
-    if durum == "bitti" and any(not m["sonuc"] for _, _, l in bolumler for m in l):
+    if durum != "sürüyor" and any(not m["sonuc"] for _, _, l in bolumler for m in l):
         durum = "sürüyor"
     os.makedirs(LISTE_KLASORU, exist_ok=True)
     with open(yol, "w", encoding="utf-8", newline="\n") as f:
@@ -348,6 +358,46 @@ def cikar(ad):
     for k in eski.values():
         if k["sonuc"]:
             print(f"  düşen: {k['ozet']} ({k['sonuc']}) {k['madde'][:90]}")
+
+
+def yazdir(ad):
+    for baslik, yol, liste in kismin_maddeleri(ad):
+        print(f"\n## {baslik}\nDosya: {yol}\n")
+        for m in liste:
+            print(f"- {m['ozet']} [{m['tur']}] {m['madde']}")
+
+
+def isle(ad, dosyalar):
+    """JSON'daki sonuçları listeye yazar. Dolu bir maddeyi değiştirmez; hepsi ya da hiçbiri."""
+    yol = liste_yolu(ad)
+    if not os.path.isfile(yol):
+        raise SystemExit(f"HATA: liste yok (denetim_listesi.py cikar {ad})")
+    durum, kayitlar, elle, _ = listeyi_oku(yol)
+    bolumler = kismin_maddeleri(ad)
+    maddeler = {m["ozet"]: m for _, _, l in bolumler for m in l}
+    for ozet, m in maddeler.items():
+        k = kayitlar.get(ozet, m)
+        m["dayanak"], m["sonuc"] = k["dayanak"], k["sonuc"]
+    hatalar, yeni = [], 0
+    for dosya in dosyalar:
+        for ozet, v in json.loads(oku(dosya)).items():
+            sonuc, dayanak = v["sonuc"].strip(), " ".join(v.get("dayanak", "").split())
+            m = maddeler.get(ozet)
+            if m is None:
+                hatalar.append(f"{ozet}: kitapta böyle bir madde yok")
+            elif sonuc not in SONUCLAR:
+                hatalar.append(f"{ozet}: '{sonuc}' tanınan bir sonuç değil")
+            elif m["sonuc"] and (m["sonuc"], m["dayanak"]) != (sonuc, dayanak):
+                hatalar.append(f"{ozet}: listede zaten '{m['sonuc']}' yazıyor")
+            else:
+                yeni += not m["sonuc"]
+                m["sonuc"], m["dayanak"] = sonuc, dayanak
+    if hatalar:
+        raise SystemExit("HATA: hiçbir şey yazılmadı\n  " + "\n  ".join(hatalar))
+    with open(yol, "w", encoding="utf-8", newline="\n") as f:
+        f.write(listeyi_yaz(ad, durum, bolumler, elle))
+    print(f"{os.path.relpath(yol, KOK)}: {yeni} madde işlendi, "
+          f"işaretsiz {sum(1 for m in maddeler.values() if not m['sonuc'])}")
 
 
 # ---------------------------------------------------------------------------
@@ -379,15 +429,17 @@ def listeyi_denetle(ad):
                 and NORMATIF.search(m["madde"]):
             uyarilar.append(f"{ozet}: normatif görünüyor ama 'uygun' denmiş: {m['madde'][:80]}")
         sayac["kapalı" if k["sonuc"] in KAPALI else "açık"] += 1
-    if durum not in ("sürüyor", "bitti"):
-        hatalar.append(f"durum '{durum}' tanınmıyor (sürüyor ya da bitti)")
-    if durum == "bitti":
-        if sayac["işaretsiz"] or sayac["açık"]:
-            hatalar.append(f"'bitti' denmiş, ama {sayac['işaretsiz']} işaretsiz ve {sayac['açık']} açık madde var")
+    if durum not in DURUMLAR:
+        hatalar.append(f"durum '{durum}' tanınmıyor ({', '.join(DURUMLAR)})")
+    if durum in ("işaretlendi", "bitti"):
+        if sayac["işaretsiz"]:
+            hatalar.append(f"'{durum}' denmiş, ama {sayac['işaretsiz']} işaretsiz madde var")
+        if durum == "bitti" and sayac["açık"]:
+            hatalar.append(f"'bitti' denmiş, ama {sayac['açık']} açık madde var")
         if not goz:
-            hatalar.append(f"'bitti' denmiş, ama ikinci göz yapılmamış (denetim_listesi.py sec {ad})")
+            hatalar.append(f"'{durum}' denmiş, ama ikinci göz yapılmamış (denetim_listesi.py sec {ad})")
         elif any(not v for v in goz.values()):
-            hatalar.append(f"'bitti' denmiş, ama ikinci gözün {sum(1 for v in goz.values() if not v)} maddesi boş")
+            hatalar.append(f"'{durum}' denmiş, ama ikinci gözün {sum(1 for v in goz.values() if not v)} maddesi boş")
     return hatalar, uyarilar, dict(sayac, durum=durum)
 
 
@@ -450,14 +502,20 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Tam denetimin check-list'i")
     alt = ap.add_subparsers(dest="komut", required=True)
-    for ad, aciklama in (("cikar", "listeyi üret ya da güncelle"), ("sec", "ikinci göz için rastgele seç")):
+    for ad, aciklama in (("cikar", "listeyi üret ya da güncelle"), ("yazdir", "maddeleri sonuçsuz yazdır"),
+                         ("sec", "ikinci göz için rastgele seç")):
         alt.add_parser(ad, help=aciklama).add_argument("kisim", nargs="+", help="ör. I-8, II-17, genel")
+    a = alt.add_parser("isle", help="JSON'daki sonuçları listeye yaz")
+    a.add_argument("kisim", help="ör. I-8, II-17, genel")
+    a.add_argument("dosya", nargs="+")
     alt.add_parser("denetle", help="listeleri kitapla karşılaştır").add_argument("--kati", action="store_true")
     alt.add_parser("say", help="kitabın madde sayıları")
     arg = ap.parse_args()
-    if arg.komut in ("cikar", "sec"):
+    if arg.komut in ("cikar", "yazdir", "sec"):
         for k in arg.kisim:
-            (cikar if arg.komut == "cikar" else sec)(k)
+            {"cikar": cikar, "yazdir": yazdir, "sec": sec}[arg.komut](k)
+    elif arg.komut == "isle":
+        isle(arg.kisim, arg.dosya)
     elif arg.komut == "say":
         say()
     else:

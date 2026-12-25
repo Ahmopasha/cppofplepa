@@ -9,6 +9,7 @@
 """
 import contextlib
 import io
+import json
 import os
 import re
 import shutil
@@ -157,6 +158,42 @@ class TestListe(unittest.TestCase):
         self.yaz(self.liste, dl.oku(self.liste).replace(" |  |", " | aynı |"))
         self.assertEqual(self.hatalar(), "")
         self.assertEqual(self.calistir(dl.denetle, True), 0)
+
+    def test_marked_allows_open_items_but_needs_second_look(self):
+        self.isaretle(lambda m: ("[bölüm]/1", "doğru") if m["tur"] != "kod" else ("çıktı yanlış", "sorun"))
+        self.yaz(self.liste, dl.oku(self.liste).replace("**Durum:** sürüyor", "**Durum:** işaretlendi"))
+        self.assertIn("ikinci göz yapılmamış", self.hatalar())
+        self.calistir(dl.sec, "I-1")
+        self.yaz(self.liste, dl.oku(self.liste).replace(" |  |", " | aynı |"))
+        self.assertEqual(self.hatalar(), "")
+        self.yaz(self.kitap, ORNEK.replace("Birinci cümle.", "Birinci cümle değişti."))
+        self.calistir(dl.cikar, "I-1")
+        self.assertEqual(dl.listeyi_oku(self.liste)[0], "sürüyor")
+
+    def test_results_are_written_all_or_none(self):
+        def json_yaz(veri):
+            yol = os.path.join(self.gecici, "sonuc.json")
+            self.yaz(yol, json.dumps(veri, ensure_ascii=False))
+            return [yol]
+        ilk, ikinci = list(dl.listeyi_oku(self.liste)[1])[:2]
+        once = dl.oku(self.liste)
+        for bozuk in ({"00000000": {"sonuc": "doğru", "dayanak": "x"}}, {ikinci: {"sonuc": "tamam", "dayanak": "x"}}):
+            with self.assertRaises(SystemExit):
+                dl.isle("I-1", json_yaz({ilk: {"sonuc": "uygun"}, **bozuk}))
+            self.assertEqual(dl.oku(self.liste), once)
+        self.calistir(dl.isle, "I-1", json_yaz({ilk: {"sonuc": "eksik", "dayanak": "a | b\nc"}}))
+        kayit = dl.listeyi_oku(self.liste)[1][ilk]
+        self.assertEqual((kayit["sonuc"], kayit["dayanak"]), ("eksik", "a | b c"))
+        with self.assertRaises(SystemExit):
+            dl.isle("I-1", json_yaz({ilk: {"sonuc": "doğru", "dayanak": "x"}}))
+
+    def test_printed_items_hide_results(self):
+        self.isaretle(lambda m: ("gizli dayanak", "doğru"))
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            dl.yazdir("I-1")
+        self.assertIn("Birinci cümle.", cikti.getvalue())
+        self.assertNotIn("gizli dayanak", cikti.getvalue())
 
     def test_second_look_hides_first_result(self):
         self.isaretle(lambda m: ("gizli dayanak", "doğru"))

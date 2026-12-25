@@ -257,6 +257,24 @@ başlar.
 6. Kısım özetlenir ve denetimler temizse commit edilir; onay beklenmez (kullanıcı kararı,
    2026-12-25). Her kısım ayrı commit'tir; push kullanıcıdadır.
 
+#### İki geçiş: önce işaretleme, sonra düzeltme
+
+Panel, hakem sınamasını (31 Aralık) bekler; işaretleme beklemez. Aynı iş iki kez yapılmasın
+diye her kısım ikiye bölünür:
+
+| Geçiş | Adımlar | Ne zaman | Commit |
+|---|---|---|---|
+| İşaretleme | 1–3: liste, karşılaştırma, ikinci göz | Şimdi, kitap sırasıyla | Kısım başına bir; kitap metni değişmez |
+| Düzeltme | 4–6: metin, panel, kitaba işleme | Sınama geçtikten sonra, yine kitap sırasıyla | Kısım başına bir |
+
+- İşaretlemede sorunlu maddeye yalnızca neyin yanlış olduğu ve dayanağı yazılır; yeni cümle
+  yazılmaz. Cümle panelden hemen önce, öteki kısımların sonuçları da bilinirken yazılır.
+- Düzeltilen cümlenin işareti düşer ve yalnızca o madde yeniden denetlenir. Bu, sınama daha
+  erken yapılsaydı da gerekecekti; ek iş değildir.
+- Sınama geçmezse yalnızca düzeltme geçişi bekler, işaretler geçerli kalır.
+- Panel sınamadan önce çalıştırılmaz: bugünkü üç hakem de Claude'dur, sonucu yeni hakemlerle
+  yinelemek gerekirdi.
+
 #### Sıra
 
 Kitabın kendi sırası izlenir: her kısım öncekilere dayanır ve okurun neyi bildiği ancak bu
@@ -266,7 +284,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | Adım | Kapsam | Cümle | Tablo satırı | Kod bloğu | Öteki | Toplam | Durum |
 |---|---|---|---|---|---|---|---|
 | 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | betik ve C++23 denetimi hazır; hakem sınaması 31 Aralık'ta |
-| 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | iddia tablosu hazır |
+| 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
 | 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | |
 | 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 8.6'da bilinen sorun |
@@ -288,10 +306,19 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 
 Geçiş paragrafı, başına geldiği kısımla birlikte denetlenir; sayılar onu da içerir.
 
-**Durup bakılacak yerler:** denemeden sonra (yöntem işe yaradı mı, bir kısım ne kadar
-sürüyor?), Cilt I bitince ve Cilt II bitince. Her birinde devam kararını kullanıcı verir.
-Denemenin ölçütü: check-list, iddia tablosunun bulduğu 15 sorunu yeniden buluyor mu, üstüne
-ne ekliyor?
+**Akış (kullanıcı kararı, 2026-12-25):** bir adım bitince commit edilir ve sonrakine geçilir.
+Yalnızca kullanıcıya sorulacak bir şey varsa durulur; denemeden, Cilt I'den ve Cilt II'den
+sonra kısa bir durum özeti verilir. Cilt I bitince ara sürüm sorulur.
+**Denemenin sonucu (2026-12-25).** Üç denetçi, eski tabloyu görmeden 213 maddeyi işaretledi.
+
+- Bilinen 15 sorunun 14'ü yeniden bulundu. 15.'yi (48. satır) denetçi aynı kaynakla inceledi,
+  sorun saymadı; oturum onu "gerçekleme" olarak işledi.
+- Eski tablonun "doğru" dediği bir yanlış bulundu: 17.4'te hiçbir şey yapmayan handler'ın
+  sonucu sonsuz döngü değil, tanımsız davranıştır ([res.on.functions]/2.2).
+- "Doğru" denen 103 iddianın hepsine ikinci kez bakıldı. Yanlış bilgi çıkmadı, altısında hafif
+  eksik bulundu.
+- Süre: işaretleme 8,5, ikinci göz 4, yeniden denetim 8 dakika (denetçiler aynı anda çalışınca).
+- Düzeltme bekleyen 51 madde, sınamadan sonraki düzeltme geçişinde ele alınacak.
 
 #### Kararlar (kullanıcı, 2026-12-25)
 
@@ -303,7 +330,8 @@ ne ekliyor?
 | Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |
 | Ara sürüm | Yalnızca Cilt I bitince sorulur; onun dışında tek sürüm en sonda |
 
-Deneme başarılı olursa check-list'in kuralları `BAKIM.md`, "Doğruluk taraması"na işlenir.
+Check-list'in kuralları `BAKIM.md`, "Doğruluk taraması"nda, denetçinin yönergesi
+`tarama/denetim-yonergesi.md`'dedir.
 
 #### Kitap tamamlandıktan sonra
 

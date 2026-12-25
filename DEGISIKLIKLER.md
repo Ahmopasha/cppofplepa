@@ -4,16 +4,18 @@
 
 ### Bakım
 
-- `BAKIM.md`'ye "Doğruluk taraması" bölümü eklendi: iddia tablolarının uyduğu dört kural
-  (kullanıcı kararı, 2026-12-25). `YOL_HARITASI.md` oraya atıf veriyor.
+- `BAKIM.md`'ye "Doğruluk taraması" bölümü eklendi (kullanıcı kararı, 2026-12-25): check-list
+  yönteminin temel kuralları. Denetçinin yönergesi `tarama/denetim-yonergesi.md`'de.
 - Aşama 5'e bitirme planı yazıldı (kullanıcı onayı, 2026-12-25): kitabın tamamı bir
   check-list ile baştan denetlenecek. Aylık sekiz kısımlık tarama durdu.
+- Cilt II Kısım 17 check-list ile denetlendi: 213 madde, 51'i düzeltme bekliyor. Kitap metni
+  henüz değişmedi; düzeltmeler hakem sınamasından sonra panelden geçecek.
 
 ### Araçlar
 
 - `araclar/denetim_listesi.py`: bir kısmın bütün cümlelerini, tablo satırlarını, kod
   bloklarını, kutularını ve atıflarını maddelere ayırıp `tarama/tam-denetim/` altında liste
-  üretir. Kitaptaki cümle değişince yalnızca o maddenin işareti düşer. Sekiz yeni test.
+  üretir. Kitaptaki cümle değişince yalnızca o maddenin işareti düşer. On bir yeni test.
 - Kod denetimi Cilt I'in bloklarını C++23 ile de derliyor (kümülatif ilke). 492 bloktan
   biri, Cilt I 8.6'daki `return x` örneği, düzeltme bekliyor. Üç yeni test.
 
