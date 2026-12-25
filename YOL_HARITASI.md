@@ -298,7 +298,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 işaretlendi (55 düzeltme) |
 | 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | 7–10 işaretlendi (41 düzeltme) |
 | 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | 11–13 işaretlendi (24 düzeltme) |
-| 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | |
+| 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | 14–15 işaretlendi (35 düzeltme) |
 | 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | |
 | 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | iddia tablosu hiç olmadı |
 | 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | |
