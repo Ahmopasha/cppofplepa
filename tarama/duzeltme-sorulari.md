@@ -42,10 +42,9 @@ derlenen kodla çelişiyor. II 18.5'teki üç maddenin (aedf7700, 0bace1fc, 6d2f
 `BAKIM.md`, "Standart ufku"nda: C++23'ten sonraki bir kusur raporu yalnızca kitaptaki cümle derlenen
 kodla çelişiyorsa işlenir.
 
-**Açık soru:** Kapatılan dokuz maddeden fdb481d1 (I 31.1) de aslında derlenen kodla çelişiyor; karar
-sorulurken yanlış gruba yazılmıştı. 31.1, *attribute*'un listesi dışındaki bir yere yazılmasına
-sentaks hatası diyor, oysa `[[maybe_unused]] son: return;` iki derleyicide de derleniyor. Öneri: geri
-açılsın.
+Dokuzdan biri, fdb481d1 (I 31.1), sonradan geri açıldı (karar, 2026-12-25): 31.1, *attribute*'un
+listesi dışındaki bir yere yazılmasına sentaks hatası diyor, oysa `[[maybe_unused]] son: return;`
+derleniyor.
 
 ## 2. Eski kararları etkileyen bulgular
 
@@ -71,8 +70,8 @@ cümleler panelden geçer.
 | I 16.3 | 259e7b4a | Direktifin kapsamı için ek sözü panel ekletti | Söz geniş, gerekçesi yanlış ([namespace.udir]/2) |
 | II 10.2 | a677990f | Negatif genişlik "amaç dışı" sayıldı, davranış doğrulanmamıştı | Doğrulandı: `std::format_error` |
 
-**Yalnızca "bu kadarı yeterli mi" seçimi olanlar** (kuralda ayrılık yok). Öneri: Cilt I 7.2 dışındakiler
-düzeltilsin; her biri bir sözcük ya da kısa bir ek.
+**Yalnızca "bu kadarı yeterli mi" seçimi olanlar** (kuralda ayrılık yok). Karar (2026-12-25): "Öneri"
+sütunundaki gibi. Cilt I 7.2 kapatıldı; ötekiler bir sözcük ya da kısa bir ekle düzeltilir.
 
 | Yer | Madde | Soru | Öneri |
 |---|---|---|---|
@@ -91,31 +90,34 @@ düzeltilsin; her biri bir sözcük ya da kısa bir ek.
 
 Yeni konu eklenmez (2026-12-25); denetimin bulduğu eksikler sorulur.
 
-**Kurs programında olup kitapta eksik çıkanlar.** `kapsam.md` bunlara "anlatılıyor" diyordu; Aşama
-3'ün kuralı, programdaki konuların notlardaki derinlikte anlatılmasıydı. Öneri: hepsi eklensin.
+**Kurs programında olup kitapta eksik çıkanlar.** `kapsam.md` bunlara "anlatılıyor" diyordu.
+Kullanıcının 2026-12-03 kararı, notlarda olan konunun kitapta eksik kalmamasıydı; notlarda olmayan
+program konuları da Aşama 3'te kısaca eklenmişti. "Notlar" sütunu 2026-12-25'te notlardan bakılarak
+yazıldı. Öneri: hepsi, kendi alt başlığı açılmadan, var olan bölümlere notlardaki derinlikte eklensin.
 
-| Konu | Nereye | Durum |
+| Konu | Nereye | Kitapta | Notlar |
+|---|---|---|---|
+| Kendi türü için `operator>>` | I 14.5, 26.7 | Hiç yok; yalnızca `operator<<` anlatılıyor | C++ ders 12, 13, 16: örnekli |
+| `operator()` ve "fonksiyon nesnesi" terimi | I 14.5 | Terim I 29.1, 29.2, 32.1 ve 32.2'de tanımlanmadan kullanılıyor | C++ ders 13: ayrı başlık |
+| `operator->` ve `operator*` | I 14.5 | Yalnızca I 25.1'deki örnekte, bir cümle | C++ ders 11, 12, 24: örnekli |
+| `*this` | I 12.6 | `return *this;` I 17.11 ve 22.4'te açıklanmadan kullanılıyor | C++ ders 6: zincirleme çağrı örneğiyle |
+| İç sınıfın, onu saran sınıfın `private` üyelerine erişimi | I 12.18 | Yalnızca dışarıdan erişim anlatılıyor | C++ ders 14: örnekli |
+| `extern template` (63120bb0) | II 4.2 | Hiç yok; açık örneklemeyi anlatan cümle bu yüzden yanıltıyor | İleri C++ ders 25: örnekli |
+| `std::shared_future`; `get()`'in yalnızca bir kez çağrılabilmesi | II 15.5 | 2026-10-28 düzeltmesinde (`b9444f6`) gerekçesiz çıkmış | İleri C++ ders 44: örnekli |
+| `std::get_new_handler` | II 17.4 | Hiç olmadı | C++ ders 33: bir cümle |
+| Ranges'ın temel araçları (`std::ranges::empty`, `data`, `std::ranges::range_value_t` gibi) | II 8.2 | `begin`, `end` ve `size` birer kez geçiyor, ötekiler yok | Yalnızca örneklerde kullanılıyor |
+| `std::void_t` | II 4.8 | Hiç olmadı | Yok; yalnızca programda |
+
+**Notlarda ve programda olmayanlar.** Konu olarak değil, kitaptaki bir cümleyi eksik bıraktıkları
+için çıktılar. Öneri: yeni konu açılmadan, o cümleye bir iki cümlelik ek yapılsın.
+
+| Eksik | Nereye | Madde |
 |---|---|---|
-| Kendi türü için `operator>>` | I 14.5, 26.7 | Hiç yok; yalnızca `operator<<` anlatılıyor |
-| `operator()` ve "fonksiyon nesnesi" terimi | I 14.5 | Terim I 29.1, 29.2, 32.1 ve 32.2'de tanımlanmadan kullanılıyor |
-| `operator->` ve `operator*` | I 14.5 | Yalnızca I 25.1'deki örnekte, bir cümle |
-| `*this` | I 12.6 | `return *this;` I 17.11 ve 22.4'te açıklanmadan kullanılıyor |
-| İç sınıfın, onu saran sınıfın `private` üyelerine erişimi | I 12.18 | Yalnızca dışarıdan erişim anlatılıyor |
-| `std::shared_future`; `get()`'in yalnızca bir kez çağrılabilmesi | II 15.5 | 2026-10-28 düzeltmesinde (`b9444f6`) gerekçesiz çıkmış |
-| `std::void_t` | II 4.8 | Hiç olmadı |
-| `std::get_new_handler` | II 17.4 | Hiç olmadı |
-| Ranges'ın temel araçları (`std::ranges::empty`, `data`, `std::ranges::range_value_t` gibi) | II 8.2 | `begin`, `end` ve `size` birer kez geçiyor, ötekiler yok |
-
-**Denetimin bulduğu öteki eksikler:**
-
-| Konu | Nereye | Madde |
-|---|---|---|
-| `extern template` | II 4.2 | 63120bb0 |
-| `static` lambda | II 12.1 | 3a8eb096 |
 | Hizalamalı `operator new` / `operator delete` | II 17.1 | bca32a73, 7003766f, 8a318d10 |
-| Aralık tabanlı `for`'da geçici nesnenin ömrü (P2718R0) | I 8, II 17 | 31f59969, 56faca98, 00a5caf1 |
+| Aralık tabanlı `for`'da geçici nesnenin ömrü, C++23'te değişti (P2718R0) | I 8, II 17 | 31f59969, 56faca98, 00a5caf1 |
 | `std::initializer_list` kopyasının gösterdiği dizinin ömrü | I 23.27 | 14576fc2 |
 | Kurucu ya da sonlandırıcıdan saf sanal çağrının tanımsız davranış oluşu | I 17.10, II 6.2 | 81c97e1f, 43f68ab8 |
+| `static` lambda | II 12.1 | 3a8eb096; karar verildi (2. bölüm): düzeltilir |
 
 ## 4. Kitabın kendi hakkındaki sözleri
 

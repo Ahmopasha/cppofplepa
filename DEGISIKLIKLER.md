@@ -15,7 +15,7 @@
   bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Dosyalar düzeltme geçişinin sonunda güncellenecek.
 - Standart ufku kuralı netleşti (kullanıcı kararı, 2026-12-25): C++23'ten sonraki bir kusur raporu
   yalnızca kitaptaki cümle derlenen kodla çelişiyorsa işlenir; kusur raporu sayılmamış kütüphane
-  düzeltmeleri işlenmez. Dokuz madde bu kararla kapatıldı.
+  düzeltmeleri işlenmez. Sekiz madde bu kararla kapatıldı.
 - `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulacak kapsam, karar ve terim
   konuları.
 

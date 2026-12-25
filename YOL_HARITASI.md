@@ -287,13 +287,13 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
 | 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 işaretlendi (48 düzeltme) |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 işaretlendi (31 düzeltme) |
-| 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 işaretlendi (42 düzeltme) |
+| 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 işaretlendi (41 düzeltme) |
 | 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | 12–14 işaretlendi (52 düzeltme) |
 | 6 | Cilt I 15–19 | 349 | 4 | 54 | 134 | 541 | 15–19 işaretlendi (30 düzeltme) |
 | 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | 20–22 işaretlendi (17 düzeltme) |
 | 8 | Cilt I 23 | 789 | 50 | 129 | 229 | 1.197 | 23 işaretlendi (37 düzeltme) |
 | 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | 24–27 işaretlendi (18 düzeltme) |
-| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 işaretlendi (22 düzeltme); iddia tablosu hiç olmadı |
+| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 işaretlendi (23 düzeltme); iddia tablosu hiç olmadı |
 | 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | 1–3 işaretlendi (52 düzeltme) |
 | 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 işaretlendi (55 düzeltme) |
 | 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | 7–10 işaretlendi (40 düzeltme) |
@@ -335,7 +335,8 @@ yanlış yere giden bir atıf.
 - **Kitap geneli dosyalar:** `kapsam.md`, sözlük ve başvuru tabloları satır satır denetlendi
   (`tarama/kapsam-sozluk-denetimi.md`). `kapsam.md`'nin "anlatılıyor" dediği dokuz konu kitapta
   eksik ya da çok yetersiz çıktı. Bu dosyalar düzeltme geçişinin sonunda bir kerede güncellenir.
-- Dokuz madde kullanıcı kararıyla kapatıldı: tek dayanakları C++23'ten sonraki bir kusur raporuydu.
+- Dokuz madde kullanıcı kararıyla kapatıldı: sekizinin tek dayanağı C++23'ten sonraki bir kusur
+  raporuydu, biri (Cilt I 7.2) basitleştirme olarak kaldı.
   Yukarıdaki sayılar bu karardan sonrasınındır.
 - Düzeltmeden önce kullanıcıya sorulacaklar: `tarama/duzeltme-sorulari.md`.
 
@@ -344,7 +345,7 @@ yanlış yere giden bir atıf.
 | Konu | Karar |
 |---|---|
 | Aylık 8 kısımlık tarama | Durdu; yerini bu sıra aldı |
-| Eski panel kararları | Gerekçesi ortadan kalkan 11 satır (15 madde) geri alındı; `tarama/duzeltme-sorulari.md`, 2 |
+| Eski panel kararları | Gerekçesi ortadan kalkan 11 satır (15 madde) geri alındı; "bu kadarı yeterli mi" sorulan on satırdan dokuzu düzeltilecek; `tarama/duzeltme-sorulari.md`, 2 |
 | Yeni konu | Eklenmez. Denetim bir eksik bulursa (ör. 17.1'de hizalı `new`) kullanıcıya sorulur |
 | Cilt I örnekleri | C++23 ile de derlenir. 8.6 düzeltilene kadar (4. adım) o blok yalnızca uyarı verir |
 | Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |
