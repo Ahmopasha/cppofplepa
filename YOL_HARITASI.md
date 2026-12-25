@@ -254,7 +254,8 @@ başlar.
    bütün "doğru"ları yeniden denetlenir.
 4. Düzeltmeler yazılır ve panelden geçer; önemsiz olanlar panele gitmez (`CLAUDE.md`).
 5. Kitaba işlenir. `son_kontrol` ve `DEGISIKLIKLER.md` güncellenir, denetimler çalıştırılır.
-6. Kısım özetlenir; commit kullanıcının onayıyla yapılır. Her kısım ayrı commit'tir.
+6. Kısım özetlenir ve denetimler temizse commit edilir; onay beklenmez (kullanıcı kararı,
+   2026-12-25). Her kısım ayrı commit'tir; push kullanıcıdadır.
 
 #### Sıra
 

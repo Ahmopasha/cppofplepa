@@ -13,8 +13,7 @@ Bu sohbette yapılacaklar (kullanıcı, 2026-12-25):
 4. Aşama 5'in öteki düzenli işleri
 
 **Onayın sınırı.** Kullanıcı bu işleri yeni bir sohbette yapmak istediğini söyledi. Bu,
-başlama onayıdır. Akıcılık işinin kapsamı, bilgisayara program kurulması ve commit'ler
-ayrıca sorulur.
+başlama onayıdır. Akıcılık işinin kapsamı ve bilgisayara program kurulması ayrıca sorulur.
 
 ## İlk adım
 
@@ -120,7 +119,8 @@ Başlarken kullanıcıya sorulacaklar ve öneriler (hiçbiri karar değildir):
 `ASAMA-4-GECIS.md`'nin "Kurallar" ve "Teknik notlar" bölümleri aynen geçerli; burada
 yinelenmiyor. En sık gerekenler:
 
-- Kullanıcıya yazılan her metin Türkçe. Push kullanıcıda; commit her iş için onayıyla.
+- Kullanıcıya yazılan her metin Türkçe. Push kullanıcıda; commit için onay
+  beklenmez (kullanıcı kararı, 2026-12-25).
 - **Commit'ten önce:** `python3 araclar/derle.py --kati --kod`,
   `python3 -m unittest discover -s araclar/testler` ve `git diff --check` temiz.
 - **Dur ve sor:** editörün önerisinden ayrılma, kitap geneli karar, birincil kaynaktan
