@@ -38,6 +38,6 @@ body:
     attributes:
       label: Hangi sürümü okuyorsunuz?
       description: Sürüm numarası PDF'in kapağında yazar. Hata yeni sürümde düzeltilmiş olabilir.
-      placeholder: "1.2"
+      placeholder: "1.3"
     validations:
       required: false

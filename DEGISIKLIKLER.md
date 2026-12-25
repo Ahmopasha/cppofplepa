@@ -1,6 +1,6 @@
 # Değişiklik kaydı
 
-## Yayımlanmamış
+## Sürüm 1.3 — Aralık 2026
 
 ### Eklemeler
 
