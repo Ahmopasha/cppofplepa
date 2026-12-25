@@ -293,7 +293,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | 20–22 işaretlendi (17 düzeltme) |
 | 8 | Cilt I 23 (birkaç commit'e bölünür) | 789 | 50 | 129 | 229 | 1.197 | |
 | 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | |
-| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | iddia tablosu hiç olmadı |
+| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28, 32 işaretlendi (5 düzeltme); iddia tablosu hiç olmadı |
 | 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | |
 | 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | |
 | 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | |
