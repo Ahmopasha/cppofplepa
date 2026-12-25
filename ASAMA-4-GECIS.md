@@ -22,9 +22,7 @@ yayımlandı. Yeni bir oturum buradan sürer:
    geçti, tek commit olarak `main`'de. **Diyagramlar** da bitti (2026-12-25).
 3. EPUB ve kısım sonu soruları yapılmayacak, web sürümü okur isterse yapılacak
    ("Kullanıcının vereceği kararlar"). Aşama 4'te yazılacak içerik kalmadı.
-4. Süren işler `YOL_HARITASI.md`, "Aşama 5 — Düzenli bakım takvimi"nde: aylık doğruluk
-   taraması ve okur bildirimleri. Akıcılık gözden geçirmesine (aynı dosya, "Akıcılık
-   gözlemi") kullanıcı onayı olmadan başlanmaz.
+4. Süren işler ve akıcılık gözden geçirmesi `ASAMA-5-GECIS.md`'de.
 
 ## Durum (2026-12-25)
 
