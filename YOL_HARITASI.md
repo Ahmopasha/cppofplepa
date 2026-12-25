@@ -288,7 +288,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 işaretlendi (47 düzeltme) |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 işaretlendi (31 düzeltme) |
 | 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 işaretlendi (38 düzeltme) |
-| 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | |
+| 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | 12–14 işaretlendi (51 düzeltme) |
 | 6 | Cilt I 15–19 | 349 | 4 | 54 | 134 | 541 | |
 | 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | |
 | 8 | Cilt I 23 (birkaç commit'e bölünür) | 789 | 50 | 129 | 229 | 1.197 | |
