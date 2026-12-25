@@ -98,7 +98,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 0bacb9ba | cümle | `std::bad_weak_ptr`, süresi dolmuş bir `std::weak_ptr` (Kısım 25.4) `std::shared_ptr`'ın kurucu işlevine verildiğinde gönderilir; `std::weak_ptr`'ın `lock()` fonksiyonu ise hata göndermez. | [util.smartptr.weak.bad]/1, [util.smartptr.shared.const] (Throws: r.expired() ise bad_weak_ptr), [util.smartptr.weak.obs]/3 (lock noexcept); test a.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 5e58b8fe | cümle | `std::bad_function_call`, hedefi olmayan bir `std::function` nesnesi çağrıldığında gönderilir (Kısım 32.2). | [func.wrap.badcall]/1, [func.wrap.func.inv]/2; test a.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 2658947c | cümle | `std::future_error` ve `std::bad_exception` Cilt II'deki olanaklara bağlıdır: `std::future_error`, `std::future` ve `std::promise` ile ilgili hataları bildirir (Cilt II, Kısım 15.5); `std::bad_exception`, `std::current_exception` işlenen hata nesnesini kopyalarken hata çıkar ve bu hata da döndürülemezse kullanılır (Cilt II, Kısım 13.4). | [futures.future.error], [bad.exception]/1, [propagation]/8 | doğru |
-| 4064647e | cümle | `std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklayan bir yazı döndürür. | [exception]/5-6, [logic.error], [runtime.error] (what_arg'ı döndürür) | doğru |
+| 4064647e | cümle | `std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklayan bir yazı döndürür. | Hafif: [exception]/5'e göre std::exception::what() gerçeklemeye bağlı bir yazı döndürür; bad_alloc, bad_cast, bad_typeid ve bad_function_call için de böyledir. Cümle içeriğin hatayı açıkladığını koşulsuz söylüyor, gerçeklemeye bağlı olduğu bölümde hiç geçmiyor (Kısım 30.2'deki kod yorumunda ve 19.3'te name() için söyleniyor). Metni programcının verdiği sınıflarda (runtime_error, logic_error) sorun yok. | eksik |
 | d8e54e96 | cümle | Sanal bir fonksiyondur; kendi hata sınıflarınızda geçersiz kılabilirsiniz. | Hafif: what() noexcept bir sanal fonksiyondur; geçersiz kılan bildirim de noexcept olmak zorundadır, değilse sentaks hatası ([exception], [except.spec]/4). 17.6'daki tanım (aynı isim, parametre listesi, niteleyiciler) ile yazan okurun `const char* what() const override` bildirimi derlenmez (test w.cpp, iki derleyici, C++20/23); koşul ne burada ne Cilt I'in başka yerinde söyleniyor (Cilt II 13.3). | eksik |
 | 26c487c4 | cümle | Kendi hata sınıfınızı yazarken bu hiyerarşiden türetin: | öğüt | uygun |
 | 3c11deb7 | kod | 4 satır, ilki: `class VeritabaniHatasi : public std::runtime_error {` | [class.inhctor.init], [namespace.udecl]; test a.cpp (clang++ ve g++-16, C++20/23) | uygun |
@@ -174,7 +174,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 564aa064 | cümle | Yığın geri sarılırken bir sonlandırıcı işlev hata gönderirse, ortada aynı anda iki hata olur ve program `std::terminate` çağrısıyla sonlanır. | [except.terminate]/1.4, [except.throw] Not 5 (n4950); test b.cpp (clang++ ve g++-16, C++20/23). "hata gönderirse" dışına hata çıkması anlamında; içeride yakalama 4acb5785'te | doğru |
+| 564aa064 | cümle | Yığın geri sarılırken bir sonlandırıcı işlev hata gönderirse, ortada aynı anda iki hata olur ve program `std::terminate` çağrısıyla sonlanır. | Hafif: Koşul iki hatanın aynı anda bulunması değil, geri sarmanın çağırdığı sonlandırıcıdan hatayla çıkılmasıdır ([except.throw]/7 ve Not 5, [except.terminate]/1.4). Sonlandırıcının içinde gönderilip yine içinde yakalanan hatada iki yakalanmamış hata bir arada bulunur ve program sürer ([except.uncaught]/1; test: uncaught_exceptions() 2 verdi, std::terminate çağrılmadı). Cümledeki gerekçe bunu da kapsıyor; 18.10 aynı durumu "dışına hata çıkması" diye doğru söylüyor. | eksik |
 | d5253371 | cümle | Bu yüzden sonlandırıcı işlevler C++11'den itibaren **örtülü olarak `noexcept`**'tir; `noexcept(false)` yazılırsa (fonksiyonun hata gönderebileceğini açıkça bildirir; Cilt II, Kısım 13) ya da bir veri elemanının veya taban sınıfın sonlandırıcısı hata gönderebilirse bu geçerli olmaz. | [except.spec]/8 (n4861 ve n4950 aynı); C++11: n3337 [class.dtor]/3, [except.spec]/14, N3204; gerekçe (geri sarılırken sonlanma) N3166; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 5759e145 | cümle | `noexcept` bir fonksiyondan hata dışarı çıkarsa `std::terminate` çağrılır. | [except.spec]/5, [except.terminate]/1.3; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 4acb5785 | cümle | Gövdede hata gönderebilecek bir iş yapıyorsanız, onu sonlandırıcı işlevin içinde yakalayıp yutmanız gerekir. | [except.spec]/5, [except.terminate]/1.4; noexcept(false) seçeneği bir önceki cümlede | doğru |
@@ -274,6 +274,22 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 ## Test kodları
 
+### Test 3 — 564aa064: sonlandırıcının içinde yakalanan hata programı sonlandırmaz
+
+```cpp
+#include <iostream>
+
+struct S {
+    ~S() { try { throw 1; } catch (int) { } }      // dışına hata çıkmıyor
+};
+
+int main()
+{
+    try { S s; throw 2; }
+    catch (int i) { std::cout << i; }      // 2
+}
+```
+
 ### Test 1 — d8e54e96: `what()` geçersiz kılınırken `noexcept` yazılmalıdır
 
 ```cpp
@@ -317,7 +333,7 @@ void dene() { std::error_code hata; Dosya d{nullptr, hata}; }
 | ffcbb3fa | Standardın kütüphane fonksiyonları için yazdığı hatalar `std::exception` sınıfından türeyen sınıflardandır. |  doğru |
 
 10 iddianın 10'unda içerik doğru çıktı. Yalnızca 6a7e982f'nin atfı yanlış (18.6 yerine 18.5);
-bunu ilk denetim atfın kendi satırına zaten yazmıştı (d22825d7). Kaçırılmış bir hata olmadığı
-için kalan "doğru"lar yeniden denetlenmedi.
+bunu ilk denetim atfın kendi satırına zaten yazmıştı (d22825d7). Kural gereği kalan
+59 "doğru" da yeniden denetlendi: iki hafif eksik daha çıktı (564aa064 ve 4064647e).
 
 ## Akıcılık notları
