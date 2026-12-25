@@ -367,4 +367,10 @@ C++20 metninde (N4861) aynı kod yalnızca gizliyordu. Cümle niteleyiciye bakı
 bu doğru; farkın sonucunu kitap hiçbir yerde anlatmıyor. Sonuç "doğru" kaldı, madde yeniden
 denetim gerektirmedi. Denemede clang++ hata verdi, g++-16 derledi.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-06.md`'deki 27 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

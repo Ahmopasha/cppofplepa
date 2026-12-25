@@ -270,4 +270,10 @@ static_assert(!std::is_trivially_default_constructible_v<Dista>);
 | 69c539a4 | Tür atamayı destekliyorsa nesneye yeni bir değer atayabilirsiniz. |  doğru |
 | 351b3af1 | **Neden değişti:** Daha önceki bir düzeltme bu durumu yalnızca taşınarak atanabilme koşulunu sağladığı belirtilen türler için çözmüştü; öteki kütüphane türleri açıkta kalmıştı (LWG 2839). |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-02.md`'deki 21 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

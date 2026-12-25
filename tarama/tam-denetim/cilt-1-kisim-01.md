@@ -217,4 +217,18 @@ void dene()
 | 4eaaf451 | Bu bölüm, C bilen okuyucu için farkları toplar; "C" derken C17 kastedilir, C23 bazı farkları kapatmıştır. |  doğru |
 | 96d9c6f9 | Temel karakter kümesi `a`–`z`, `A`–`Z` harflerini, rakamları ve bazı noktalama işaretlerini içerir; Türkçe harfler bu kümede değildir. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-01.md`'deki 26 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, b2e7f294 (satır 9-11; kuralda ayrılık yok, seçim): Yeni liste 1.3'ün
+  'başlıca iki fark' cümlesinde isim alanındaki `const` değişkenin iç bağlantılı olmasını eksik
+  sayıyor. Panel bu farkı görmüş, 'iki fark vardır'ı bu yüzden 'başlıca iki fark şunlardır'
+  yapmış ve 'yeni fark ekleme' demişti. Fark doğru, ama 'başlıca' eksiksizlik iddiası taşımıyor;
+  C++ kuralı zaten 6.5'te.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

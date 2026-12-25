@@ -247,7 +247,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | ae5ba5f5 | cümle | **Cilt II'ye geçiş** Bildirimlerin birbirini nasıl bastırdığı, kaynağı devralınmış nesnenin garantileri, `noexcept`'in taşımadaki belirleyici rolü ve taşımanın sessizce devre dışı kaldığı iki senaryo için: **Cilt II, Kısım 2.** | Cilt II 2.2, 2.5, 2.6 ve 2.7 sırasıyla bu konuları anlatıyor. | uygun |
-| f6fcaa0b | cümle | 13.12'deki kuralların nedeni ve kopyalamanın hiç yapılmadığı durumlar için: **Cilt II, Kısım 3.** | Cilt II 3.5 ve 3.3 bu konuları anlatıyor. | uygun |
+| f6fcaa0b | cümle | 13.12'deki kuralların nedeni ve kopyalamanın hiç yapılmadığı durumlar için: **Cilt II, Kısım 3.** | Hafif: Eski tablonun bulgusu (2026-11, Kısım 13, İşlem). 13.12'de üç kural var; Cilt II 3.5 yalnızca ilk ikisinin nedenini anlatıyor (13.12'nin kendisi de "İlk iki kuralın nedeni Cilt II, Kısım 3.5'te" diyor). Yerel nesneye referans döndürmek Cilt II Kısım 3'te yok. | sorun |
 | 3aa353f7 | atıf | Cilt II, Kısım 2 | Cilt II Kısım 2 — Taşıma Semantiği ve Bildirim Kuralları. | uygun |
 | f8b70fee | atıf | Cilt II, Kısım 3 | Cilt II Kısım 3 — Kopyalama Eliminasyonu. | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
@@ -306,5 +306,22 @@ birleştirilip kaynağı devralınmış nesne kopyalandı; bellek denetimi `std:
 | 7dc00c9d | Ölçüt tektir: **nesne o anda hayata mı geliyor, yoksa zaten hayatta mı?** |  doğru |
 | 004fb70e | Fonksiyon: Taşıyan kurucu işlev; Ne zaman devreye girer: Kaynağı devralınacak bir nesneden hayata gelirken |  doğru |
 | 60ed6936 | **Referans döndürme kurnazlığına başvurmayın.** Yerel (`static` olmayan) bir nesneye referans döndürürseniz nesne fonksiyon bitince yok olur; döndürülen referansı kullanmak tanımsız davranıştır. |  doğru |
+
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-13.md`'deki 23 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski sorun duruyordu**, f6fcaa0b ("İşlem" paragrafı; eski denetim haklı): Eski panel, Cilt II
+  3'e giden atfın 13.12'deki üç kuralın yalnızca ilk ikisini kapsadığını buldu; 13.12 "İlk iki
+  kuralın nedeni Cilt II, Kısım 3.5'te" diye düzeltildi, ama 13.99 geçiş kutusu hâlâ "13.12'deki
+  kuralların nedeni … Cilt II, Kısım 3" diyor. Yeni liste bu cümleye "uygun" demiş. Hafif: üçüncü
+  kuralın (yerel nesneye referans döndürmek) nedeni Cilt II Kısım 3'te yok.
+- **İki denetim çelişiyor**, cd15e868 (satır 16; yeni denetim haklı): Eski tablo 13.10'u (başlık
+  paragrafı ve satır 16) bütünüyle doğru saymış, dosya değişmemişti. Yeni liste aynı bölümdeki
+  "Bir fonksiyonun hiç olmamasını istiyorsanız = delete kullanılır" cümlesine düzeltilmeli demiş:
+  silinmiş fonksiyon vardır, overload resolution'a katılır. Satır 16'da açıkça yazılan kural
+  (silinmiş fonksiyonu çağırmak sentaks hatasıdır) iki denetimde de doğru.
 
 ## Akıcılık notları

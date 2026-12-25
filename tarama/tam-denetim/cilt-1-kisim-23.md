@@ -1576,4 +1576,13 @@ zaten kendi maddesinde olduğu için yinelenmedi: 42ec40a5 → 0bd7aad5, 8f3c149
 
 Başka kısma not: Cilt II 4.12 "çıkış iteratörü" diyor; sözlük ve Cilt I "çıktı iteratörü".
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-23.md`'deki 14 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 11 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+Dikkat, c41f1462: önbellek gerekçesi 2026-11'de öğüt olarak bilerek bırakıldı. Cümle silinmemeli;
+`std::array`'i dışarıda bırakacak biçimde daraltmak yeter.
+
 ## Akıcılık notları

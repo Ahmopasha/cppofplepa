@@ -544,4 +544,13 @@ int main()
 | ca0d40a0 | `veri` yeniden yazılacaksa bu zincir yetmez; yeni yazma ile `B` arasında *happens-before* kurulmayabilir. |  doğru |
 | a9e681b9 | Bekleme, istenenden uzun sürebilir. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-15.md`'deki 51 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 3 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+Gözlem (15.5): eski satır 22'nin "doğru" dediği `std::shared_future` ve `get()`'in yalnızca bir
+kez çağrılabildiği bilgisi `b9444f6` ile gerekçesiz çıkmış; `tarama/duzeltme-sorulari.md`'de.
+
 ## Akıcılık notları

@@ -313,4 +313,17 @@ ekler gerçeklemeye ayrılmıştır ([usrlit.suffix]/2). Cümle doğru, ama bu i
 İkinci gözün 16.2 (0822bad7), 16.4 (6fdee267) ve 16.5'in `sv` son eki (91a38561) için yazdıkları
 ana tabloda zaten işaretli.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-16.md`'deki 40 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 91a38561 (satır 34; kuralda ayrılık yok, seçim): Hafif. Eski satır
+  std::chrono, std::string ve std::complex sayımını bilerek "örnek olarak doğru" kabul etmiş.
+  Yeni liste aynı sayımı tam liste gibi okuyup std::string_view'ın sv son ekini eksik sayıyor.
+  Kural üzerinde ayrılık yok; cümlenin örnek mi tam liste mi okunduğu ayrı.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

@@ -155,4 +155,10 @@ void dene()
 | 10364857 | Üçü de derleyicinin bildirmek zorunda olmadığı, çalışma zamanında ortaya çıkan ve bazen hiç belirti vermeyen kusurlardır. |  doğru |
 | ee65382b | Küme parantezi içinde ilk değerler verilirse eleman sayısı yazılmayabilir; dizi bildiriminde olduğu gibi verilen değerlerden bulunur: |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-15.md`'deki 23 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

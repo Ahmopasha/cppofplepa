@@ -193,4 +193,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ff3816ad | **`return std::move(mx);`** — Dönüş ifadesi artık yerel nesnenin *ismi* değil, bir fonksiyon çağrısıdır. |  doğru |
 | 2c8d7a7a | Bağlam: `func(Myclass{});`; Tür: zorunlu; Fonksiyon çağrılabilir olmalı mı: hayır |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-03.md`'deki 20 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 3 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+Dikkat, ed648916: aynı kural II-1 113e867d ile II-3 270116b3 ve ec1e91aa'da da geçiyor; dördüne
+birlikte bakılmalı.
+
 ## Akıcılık notları

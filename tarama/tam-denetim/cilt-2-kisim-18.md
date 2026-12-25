@@ -11,7 +11,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 293520f3 | cümle | Kısım 17.5'te, statik ömürlü nesnelerin hayata gelme sırasından doğan sorunun bir çözümünün ilk değeri derleme zamanına taşımak olduğu söylendi. | Kısım 17.5, "Üç çözüm vardır": ilk çözüm sabit ifadeyle ilk değer vermek; [basic.start.static]/2 | doğru |
+| 293520f3 | cümle | Kısım 17.5'te, statik ömürlü nesnelerin hayata gelme sırasından doğan sorunun bir çözümünün ilk değeri derleme zamanına taşımak olduğu söylendi. | Hafif: Eski tablonun bulgusu (2026-10, satır 23 ve 27). Standart "derleme zamanı" demez; statik ilk değer verme, dinamik olandan önce tamamlanan aşamadır ([basic.start.static]/2). 17.5 ve 18.4 buna göre düzeltilmişti (17.5: "statik ilk değer verme aşamasına taşırsanız"); geçiş metni eski kaldı. | gerçekleme |
 | eb8c747d | cümle | Bu bölüm, derleme zamanında yapılabilecek hesabın C++11'den bu yana nasıl genişlediğini ve bu süreçte dile eklenen üç anahtar sözcüğü ele alıyor. | N3337 [dcl.constexpr] (constexpr, C++11); N4861 [dcl.constexpr]/1 ve [dcl.dcl] belirteç listesi (consteval, constinit); N4659'da ikisi yok | doğru |
 | 434bfd93 | atıf | Cilt II, Kısım 17.5 | 17.5 açıldı: hayata gelme sırası ve çözümler orada | uygun |
 
@@ -35,7 +35,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2e441393 | cümle | Döngü, yerel değişken, `if` deyimi yazılamazdı. | N3337 [dcl.constexpr]/3.4 (listede bildirim, if ve yineleme deyimi yok; örnekteki g "error") | doğru |
 | 594dc1d5 | cümle | Koşullu hesaplama `?:`, `&&` ve `\|\|` ile yapılabiliyordu; tekrarlama için genellikle özyineleme kullanılıyordu. | N3337 [dcl.constexpr]/3.4, /3 örneği (abs, ?:), [expr.const]/2; test c11.cpp | doğru |
 | dbd4e309 | kod | 4 satır, ilki: `constexpr int faktoriyel(int n)          // C++11'de tek yol` | Hafif: Yorumdaki "C++11'de tek yol" doğru değil ve hemen üstteki "genellikle özyineleme kullanılıyordu" cümlesiyle çelişiyor. N3337 [dcl.constexpr]/3.4'e uyan özyinelemesiz yazımlar da var; ör. constexpr bir tablodan okuyan `return tablo[n];` iki derleyicide C++11 ile derleniyor (test c11.cpp). Kodun kendisi doğru. | sorun |
-| 80e8d815 | cümle | **C++14.** Yerel değişkenler, döngüler, `if` ve `switch` deyimleri, birden fazla `return` serbest bırakıldı. | N4140 [dcl.constexpr]/3.4 (yasak listesine çevrildi: asm, goto, try, literal olmayan/statik/ilk değersiz değişken; döngü, if, switch, birden çok return serbest); N3652 | doğru |
+| 80e8d815 | cümle | **C++14.** Yerel değişkenler, döngüler, `if` ve `switch` deyimleri, birden fazla `return` serbest bırakıldı. | Hafif: "Yerel değişkenler ... serbest bırakıldı" istisnasız. N4140 [dcl.constexpr]/3.4.4 static/thread_local, literal türden olmayan ve ilk değer almamış yerel değişkeni yasaklıyordu. İlk ikisi ancak C++23 kutusunda söyleniyor; ilk değersiz değişken yasağı (N4659/3.4.5'te de var, N4861'de kalktı) bölümde hiç geçmiyor, C++20 listesinde de yok. Test: `int t; t = n;` C++14 ve C++17'de hata, C++20'de geçerli | eksik |
 | 0587f048 | cümle | `constexpr` fonksiyonlar sıradan fonksiyonlar gibi yazılabilir hâle geldi. | Betimleme; N4140 [dcl.constexpr]/3.4'te kalan yasaklar bölümün C++20 ve C++23 paragraflarında geliyor | uygun |
 | 26a5496c | kod | 7 satır, ilki: `constexpr int faktoriyel(int n)          // C++14` | Derlendi, faktoriyel(5)==120 (g++-16, clang++); N4140 [dcl.constexpr]/3 | uygun |
 | 8c575766 | cümle | **C++17.** `if constexpr` gövdede kullanılabilir hâle geldi (Kısım 5.4). | N4659 [stmt.if]/2; N4140 [stmt.if]'te yok; N4659 [dcl.constexpr]/3 yasaklamıyor | doğru |
@@ -54,7 +54,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 6941ca1a | cümle | Türü literal tür olmayan yerel değişkende ise şart farklıdır: değişkeni oluşturan kurucu işlev ya da sonlandırıcı işlev `constexpr` değilse bildirimine gelindiğinde çağrı sabit ifade olmaz. | [expr.const]/5.3 (constexpr olmayan fonksiyon çağrısı; kurucu ve sonlandırıcı dâhil); test hata18_1.cpp (nl(42)) | doğru |
 | af164c86 | cümle | Sabit ifadelerde kullanılabilen `static` ve `thread_local` değişkenler (ör. `static constexpr`) ise gelinmeme kuralının dışındadır; derleme zamanında da kullanılabilir: | [expr.const]/5.2 "unless that variable is usable in constant expressions", /4.1; P2647R1 (kusur raporu olarak kabul: N4933 ve N4929 CWG poll 8; değiştirdiği 5.2 maddesi C++23'le geldiği için C++20 metnini etkilemiyor); test ok18_1.cpp | doğru |
 | 2be3a0fd | kod | 6 satır, ilki: `constexpr char onaltilik(int n)          // C++23` | Derlendi (g++-16, clang++, -std=c++23); [expr.const]/5.2 örneği; P2647R1 | uygun |
-| f205ce93 | cümle | Ayrıca hiçbir argümanla derleme zamanında çalıştırılamayan bir `constexpr` fonksiyon (ör. gövdesinde koşulsuz olarak `constexpr` olmayan bir fonksiyonu çağıran) C++23 öncesinde derleyicinin bildirmek zorunda olmadığı bir hata *(ill-formed, no diagnostic required)* idi; artık geçerlidir. | N4861 [dcl.constexpr]/6-7 (IFNDR), N4950'de yok ve [dcl.constexpr]/4 Note 5; P2448R2 (olağan değişiklik, C++23) | doğru |
+| f205ce93 | cümle | Ayrıca hiçbir argümanla derleme zamanında çalıştırılamayan bir `constexpr` fonksiyon (ör. gövdesinde koşulsuz olarak `constexpr` olmayan bir fonksiyonu çağıran) C++23 öncesinde derleyicinin bildirmek zorunda olmadığı bir hata *(ill-formed, no diagnostic required)* idi; artık geçerlidir. | Hafif: Kural C++23 öncesinde yalnızca "neither defaulted nor a template" olan fonksiyonlar içindi (N4861 [dcl.constexpr]/6). Bir constexpr şablonun, hiçbir argümanla derleme zamanında çalışamayan özelleştirmesi C++20'de de geçerliydi (/7: "that specialization is still a constexpr function"); hatalı olan, hiçbir özelleştirmesi koşulları sağlamayan şablondu. Cümle bütün constexpr fonksiyonlar için söylüyor. Test: t.g() (g constexpr değil) çağıran f<S> C++11-20'de iki derleyicide geçerli | eksik |
 | e24eb51a | cümle | Sabit ifade gerektiren bir yerde çağrılırsa sentaks hatası olur. | [expr.const]/5.3; [dcl.constexpr]/6; test | doğru |
 | d73e4b53 | cümle | Parametre ve dönüş türlerinin literal tür olma zorunluluğu da kalktı. | N4861 [dcl.constexpr]/3.1-3.2, N4950 [dcl.constexpr]/3'te yok; P2448R2; test ok18_1.cpp (ret) | doğru |
 | 2069c0dc | cümle | Değişmeyen tek kural şudur: **`constexpr` fonksiyon, derleme zamanında çalışmak zorunda değildir.** | Hafif: "Değişmeyen tek kural" mutlak yazılmış, ama başka değişmeyen kurallar da var: sınıfının sanal taban sınıfı olan kurucu işlev constexpr olamaz (N3337 [dcl.constexpr]/4.1, N4950 [dcl.constexpr]/3.2), sabit ifadede constexpr olmayan fonksiyon çağrılamaz (N3337 [expr.const]/2.2, N4950 [expr.const]/5.3). Cümlenin kalın yazılı bölümü constexpr için doğru. | eksik |
@@ -92,7 +92,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| d0dc16ae | cümle | `constexpr` bir imkân bildirir; `consteval` bir **zorunluluk** bildirir. | [expr.const]/15-18, [dcl.constexpr]/2 | doğru |
+| d0dc16ae | cümle | `constexpr` bir imkân bildirir; `consteval` bir **zorunluluk** bildirir. | Hafif: "constexpr bir imkân bildirir" fonksiyonla sınırlanmadan yazılmış; "Böyle bir fonksiyon" ancak sonraki cümlede geliyor. Değişkende constexpr imkân değil zorunluluktur: ilk değer sabit ifade olmalıdır ([dcl.constexpr]/6); aynı kısmın 18.4 tablosu constexpr'ın bunu garantilediğini, Cilt I 6.5 de değerin derleme zamanında bilindiğini söylüyor | eksik |
 | 53729a5d | cümle | Böyle bir fonksiyon yalnızca derleme zamanında çağrılabilir. | [expr.const]/15-18, [dcl.constexpr]/2 | doğru |
 | 92568366 | kod | 4 satır, ilki: `consteval int kare(int x) { return x * x; }` | a derleniyor, b iki derleyicide de hata (test c183.cpp -DB); [expr.const]/15-17 | uygun |
 | 4a88925d | cümle | Bu tür fonksiyonlara **ivedi fonksiyon** *(immediate function)* denir. | [expr.const]/18.1, [dcl.constexpr]/2 Note 3 | doğru |
@@ -155,7 +155,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | cd1e1e44 | kod | 6 satır, ilki: `constexpr int ortanca(std::vector<int> v)` | Derlendi, sonuç 3 (g++-16, clang++); [vector.overview], [alg.sort] | uygun |
 | edc751de | cümle | İki sınırı vardır. | Giriş cümlesi | uygun |
 | 2bed242b | cümle | Birincisi, yalnızca verilen argümanlarla yürütülen yol denetlenir; `static_assert(eleman(4) == 11);` satırının derlenmesi, `eleman(5)` çağrısı hakkında bir şey söylemez. | [expr.const]/5 ("the evaluation of E ... would evaluate"); test c185.cpp | doğru |
-| 6d2fd308 | cümle | İkincisi, güvence dilin kurallarıyla sınırlıdır: standart kütüphanenin tanımsız bıraktığı bir işlem (ör. `ortanca` boş bir `std::vector` ile çağrıldığında `v[0]` erişiminin ön koşulunun çiğnenmesi) yapılırsa ifadenin sabit ifade olup olmadığı belirtilmemiştir. | [expr.const]/5.31; [sequence.reqmts]/118-119 (a[n]: *(a.begin() + n)), [input.iterators] (*a: Preconditions: dereferenceable), [structure.specifications]/3.3 | doğru |
+| 6d2fd308 | cümle | İkincisi, güvence dilin kurallarıyla sınırlıdır: standart kütüphanenin tanımsız bıraktığı bir işlem (ör. `ortanca` boş bir `std::vector` ile çağrıldığında `v[0]` erişiminin ön koşulunun çiğnenmesi) yapılırsa ifadenin sabit ifade olup olmadığı belirtilmemiştir. | Kütüphane kısmı doğru ([expr.const]/5.31). Ama güvence dilin kurallarının tümünü kapsamıyor ve sınır iki değil: [[assume]] çiğnenmesi N4950 [expr.const]/5.8'de dışarıda bırakılmış, /5.33'te belirtilmemiş; [[noreturn]] fonksiyonun geri dönmesi de CWG2763 (DR, Kasım 2023) ile aynı duruma alındı. Cilt I 31.2 bunu tanımsız davranış diye anlatıyor. Test: oradaki dur, constexpr eklenip dur(0) diye çağrılınca static_assert iki derleyicide de derleniyor. Bölümün "dilin tanımsız bıraktığı bir işlem yapılmadığını doğrular" sözü de bu istisnayı söylemiyor | eksik |
 | 54689d46 | atıf | Cilt I, Kısım 2.5 | Cilt I 2.5 açıldı; "uyarmasını istemez" orada | uygun |
 | a538e40a | atıf | Cilt I, Kısım 6.5 | Cilt I 6.5 açıldı; `const int b = oku();` örneği orada | uygun |
 | f597f43f | atıf | Cilt II, Kısım 18.4 | 18.4 açıldı; constinit orada | uygun |
@@ -187,7 +187,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 3d386afe | kod | 12 satır, ilki: `constexpr int dal()` | Çalıştırıldı: 1 1 1 2 (g++-16, clang++); [expr.const]/19.5 | uygun |
 | bf773c13 | cümle | Tek başına `const` yetmez: sabit olmayan bir `y` için `const int z = y + dal();` yazılırsa ilk değer sabit ifade değildir ve çağrı ikinci dalı seçer. | [expr.const]/19.5 ve Example 10; test c186.cpp (z = 12) | doğru |
 | 96f32c77 | cümle | Derleyici `d`'nin değerini optimizasyonla önceden hesaplayabilir; bu sonucu değiştirmez. | [intro.abstract]/1 (gözlemlenebilir davranış), [stmt.if]/5; d için bağlam manifestly constant-evaluated değil ([expr.const]/19) | doğru |
-| de5a49f1 | cümle | İvedi fonksiyon bağlamı dışında, `consteval` bir fonksiyonun çağrısı sabit ifade olmalıdır (Kısım 18.3). | [expr.const]/15-17; istisnası atıf verilen 18.3'te | doğru |
+| de5a49f1 | cümle | İvedi fonksiyon bağlamı dışında, `consteval` bir fonksiyonun çağrısı sabit ifade olmalıdır (Kısım 18.3). | 18.3'ün kuralı istisnasız yinelenmiş. Değerlendirilmeyen işlenende (sizeof, decltype) çağrı sabit ifade olmak zorunda değil ([expr.const]/15 "potentially-evaluated"); constexpr şablondan örneklenen fonksiyonda ve lambdanın çağrı operatöründe de sabit ifade olmayan çağrı sentaks hatası değil, içeren fonksiyon ivedi olur (/16-18, P2564R3). Test: decltype(kare(oku())), tf<int> ve lambda geçerli | eksik |
 | 06644800 | cümle | `if consteval`'in ilk dalı ise ivedi fonksiyon bağlamıdır; orada bu koşul aranmaz: | [expr.const]/15.3, [stmt.if]/5 Note 2 | doğru |
 | 19b1511e | kod | 10 satır, ilki: `consteval int kare(int x) { return x * x; }` | Derlendi, f(10)=100 (test c186.cpp); [expr.const]/15.3 | uygun |
 | aeeae4fa | not | Standart Notu — C++23 | Sürüm: P1938R3 C++23 taslağına Haziran 2021'de olağan değişiklik olarak girdi (N4893, CWG poll 2); N4861'de yok, N4950 [stmt.if]/4-6. Gerekçe P1938R3 bölüm 3.1 ve 3.2'de yazıyor | doğru |
@@ -204,6 +204,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 
 ## Test kodları
+
+### Test 5 — de5a49f1: sabit ifade olmayan `consteval` çağrısının geçerli olduğu yerler (P2564R3)
+
+```cpp
+consteval int kare(int x) { return x * x; }
+template <typename T> constexpr int sablon(T x) { return kare(x); }   // ivedi fonksiyona dönüşür
+static_assert(sablon(3) == 9);
+int f(int n) { return sizeof(kare(n)); }   // değerlendirilmeyen işlenen
+int g(int n) { return kare(n); }           // sentaks hatası
+```
 
 ### Test 1 — 2b1466dd: bellek, onu ayıran ifadenin içinde geri verilmelidir
 
@@ -243,7 +253,7 @@ void f()
 }
 ```
 
-### Test 4 — aedf7700, 0bace1fc: dönen `[[noreturn]]` fonksiyon sabit ifadede hata olmayabilir (CWG 2763)
+### Test 4 — aedf7700, 0bace1fc, 6d2fd308: dönen `[[noreturn]]` fonksiyon sabit ifadede hata olmayabilir (CWG 2763)
 
 ```cpp
 [[noreturn]] constexpr void f() { }
@@ -267,5 +277,37 @@ static_assert(g() == 1);
 | bcdbccb2 | Sabit ifadelerde kullanılabilen ya da sabit ilk değer alan (Kısım 17.5) öteki değişkenlerin ilk değeri de böyledir. |  doğru |
 | 6941ca1a | Türü literal tür olmayan yerel değişkende ise şart farklıdır: değişkeni oluşturan kurucu işlev ya da sonlandırıcı işlev `constexpr` değilse bildirimine gelindiğinde çağrı sabit ifade olmaz. |  doğru |
 | f6485ddf | `constinit` yalnızca statik ilk değer vermeyi garantiler; nesneyi kendiliğinden `const` yapmaz. |  doğru |
+
+İkinci göz temizdi, ama eski tabloyla karşılaştırma geçiş metnindeki 293520f3'ü düşürdü. Bu yüzden
+kalan 70 "doğru" iddia yeniden denetlendi: 63'ü doğru, ikisi uygun, beşi eksik çıktı.
+
+Verilmeyen cümlelerde gözlem: 18.5'in "dilin tanımsız bıraktığı bir işlem yapılan ifade sabit ifade
+değildir" ve "derlenen bir `static_assert` … doğrular" cümleleri de 6d2fd308'deki istisnayı
+söylemiyor. 18.1'deki "C++11'de tek yol" yorumu, hemen üstündeki "genellikle özyineleme" sözüyle
+çelişiyor.
+
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-18.md`'deki 29 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 3 ayrılık çıktı. 4 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, af164c86 (not; yeni denetim haklı): Eski tablonun giriş paragrafı
+  P2647R1'in C++23'e kusur raporu olmadan girdiğini yazıyor (dayanağı cppreference). Yeni liste
+  kusur raporu olarak kabul edildiğini söylüyor. Kitabın cümlesi bu konuda bir şey demediği için
+  metin değişmez; yanlış olan eski tablonun kronoloji notudur.
+- **Eski sorun duruyordu**, 293520f3 (satır 23; eski denetim haklı): Hafif. Eski tablo (23 ve 27;
+  Kısım 17'nin 10. satırı da) statik ilk değer verme için "derleme zamanı" sözünü gerçekleme
+  anlatımı saydı; 17.5 ve 18.4 "statik ilk değer verme" diye düzeltildi. Kısım 17-18 geçişi
+  düzeltilmemiş: 17.5'te çözümün "ilk değeri derleme zamanına taşımak olduğu söylendi" diyor,
+  oysa 17.5 artık "statik ilk değer verme aşamasına taşırsanız" diyor. Yeni liste cümleye "doğru"
+  demiş.
+- **Eski kararı etkiliyor**, eb6365d9 (satır 26; kuralda ayrılık yok, seçim): Eski satır,
+  constinit'in yalnızca statik ya da iş parçacığı ömürlü değişkenlere uygulandığını not edip
+  "metin bağlamında zaten bu" diyerek cümleyi doğru saymış. Yeni liste aynı sınırın
+  söylenmemesini eksik sayıyor. Kural üzerinde ayrılık yok; ayrılık, bölümün "Statik ömürlü
+  nesnelerin..." girişinin yetip yetmediğinde.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
 
 ## Akıcılık notları

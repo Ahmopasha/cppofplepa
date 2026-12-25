@@ -339,4 +339,10 @@ sonra akımdan bir eleman daha okuyor ve o eleman kayboluyor ([counted.iter.nav]
 derleyicide de "1 2 3 4 5" akımında sonraki okuma 5 verdi). Cümleler doğru; uyarı istenirse
 düzeltme geçişinde eklenir.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-08.md`'deki 39 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

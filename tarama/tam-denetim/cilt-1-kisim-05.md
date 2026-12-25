@@ -127,4 +127,10 @@ static_assert(Renk::Yesil == Yesil);
 | 669cbf64 | Değerler varsayılan olarak sıfırdan başlar ve birer artar. |  doğru |
 | 41995c06 | Temel tür belirtilebilir ve **belirtilmezse `int`'tir**. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-05.md`'deki 18 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

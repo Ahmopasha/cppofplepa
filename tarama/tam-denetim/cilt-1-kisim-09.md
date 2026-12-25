@@ -260,4 +260,22 @@ struct Sarmal {
 | 66b65725 | Pratikte en sık karşılaşılan sürpriz, `0`'ın hem tamsayı hem gösterici bağlamına uyabilmesidir: `func(int)` ile `func(char*)` varken `func(0)` `int` *overload*'unu seçer (`int` için tam uyum, `char*` için sıradan dönüşüm); `func(long)` ile `func(char*)` varken çağrı çift anlamlıdır (`int` → `long` de `0` → `char*` de sıradan dönüşümdür). |  doğru |
 | 5946bf06 | İmzanın parçası: Parametre türleri ve sırası; İmzanın parçası değil: Parametre isimleri |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-09.md`'deki 27 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, 2c911e27 (satır 22; yeni denetim haklı): Eski tablo "kazanmak için
+  hiçbir parametrede kötü olmamak ve en az birinde iyi olmak" iddiasına "doğru" demiş; yeni liste
+  ikinci koşulun zorunlu olmadığını söylüyor. Dönüşümler eşitken şablon olmayan, daha özel ya da
+  daha kısıtlı aday da kazanır; cümle aynı cildin 22.2'siyle (`yaz(999)`) çelişiyor. Eşitlik
+  bozan kurallar panelde bilerek Cilt II'ye bırakılmıştı, ama cümle bu hâliyle "gerekir" dediği
+  için yanlış.
+- **İki denetim çelişiyor**, 2d8406e6 (satır 23; yeni denetim haklı): Eski tablo doğru biçimi
+  "hiçbir aday iki koşulu birlikte sağlamıyorsa çift anlamlılık" diye vermiş ve kitap buna göre
+  düzeltilmiş; yeni liste bugünkü cümleyi ("bu iki koşulu sağlayan bir aday yoksa çift anlamlılık
+  oluşur") "eksik" sayıyor. İki koşulu sağlayan aday yokken de sonraki ölçütler tek bir en iyi
+  aday verebilir; eski düzeltmenin kendisi yanlış.
+
 ## Akıcılık notları

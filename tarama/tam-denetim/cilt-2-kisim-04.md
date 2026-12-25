@@ -666,4 +666,10 @@ Kutu<int> k;
 | 2dc7bc66 | **Parametre paketinde her değerin türü ayrı çıkarılır.** `template<int... Vs>` her argümanı `int`'e dönüştürür, dönüştürülemeyeni de daraltıcı dönüşüm gerektireni de kabul etmez (`nullptr` ve `2.5` verilemez); `template<auto... Vs>` her değerin kendi türünü korur: |  doğru |
 | 567c6cbd | Yazım: `f(g(args...))`; Desen: `args`; Açılımı: `f(g(p1, p2, p3))` |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-04.md`'deki 28 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

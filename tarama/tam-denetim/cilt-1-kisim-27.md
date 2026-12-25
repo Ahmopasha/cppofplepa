@@ -147,4 +147,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 3eec38d1 | Burada hiçbir data race yoktur; her erişim senkronize. |  doğru |
 | e2582dad | Bütün erişimleri doğru kilitlediğiniz hâlde işlemlerin sırası yanlışsa **data race olmadan yarış koşulu** yaşarsınız: |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-1-kisim-27.md`'deki 18 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

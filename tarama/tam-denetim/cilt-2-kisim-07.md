@@ -207,4 +207,20 @@ constexpr bool b = requires(S a) { a + a; };      // sentaks hatası
 | 9a5f704d | `requires std::is_integral_v<T>` yazan bir şablon ile `requires std::is_integral_v<T> && std::is_signed_v<T>` yazan bir şablon arasında bile ikincisi daha kısıtlı sayılmaz; `int` argümanlı bir çağrı çift anlamlıdır. |  doğru |
 | 00d7bc7b | Kısıtsız `void f4(auto t);` ise türe hiçbir kısıt koymaz; üçüncü biçim, Kısım 1.2.1'de değinilen `auto` parametreli fonksiyonların kısıtlı hâlidir. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-07.md`'deki 18 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, b9d5ed6d (satır 16; yeni denetim haklı): Eski tablo 7.8 tablosuna
+  "doğru; biçim" demiş; yeni liste `if constexpr`'in "C++20" sütununda verilmesini "düzeltilmeli"
+  sayıyor. `if constexpr` C++17 ile geldi; kitabın 5.4'teki Standart Notu da C++17 diyor.
+- **Eski kararı etkiliyor**, f5368e0f (satır 2; kuralda ayrılık yok, seçim): Yeni liste 7.2'deki
+  birincil ifade sayımında `requires` ifadesinin bulunmamasını "eksik" sayıyor. Panelde bu
+  bilerek dışarıda bırakılmıştı: "`requires requires` kapsam dışı olduğu için gereklilik
+  ifadeleri sayıma eklenmemeli". Teknik içerikte iki denetim uyuşuyor; ayrılık yalnızca kapsamda.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

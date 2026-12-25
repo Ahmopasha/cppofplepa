@@ -208,4 +208,23 @@ static_assert(&b::sayi != &a::sayi);
 | 3ee84200 | C++20'den itibaren `inline`, iç içe isim alanlarının kısa yazımında da (Kısım 16.2) kullanılabilir. |  doğru |
 | dc5b8820 | `ulong` ile `unsigned long` aynı türdür; *function overloading*'de ayırt edici değildir. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-16.md`'deki 21 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 521947e4 (satır 15; yeni denetim haklı): ADL'in yapılmadığı durumlar
+  ve ilişkili isim alanlarının tam listesi eskiden bilerek metne alınmadı, Aşama 3 kapsam
+  envanterine bırakıldı (satır 15 ve sondaki not); metin bugün de bunları söylemiyor. Yeni liste
+  "Kural şudur" cümlesini tam bu ikisi yüzünden eksik saymış.
+- **Eski kararı etkiliyor**, 259e7b4a (satır 10; yeni denetim haklı): Başlık dosyası öğüdündeki
+  "(direktif bir isim alanı içindeyse, o isim alanını kullanan her kod)" kapsamı panelin bilerek
+  eklediği sözdür (İşlem paragrafı); direktifin isimleri nerede gösterdiği de satır 9'da
+  basitleştirme sayılmıştı. Yeni liste bu sözü geniş, "kapsamına almış olur" gerekçesini de
+  yanlış bulmuş: direktif isim eklemez, yalnızca aramada görünür kılar. Öğüdün kendisinde ayrılık
+  yok.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

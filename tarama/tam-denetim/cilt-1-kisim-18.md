@@ -336,4 +336,10 @@ void dene() { std::error_code hata; Dosya d{nullptr, hata}; }
 bunu ilk denetim atfın kendi satırına zaten yazmıştı (d22825d7). Kural gereği kalan
 59 "doğru" da yeniden denetlendi: iki hafif eksik daha çıktı (564aa064 ve 4064647e).
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-18.md`'deki 21 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 4 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

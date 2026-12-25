@@ -245,4 +245,10 @@ Z<char>* p = nullptr;
 | 0f8c31a1 | `goster(a)` çağrısında dizinin göstericiye çürümesi tam uyum sayıldığı (Kısım 9.6) ve dönüşümler karşılaştırılırken hesaba katılmadığı için 2 ile 3 dönüşümlerle ayrılmaz; kısmi sıralamada ise 2 ile 3'te iki yön de başarısızdır, çünkü orada dizi türü göstericiye çürümez, gösterici türü de diziye referansla eşleşmez. |  doğru |
 | 8b0bbebd | Gövde `diger.deger` yerine `diger.al()` kullanıyor: `U` ile `T` farklıysa `Sayac<U>` başka bir sınıftır ve onun `private` elemanına `Sayac<T>`'nin üye fonksiyonu erişemez (Kısım 12.3). |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-22.md`'deki 14 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

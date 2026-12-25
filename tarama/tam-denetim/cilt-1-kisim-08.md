@@ -280,4 +280,18 @@ denetiminin C++23 denemesinde "düzeltme bekleyen" olarak raporlanıyor.
 | 2da4c9ff | Kısım 2.4.5'te `const T&`'nin R-Value bağlayabildiğini görmüştük. |  doğru |
 | 47111bd5 | İlk değer verme; Gösterici: isteğe bağlı; Referans: **zorunlu** (istisnalar: Kısım 8.2) |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-1-kisim-08.md`'deki 22 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 4 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 1d9c1f09 (satır 17; yeni denetim haklı): Eski tablo "sentaks hatası
+  değildir" sözünü "C++20 için doğru" diye onaylamış ve "bırakılabilir" demiş (panelde C++23
+  değişiklikleri kapsam dışıydı); yeni liste aynı cümleyi "düzeltilmeli", kodu (ded11385) "sorun"
+  saymış. C++23'te `int& bozuk() { int x = 10; return x; }` sentaks hatasıdır, yani cümle Cilt
+  I'in "C++23'te de doğru" ölçütünü sağlamıyor; kararın geri alınması gerekir.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

@@ -13,7 +13,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 89499045 | cümle | Sınıflara geçmeden önce bir bağlayıcı meselesinin çözülmesi gerekiyor. | Geçiş cümlesi; iddia içermiyor. | uygun |
 | 5d7d6052 | cümle | Sınıf tanımları başlık dosyalarına konur ve üye fonksiyonların gövdeleri sık sık sınıfın içinde yazılır. | Yaygın uygulamayı anlatıyor; [class.mfct]/1 sınıf içinde tanıma izin verir. Sınıflar bir sonraki kısımda. | uygun |
-| fa235f7c | cümle | Böyle bir başlık birden fazla kaynak dosyaya dahil edildiğinde bağlayıcının hata vermemesini sağlayan araç, bu bölümün konusu olan `inline`'dır. | [class.mfct]/1 (n4861, n4950): genel modüle bağlı sınıfın içinde tanımlanan üye fonksiyon inline; [basic.def.odr] n4861/13.3, n4950/14: birden çok birimde tanımlanabilir. İki birimli test iki derleyicide, C++20 ve C++23'te bağlandı. | doğru |
+| fa235f7c | cümle | Böyle bir başlık birden fazla kaynak dosyaya dahil edildiğinde bağlayıcının hata vermemesini sağlayan araç, bu bölümün konusu olan `inline`'dır. | Hafif: Eski tablonun bulgusu (2026-11, Kısım 11 satır 2). `inline` olmadan bağlayıcının hata vereceğini düşündürüyor; oysa bu aykırılıkta tanı istenmez ([basic.def.odr]/10, n4861: "no diagnostic required"). 11.1 aynı düşünceyi düzeltmişti, geçiş metni eski kaldı. | eksik |
 
 ## Kısım 11 — `inline`
 
@@ -30,14 +30,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 9aec6f0b | cümle | Kısım 2.7'deki ODR şunu söylüyordu: bütün programda, kullanılan her `inline` olmayan fonksiyonun **tam olarak bir** tanımı bulunmalıdır. | [basic.def.odr] n4861/10 "exactly one definition of every non-inline function ... odr-used"; n4950'de aynı sonuç /11 (en az bir) + /2 ve /14.1 (birden çok olamaz; CWG2494). Şablon istisnası ve sayılmayan kullanımlar 2.7'de. 2.7'deki cümleyle uyumlu. | doğru |
+| 9aec6f0b | cümle | Kısım 2.7'deki ODR şunu söylüyordu: bütün programda, kullanılan her `inline` olmayan fonksiyonun **tam olarak bir** tanımı bulunmalıdır. | Hafif: 2.7'nin kuralı istisnaları düşürülerek aktarılmış. 2.7 "(yalnızca sizeof içinde geçmek gibi bazı kullanımlar bu sayıya girmez)" diyor; standartta da koşul odr-use'tur (N4861 [basic.def.odr]/10, N4950 /11). Ayrıca inline olmayan fonksiyon şablonları birden çok çeviri biriminde tanımlanabilir (N4861 /13.4; N4950 /14.1 "non-inline non-templated"); 2.7 bunu da söylüyor, 11.1 söylemiyor. Test: tanımsız fonksiyonu yalnız sizeof içinde kullanan ve aynı şablonu iki birimde tanımlayan programlar geçerli | eksik |
 | 515b08cc | cümle | Bu kural, fonksiyon tanımlarını başlık dosyasına koymanızı engeller. | [basic.def.odr] n4861/10, /13; n4950/14.1. Özne önceki cümledeki inline olmayan sıradan fonksiyon; şablonlar 2.7 ve 0.4'te ayrılmış. İç bağlantılı (static) fonksiyon her birimde ayrı varlık olduğundan kuralın dışında ([basic.link]/3.1); okuru zarara götürmeyen sadeleştirme. | doğru |
 | d84db717 | cümle | Başlık iki kaynak dosyaya dahil edilirse iki tanım oluşur ve program hatalıdır; standart, gerçeklemenin bunu bildirmesini istemez, ama bağlama adımı bunu bildirebilir (Kısım 0.3). | [basic.def.odr] n4950/14.1: inline ve şablon olmayan fonksiyonun birden çok birimde tanımı, kullanılmasa da hatalı (CWG2494); teşhis yalnızca adlandırılmış modüle bağlı varlıkta zorunlu; n4861/10, /15 NDR. Testte bağlayıcı iki derleyicide "duplicate symbol" verdi. | doğru |
 | 3903a3f3 | kod | 5 satır, ilki: `// yardimci.h` | İki birimle derlenip bağlandı: yorumdaki gibi çift tanım; [basic.def.odr] n4950/14.1. | uygun |
 | a86ddc19 | cümle | `inline` anahtar sözcüğü bu kısıtı kaldırır: | [basic.def.odr] n4861/10 ve n4950/14.1 yalnızca inline olmayanı kısıtlar; n4861/13.3 inline fonksiyona birden çok tanım izni verir. | doğru |
 | 16bf38d7 | kod | 1 satır, ilki: `inline int kare(int x) { return x * x; }` | İki birimli testte bağlandı ve çalıştı (C++20, C++23; iki derleyici). | uygun |
-| 81da3926 | cümle | Artık fonksiyon birden fazla çeviri biriminde tanımlanabilir. | [basic.def.odr] n4861/13.3, n4950/14; adlandırılmış modül istisnası (n4861/13.7, n4950/14.3) 2.7'de söylenmiş, konu burada başlık dosyası. | doğru |
-| bb764749 | cümle | Karşılığında iki koşul gelir: **bütün tanımlar birbirinin aynısı olmak zorundadır** (Kısım 2.7), ve fonksiyonun tanımı onu kullanan her çeviri biriminde bulunmalıdır. | Aynılık: [basic.def.odr] n4861/13.8-13.15, n4950/14.3-14.13. Her kullanan birimde tanım: n4861/11, n4950/12 (odr-used olduğu her tanım alanının sonundan erişilebilir); [dcl.inline]/5 notu tanımın kullanımdan sonra da gelebileceğini söyler, cümle buna aykırı değil. | doğru |
+| 81da3926 | cümle | Artık fonksiyon birden fazla çeviri biriminde tanımlanabilir. | Hafif: Adlandırılmış bir modüle bağlı inline fonksiyon birden fazla çeviri biriminde tanımlanamaz (N4861 [basic.def.odr]/13.7, N4950 /14.3: "shall not be attached to a named module"). 2.7 ve 11.3 modül istisnasını söylüyor, burada kural istisnasız. Test: modülün arayüz ve gerçekleme birimlerinde aynı inline tanım g++ ile yeniden tanımlama hatası | eksik |
+| bb764749 | cümle | Karşılığında iki koşul gelir: **bütün tanımlar birbirinin aynısı olmak zorundadır** (Kısım 2.7), ve fonksiyonun tanımı onu kullanan her çeviri biriminde bulunmalıdır. | Hafif: Liste eksik ve ikinci koşul biraz dar. (1) Üçüncü koşul: bir birimde inline bildirilen fonksiyon, bildirildiği her birimde inline bildirilmiş olmalıdır; bildirim zorunluluğu yok (N4861 ve N4950 [dcl.inline]/5). Fonksiyonu kullanmadan inline'sız bildiren birim yalnız bunu çiğner. (2) Tanımın birimde bulunması değil erişilebilir olması istenir (N4861 [basic.def.odr]/11, N4950 /12 "reachable"); modülden içe aktarılan inline fonksiyonun tanımı kullanan birimde değildir (test: import m1; kare(3) geçerli) | eksik |
 | e572a4b9 | cümle | Koşullardan biri sağlanmazsa program hatalıdır; tanımlar aynı değilse standart, gerçeklemenin bunu bildirmesini de istemez. | Aynı değilse: [basic.def.odr] n4861/15, n4950/14, ill-formed, teşhis zorunlu değil (genel modülde). Tanım eksikse: n4861/11, n4950/12, "shall" kuralı, NDR kaydı yok; cümle bildirmeme iznini yalnızca birinci koşula veriyor, doğru. | doğru |
 | e84b55c9 | cümle | Aynı başlık dosyasını her yerde dahil ederek bu koşulları çoğunlukla sağlarsınız; yeter ki başlığın içeriği çeviri birimine göre değişmesin. | Hafif: "yeter ki başlığın içeriği çeviri birimine göre değişmesin" yeterli koşul gibi duruyor. [basic.def.odr] n4861/13.9, n4950/14.5: tanımlardaki isimler de aynı varlığı göstermelidir. Metni her birimde aynı olan bir başlıkta inline fonksiyon iç bağlantılı bir değişkeni odr-use ederse (static değişken; 6.5'in başlığa konabilir dediği const değişkene referans bağlamak) koşul bozulur ve program hatalıdır, bildirilmez. Test: "static int n; inline int artir(){return ++n;}" iki birimde uyarısız bağlandı, çıktı -O0 ve -O2'de farklı (iki derleyici, iki standart). | eksik |
 | bd76831e | atıf | Cilt I, Kısım 2.7 | 2.7 ODR'nin iki kuralını ve "bütün tanımlar aynı" koşulunu anlatıyor. | uygun |
@@ -101,7 +101,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | bb74391d | cümle | `static` veri elemanları sınıf içinde bildirilir, bir kaynak dosyada ayrıca tanımlanır. | n4140 [class.static.data]/2-3: sınıf içindeki bildirim tanım değildir; sınıf içinde ilk değer verilen const tamsayı ve constexpr üyeler de odr-used ise ad alanı kapsamında tanımlanır. | doğru |
 | 29d952da | cümle | **C++17 ile:** `inline` belirteci değişkenlere de uygulanabilir. | n4659, n4861, n4950 [dcl.inline]/1, /3. Blok kapsamı ve parametre yasağı (/4) var, ama cümle her değişken demiyor; 11.4 metni fonksiyon dışındaki değişkeni anlatıyor. | doğru |
 | 85d2dd22 | cümle | `inline` ile bildirilen `static` veri elemanı sınıf içinde tanımlanabilir; ayrı tanım gerekmez. | n4659 [class.static.data]/3 "An inline static data member may be defined in the class definition"; n4861/4, n4950/4 aynı. | doğru |
-| a3722b73 | cümle | `constexpr` `static` veri elemanları da örtülü olarak `inline`'dır. | n4659, n4861, n4950 [dcl.constexpr]/1. CWG2531 (DR) yalnızca constexpr'ı sınıf dışındaki yeniden bildirimde alan üyeyi dışarıda bırakıyor; sınıf içinde constexpr bildirilen üye için kural aynı. | doğru |
+| a3722b73 | cümle | `constexpr` `static` veri elemanları da örtülü olarak `inline`'dır. | Hafif: CWG2531 (DR, Kasım 2023) tam bu cümleyi daralttı: statik eleman yalnız ilk bildiriminde constexpr ise örtülü inline'dır ([dcl.constexpr]/1). Sınıfta "static const int x;", dışarıda "constexpr int X::x{};" yazılırsa inline değildir. N4861 ve N4950 metninde koşul yok. 12.14 de aynı istisnasız cümleyi yineliyor | eksik |
 | e7950d46 | atıf | Cilt I, Kısım 11.1 | 11.1 iki koşulu (aynı tanım, her birimde tanım) veriyor. | uygun |
 | 3473dbb4 | atıf | Cilt I, Kısım 12.14 | 12.14 static veri elemanının bildirimini, kaynak dosyadaki tanımını ve inline istisnasını anlatıyor. | uygun |
 | bb30a0d7 | başlık | 11.4 `inline` değişkenler | Anahtar sözcük + "değişken" yazımı 6.5'teki "constexpr değişkenler" ile aynı düzende; veri elemanı sözlüğe uygun. ("belirteç" için 11.3 maddesine bakın.) | uygun |
@@ -127,5 +127,24 @@ değişkeni birinde artırıldı, öteki 0 okudu (iki derleyicide, C++20).
 | 6a3ee454 | **`constexpr` ve `consteval` fonksiyonlar.** Kısım 6.6'daki bu belirteçlerle bildirilen fonksiyonlar örtülü olarak `inline`'dır. |  doğru |
 | 515b08cc | Bu kural, fonksiyon tanımlarını başlık dosyasına koymanızı engeller. |  doğru |
 | bb74391d | `static` veri elemanları sınıf içinde bildirilir, bir kaynak dosyada ayrıca tanımlanır. |  doğru |
+
+İkinci göz temizdi, ama eski tabloyla karşılaştırma geçiş metnindeki fa235f7c'yi düşürdü. Bu yüzden
+kalan 19 "doğru" iddia yeniden denetlendi: 15'i doğru, dördü hafif eksik çıktı.
+
+Verilmeyen bir cümlede gözlem (11.1): "Bu kural, fonksiyon tanımlarını başlık dosyasına koymanızı
+engeller" cümlesi de `static` fonksiyon ve şablon istisnası olmadan yazılmış.
+
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-11.md`'deki 14 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski sorun duruyordu**, fa235f7c (satır 2; eski denetim haklı): Eski tablo 11.1'deki
+  "bağlayıcı hata verir" sözünü "gerçekleme" saymış ve 11.1 düzeltilmiş; aynı düşünce kısım
+  geçişinde duruyor ("bağlayıcının hata vermemesini sağlayan araç … `inline`'dır"), yeni liste o
+  cümleye "doğru" demiş. Cümle, `inline` olmasa bağlayıcının hata vereceğini varsayıyor; standart
+  bunu istemez. Hafif ve sınırda: cümle bunu açıkça söylemiyor, ima ediyor. Yer:
+  gecisler/cilt-1-temel/kisim-10-11.md.
 
 ## Akıcılık notları

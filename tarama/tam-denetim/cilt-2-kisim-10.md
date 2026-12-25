@@ -220,4 +220,31 @@ int main()
 | fcb9067a | Kalıcı durum yoktur; bir yerde yaptığınız ayar başka bir çağrıyı etkilemez. |  doğru |
 | 199fa01e | **`std::format_to_n`**, en fazla `n` karakter yazar; tampon taşmasını önler. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-10.md`'deki 26 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 4 ayrılık çıktı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, 568cc858 (satır 19; yeni denetim haklı): Eski tablo N4950'ye
+  dayanarak `std::print`'in sonucu bir ara yazıda topladığını yazdırmış; yeni liste bunu
+  "düzeltilmeli" sayıyor. Kusur raporu sayılan iki önergeden sonra, bütün biçimlendiriciler izin
+  veriyorsa çıktı akım kilitlenerek ara yazı olmadan yazılır. Eski tablonun hız iddiasını çıkarma
+  kararı geçerli kalıyor.
+- **Eski kararı etkiliyor**, 458ee770 (satır 12; kuralda ayrılık yok, seçim): Yeni liste `0`
+  satırında "hizalama da yazılmışsa etkisizdir" bilgisini eksik sayıyor. Panelde aynı bulgu "amaç
+  dışı ayrıntı" diye reddedilmişti. Bilginin doğruluğunda iki taraf uyuşuyor; ayrılık yalnızca
+  kapsamda.
+- **Eski kararı etkiliyor**, b598279c (satır 12; kuralda ayrılık yok, seçim): Yeni liste "Tür"
+  satırının tam liste olmamasını ve bunun belirtilmemesini eksik sayıyor. Eski denetim bu satırın
+  örnek liste olmasını ve `?` türünü bilerek eleştiri dışı bırakmıştı. Satırın örnek liste olduğu
+  tek sözcükle söylenirse karar korunur.
+- **Eski kararı etkiliyor**, a677990f (satır 12; yeni denetim haklı): Yeni liste, argümandan
+  alınan genişlik negatifse `std::format`'ın çalışma zamanında `std::format_error` göndermesini
+  eksik sayıyor. Panelde bu uç durum 10.2 için "amaç dışı" diye reddedilmiş, davranışın kendisi
+  de "doğrulanmalı" diye açık kalmıştı. Davranış şimdi doğrulandı; 10.2 bu hatayı yalnızca
+  `std::vformat` ile andığı için bulgu yerinde.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

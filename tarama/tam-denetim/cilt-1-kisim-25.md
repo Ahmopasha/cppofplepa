@@ -146,4 +146,10 @@ void dene() { std::unique_ptr<int[]> p{new int[10]}; }
 | 4b361616 | Standart Notu — C++17 |  doğru |
 | 0bfd060a | Bu sınıf yalnızca fikri gösterir: derleyicinin yazdığı kopyalama fonksiyonları (Kısım 13.5) göstericiyi kopyalar, bu yüzden bir `BasitAkilli` kopyalanırsa iki nesne aynı göstericiyi siler ve ikinci silme tanımsız davranıştır. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-25.md`'deki 14 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

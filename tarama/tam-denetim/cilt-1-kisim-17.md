@@ -340,4 +340,10 @@ bool dene() { return k.onayli == false; }
 | 9ed72629 | Bu da derlenir. |  doğru |
 | 28c013f9 | Yarın yazacağınız yeni bir `Sekil` türü için de aynı fonksiyon çalışır. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-17.md`'deki 23 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

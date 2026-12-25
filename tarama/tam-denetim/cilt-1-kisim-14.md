@@ -235,4 +235,27 @@ void dene(Sayac s) { s++; ++s; }
 | e6013d76 | **C++20 öncesi:** `==` ve `!=` için de aynı kısıt vardı; üye `operator==` ile `5 == k` yazılamazdı. |  doğru |
 | d0e29714 | **Sol operand kendi sınıfınızsa** üye fonksiyon yazabilirsiniz. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-14.md`'deki 18 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 3 ayrılık çıktı. 3 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 3c5d1448 (satır 9; yeni denetim haklı): Eşleşen operator!= koşulu
+  eskiden yazar kararıyla bilerek "C++23'ten itibaren" diye yazıldı (N4861'de yok, N4950'de var;
+  karar notunda DR durumunun doğrulanmadığı da yazılı). Yeni liste koşulun kusur raporu olduğunu,
+  C++20'ye de uygulandığını söylüyor; bulgu kabul edilirse bu karar geri alınır.
+- **Eski kararı etkiliyor**, 1a4867af (satır 4; kuralda ayrılık yok, seçim): Eski tablo "en az
+  bir operand kullanıcı tanımlı tür olmalı" cümlesinin numaralandırma türlerini anmadığını görmüş
+  ve bunu bilerek basitleştirme saymıştı ("doğru (basitleştirme)"). Yeni liste aynı boşluğu
+  (enum'ların kapsama girdiğinin söylenmemesi, 14.7'nin buna dayanması) ve terimin İngilizcesiyle
+  tanıtılmamasını düzeltilecek "biçim" sorunu saymış. Kural hakkında ayrılık yok.
+- **İki denetim çelişiyor**, 5dfd527e (satır 15; yeni denetim haklı): Eski tablo "akım
+  operatörleri global" iddiasına doğru demiş; yeni liste "Global olmak zorundadır" cümlesini
+  yanlış genelleme saymış: zorunlu olan sınıfın üyesi olmamaktır, hangi isim alanında olduğu
+  serbesttir. Eski satır 13'ün "global yazın" öğüdündeki (057c6a56) sorun da aynı kökten; eski
+  satır 10 bu ayrımı 14.4 için zaten yapmıştı.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

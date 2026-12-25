@@ -461,4 +461,13 @@ int dene(Sayac s, Sayac& r, Sayac* p) { return s.oku() + r.oku() + p->oku() + Sa
 | 21a866d0 | Fonksiyon, sınıfın bulunduğu isim alanında (Kısım 16.2) ayrıca bildirilirse sıradan aramayla da bulunur. |  doğru |
 | 4a1f4263 | `this`'in türü, `const` olmayan üye fonksiyonlarda `Myclass*`, `const` üye fonksiyonlarda `const Myclass*`'tır. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-12.md`'deki 50 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 8 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+Dikkat, 99d627ab (12.12): 2026-11'deki düzeltme (satır 33) metinden bu karşılığı çıkarmıştı.
+Düzeltilecek yer metin değil, sözlük.
+
 ## Akıcılık notları

@@ -1,0 +1,117 @@
+# Düzeltme geçişinden önce kullanıcıya sorulacaklar
+
+Tam denetimin işaretleme geçişinde çıkan ve oturumun kendiliğinden karar veremeyeceği konular
+(`CLAUDE.md`, "Değişiklik akışı"). Hiçbiri karar değildir. Cevap gelince buraya "Karar" olarak,
+tarihiyle yazılır. Sekiz haneli özetler `tarama/tam-denetim/` listelerindeki maddelerdir.
+
+## 1. Kapsam: C++23'ten sonraki kütüphane düzeltmeleri
+
+C++23'ten sonra kabul edilen, ama açıkça kusur raporu denmemiş kütüphane düzeltmeleri kitaba
+girsin mi? Kural bugün yalnızca kusur raporlarını istisna sayıyor.
+
+- **LWG 2592** (Cilt I 28.2 tablosu): adb48c5d, 81e41dc9, aa72b80a, 055525c5.
+- **LWG 4109 / P4037R1** (`<random>`): 5d328abe, c1a17a08, 5ae3c0b7, 327a0c2e.
+
+Öneri: girmesin; bu maddeler bugünkü hâliyle "doğru" kalır. "Girsin" denirse sekiz madde
+düzeltme listesine geçer ve benzer LWG kayıtları yeniden taranır.
+
+## 2. Eski kararları etkileyen bulgular
+
+Eski iddia tablolarıyla karşılaştırmada çıktı. Kararların çoğunu 2026-10 ve 2026-11 panelleri
+"amaç dışı" ya da "basitleştirme" diye vermişti.
+
+**Gerekçesi ortadan kalkanlar** (öneri: karar geri alınsın):
+
+| Yer | Madde | Eski karar | Şimdi |
+|---|---|---|---|
+| II 1.1.1, 1.1.4, 1.2.1 | 74aed2f8, c560b2aa, da2e0e4a | Bit alanı ve yapısal bağlama istisnası, konu kitapta olmadığı için yazılmadı | Cilt I 12.11, 4.7 ve Cilt II 4.14'te anlatılıyor |
+| I 14.3 | 3c5d1448 | `operator!=` koşulu "C++23'ten itibaren" yazıldı; kusur raporu olduğu doğrulanamamıştı | P2468R2 kusur raporu olarak kabul edildi (N4918, CWG poll 3); C++20'de de geçerli |
+| I 8.6 | 1d9c1f09, ded11385 | "Sentaks hatası değildir" C++20'ye göre bırakıldı | C++23'te sentaks hatası; Cilt I örnekleri C++23'te de geçerli olmalı |
+| II 12.1 | 54207784, 23abcd06, 65f20070 | CWG 2561 "dar bir durum" sayıldı | Haziran 2024'te kusur raporu olarak kabul edildi |
+| II 12.1 | 3a8eb096 | `static` lambda kapsam dışı bırakıldı | `const` olmayan hâller sayıldığı için C++23'te liste eksik okunuyor |
+| I 0.3 | 46114374 | "bkz. Kısım 0.4" bırakıldı; 0.6 o gün yoktu | 0.6 2026-12-23'te eklendi, atıf oraya gitmeli |
+| I 0.3 | 1141aaad | Modüller 0.3'ün dışında tutuldu | Modül istisnasını 2.7, 11.3 ve 12.5 anıyor; 2.7'deki 3883621b ile birlikte bakılmalı |
+| I 2.2, 2.3 | aaa1ab77, 53b17cc0 | "Teknik olarak doğru, amaç dışı" ve "okur bunu görmedi" diye reddedildi | İkisi de testle doğrulandı; 4.6 sondan yazılan geri dönüş türünü anlatıyor |
+| I 2.4.5 | 984d8bec | Cilt II 16.1 atfını panel ekletti | 16.1 referansa dönüşümü anlatmıyor: ya atıf kalkmalı ya 16.1'e bir cümle eklenmeli |
+| I 16.5 | 521947e4 | ADL'in ayrıntısı Aşama 3 envanterine bırakıldı | Metinde hâlâ yok |
+| I 16.3 | 259e7b4a | Direktifin kapsamı için ek sözü panel ekletti | Söz geniş, gerekçesi yanlış ([namespace.udir]/2) |
+| II 10.2 | a677990f | Negatif genişlik "amaç dışı" sayıldı, davranış doğrulanmamıştı | Doğrulandı: `std::format_error` |
+
+**Yalnızca "bu kadarı yeterli mi" seçimi olanlar** (kuralda ayrılık yok):
+
+| Yer | Madde | Soru |
+|---|---|---|
+| I 0.4 | 08d714ec | Listeye `inline` olmayan değişkenler eklensin mi? |
+| I 1.3 | b2e7f294 | İsim alanındaki `const`'un iç bağlantısı burada da yazılsın mı (6.5'te var)? |
+| I 4.1 | 634101f3 | "C'deki anlamıyla ilgisi yoktur" C23'te doğru değil; 1.1'deki "C = C17" kaydı yeter mi? |
+| I 4.1 | 5d2f59fc | "`auto` doğru tür yazmayı garantilemek için vardır" yazarın görüşü olarak kalsın mı? |
+| I 7.2 | 03af730a | Önceki bildirimle birikme ve parametre paketi istisnası yazılsın mı? |
+| I 14.2 | 1a4867af | "Kullanıcı tanımlı tür"ün numaralandırma türlerini kapsadığı söylensin mi? |
+| II 7.2 | f5368e0f | Birincil ifade sayımına `requires` ifadesi eklensin mi? |
+| II 10.2 | 458ee770, b598279c | Hizalama varken `0`'ın etkisizliği yazılsın mı; "Tür" satırına "örneğin" yeter mi? |
+| II 16.5 | 91a38561 | Hazır son ek örneklerine `sv` eklensin mi, "örneğin" yeter mi? |
+| II 18.4 | eb6365d9 | `constinit`'in sıradan yerel değişkene yazılamadığı söylensin mi? |
+
+## 3. Kitapta olmayan konular
+
+Yeni konu eklenmez (2026-12-25); denetimin bulduğu eksikler sorulur.
+
+| Konu | Nereye | Madde |
+|---|---|---|
+| `std::shared_future`; `get()`'in yalnızca bir kez çağrılabilmesi | II 15.5 | 2026-10-28 düzeltmesinde (`b9444f6`) gerekçesiz çıkmış; `kapsam.md` hâlâ "anlatılıyor" diyor. Öneri: geri konsun |
+| `std::void_t` | II 4.8 | `kapsam.md` "anlatılıyor" diyor, kitapta hiç olmadı |
+| `std::get_new_handler` | II 17.4 | `kapsam.md` "anlatılıyor" diyor, kitapta hiç olmadı |
+| `extern template` | II 4.2 | 63120bb0 |
+| `static` lambda | II 12.1 | 3a8eb096 |
+| Hizalamalı `operator new` / `operator delete` | II 17.1 | bca32a73, 7003766f, 8a318d10 |
+| Aralık tabanlı `for`'da geçici nesnenin ömrü (P2718R0) | I 8, II 17 | 31f59969, 56faca98, 00a5caf1 |
+| `std::initializer_list` kopyasının gösterdiği dizinin ömrü | I 23.27 | 14576fc2 |
+| Kurucu ya da sonlandırıcıdan saf sanal çağrının tanımsız davranış oluşu | I 17.10, II 6.2 | 81c97e1f, 43f68ab8 |
+
+## 4. Kitabın kendi hakkındaki sözleri
+
+Ön metinlerdeki bu sözler bugünkü kitapla tutmuyor. Söz mü yumuşatılsın, kitap mı uydurulsun?
+
+- "Hiçbir şey Cilt II'de geri alınmaz" (8b629823, 460186d0): Cilt I 12.6 ve 12.7 açık nesne
+  parametresini hesaba katmıyor. Öneri: söz kalsın, 12.6 ve 12.7 düzeltilsin.
+- "C++23 ile gelenlerden kitapta yer alanlar Cilt II'dedir" (058cee48): Cilt I 14.2, 14.3 ve
+  24.2'de C++23 kuralları var. Öneri: söz yumuşatılsın.
+- "C++23 özelliği ilk geçtiği yerde kutuyla işaretlenir" (50e0df46): açık nesne parametresi 9.3
+  ve 12.1'de kutusuz geçiyor, ilk kutu 12.6'da.
+- "Cilt I'deki geçiş kutuları aynı bağları ters yönden kurar" (9f5f15e8, 80f1eaef): Cilt I'de altı
+  geçiş kutusu var; bağların çoğunu metin içi atıflar kuruyor. Öneri: söz yumuşatılsın.
+
+## 5. Terimler
+
+Kitap genelini ilgilendirdiği için düzeltmeden önce tek seferde kararlaştırılır:
+
+**Aynı kavram, iki karşılık.** Sayılar kitap metnindeki geçişlerdir (2026-12-25, betikle; başka
+anlamda kullanımlar ayıklanmadı).
+
+| Kavram | Biçimler | Sözlükteki karşılık |
+|---|---|---|
+| handle | tutamaç 34, tutamak 14 | "düğüm tutamacı" (node handle) |
+| index | indis 38, indeks 17 | yok |
+| operand | operand 53, işlenen 6 | yok |
+| operator | operatör 197, işleç 3 | operatör |
+| input / output iterator | girdi 4 ve çıktı 2; giriş 1 ve çıkış 2 | girdi / çıktı iteratörü |
+| floating-point type | kayan noktalı 13, gerçek sayı türü 1 | gerçek sayı türü |
+| fundamental type | yerleşik tür 17, temel tür 16 | temel tür |
+| specifier | belirteç 26, belirleyici 13 | "erişim belirleyicisi" (access specifier) |
+| suffix | sonek 14, son ek 7 | yok |
+| string | yazı 127, dizge 4 | yazı |
+| ambiguous | çift anlamlı 20, belirsiz 15 | çift anlamlılık |
+
+- **Yanlış İngilizce karşılık:** "pessimistic move"; doğrusu *pessimizing move* (II 2.7 ve sözlük).
+- **Sözlükte olmayan, İngilizcesi verilmeyen yaklaşık 50 terim:** ör. "çağrılabilir" (callable),
+  "gereklilik" (requirement), "fonksiyon imzası" (signature), "değerlendirilmeyen işlenen"
+  (unevaluated operand). Tam liste, listelerde dayanağı "sözlükte yok" diyen maddeler.
+- **Cilt II 14'teki deyim adları** sözlüğe girsin mi: Pimpl, Fast Pimpl, Attorney-Client, Hidden
+  Friend, Thread-Safe Interface, Strategy, Polymorphic Exception, Overloader, ADL Fallback, Return
+  Type Resolver, Scope Guard, Nifty Counter, Exception Tracker/Dispatcher.
+- **12.12:** Sözlük, "derleyicinin bildirmek zorunda olmadığı hata" karşılığının ilk yeri olarak
+  12.12'yi gösteriyor, ama orada geçmiyor (99d627ab). Öneri: metin değil sözlük düzeltilsin.
+
+## 6. Sürüm
+
+Cilt I'in düzeltmeleri bitince ara sürüm yayımlansın mı? (2026-12-25 kararı gereği o zaman sorulur.)

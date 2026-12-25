@@ -214,4 +214,13 @@ static_assert(std::rank_v<int[2][3]> == 2 && std::extent_v<int[2][3]> == 2);
 | bb7a8fca | Dönüş türünün değer değil referans olması kasıtlıdır: diziler ve fonksiyonlar değerle döndürülemez. |  doğru |
 | 627af7b2 | Bir türden nesne **oluşturmadan**, o türden bir ifadeye sahipmiş gibi davranmayı sağlar. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-05.md`'deki 19 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 3 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+Dikkat, c9fea38c (5.4): panel "yalnızca" ile yapılan kapalı sayımı bilerek çıkarmıştı; düzeltmede
+geri gelmemeli.
+
 ## Akıcılık notları

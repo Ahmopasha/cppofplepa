@@ -239,4 +239,10 @@ int main()
 | b460aa1c | Akım nesnesini `std::ostream&` olarak alın, `std::cout` olarak değil; fonksiyonunuz böylece dosya ve yazı akımlarıyla da çalışır. |  doğru |
 | cbffc5a1 | C++20, **çıktı biçimlendirmesi** için ayrı bir kütüphane getirdi: |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-26.md`'deki 18 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

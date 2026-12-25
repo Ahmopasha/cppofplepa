@@ -236,4 +236,10 @@ void dene(Ayar a)
 | f9267c09 | Gerçek sayıdan tamsayıya dönüşüm her zaman daraltıcıdır. |  doğru |
 | 0ff64d3b | İsmi yanıltıcıdır: ortada mutlaka bir kopyalama olmaz. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-03.md`'deki 25 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

@@ -204,4 +204,21 @@ constexpr Kayit k;      // sentaks hatası
 | 8ddbc6ac | `constexpr` bu imkânı niyetinizi açıkça yazarak sağlar. |  doğru |
 | 9c44f051 | Bu yüzden `const` bir nesneyi `const` olmayan bir referansa bağlayamazsınız (bkz. Kısım 8.4). |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-1-kisim-06.md`'deki 24 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 2 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, f8c0cd20 (satır 10; yeni denetim haklı): Eski tablo `const int* p1`
+  için "gösterilen nesneyi `const` yapar" iddiasına "doğru" demiş; yeni liste 6.3'teki aynı kod
+  yorumunu ("gösterilen nesne const", "ikisi de const") sorunlu saymış. Gösterici nesneyi `const`
+  yapmaz; yalnızca o gösterici üzerinden değiştirmeyi engeller (aynı blokta `x` `const`
+  değildir). Hafif.
+- **İki denetim çelişiyor**, 58671a30 (satır 19; yeni denetim haklı): 6.6'nın kalın cümlesi
+  ("argümanları derleme zamanında biliniyorsa sonucu da derleme zamanında hesaplanabilir") için
+  eski tablo "'hesaplanabilir' ihtiyatı yerinde" deyip "doğru" yazmış; yeni liste aynı sözü
+  koşulsuz ve fazla geniş bulmuş. Argümanların bilinmesi yetmez: o argümanlarla yapılan çağrı
+  sabit ifade olmayabilir. Hafif.
+
 ## Akıcılık notları

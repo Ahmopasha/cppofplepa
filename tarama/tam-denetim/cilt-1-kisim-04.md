@@ -252,4 +252,31 @@ void dene(std::vector<bool> v)
 | 1da282bd | Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding reference'tır (Kısım 8.9). |  doğru |
 | 92f799f4 | **C++17 ile:** Eşittirsiz yazılan tek elemanlı küme parantezi türü tek elemandan, `auto x = eleman;` yazımındaki gibi çıkarır (`auto a2{10};` → `int`); çok elemanlı olan sentaks hatasıdır. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-04.md`'deki 19 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 3 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 634101f3 (satır 3; kuralda ayrılık yok, seçim): Eski tablo iddiayı
+  C17'ye göre 'doğru' saydı, panel özeti 'C23'ün `auto`'su'nu bilerek kapsam dışı bıraktı; yeni
+  liste C23 yüzünden 'eksik' diyor. İki denetim olgularda uyuşuyor (C17'de doğru, C23'te değil);
+  soru, 1.1'deki '"C" derken C17' kaydının 4.1'i de kapsayıp kapsamadığı.
+- **Eski kararı etkiliyor**, 5d2f59fc (satır 10-13; kuralda ayrılık yok, seçim): Yeni liste
+  4.4'ün '`auto` ... doğru tür yazmayı garantilemek için vardır' cümlesini 'gerçekleme' sayıyor.
+  Panel özeti `auto`'nun ne zaman kullanılacağına dair öğütleri 'yazarın görüşü' diye inceleme
+  dışı bırakmıştı; eski tabloda da satırı yok. Zayıf karar: cümlenin doğruluğu o gün
+  tartışılmamış.
+- **Eski kararı etkiliyor**, 3902c8df ("İşlem" paragrafı; kuralda ayrılık yok, seçim): Eski
+  'İşlem': 'geri dönüş türü çıkarımının kuralları ve `decltype` Cilt I'de anlatılmıyor; Aşama 3'e
+  bırakıldı.' Bugün 4.6 birden çok `return` kuralını, Cilt II 1.2.8 de `auto` geri dönüş türünde
+  referansın düştüğünü anlatıyor. 4.6 ise referansın düştüğünü söylemiyor ve 1.2.8'e atıf
+  vermiyor; yeni liste bunu anmadan 'doğru' demiş. Panel bu bilgiyi o gün reddetmişti, gerekçe
+  yeniden bakılmayı hak ediyor.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
+Gözlem, 3902c8df (4.6): `auto` geri dönüş türünde referansın düştüğü 4.6'da söylenmiyor; yalnızca
+Cilt II 1.2.8'de var, 4.6 oraya atıf vermiyor.
+
 ## Akıcılık notları

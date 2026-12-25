@@ -156,4 +156,26 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c955d193 | `#include`, adı geçen dosyanın içeriğini o satıra kopyalar. |  doğru |
 | 9c9ab446 | Değeri kullanılan C++ sürümünü bildirir: C++17'de `201703L`, C++20'de `202002L`; sonraki sürümlerde daha büyüktür. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-00.md`'deki 20 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 3 ayrılık çıktı.
+
+- **Eski kararı etkiliyor**, 46114374 ("İşlem" paragrafı; yeni denetim haklı): Eski tablonun
+  'İşlem' paragrafı 0.3'teki koşullu derleme atfını panelin eklediğini yazar; hedef o gün 0.4'tü,
+  çünkü 0.6 'Koşullu derleme' yoktu (2026-12-23'te eklendi). Yeni liste atfın bugün 0.6'yı
+  göstermesi gerektiğini söylüyor; kararın gerekçesi ortadan kalktığı için geri alınabilir.
+- **Eski kararı etkiliyor**, 08d714ec (satır 15-16; kuralda ayrılık yok, seçim): Yeni liste,
+  'kaynak dosyaya konanlar' listesinde inline olmayan değişkenlerin (ör. isim alanındaki `int
+  sayac = 0;`) eksik olduğunu söylüyor. Panel bu eklemeyi iki turda bilerek reddetmişti ('liste
+  bir yerleştirme önerisidir ve eksiksizlik iddiası taşımaz'). Bilgi doğru, cümle yanlış değil;
+  karar yazım tercihi.
+- **Eski kararı etkiliyor**, 1141aaad (satır 13; yeni denetim haklı): Yeni liste 0.3'ün
+  'standart, bunları bildirmesini istemez' cümlesine modül istisnasını eksik sayıyor; Kasım'da
+  panel özeti modülleri 0.3 için 'metinde yer almayacaklar' arasına koymuştu. İstisna C++23'te
+  gerçekten var ve kitap onu sonradan 2.7, 11.3 ve 12.5'te andı. Yeni liste aynı hükmü 2.7'de
+  (3883621b) 'doğru' saymış; iki madde birlikte karara bağlanmalı.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

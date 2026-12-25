@@ -286,4 +286,19 @@ int f(Etiket) { co_return; }
 | d2e63c28 | **Tutamak bir akıllı gösterici değildir.** *Coroutine state* iki yoldan yok edilir: `final_suspend` askıya almıyorsa akış *coroutine*'in sonuna ulaşınca kendiliğinden, ya da tutamağın `destroy()` fonksiyonu çağrıldığında. |  doğru |
 | 999e2a42 | Bu yüzden C++20'de *coroutine* yazmak, en basit durumda bile Kısım 9.3'teki gibi bir altyapı kodu gerektirir. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-09.md`'deki 23 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 4 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski sorun duruyordu**, 4e8d0ebb ("İşlem" paragrafı; eski denetim haklı): Eski tablo 9.2'deki
+  "Bunun bir sonucu" cümlesinin göndergesinin `co_yield` paragrafına kaydığını açık bırakıp
+  akıcılık aşamasına devretmişti. Metin aynen duruyor; yeni liste cümleye "doğru" demiş ve
+  akıcılık notu düşmemiş, yani kayıt kaybolabilir. Cümlenin iddiası doğru, sorun yalnızca
+  göndergede.
+
 ## Akıcılık notları
+
+- 9.2, 4e8d0ebb: "Bunun bir sonucu" sözünün neyi gösterdiği belirsiz; araya giren `co_yield`
+  paragrafına bağlanıyor. 2026-10 panelinden devreden kayıt (I-033).

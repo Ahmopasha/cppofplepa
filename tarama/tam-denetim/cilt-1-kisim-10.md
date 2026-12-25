@@ -145,4 +145,10 @@ B* g(A* p) { return static_cast<B*>(p); }      // sentaks hatası
 | 8db5e725 | İhtiyaç: Sayısal dönüşüm, `void*` çözme, ilişkili türler; Operatör: `static_cast` |  doğru |
 | 6802da73 | C++ bunu dört ayrı operatöre böldü. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-10.md`'deki 15 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

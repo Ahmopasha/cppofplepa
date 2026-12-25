@@ -320,7 +320,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 06091136 | cümle | Tamamlanmamış tür, başlık dosyaları arasındaki bağımlılığı azaltmak için kullanılır. | Kullanım amacı, normatif iddia yok | uygun |
 | cc105757 | cümle | Yalnızca göstericisine ya da referansına ihtiyacınız varsa, o sınıfın başlık dosyasını dahil etmek yerine **ileri bildirim** *(forward declaration)* yapmanız yeterlidir; derleme süreniz kısalabilir ve bağımlılık zinciri kırılır. | "Yapmanız yeterlidir" koşulsuz; iki yaygın durumda yanlış. (1) Standart kütüphane sınıfları kullanıcı tarafından ileri bildirilemez: std isim alanına bildirim eklemek tanımsız davranıştır ([namespace.std]/1). (2) Yalnızca gösterici tutan kod da göstericiyle iş yapınca tanım ister: üyeye erişim sentaks hatasıdır, tamamlanmamış türe göstericiyi `delete` etmek ise derlenir ama sınıfın trivial olmayan sonlandırıcı işlevi varsa tanımsız davranıştır ([expr.delete]/5, N4861 ve N4950; test: iki derleyici de kabul ediyor). İkisi de bölümde ve kitabın başka yerinde söylenmiyor | eksik |
 | 34ef5a71 | cümle | Gereksiz başlık dosyası eklemekten kaçının. | Tavsiye | uygun |
-| d267de2a | cümle | İleri bildirimle çözülebilecek bir bağımlılığı `#include` ile çözmek, projenin derleme süresini gereksiz yere büyütür. | Derleme süresi değerlendirmesi; standardın konusu değil, öyle de sunulmuyor | uygun |
+| d267de2a | cümle | İleri bildirimle çözülebilecek bir bağımlılığı `#include` ile çözmek, projenin derleme süresini gereksiz yere büyütür. | Hafif: Eski tablonun bulgusu (2026-11, Kısım 2 satır 38). Derleme süresi standardın konusu değildir; üstteki paragraf bu yüzden "derleme süreniz kısalabilir" olmuştu, kutu ise hâlâ kesin konuşuyor ("büyütür"). | gerçekleme |
 | 9a1658e4 | cümle | `void` türü de tamamlanmamış bir türdür ve tamamlanması mümkün değildir. | [basic.fundamental]/13 (N4861), /14 (N4950): "an incomplete type that cannot be completed" | doğru |
 | 63fbf06d | başlık | 2.6 Tamamlanmış ve tamamlanmamış türler | Hafif: "Tamamlanmış tür" ve "tamamlanmamış tür" sözlükte ilk geçtiği yer olarak Cilt I 2.6'yı gösteriyor, ama bölüm İngilizcelerini (complete type, incomplete type) hiç vermiyor; kitabın hiçbir yerinde de geçmiyor. BAKIM'daki tanıtım kuralına uymuyor | biçim |
 
@@ -494,5 +494,46 @@ Tur S::g() { return 0; }      // sentaks hatası
 12 iddiadan birinde hafif eksik çıktı (0eadcd28). Kural gereği kalan 100 "doğru" yeniden
 denetlendi: yanlış yok, 4 hafif eksik daha var (a0ea84d0, 5095c980, c7ff00b4, aafed113).
 Beşi de tabloda `eksik` olarak işaretlidir.
+
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-02.md`'deki 48 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 6 ayrılık çıktı. 10 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, 0ca9b442 (satır 7; yeni denetim haklı): Eski tablo 'gölgelenen yerel
+  isme erişim yolu yoktur' kuralını koydu ve kitap cümlesi buradan yazıldı; yeni liste bir
+  değişkenin gizlediği yerel sınıf ya da enum adına `struct S` / `enum E` yazımıyla erişildiğini
+  söylüyor. Kural yalnızca yerel değişken ve fonksiyonlar için doğru; istisna dar.
+- **İki denetim çelişiyor**, c565ccee (satır 16; yeni denetim haklı): Eski tablo 'C'de iki
+  kategori' iddiasını 6.3.2.1'e dayanarak 'doğru' saydı; yeni liste aynı maddeden C'nin böyle
+  kapalı bir ikili tanımlamadığını çıkarıyor. C'de L-Value yalnızca nesne türündeki ifadedir,
+  fonksiyon türündeki ifade ayrıca 'function designator'dır; 'bu ikisi dışında kategori yoktur'
+  desteklenmiyor. Önemi düşük.
+- **Eski kararı etkiliyor**, aaa1ab77 (satır 8; yeni denetim haklı): Yeni liste 'bulunan ismin
+  işe yarayıp yaramadığına bakılmaz' cümlesinde `::`'den önceki ismin aranmasını (arada bulunan
+  değişken atlanır) istisna sayıyor. Panel aynı bulguyu, aynı kaynakla iki kez reddetmişti:
+  'tespit teknik olarak doğru', ama amaç dışı ayrıntı, cümle 'kuralın tek cümlelik hâli'. Teknik
+  olarak yeni liste haklı; eklemek o kararı geri almaktır.
+- **Eski kararı etkiliyor**, 53b17cc0 (satır 6; yeni denetim haklı): Yeni liste, tanım olmayan
+  bildirimde parametre kapsamının parametre listesinde bitmediğini (sondan yazılan geri dönüş
+  türünü de içerdiğini) eksik sayıyor. Panel aynı örneği (`auto f(int n) -> decltype(n);`) 'amaç
+  dışı ayrıntı, okur sondaki dönüş türünü görmedi' diye reddetmişti. Teknik olarak yeni liste
+  haklı; 4.6 bu yazımı ve parametrelere başvurulabildiğini anlatıyor.
+- **Eski kararı etkiliyor**, 984d8bec ("İşlem" paragrafı; yeni denetim haklı): Eski 'İşlem'
+  paragrafı 2.4.5'e 'dönüşüm işlevleri kaydı (Cilt II 16.1)' eklendiğini yazar; yeni liste
+  hedefin bu konuyu anlatmadığını söylüyor. Doğru: Cilt II 16.1'de referans türüne dönüşüm hiç
+  geçmiyor, örnekler yalnızca `double` ve `bool`. Kaydın içeriği doğru; ya atıf kalkacak ya
+  16.1'e bir cümle eklenecek.
+- **Eski sorun duruyordu**, d267de2a (satır 38; eski denetim haklı): Eski tablo 'ileri bildirim
+  derleme süresini kısaltır' iddiasını 'gerçekleme' saydı; paragraf 'kısalabilir' oldu, ama hemen
+  altındaki kutu hâlâ kesin konuşuyor: '`#include` ile çözmek, projenin derleme süresini gereksiz
+  yere büyütür'. Düzeltme yarım kalmış (kutu panele gitmemişti); yeni liste bu cümleye 'uygun'
+  demiş.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
+Gözlem, 3883621b (2.7): Kısım 0'daki 1141aaad ile aynı hüküm; modül istisnası düzeltilirken
+ikisine birlikte bakılmalı.
 
 ## Akıcılık notları

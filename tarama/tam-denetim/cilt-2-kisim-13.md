@@ -271,4 +271,10 @@ Ortam notu: iki denetçi de 13.6'nın programını bu Mac'te g++-16 ile iyileşt
 kesinleştirilmedi, büyük olasılıkla kitaplık karışması. 13.7'nin `std::stacktrace` örnekleri iki
 derleyicide de çalıştırılamadı; yalnızca standart metninden denetlendi.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-13.md`'deki 32 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

@@ -378,4 +378,10 @@ Seçilenlerin dışında bir gözlem (11.7, hafif): koddaki "yazdırmak için de
 güçlü; `static_cast<int>(b)` de aynı işi yapar ([support.types.byteops]: `std::to_integer` ona
 eşdeğerdir).
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-11.md`'deki 30 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; ayrılık çıkmadı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
 ## Akıcılık notları

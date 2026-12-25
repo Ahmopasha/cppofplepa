@@ -174,4 +174,15 @@ static_assert(std::string_view{"Zeynep"} < std::string_view{"ahmet"});
 | df0c13c7 | `==`, `!=`, `<`, `<=`, `>`, `>=` ifadelerinin sonucu `bool`'dur. |  doğru |
 | 05a2c4e3 | `std::string` için bu tür `std::size_t`'dir, yani işaretsiz bir tamsayı türüdür; `npos` da bu türdendir (Kısım 20.3): |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-20.md`'deki 12 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, 0dbec951 (satır 5; yeni denetim haklı): Eski tablo 20.3'ü bütünüyle
+  doğru saymış (başlık paragrafı; satır 5: npos "işaretsiz"), cümle o zaman da böyleydi; yeni
+  liste "İşaretsiz bir türdür" cümlesine düzeltilmeli demiş. Hafif: ayrılık kuralda değil
+  cümlenin öznesinde; npos bir tür değil, işaretsiz size_type türünden bir sabittir.
+
 ## Akıcılık notları

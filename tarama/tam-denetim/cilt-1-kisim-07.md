@@ -159,4 +159,25 @@ static_assert(std::is_default_constructible_v<B>);
 notun içindeki cümleye yazmıştı (54e500ac). Kural gereği kalan 19 "doğru" yine de yeniden
 denetlendi, hepsi doğru çıktı.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-1-kisim-07.md`'deki 12 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 2 ayrılık çıktı. 1 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski kararı etkiliyor**, 03af730a (satır 3; kuralda ayrılık yok, seçim): Eski tablo önceki
+  bildirimle birikmeyi ve parametre paketi istisnasını biliyor, "Cilt I için ayrıntı —
+  basitleştirme olarak kabul" deyip cümleyi bilerek bırakmış; yeni liste aynı iki istisna
+  yüzünden cümleyi "eksik" (hafif) saymış. Olgu ortak: ayrılık yalnızca basitleştirmenin kabul
+  edilip edilmeyeceğinde.
+- **İki denetim çelişiyor**, 54e500ac ("İşlem" paragrafı; yeni denetim haklı): Eski tablo (İşlem,
+  12 numaralı iddia) "`inline` olmayan işlevler için bu kural C++17'de yoktu" deyip 7.4'teki
+  Standart Notu'nu ("yalnızca `inline` fonksiyonlar içindi") açmış; yeni liste bunu fazla dar
+  bulmuş (54e500ac, aynı sorun a192d0bd). C++17'de birden çok birimde tanımlanan sınıfların ve
+  fonksiyon şablonlarının tanımları aynı belirteç dizisinden oluşmak zorundaydı; sınıf içinde
+  bildirilen `inline` olmayan üye fonksiyonun varsayılan argümanı da buna girer. Eski sonuç
+  yalnızca isim alanı kapsamındaki şablon olmayan bildirimler için doğru.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

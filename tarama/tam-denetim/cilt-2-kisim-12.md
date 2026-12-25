@@ -324,4 +324,26 @@ int (*q)(int) = fak;      // sentaks hatası
 | bc71d4f6 | Elemanlar adlarıyla anıldığı için de çağrıya L-Value olarak geçer. |  doğru |
 | 33b5bdd2 | Referansla yakalamada `&` en başa gelir: `[&...xs = args]`. |  doğru |
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-12.md`'deki 35 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 3 ayrılık çıktı.
+
+- **Eski kararı etkiliyor**, 3a8eb096 (satır 5; yeni denetim haklı): Yeni liste, `const` olmayan
+  çağrı operatörü sayımında `static` lambdayı eksik buluyor. Eski tablo kuralı kaynak sütununda
+  anmış, ama brief'te "bu metinde kapsam dışı" diye bilerek dışarıda bırakmıştı. Cümle iki hâli
+  sayıp bıraktığı için C++23'te eksik okunuyor.
+- **Eski kararı etkiliyor**, 54207784 (satır 7; yeni denetim haklı): Yeni liste, açık nesne
+  parametreli lambdanın göstericiye dönüşmediğini eksik sayıyor (23abcd06 ve 65f20070 aynı
+  eksik). Panelde CWG2561 bilinerek "dar bir durum, amaç dışı" diye reddedilmişti. Kusur
+  raporundan sonra bu lambdalarda dönüşüm fonksiyonu hiç yok; eski "cümle harfiyen doğru"
+  gerekçesi yalnızca N4950 metnine göre tutuyor.
+- **İki denetim çelişiyor**, 83ff78eb ("İşlem" paragrafı; yeni denetim haklı): Eski denetim
+  "Genelleştirilmiş lambdada bu yol yoktur, çünkü dönüşüm fonksiyonu bir şablondur" cümlesini
+  standart kuralı olarak yazdırmış; yeni liste "gerçekleme" diyor. Standart, dönüşüm fonksiyonu
+  şablonlarının çağrıda aday üretip üretmediğini açıkça söylemiyor. Derleyicilerin reddettiği
+  doğru, ama hüküm açık bir kusur kaydına dayanıyor.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
+
 ## Akıcılık notları

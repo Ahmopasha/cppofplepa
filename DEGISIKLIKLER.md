@@ -8,8 +8,11 @@
   yönteminin temel kuralları. Denetçinin yönergesi `tarama/denetim-yonergesi.md`'de.
 - Aşama 5'e bitirme planı yazıldı (kullanıcı onayı, 2026-12-25): kitabın tamamı bir
   check-list ile baştan denetlenecek. Aylık sekiz kısımlık tarama durdu.
-- Cilt II Kısım 17 check-list ile denetlendi: 213 madde, 51'i düzeltme bekliyor. Kitap metni
-  henüz değişmedi; düzeltmeler hakem sınamasından sonra panelden geçecek.
+- Tam denetimin işaretleme geçişi bitti: iki cildin bütün kısımları, ön metinler ve cilt geçişleri
+  check-list ile denetlendi. 8.330 maddenin 607'si düzeltme bekliyor, 18'i yanlış cümle. Kitap
+  metni henüz değişmedi; düzeltmeler hakem sınamasından sonra panelden geçecek.
+- `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulacak kapsam, karar ve terim
+  konuları.
 
 ### Araçlar
 

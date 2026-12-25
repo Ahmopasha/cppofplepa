@@ -41,7 +41,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d122ed7c | tablo | **Kaynağı devralınabilir**; Kimliği var: X-Value; Kimliği yok: PR-Value | [basic.lval]/1.1, /1.3, /1.5; [dcl.init.ref]/5.3: R-Value referans her iki kategoriye de bağlanır (PR-Value materialization ile). | doğru |
 | e526b911 | tablo | **Kaynağı devralınamaz**; Kimliği var: L-Value; Kimliği yok: *(tanımsız)* | [basic.lval]/1.1, /1.4: L-Value, X-Value olmayan glvalue; dördüncü sınıf yok (/2). | doğru |
 | aa1ac4c9 | cümle | Dördüncü göze karşılık gelen bir kategori yoktur. | [basic.lval]/2: her ifade lvalue, xvalue, prvalue sınıflarından tam birindedir. | doğru |
-| b6859ddb | cümle | Kimliği de olmayan, kaynağı da devralınamayan bir ifade dilde tanımlanmamıştır. | [basic.lval]/1–2: böyle bir sınıf tanımlı değil. | doğru |
+| b6859ddb | cümle | Kimliği de olmayan, kaynağı da devralınamayan bir ifade dilde tanımlanmamıştır. | Hafif: Dördüncü birleşime ayrılmış bir kategori yoktur (önceki cümle doğru), ama böyle ifadeler dilde vardır: türü void olan ifadenin ([basic.lval]/1.2, /5) ve statik olmayan üye fonksiyona nesne üzerinden erişen ifadenin ([expr.ref]/6.3.2) ne kimliği ne devralınacak kaynağı var; standart ikisini de PR-Value sayar. Cümle, bölümün kendi sözleriyle (1.1.5 "Türü void olan ifadeler de PR-Value'dur", 1.1.3 "Nesne üzerinden erişen ifade PR-Value'dur") çelişiyor. | eksik |
 | 516f8094 | cümle | Cilt I'de "R-Value" diye tek kalemde geçen şey aslında bu tablonun **üst satırıdır**: | [basic.lval]/1.5; Cilt I 2.4.2–2.4.3 R-Value'yu bu ikisinin ortak adı olarak kullanıyor. | doğru |
 | cb2906c0 | cümle | **R-Value** = PR-Value ∪ X-Value — kaynağı devralınabilenler | [basic.lval]/1.5: rvalue = prvalue ya da xvalue. | doğru |
 | 8802e254 | cümle | **GL-Value** = L-Value ∪ X-Value — kimliği olanlar | [basic.lval]/1.1, /1.3, /1.4: glvalue = lvalue ∪ xvalue. | doğru |
@@ -72,11 +72,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 017046a3 | cümle | `int&& rr` bildirimindeki `rr`'nin bir ifade olarak L-Value olması, ilk bakışta çelişkili görünür. | Köprü cümlesi; içindeki iddia [expr.prim.id.unqual]/3 ile doğru. | uygun |
 | a7d14819 | cümle | Çelişki değildir: `rr` bir değişkenin adıdır. | [basic.pre]: referans bildirimi değişken tanıtır; [basic.lval]/4 not: adı olan R-Value referans L-Value sayılır. | doğru |
 | 9e57081b | cümle | Değişkenlerin kimliği vardır, ama adları kaynaklarının devralınabileceğini kendiliğinden bildirmez; bu yüzden değişken adları (aşağıdaki `return` ve `throw` istisnası dışında) L-Value'dur. | [expr.prim.id.unqual]/3: değişken adı L-Value, move-eligible ise X-Value; /4 yalnızca return, co_return, throw. | doğru |
-| 9bdb9963 | cümle | (Her isim böyle değildir; örneğin bir numaralandırma sabitinin adı PR-Value'dur.) | [expr.prim.id.unqual]/3: varlık fonksiyon, değişken vb. değilse "prvalue otherwise"; numaralandırıcı sınandı, PR-Value. Terim için 40a08b55'e bakın. | doğru |
+| 9bdb9963 | cümle | (Her isim böyle değildir; örneğin bir numaralandırma sabitinin adı PR-Value'dur.) | Hafif: İddia doğru ([expr.prim.id.unqual]/3.2 "a prvalue otherwise"; test). Ama enumerator'ın sözlükteki ve Cilt I 1.8'deki karşılığı "numaralandırıcı"; burada "numaralandırma sabiti" yazılmış. | biçim |
 | 2de4b0e4 | cümle | Bu yüzden `T&&` parametreli bir fonksiyonun gövdesinde parametreyi başka bir fonksiyona R-Value olarak aktarmak için `std::move` (parametre forwarding reference ise, çağrıya R-Value geldiyse R-Value olarak iletmek için `std::forward`; bkz. Kısım 1.2.1 ve 1.2.5) yazmanız gerekir. | [expr.prim.id.unqual]/3 (ad L-Value); std::move ve std::forward: [forward]. | doğru |
 | dd9161cd | cümle | `return` (ya da *coroutine*'lerde `co_return`; bkz. Kısım 9.2) ile döndürülen ya da `throw` ile atılan yalın bir ad, en içteki fonksiyonun ya da lambdanın içinde bildirilmiş, otomatik ömürlü bir yerel değişkeni ya da parametreyi gösterebilir. | Hafif: "yalın bir ad" parantezli adı dışarıda bırakıyor gibi okunuyor. Standart parantezliyi de kapsar: "id-expression (possibly parenthesized)" ([expr.prim.id.unqual]/4.1–4.2; N4861 [class.copy.elision]/3 de öyle). Kısım 1.2.8 bu bilgi için buraya gönderiyor, ama burada yazmıyor. Kalan parçalar doğru: en içteki fonksiyon/lambda, otomatik ömür, parametre, co_return. | eksik |
 | 669b2c9f | cümle | Bu değişken `volatile` olmayan bir nesneyse ya da (C++20'den itibaren) `volatile` olmayan bir nesne türüne R-Value referanssa ad **taşınmaya uygundur** *(move-eligible)*. | [expr.prim.id.unqual]/4; R-Value referans C++20'de geldi: N4861 [class.copy.elision]/3, P1825R0 (N4659'da yalnızca "non-volatile automatic object"). | doğru |
-| 84d16031 | cümle | `throw`'da bir koşul daha vardır: `throw`'u saran `try` blokları varsa, değişken en içtekinin içinde bildirilmiş olmalıdır; `throw` ile atılan parametreler de C++20'den itibaren bu kapsamdadır. | [expr.prim.id.unqual]/4.2; P1825R0, N4659'daki "other than a function or catch-clause parameter" kaydını kaldırdı. CWG2549 (DR) sonucu değiştirmiyor. try dışındaki değişken ve fonksiyon try bloğundaki parametre sınandı: taşınmıyor. | doğru |
+| 84d16031 | cümle | `throw`'da bir koşul daha vardır: `throw`'u saran `try` blokları varsa, değişken en içtekinin içinde bildirilmiş olmalıdır; `throw` ile atılan parametreler de C++20'den itibaren bu kapsamdadır. | Hafif: İçerik doğru ([expr.prim.id.unqual]/4.2; n4861 [class.copy.elision]/3.2; n4659'da parametreler dışarıda; CWG2549 koşulu değiştirmiyor; testler: throw_param, throw_param_try, throw_param_ftry). Ama sözlükte throw'un karşılığı "hata göndermek"; kitapta "throw ile atılan" yalnızca bu paragrafta geçiyor. | biçim |
 | 5bed91ac | cümle | Bu durumlarda `std::move` gerekmez; C++23'ten itibaren ifade X-Value'dur. | [expr.prim.id.unqual]/3–4 (P2266R3); yalnızca taşınabilir türle return ve throw sınandı. | doğru |
 | 98ff897c | cümle | L-Value referanslar (L-Value argüman almış forwarding reference dahil) ve `static` yerel değişkenler bu kapsamda değildir. | [expr.prim.id.unqual]/4: "variable of automatic storage duration", nesne ya da R-Value referans; static ile sınandı, kopya istiyor. | doğru |
 | 3c361ae0 | not | Standart Notu — C++23 | P2266R3, C++23; N4950 [expr.prim.id.unqual]/3–4 ve [diff.cpp20.expr]/1; N4861'de kural [class.copy.elision]/3'teydi. Gerekçe P2266R3 özetinde. | doğru |
@@ -111,7 +111,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 5141eea1 | kod | 2 satır, ilki: `std::move(moo)                   // L-Value — X-Value değil` | İkisi de sınandı: L-Value. | uygun |
 | 519f8a96 | cümle | **Lambda ifadesi PR-Value'dur:** | [expr.prim.lambda.general]/2. | doğru |
 | 8e7a22db | kod | 1 satır, ilki: `[]() { return 31; }   // PR-Value` | Sınandı: PR-Value. | uygun |
-| 67037885 | cümle | **Sınıf öğelerine erişimde kategori, nesnenin kategorisine bağlıdır:** | Statik olmayan veri elemanı: [expr.ref]/6.2; static istisnası kodda, referans istisnası izleyen cümlede (/6, /6.1). | doğru |
+| 67037885 | cümle | **Sınıf öğelerine erişimde kategori, nesnenin kategorisine bağlıdır:** | Hafif: Kural yalnızca statik olmayan, referans türünden olmayan veri elemanları içindir ([expr.ref]/6.2). Statik eleman örnekte, referans türünden eleman sonraki cümlede ayrılıyor; ama sınıf içindeki numaralandırıcıya nesne üzerinden erişim nesnenin kategorisinden bağımsız olarak PR-Value'dur ([expr.ref]/6.5; test: neco.A) ve bu söylenmiyor. "Öğe" Cilt I 12.2'de üye fonksiyonları da kapsıyor; onlarda da kategori nesneye bağlı değildir ([expr.ref]/6.3). | eksik |
 | 6894514b | kod | 6 satır, ilki: `struct Nec { int x{}; static int sx; };` | Dört ifade de sınandı; [expr.ref]/6.1–6.2, Nec{} için [basic.lval]/7. | uygun |
 | 8af6c56f | cümle | R-Value bir nesnenin non-static veri elemanı **referans türündense**, o erişim ifadesi yine L-Value olur. | [expr.ref]/6: E2 "reference to T" ise E1.E2 L-Value; Nec{..}.r ve std::move(n).r sınandı. | doğru |
 | c96b8a74 | cümle | **Üçlü operatörde** ikinci ve üçüncü operand aynı türden ve aynı kategoriden GL-Value ise sonuç o tür ve kategoridedir (L-Value ya da X-Value). | [expr.cond]/5. | doğru |
@@ -124,7 +124,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 031da454 | cümle | Diğer durumlarda, ifade geçerliyse sonuç PR-Value'dur. | [expr.cond]/6; void operandlar /2.2 (PR-Value). | doğru |
 | 8e5bc11c | cümle | Operandlardan biri `throw` ifadesiyse sonuç diğer operandın türünde ve kategorisindedir: | [expr.cond]/2.1 (CWG1560); ikisi de throw ise /2.2, void PR-Value. X-Value ve PR-Value ile de sınandı. | doğru |
 | 5b6a06df | kod | 7 satır, ilki: `int i{}, j{}, k{};` | Beş satır da sınandı; yorumlar doğru ([expr.cond]/2.1, /5–7). | uygun |
-| 670e862b | cümle | **Virgül operatörünün sonucu, sağ operandın kategorisidir.** Sol operandın kategorisi sonucu etkilemez. | [expr.comma]/1 (yerleşik operatör): "the result is of the same value category as its right operand"; sol operandın değeri atılır. | doğru |
+| 670e862b | cümle | **Virgül operatörünün sonucu, sağ operandın kategorisidir.** Sol operandın kategorisi sonucu etkilemez. | Hafif: Yalnızca yerleşik virgül operatörü için doğru ([expr.comma]/1). Virgül operatörü overload edilebilir; o zaman sonucun kategorisini fonksiyonun geri dönüş türü belirler ([basic.lval]/2 notu, [expr.call]/13; test: int operator,(C,C) ile sağ operand L-Value, sonuç PR-Value). Cilt I 2.4.4 aynı kuralı "yerleşik türler içindir" kaydıyla veriyor, 1.1.1 de "yerleşik &" diyor; burada kayıt yok. | eksik |
 | 15c576fa | başlık | 1.1.3 Köşe durumlar | Hafif: "üçlü operatör" yalnızca burada geçiyor; kitabın öbür yerleri "koşul operatörü (?:)" diyor (Cilt I 1.7, 2.4.4; Cilt II 12.5) ve burada ?: imi de verilmiyor. Aynı dosyada "statik olmayan" ile "non-static", "veri elemanı" ile "öğe" karışık; sözlükte data member "veri elemanı"dır. | biçim |
 
 ## 1.1.4 `decltype` ile ilişkisi
@@ -135,7 +135,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | dc69d20b | cümle | `decltype` operatörünün sonucu, operandının **isim mi ifade mi** olduğuna göre değişir. | [dcl.type.decltype]/1.1–1.3 (parantezsiz ad/üye erişimi) ve /1.4–1.6 (öbür ifadeler); kesin biçimi izleyen cümlede. | doğru |
 | 761d1143 | cümle | Değer kategorisinin dile en doğrudan yansıdığı yer burasıdır. | Yazarın değerlendirmesi. | uygun |
-| c560b2aa | cümle | Operand parantezsiz bir **isim** ya da parantezsiz bir sınıf üyesi erişimiyse (`s.m`, `p->m`), sonuç o ismin ya da üyenin bildirildiği türdür: | [dcl.type.decltype]/1.2–1.3; const nesne üzerinden erişimde de üyenin bildirilen türü (sınandı). Yapısal bağlama adı /1.1'de ayrı; türü Cilt I 4.7 ve Cilt II 4.14'te anlatılıyor. | doğru |
+| c560b2aa | cümle | Operand parantezsiz bir **isim** ya da parantezsiz bir sınıf üyesi erişimiyse (`s.m`, `p->m`), sonuç o ismin ya da üyenin bildirildiği türdür: | Hafif: Eski tablonun bulgusu (2026-10, satır 15). Yapısal bağlama adında `decltype` bu kurala uymaz, başvurulan türü verir ([dcl.type.decltype]/1.1; iki derleyicide sınandı). 2026-10'da yazar kararıyla dışarıda kalmıştı, çünkü konu kitapta yoktu; artık Cilt I 4.7 ve Cilt II 4.14'te var. Kararın geri alınması kullanıcıya sorulacak. | eksik |
 | 1bc86bd4 | kod | 6 satır, ilki: `int x = 10;` | b ve c satırları iki derleyicide de hata; [dcl.init.ref]/3. | uygun |
 | 83ab0c6e | cümle | Operand parantezsiz bir **isim** ya da parantezsiz bir sınıf üyesi erişimi (`s.m`, `p->m`) **değilse**, ifadenin değer kategorisine bakılır: | [dcl.type.decltype]/1.4–1.6. | doğru |
 | 3cba0876 | tablo | İfadenin kategorisi: PR-Value; `decltype` sonucu: `T` | [dcl.type.decltype]/1.6. | doğru |
@@ -153,25 +153,25 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 114f3c50 | cümle | C++17 öncesinde sınıf türünden bir PR-Value, geçici bir nesneyi temsil ediyordu. | N4140 [basic.lval]/1.4–1.5, [class.temporary]/1; P0135R0. | doğru |
-| f44b8ddd | cümle | C++17 ile tanım değişti: **PR-Value artık bir nesne değil, bir nesneye ilk değer vermek ya da bir işlecin operandının değerini hesaplamak için kullanılan bir reçetedir.** | N4659 [basic.lval]/1.2 ve N4950 [basic.lval]/1.2: "initializes an object or computes the value of an operand of an operator"; P0135R1. "İşleç" için d1a711d9'a bakın. | doğru |
+| f44b8ddd | cümle | C++17 ile tanım değişti: **PR-Value artık bir nesne değil, bir nesneye ilk değer vermek ya da bir işlecin operandının değerini hesaplamak için kullanılan bir reçetedir.** | Hafif: İddia doğru ([basic.lval]/1.2, P0135R1). Ama kitap operator için "operatör" kullanıyor (bu bölümde "üçlü operatör", "virgül operatörü"); "işleç" bütün kitapta yalnızca üç yerde geçiyor, biri burası. | biçim |
 | 37bc8e76 | cümle | Türü `void` olan ifadeler de PR-Value'dur; bunlar bir nesneye ilk değer vermez. | [basic.lval]/1.2, /5 (void PR-Value'nun sonucu ve sonuç nesnesi yok), /9. | doğru |
 | cb0bd282 | cümle | PR-Value'nun ilk değer verdiği nesneye *result object* denir. | [basic.lval]/5. | doğru |
-| 113e867d | cümle | Bu nesne PR-Value ile (cv nitelemesi dışında) aynı türden bir değişken, fonksiyon parametresi ya da geri dönüş değeriyse PR-Value onu doğrudan kurar; standart arada başka bir nesne gerektirmez. | [dcl.init.general]/16.6.1; [stmt.return]/2, [expr.call]/6. [class.temporary]/3 gerçeklemeye geçici nesne izni verir; "gerektirmez" bunu dışlamıyor. | doğru |
+| 113e867d | cümle | Bu nesne PR-Value ile (cv nitelemesi dışında) aynı türden bir değişken, fonksiyon parametresi ya da geri dönüş değeriyse PR-Value onu doğrudan kurar; standart arada başka bir nesne gerektirmez. | Hafif: Fonksiyon parametresi ve geri dönüş değeri için [class.temporary]/3'teki istisna söylenmiyor: uygun kopyalayan/taşıyan kurucularının hepsi trivial, sonlandırıcısı trivial ya da silinmiş sınıflarda gerçekleme araya geçici nesne koyabilir; o zaman nesneyi PR-Value doğrudan kurmaz. "Standart gerektirmez" bunu dışlamıyor ama "doğrudan kurar" istisnasız; Kısım 3.3 bunu "doğrudan kurma kuralının istisnası" diye anlatıyor. Kuralın kendisi: [dcl.init.general]/16.6.1. | eksik |
 | c1fb91e3 | cümle | Ancak bir **geçici** nesne gerektiğinde reçete o geçici nesneye dönüştürülür. | [conv.rval]/1, [class.temporary]/2. | doğru |
 | 34770467 | cümle | Buna *materialization* denir ve bir PR-Value → X-Value dönüşümüdür. | [conv.rval]/1: "A prvalue of type T can be converted to an xvalue of type T". | doğru |
 | 7b42cff8 | cümle | Materialization başlıca şu durumlarda olur: PR-Value bir referansa bağlanırken, sınıf türündeki bir PR-Value'nun bir üyesine erişilirken, dizi türündeki bir PR-Value indislenirken ya da göstericiye dönüştürülürken, küme parantezli bir listeden `std::initializer_list` kurulurken ve `void` türünden olmayan bir PR-Value'nun değeri atılırken *(discard)*. | Hafif: "bir üyesine erişilirken" fazla geniş. CWG2813 (DR, Mart 2024) [class.temporary]/2 notunu "certain member accesses" diye daralttı: açık nesne parametreli üye fonksiyon değerle alınıyorsa (Kısım 12.6) X{}.f() materialization yapmaz, PR-Value parametreyi doğrudan kurar (kopyası silinmiş X ile iki derleyicide sınandı). Öbür durumlar doğru: [class.temporary]/2.1, 2.3, 2.4, 2.6, [conv.array], [expr.sub], [expr.context]/2. | eksik |
 | 8ea5a579 | kod | 11 satır, ilki: `class Myclass {` | İki derleyicide C++17/23 ile derlendi; çıktı iki kez "Myclass(int)", nesne başına bir. | uygun |
 | a9b42f6a | cümle | C++17 öncesinde bu kod, kopyalayan kurucu işlev `delete` edildiği için sentaks hatası verirdi. | N4140 [class.temporary]/1, [class.copy]; C++11 ve C++14 kiplerinde iki derleyicide de silinmiş kurucu hatası. | doğru |
 | e93167b0 | cümle | Artık vermiyor; PR-Value'lar `mx`'i ve `my`'yi doğrudan kurar, kopyalanacak bir ara nesne hiç oluşmaz. | [dcl.init.general]/16.6.1; kopyalayan kurucu silinmiş (uygun değil) olduğu için [class.temporary]/3 izni de yok. Çıktı doğruladı. | doğru |
-| 6baece48 | not | Standart Notu — C++17 | P0135R1, C++17; N4140 ile N4659 [basic.lval]/1 karşılaştırıldı. Gerekçe P0135R0'da. | doğru |
+| 6baece48 | not | Standart Notu — C++17 | Hafif: Sürüm (C++17, P0135R1) ve "Neden değişti" (P0135R0: eleme gerçeklemenin tercihindeydi, değer kategorileri yeniden tanımlandı) doğrulandı. Ancak "C++17 ile" bölümündeki "kopyalayan veya taşıyan kurucu işlevin çağrılabilir olması gerekmez" sözünün throw istisnası yok: hata nesnesi PR-Value'dan kurulsa da kurucu silinmemiş ve erişilebilir olmalıdır ([except.throw]/5). Kısım 3.2, 3.3 ve 3.7 istisnayı veriyor. | eksik |
 | 7adc4646 | cümle | **C++17 öncesi:** Sınıf türünden bir PR-Value geçici bir nesneyi temsil eder. | N4140 [basic.lval]/1.4–1.5, [class.temporary]/1. | doğru |
 | 361bc544 | cümle | Yukarıdaki gibi kodlarda kopyalayan veya taşıyan kurucu işlevin *çağrılabilir olması* gerekir. | N4140 [class.temporary]/1: geçici nesnenin oluşması elense de anlamsal kısıtlara uyulmalı; C++14'te derlenmedi. | doğru |
 | 156f6bb3 | cümle | Standart çağrının elenmesine izin verir, ama bunu garanti etmez. | N4140 [class.copy]/31: "an implementation is allowed to omit". | doğru |
-| 89c922b6 | cümle | **C++17 ile:** PR-Value bir reçetedir ve ilk değer verdiği nesne aynı türdense onu doğrudan kurar; standart arada başka bir nesne gerektirmez. | N4659 [basic.lval]/1.2, N4950 [dcl.init.general]/16.6.1. | doğru |
+| 89c922b6 | cümle | **C++17 ile:** PR-Value bir reçetedir ve ilk değer verdiği nesne aynı türdense onu doğrudan kurar; standart arada başka bir nesne gerektirmez. | Hafif: 113e867d'deki kuralın daha gevşek yinelemesi: "(cv nitelemesi dışında)" kaydı düşmüş (const T bir nesne de T PR-Value'suyla doğrudan kurulur, [dcl.init.general]/16.6.1) ve parametre ile dönüş nesnesindeki [class.temporary]/3 istisnası (Kısım 3.3) söylenmiyor. | eksik |
 | 076501c0 | cümle | Geçici bir nesne gerektiğinde, materialization ile oluşur. | [conv.rval]/1, [class.temporary]/2. | doğru |
 | faef280e | cümle | Kopyalayan veya taşıyan kurucu işlevin çağrılabilir olması **gerekmez**. | Yukarıdaki gibi kodlar için: [dcl.init.general]/16.6.1; kopyası silinmiş sınıfla sınandı. throw istisnası 3.3'te. | doğru |
 | 8bc5e483 | cümle | **Neden değişti:** Kopyalamanın elenmesi gerçeklemenin tercihine bırakılmış bir optimizasyondu. | P0135R0: elenip elenmeyeceği gerçeklemeye kalıyordu; N4140 [class.copy]/31. | doğru |
-| 29fd5c27 | cümle | Değer kategorisinin tanımı değiştirilerek, PR-Value'nun aynı türden bir nesneye ilk değer verdiği durumlarda bu optimizasyon olmaktan çıkarıldı ve dilin garantisi haline getirildi. | P0135R0: "not by eliding a copy, but by reworking the definition of the value categories"; P0135R1. | doğru |
+| 29fd5c27 | cümle | Değer kategorisinin tanımı değiştirilerek, PR-Value'nun aynı türden bir nesneye ilk değer verdiği durumlarda bu optimizasyon olmaktan çıkarıldı ve dilin garantisi haline getirildi. | Hafif: Gerekçe P0135R0/R1'e uyuyor, ama "dilin garantisi" istisnasız söylenmiş: [class.temporary]/3, trivial kopyalanan sınıflarda parametre ve dönüş nesnesi için araya geçici nesne konmasına hâlâ izin veriyor. Kısım 3.2 ("istisna: Kısım 3.3") ve 3.3 bunu açıkça ayırıyor. | eksik |
 | 13ee3f1a | cümle | Bunun doğrudan devamı zorunlu kopyalama eliminasyonu ile RVO/NRVO ayrımıdır: Kısım 3. | Kısım 3 iki türü ve RVO/NRVO ayrımını anlatıyor. | uygun |
 | 21cad4b6 | atıf | Cilt II, Kısım 3 | Kısım 3 açıldı (3.2–3.4). | uygun |
 | d1a711d9 | başlık | 1.1.5 C++17: PR-Value artık bir nesne belirtmiyor | Hafif: f44b8ddd'deki "işleç" kitabın geri kalanında (ve sözlükte) "operatör"dür. materialization ve result object sözlükte var. | biçim |
@@ -189,7 +189,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | fbccdd9c | tablo | Argümanın kategorisi: R-Value; `T&`: X; `const T&`: 3; `T&&`: 1; `const T&&`: 2 | [dcl.init.ref]/5.2–5.3; [over.ics.rank]/3.2.3 (&& önce), /3.2.6 (daha az cv önce); sınandı. | doğru |
 | 2ebd00d6 | tablo | Argümanın kategorisi: const R-Value; `T&`: X; `const T&`: 2; `T&&`: X; `const T&&`: 1 | [dcl.init.ref]/5.2–5.3 (cv düşürülemez); [over.ics.rank]/3.2.3; sınandı. | doğru |
 | 55453a9d | kod | 12 satır, ilki: `struct S {};` | İki derleyicide çalıştırıldı; dört yorum da doğru. | uygun |
-| dd44b098 | cümle | Tablodan çıkan tasarım kuralı, Cilt I, Kısım 2.4.6'daki tavsiyenin gerekçesidir: `const T&` her şeye bağlandığı için güvenli varsayılandır, `T&&` ise yalnızca kaynağı devralınabilir olanları yakalar. | [dcl.init.ref]/5; Cilt I 2.4.6'daki öneriyle uyumlu (tablodaki dört satır için). | doğru |
+| dd44b098 | cümle | Tablodan çıkan tasarım kuralı, Cilt I, Kısım 2.4.6'daki tavsiyenin gerekçesidir: `const T&` her şeye bağlandığı için güvenli varsayılandır, `T&&` ise yalnızca kaynağı devralınabilir olanları yakalar. | Hafif: `const T&` her şeye bağlanmaz: `volatile` nitelikli bir T (L-Value da R-Value da) `const T&`ye bağlanamaz ([dcl.init.ref]/5.4.3; örnekteki `const int& r2 = cvi; // error`; iki derleyicide sentaks hatası). Bölümün kendisi 1.2.4'te bir volatile istisnası veriyor, burada kural istisnasız yineleniyor. Ayrıca `T&&`, türü farklı ama T'ye dönüştürülebilen bir L-Value argümanı da geçici nesne üzerinden kabul eder (Cilt I 2.4.5 bunu söylüyor) | eksik |
 | 70a833bd | cümle | `const T&&` *overload*'u pratikte nadiren yazılır. | Yazarın değerlendirmesi. | uygun |
 | a2445627 | cümle | Yazıldığı yer, `const` bir nesnenin taşınmaya çalışıldığı durumu ayırt etmek istediğiniz zamandır. | Hafif: tek kullanım gibi yazılmış. Standart kütüphanenin kendi const T&& overload'ları başka amaçlıdır: std::ref, std::cref ([functional.syn]) ve std::as_const ([utility.syn]) bunu = delete ederek const olsun olmasın bütün R-Value'ları reddeder. | eksik |
 | 04a11b17 | atıf | Cilt I, Kısım 2.4.6 | Cilt I 2.4.6 parametre seçimini anlatıyor. | uygun |
@@ -228,9 +228,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | cefc3cd9 | cümle | Bir fonksiyon şablonunda, çağrıdan çıkarılan ve cv nitelemesiz bir şablon parametresi için yazılan `T&&`, ikincisinin özel bir kullanımına karşılık gelir: | [temp.deduct.call]/3: cv nitelemesiz şablon parametresine R-Value referans; "fonksiyon şablonunda" kaydı CTAD istisnasını dışarıda bırakıyor. | doğru |
 | 5507b28b | kod | 3 satır, ilki: `template<typename T>` | Yorumlar doğru; [temp.deduct.call]/3, [dcl.ref]/2. | uygun |
 | 7a4cb9d0 | cümle | İkisi de türü bakımından R-Value referanstır; fark, `T`'nin nasıl çıkarıldığındadır. | [temp.deduct.call]/3 ("a forwarding reference is an rvalue reference to..."), [dcl.ref]/2; N4164 §1.1. | doğru |
-| 68d794a9 | cümle | `bar` yalnızca R-Value alır. | [dcl.init.ref]/5.3 ve 5.4.4: Myclass türünden L-Value bağlanmaz. Başka türden L-Value'nun dönüşümle geçici nesneye bağlanması Cilt I 2.4.5'te anlatılıyor. | doğru |
+| 68d794a9 | cümle | `bar` yalnızca R-Value alır. | Hafif: `Myclass&&` parametresi aynı türden (ya da türemiş) L-Value'yu reddeder; türü farklı ama Myclass'a dönüştürülebilen bir L-Value argüman geçerlidir, parametre oluşan geçici nesneye bağlanır ([dcl.init.ref]/5.3.2, 5.4.1-5.4.2; `double&& rrd3 = i3` örneği; test: `operator Myclass()` olan sınıftan L-Value ve `std::string&&`e `const char*` L-Value iki derleyicide geçerli). Cilt I 2.4.5 kuralı "aynı türden L-Value" diye sınırlıyor; burada sınırsız yineleniyor | eksik |
 | 70ce453b | cümle | `foo`'da ise argüman L-Value olduğunda `T` bir L-Value referans türüne çıkarılır ve referans çökmesiyle (bkz. Kısım 1.2.2) parametre L-Value referans olur. | [temp.deduct.call]/3 ("lvalue reference to A" kullanılır) ve [dcl.ref]/6; test (iki derleyici). | doğru |
-| da2e0e4a | cümle | Böylece `foo`, `const` olsun olmasın, hem L-Value hem R-Value argümanları kabul eder. | [temp.deduct.call]/3 ve Example 4; dört birleşim test edildi. Bit alanı L-Value'su istisnadır ([dcl.init.ref]/5.1.1); sadeleştirme sayıldı, 1.2.7 "hemen her ifade" diyor. | doğru |
+| da2e0e4a | cümle | Böylece `foo`, `const` olsun olmasın, hem L-Value hem R-Value argümanları kabul eder. | Hafif: Eski tablonun bulgusu (2026-10, satır 26). `const` olmayan bit alanı L-Value'dur ama `T&&`'e bağlanamaz ([dcl.init.ref]/5.1.1, [class.bit]/3; `foo(s.b)` iki derleyicide de hata). 2026-10'da yazar kararıyla dışarıda kalmıştı, çünkü bit alanı kitapta yoktu; artık Cilt I 12.11'de var. Kararın geri alınması kullanıcıya sorulacak. | eksik |
 | a0a8e144 | cümle | Küme parantezli bir ilk değer listesi ise bu yolla geçirilemez; ondan `T` çıkarılamaz. | [temp.deduct.call]/1 ve [temp.deduct.type]/5.6: çıkarılmayan bağlam; test: sentaks hatası. | doğru |
 | fa008964 | cümle | Bu kullanıma standart metninde **forwarding reference** denir. | [temp.deduct.call]/3; terim N4659'dan (C++17) beri metinde, N4140'ta yok. | doğru |
 | 39b849f0 | cümle | Literatürde **universal reference** adı da yaygındır; ikisi aynı şeydir. | N4164 §1.1 ve §3.1: aynı yapının iki adı, "universal reference" S. Meyers'ın yaygınlaştırdığı ad. | doğru |
@@ -287,7 +287,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 055e3411 | cümle | Öyleyse fark nedir? | Soru cümlesi. | uygun |
 | 42726035 | cümle | Fark, **gövdenin içinde** ortaya çıkar. | Geçiş cümlesi. | uygun |
 | 44609b88 | cümle | `const T&` parametreli fonksiyonun gövdesinde argümanın değer kategorisi ve `const`luğu **kaybolmuştur**; elinizde yalnızca "bir şeye `const` referans" vardır. | [temp.deduct.call]/3 Example 3: f(5) ve f(i) aynı f<int>(const int&); test: const olan ve olmayan argümanda T aynı. | doğru |
-| c89bcb5b | cümle | `T&&` parametreli fonksiyonun gövdesinde ise bu iki bilgi `T`'nin içinde korunur. | [temp.deduct.call]/3; 1.2.3 tablosu ve testi. | doğru |
+| c89bcb5b | cümle | `T&&` parametreli fonksiyonun gövdesinde ise bu iki bilgi `T`'nin içinde korunur. | Eski tablonun bulgusu (2026-10, satır 31). `T` değer kategorisini değil yalnızca L-Value/R-Value ayrımını taşır: PR-Value ile X-Value aynı `T`'yi verir ([temp.deduct.call]/3; iki derleyicide sınandı). 1.2.3 düzeltilmişti; bu cümle onunla çelişiyor. | eksik |
 | f5a31fdd | cümle | Bilgiyi korumak tek başına bir amaç değildir. | Anlatım cümlesi. | uygun |
 | cc3c40f5 | cümle | Amaç, o bilgiyi **bir sonraki fonksiyona aktarabilmektir.** | Anlatım cümlesi; [forward]/1 ile uyumlu. | uygun |
 | 71cba015 | başlık | 1.2.4 Neden `const T&` yetmiyor | Başlık içerikle uyumlu. | uygun |
@@ -299,7 +299,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 71499b19 | cümle | Aktarmanın önünde bir engel var. | Geçiş cümlesi. | uygun |
-| 9581781d | cümle | `arg` bir değişken adıdır ve Kısım 1.1.2'de görüldüğü gibi değişken adları (`return` ve `throw` istisnası dışında) L-Value'dur. | [expr.prim.id.unqual]/3–4: değişken adı L-Value, taşınmaya uygunsa X-Value; co_return 1.1.2'de söyleniyor. | doğru |
+| 9581781d | cümle | `arg` bir değişken adıdır ve Kısım 1.1.2'de görüldüğü gibi değişken adları (`return` ve `throw` istisnası dışında) L-Value'dur. | Hafif: İstisna listesi eksik: `co_return` da taşınmaya uygunluk bağlamıdır ([expr.prim.id.unqual]/4.1; test: `co_return arg;` yalnızca taşınabilen parametreyi X-Value olarak iletiyor). Atıf yapılan 1.1.2 `co_return`'ü sayıyor; burada istisna yalnızca `return` ve `throw` diye yineleniyor | eksik |
 | 572f57f7 | cümle | Parametrenin türü `Myclass&&` olsa bile, gövdede `arg` yazdığınızda elde ettiğiniz ifade L-Value'dur. | [expr.type]/1, [basic.lval]/4 Note 3 ve Example 1 (ar L-Value). | doğru |
 | b9e875ba | kod | 5 satır, ilki: `template<typename T>` | Hafif: "bar hep kopyalar" yorumu kendi başına doğru değil. arg'ın L-Value olması kopyalamayı gerektirmez: bar const T& alıyorsa kopya oluşmaz; bölümde (1.2.1) bildirilen tek bar olan bar(Myclass&&) ile ise çağrı sentaks hatasıdır ([dcl.init.ref]/5.4.4; test). Kopyalama ancak bar değerle alıyorsa ya da kopyalayan/taşıyan overload'ları varsa olur ve bu söylenmemiş. | sorun |
 | 2d1f3b8d | cümle | `std::forward` bu bilgiyi geri kazandırır. | [forward]/3. | doğru |
@@ -313,7 +313,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ab1e7509 | cümle | İletilen çağrıda ise parametre bu X-Value'dan kurulur ve kurucuyu *overload resolution* seçer (çoğu durumda taşıyan kurucu; taşıyan kurucu `const` olmayan bir R-Value referans alıyorsa ve X-Value `const` ise kopyalayan kurucu). | [dcl.init.general]/16.6.2 ve 16.6.2.1; const X-Value'nun T&& kurucusuna bağlanamaması [dcl.init.ref]/5.3, 5.4.3. | doğru |
 | b073efea | cümle | Seçilen kurucu silinmiş ya da erişilemezse çağrı sentaks hatasıdır. | [dcl.fct.def.delete]/2, [class.access]; test: silinmiş kurucuda iki derleyici de sentaks hatası verdi. | doğru |
 | 66162ee4 | cümle | `0` sabiti iletildiğinde artık boş gösterici sabiti sayılmaz; iletilen ifade `arg` parametresini gösteren bir X-Value'dur, değeri sıfır olan bir tamsayı değişmezi değildir. | Hafif: iddia doğru ([conv.ptr]/1: boş gösterici sabiti değeri sıfır olan "integer literal"dır; test: iletilen 0 int*'a dönüşmüyor). Terim tutarsız: "tamsayı değişmezi" kitapta yalnızca burada geçiyor; literal karşılığı her yerde "sabit" (Cilt I 2.8 ve 28.2, aynı cümledeki "0 sabiti"), "değişmez" başka anlamda kullanılıyor. | biçim |
-| ed800006 | cümle | Küme parantezli ilk değer listeleri iletilemez. | [temp.deduct.call]/1, [temp.deduct.type]/5.6; test. | doğru |
+| ed800006 | cümle | Küme parantezli ilk değer listeleri iletilemez. | Hafif: Genel yazılmış, ama forwarding reference parametresinin şablon parametresinin varsayılan argümanı varsa küme parantezli liste geçirilebilir: çıkarım yapılamaz, varsayılan tür kullanılır ve oluşan nesne iletilir ([temp.deduct.call]/1, [utility.exchange]: `class U = T`, `U&& new_val`). Aynı cildin 2.9 bölümü tam bunu (`std::exchange(v, {})`) anlatıyor; istisna burada söylenmiyor. Test: iki derleyicide geçerli | eksik |
 | 5793e509 | cümle | Standart kütüphanedeki kanonik örneği kapların `emplace` fonksiyonlarıdır. | Örnek seçimi; [sequence.reqmts]/20–22 ile uyumlu. | uygun |
 | ab5bc928 | cümle | `emplace`'e geçirdiğiniz argümanlar, kabın içinde oluşturulacak nesnenin kurucu işlevine, L-Value mı R-Value mi oldukları ve `const`lukları bozulmadan iletilir. | [sequence.reqmts]/22: "Inserts an object of type T constructed with std::forward<Args>(args)..." | doğru |
 | 13e2500f | cümle | İki kullanım kuralı vardır. | Geçiş cümlesi. | uygun |
@@ -331,7 +331,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 72bc7385 | cümle | Bu, konunun en çok hata yapılan yeridir. | Yazarın değerlendirmesi. | uygun |
 | 574cbd59 | cümle | `&&` yazılışı forwarding reference için yeterli değildir; **tür çıkarımı o parametre için, o çağrıdan yapılıyor olmalıdır.** | Hafif: kalın yazılan ölçüt gerekli ama yeterli değil ve CTAD istisnası hiç söylenmemiş. Sınıf şablonunun kurucusundaki T&&, T o çağrıdan CTAD ile çıkarılsa bile forwarding reference değildir ([temp.deduct.call]/3, Example 4 #1). template<class T> struct W { W(T&&); }; için int x; W w(x); iki derleyicide sentaks hatası. f3'ün gerekçesi ("çağrıda çıkarılmıyor") okura tersini düşündürür; 4.7'de de yok. | eksik |
-| 79abf416 | cümle | Aşağıdakilerin hiçbiri forwarding reference değildir, hepsi düz R-Value referanstır: | [temp.deduct.call]/3; f1, f2, f3 L-Value argümanla sınandı (sentaks hatası). f3 için T'nin kendisi L-Value referans olursa parametre çöker; bildirilen biçim yine R-Value referanstır. | doğru |
+| 79abf416 | cümle | Aşağıdakilerin hiçbiri forwarding reference değildir, hepsi düz R-Value referanstır: | Hafif: "Hiçbiri forwarding reference değildir" doğru; "hepsi düz R-Value referanstır" `f3` ve `f1` için koşulsuz doğru değil. Sınıf bir L-Value referans türüyle örneklenirse (`Myclass<int&>`) `f3`'ün `T&&` parametresi referans çökmesiyle `int&` olur ve yalnızca L-Value alır; `f1<int&>` açıkça yazılınca da parametre `int&`dir ([dcl.ref]/1, /6). Kural 1.2.2'de anlatılmış, istisna burada anılmıyor. Test: static_assert ve çağrılar iki derleyicide | eksik |
 | 24d1bff3 | kod | 10 satır, ilki: `template<typename T>` | Dört örnek de doğru; [temp.deduct.call]/3, [dcl.ref]/2. | uygun |
 | ff13fccc | cümle | Üçüncüsü özellikle sinsidir: `Myclass<int>` nesnesi oluşturulduğunda `T` çoktan `int` olmuştur, dolayısıyla `f3`'ün parametresi `int&&`'dir. | [temp.inst]: sınıf özelleştirmesi örneklenince T = int; [temp.deduct.call]/3. Test: f3(x) sentaks hatası. | doğru |
 | b7b42cf4 | cümle | Aynı sınıfın üye fonksiyonunu forwarding reference yapmak için ona **kendi** şablon parametresi verilmelidir: | Hafif: "üye fonksiyonunu forwarding reference yapmak" özneyi karıştırıyor; forwarding reference fonksiyonun değil parametresinin niteliğidir ([temp.deduct.call]/3). Söylenen çözüm doğru. | biçim |
@@ -373,7 +373,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 5feac93d | cümle | `return m;` nesneyi değerle döndürür; `return (m);` içindeki `(m)` ise isim kuralının dışında kalır ve parantez `m`'nin taşınmaya uygunluğunu (Kısım 1.1.2) etkilemediği için C++23'ten itibaren X-Value'dur. | [dcl.type.decltype]/1.3–1.4, [expr.prim.id.unqual]/4.1 ("possibly parenthesized"), [class.copy.elision]/3 Example 2 (h2, h3); C++20'de L-Value (N4861). | doğru |
 | 86d7a14d | cümle | `f7`'de de belirleyici olan parantezdir: `return Myclass{}.i;` parantezsiz üye erişimi olduğu için `int` döndürürdü; parantezli biçim ise X-Value olduğu için `int&&` verir ve `return` deyimindeki tam ifadenin sonunda yok edilen geçici nesnenin üyesine referans döndürür. | [dcl.type.decltype]/1.3–1.4, [expr.ref]/6.2, [class.temporary]/4 ve 6.11, [stmt.return]/5; CWG2813 veri elemanı erişimini değiştirmiyor; test (f7, parantezsiz biçim). | doğru |
 | f1e70a4b | cümle | Geri dönüş türü `auto` olsaydı parantezin bir etkisi olmazdı. | [dcl.type.auto.deduct]/3, [expr.prim.paren]/1; test: auto ile iki yazım da aynı tür. | doğru |
-| d14fc9f1 | cümle | **Asıl kullanım yeri, başka bir fonksiyonu çağırıp sonucunu olduğu gibi geri veren fonksiyonlardır.** Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir; sonucun türünü ve değer kategorisini bozmadan döndürmeye de *perfect returning* denir. | Kullanım önerisi ve terim tanıtımı; sözlükte var. | uygun |
+| d14fc9f1 | cümle | **Asıl kullanım yeri, başka bir fonksiyonu çağırıp sonucunu olduğu gibi geri veren fonksiyonlardır.** Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir; sonucun türünü ve değer kategorisini bozmadan döndürmeye de *perfect returning* denir. | Hafif: Eski tablonun bulgusu (2026-10, satır 34). Mükemmel gönderim PR-Value'yu olduğu gibi iletmez, X-Value olarak iletir ([class.temporary]/2.1, [dcl.init.general]/16.6.1; aracıyla çağrıda bir taşıma var, doğrudan çağrıda yok, iki derleyicide sınandı). 1.2.5 düzeltilmişti; bu cümle oraya atıf veriyor. | eksik |
 | 6bf1a8ab | cümle | (`Args&&... args` bir parametre paketidir; bkz. Kısım 4.5.) | 4.5 parametre paketini anlatıyor. | uygun |
 | 4b36873b | kod | 5 satır, ilki: `template<typename F, typename... Args>` | Derlendi; dört dönüş türüyle sınandı. | uygun |
 | be7257e2 | cümle | `f` `int&` döndürüyorsa `cagir` da `int&`, `int` döndürüyorsa `int`, `int&&` döndürüyorsa `int&&` döndürür; `f`'nin geri dönüş türü `void` ise `cagir`'ınki de `void` olur. | [expr.call]/13, [dcl.type.decltype]/1, [dcl.type.auto.deduct]/2.1 (void); dört durum static_assert ile sınandı. | doğru |
@@ -404,6 +404,58 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 
 ## Test kodları
+
+### Test 4 — c89bcb5b: `T`, PR-Value ile X-Value'yu ayırmaz
+
+```cpp
+#include <type_traits>
+#include <utility>
+template <typename T> constexpr int tur(T&&) { return std::is_same_v<T, int> ? 1 : 2; }
+constexpr int hepsi()
+{
+    int y = 0;
+    return tur(5) * 100 + tur(std::move(y)) * 10 + tur(y);
+}
+static_assert(hepsi() == 112);   // PR-Value ve X-Value: T = int; L-Value: T = int&
+```
+
+### Test 5 — da2e0e4a, 68d794a9, 670e862b: bit alanı, dönüşen L-Value ve overload edilmiş virgül
+
+```cpp
+#include <string>
+#include <type_traits>
+struct S { unsigned b : 3; };
+template <typename T> void foo(T&&) {}
+void bar(std::string&&) {}
+struct V {};
+int operator,(V, V) { return 0; }
+int main()
+{
+    S s{};
+    foo(s.b);               // sentaks hatası
+    const char* p = "ab";   // p bir L-Value
+    bar(p);                 // geçerli: dönüşümün geçici nesnesine bağlanır
+    V v;
+    static_assert(!std::is_reference_v<decltype((v, v))>);   // sağ operand L-Value, sonuç PR-Value
+}
+```
+
+### Test 6 — ed800006, 79abf416: varsayılan argümanlı parametre ve referans çökmesi
+
+```cpp
+#include <utility>
+#include <vector>
+template <typename T> struct Sinif { void f3(T&&) {} };
+int main()
+{
+    std::vector<int> v{1, 2};
+    std::exchange(v, {});   // U = T varsayılan argümanı: liste geçirilebilir
+    int x = 0;
+    Sinif<int&> n;
+    n.f3(x);                // f3'ün parametresi int& oldu
+    n.f3(5);                // sentaks hatası
+}
+```
 
 ### Test 1 — 9117aa4a: yalnızca `const`'u farklı iki operand sentaks hatası değildir (CWG 2865)
 
@@ -467,5 +519,46 @@ void dene()
 | 7ae7f12b | `T`'ye bakarak koşullu bir dönüşüm yapar: `T` referans türüne çıkarılmışsa ifadeyi L-Value olarak, çıkarılmamışsa R-Value olarak geçirir. |  doğru |
 | 8d191225 | **C++23 öncesi:** Taşınmaya uygun ad L-Value'dur; örtülü taşıma kuralı uygulanır (bkz. Kısım 3.4). |  doğru |
 | caecfd4b | Ortaya çıkan: `T&  &&`; Çöker: `T&` |  doğru |
+
+İkinci göz temizdi, ama eski tabloyla karşılaştırma bu kısımda dört cümlenin düştüğünü gösterdi. Bu
+yüzden kalan 131 "doğru" iddia yeniden denetlendi: 115'i doğru, biri uygun, 15'i hafif sorunlu çıktı.
+Denetçiden bu kez, istisnası kitabın başka yerinde anlatılan cümleleri de yazması istendi.
+
+Verilmeyen bir cümlede gözlem (1.1.5): "sınıf türündeki bir PR-Value'nun bir üyesine erişilirken"
+sözü CWG 2813'ten (kusur raporu, Mart 2024) sonra geniş kalıyor; açık nesne parametresini değerle
+alan üye fonksiyonun çağrısında geçici nesne gerekmez.
+
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-10/cilt-2-kisim-01.md`'deki 41 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 5 ayrılık çıktı. 7 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **Eski sorun duruyordu**, c89bcb5b (satır 31; eski denetim haklı): Eski tablo `T`'nin değer
+  kategorisini değil yalnızca L-Value/R-Value ayrımını taşıdığını bulmuştu; 1.2.3 düzeltilmiş
+  (5ac0f290), ama 1.2.4 hâlâ argümanın "değer kategorisi" bilgisinin `T`'nin içinde korunduğunu
+  söylüyor. Yeni liste cümleye "doğru" demiş; cümle 1.2.3 ile de çelişiyor. Öneri: "L-Value mı
+  R-Value mu olduğu ve `const`luğu".
+- **Eski sorun duruyordu**, da2e0e4a (satır 26; eski denetim haklı): Eski tablo `foo(T&&)`'nin
+  bit alanı L-Value'sunu kabul etmediğini bulmuş, bit alanı kitapta anlatılmadığı için istisnayı
+  yazar kararıyla dışarıda bırakmıştı; Cilt I 12.11 artık bit alanlarını anlatıyor, 1.2.1 ise
+  hâlâ istisnasız "hem L-Value hem R-Value argümanları kabul eder" diyor. Yeni liste istisnayı
+  görüp "sadeleştirme" sayarak "doğru" yazmış; aynı istisnayı 74aed2f8'de "eksik" saymış.
+- **Eski sorun duruyordu**, c560b2aa (satır 15; eski denetim haklı): Eski tablo, yapısal bağlama
+  adında `decltype`'ın bildirimdeki türü değil başvurulan türü verdiğini bulmuş, konu kitapta
+  olmadığı için yazar kararıyla dışarıda bırakmıştı; konu artık Cilt I 4.7 ve Cilt II 4.14'te
+  var, 1.1.4'teki kural ise istisnasız duruyor. Yeni liste farkı dayanakta anıp "doğru" demiş.
+  Hafif: 4.14 `decltype(id)`'yi doğru anlatıyor, 1.1.4'e kısa bir atıf yeter.
+- **Eski sorun duruyordu**, d14fc9f1 (satır 34; eski denetim haklı): Sınırda: eski tablo mükemmel
+  gönderimin farksız olduğu iddiasını düzeltilmeli bulmuş, 1.2.5 düzeltilmişti; 1.2.8 ise hâlâ
+  "Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir" diyor ve yeni liste "uygun"
+  demiş. PR-Value argüman X-Value olarak iletilir; cümle 1.2.5'e atıf verdiği için önemi düşük.
+- **Eski kararı etkiliyor**, 74aed2f8 ("İşlem" paragrafı; yeni denetim haklı): Yeni liste
+  "L-Value'ların adresi yerleşik & ile alınabilir" cümlesini bit alanı yüzünden "eksik" saymış;
+  düzeltme, eski İşlem paragrafında yazar kararıyla dışarıda bırakılan bit alanını 1. kısma
+  sokar. Kararın gerekçesi (bit alanı kitapta anlatılmıyor) Cilt I 12.11 eklenince (d54ab80,
+  2026-12-23) ortadan kalktı; karar kaldırılacaksa 1.2.1 (da2e0e4a) ile birlikte ele alınmalı.
+
+Kararı etkileyen maddeler düzeltmeden önce kullanıcıya sorulacak (`tarama/duzeltme-sorulari.md`).
 
 ## Akıcılık notları

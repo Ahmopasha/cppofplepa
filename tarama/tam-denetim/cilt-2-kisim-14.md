@@ -634,4 +634,17 @@ Gözlem, 3fcf0840 (14.8): "her katman için en az bir bayt" yalnızca katmanlar 
 elemanlarıysa doğru. İç içe eleman yapılırsa baytlar paylaşılıyor; denetçinin testinde dört
 katmanda `sizeof` 1 çıktı. Cümle kardeş düzeni anlattığı için "doğru" kaldı.
 
+## Eski tabloyla karşılaştırma
+
+2026-12-25: `tarama/2026-11/cilt-2-kisim-14.md`'deki 37 satırın hepsi yeni sonuçlarla
+karşılaştırıldı; 1 ayrılık çıktı. 5 yerde yeni denetim eski sonuca bir istisna ekledi; bunlar
+çelişki değildir.
+
+- **İki denetim çelişiyor**, e91ffb04 (satır 28; yeni denetim haklı): Eski satır, standart
+  kütüphanenin değişken şablonlarını özelleştirmeyi istisnasız yasak sayıyor ("işlev şablonları,
+  üye işlevler ve değişken şablonları için yasak"). Yeni liste, belirtiminde açıkça izin verilen
+  değişken şablonlarının (ör. std::ranges::enable_view) özelleştirilebildiğini söylüyor; bu
+  yüzden "İzin yalnızca sınıf şablonları içindir" sözünü iki yerde (e91ffb04, f7681a17) eksik
+  buluyor.
+
 ## Akıcılık notları
