@@ -123,7 +123,8 @@ için çıktılar. O cümleye bir iki cümlelik ek yapılır.
 
 ## 4. Kitabın kendi hakkındaki sözleri
 
-Ön metinlerdeki bu sözler bugünkü kitapla tutmuyor. Söz mü yumuşatılsın, kitap mı uydurulsun?
+Ön metinlerdeki bu sözler bugünkü kitapla tutmuyor. Karar (2026-12-25): "Öneri"
+sütunundaki gibi; `BAKIM.md`'deki kutu kuralı da buna göre değişti.
 
 | Söz | Yer (madde) | Neden tutmuyor | Öneri |
 |---|---|---|---|
@@ -134,44 +135,40 @@ için çıktılar. O cümleye bir iki cümlelik ek yapılır.
 
 ## 5. Terimler
 
-Kitap genelini ilgilendirdiği için düzeltmeden önce tek seferde kararlaştırılır:
+Kitap genelini ilgilendirdiği için düzeltmeden önce tek seferde kararlaştırılır. Sayılar 2026-12-25'te
+kitap metninden ve ders notlarından (iki dosya birlikte) alındı; "—", notlarda yok demektir.
 
-**Aynı kavram, iki karşılık.** Sayılar kitap metnindeki geçişlerdir (2026-12-25, betikle; başka
-anlamda kullanımlar ayıklanmadı).
+**Aynı kavram, iki karşılık.** Öneri: soldaki karşılık kalsın, sağdaki ona çevrilsin.
 
-| Kavram | Biçimler | Sözlükteki karşılık |
-|---|---|---|
-| handle | tutamaç 34, tutamak 14 | "düğüm tutamacı" (node handle) |
-| index | indis 38, indeks 17 | yok |
-| operand | operand 53, işlenen 6 | yok |
-| operator | operatör 197, işleç 3 | operatör |
-| input / output iterator | girdi 4 ve çıktı 2; giriş 1 ve çıkış 2 | girdi / çıktı iteratörü |
-| floating-point | kayan nokta(lı) 13, gerçek sayı 12 | gerçek sayı türü |
-| fundamental type | yerleşik tür 17, temel tür 16 | temel tür |
-| specifier | belirteç 26, belirleyici 13 | "erişim belirleyicisi" (access specifier) |
-| suffix | sonek 14, son ek 7 | yok |
-| string | yazı 127, dizge 4 | yazı |
-| ambiguous | çift anlamlı 20, belirsiz 7 (öteki 8 "belirsiz" *indeterminate* gibi başka anlamlarda) | çift anlamlılık |
-| enumerator | numaralandırıcı 9, "sabit" 10 | numaralandırıcı |
-| forward declaration | ileri bildirim 2, ön bildirim 2 | ileri bildirim |
+| Kavram | Kalsın | Çevrilsin | Notlar | Gerekçe |
+|---|---|---|---|---|
+| handle | tutamaç (15) | tutamak (14, II 9) | — | Sözlükte "düğüm tutamacı"; TDK tutamağı tutamaca gönderiyor |
+| index | indis (31) | indeks (13) | indis 93, indeks 49 | Notlarda ve kitapta çoğunluk |
+| operand | operand (50) | işlenen (5) | operand 140, işlenen 1 | Notlarda ve kitapta çoğunluk |
+| operator | operatör (279) | işleç (3) | işleç — | Notlarda ve kitapta çoğunluk |
+| input / output iterator | girdi / çıktı iteratörü (7) | giriş / çıkış iteratörü (3) | — | Sözlük |
+| floating-point | gerçek sayı (12) | kayan nokta(lı) (11) | gerçek sayı 17, kayan nokta — | Sözlük ve notlar |
+| suffix, prefix | son ek (7), ön ek (4) | sonek (11), önek (10) | son ek 2 | TDK ayrı yazıyor |
+| string | yazı | dizge (4), "dizgi sabiti" (1) | yazı | Sözlük. "Biçim dizgisi" (format string) yerleşik terim olarak kalsın |
+| allocator | bellek ayırıcı (3) | ayırıcı (18, Cilt II) | — | Sözlük; tek başına "ayırıcı" separator için de kullanılıyor |
+| ambiguous | çift anlamlı (13) | bu anlamdaki "belirsiz" (7) | — | Sözlük; "belirsiz değer" kalır |
+| enumerator | numaralandırıcı (9) | bu anlamdaki "sabit" (10) | — | Sözlük; "sabit" constant için de kullanılıyor |
+| forward declaration | ileri bildirim (2) | ön bildirim (2) | — | Sözlük |
+| specifier | belirteç | bu anlamdaki "belirleyici" (1, II 6.5) | — | "Erişim belirleyicisi" sözlükte olduğu gibi kalsın |
+| fundamental type | yerleşik tür (18) | bu anlamdaki "temel tür" (1, II 14.10) | — | "Temel tür" sözlükte *underlying type* karşılığı |
+| Birer kez geçenler | tam özelleştirme, tür eş ismi, global, türemiş sınıf, gerçekleme, argümana bağlı isim arama | açık özelleştirme, takma ad, küresel, türetilmiş sınıf, implementasyon, argümana bağlı arama | | Sözlük |
 
-- **Yanlış İngilizce karşılık** (öneri: ikisi de düzeltilsin): "pessimistic move", doğrusu *pessimizing
-  move* (II 2.7 ve sözlük); "life extension", doğrusu *lifetime extension* ([class.temporary]; I 8.3,
-  12.17 ve sözlük).
-- **Sözlükte olmayan, İngilizcesi verilmeyen yaklaşık 50 terim:** ör. "çağrılabilir" (callable),
-  "gereklilik" (requirement), "fonksiyon imzası" (signature), "değerlendirilmeyen işlenen"
-  (unevaluated operand). Tam liste, listelerde dayanağı "sözlükte yok" diyen maddeler.
-- **Cilt II 14'teki deyim adları** sözlüğe girsin mi: Pimpl, Fast Pimpl, Attorney-Client, Hidden
-  Friend, Thread-Safe Interface, Strategy, Polymorphic Exception, Overloader, ADL Fallback, Return
-  Type Resolver, Scope Guard, Nifty Counter, Exception Tracker/Dispatcher.
-- **"aralık" (range):** Cilt I'de çok kullanılıyor, ama hiçbir yerde `**aralık** *(range)*` diye
-  tanıtılmıyor; sözlük yerini II 8.2 gösteriyor. Öneri: I 23.7'de tanıtılsın.
-- **"deyim":** Hem *statement* hem *idiom* karşılığı olarak kullanılıyor. Öneri: ikisi de kalsın,
-  sözlüğe iki anlamı yazılsın.
-- **Çevrilmeyen terimin ilk geçişi** italik mi, kalın mı yazılsın? Kitapta ikisi de var, yazılı
-  kural yok.
-- **12.12:** Sözlük, "derleyicinin bildirmek zorunda olmadığı hata" karşılığının ilk yeri olarak
-  12.12'yi gösteriyor, ama orada geçmiyor (99d627ab). Öneri: metin değil sözlük düzeltilsin.
+**Tek tek kararlar:**
+
+| Konu | Öneri |
+|---|---|
+| Yanlış İngilizce: "pessimistic move" (II 2.7), "life extension" (I 8.3, 12.17) | *pessimizing move* ve *lifetime extension* ([class.temporary]) yazılsın; sözlük de düzelsin |
+| İngilizcesi verilmeyen ya da sözlükte satırı olmayan terimler (80 dolayında; ör. tür çıkarımı, akıllı gösterici, imza, kısıt) | Hepsi ilk geçtiği yerde İngilizcesiyle tanıtılsın. Birden çok bölümde geçen sözlüğe de girsin |
+| Cilt II 14'teki deyim adları (Pimpl, Attorney-Client, Hidden Friend, Scope Guard, Nifty Counter …) | "Çevrilmedi" diye sözlüğe girsin; okur kitabın sonundan bulabilsin |
+| "aralık" (range) hiç tanıtılmıyor; sözlük II 8.2'yi gösteriyor | I 23.7'de tanıtılsın, sözlükteki yer düzelsin |
+| "deyim" hem *statement* hem *idiom* karşılığı | İkisi de kalsın (yerleşik, bağlamdan ayrılıyor); sözlüğe iki anlamı yazılsın |
+| Çevrilmeyen terimin ilk geçişi: bugün 37'si italik, 30'u kalın | Tanıtıldığı yerde kalın, sonraki yerlerde italik; Türkçe terimlerin kuralı da böyle. `BAKIM.md`'ye yazılsın |
+| "Derleyicinin bildirmek zorunda olmadığı hata" için sözlüğün gösterdiği 12.12'de terim geçmiyor (99d627ab) | Metin değil sözlük düzeltilsin |
 
 ## 6. Sürüm
 

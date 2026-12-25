@@ -346,6 +346,7 @@ yanlış yere giden bir atıf.
 |---|---|
 | Aylık 8 kısımlık tarama | Durdu; yerini bu sıra aldı |
 | Eski panel kararları | Gerekçesi ortadan kalkan 11 satır (15 madde) geri alındı; "bu kadarı yeterli mi" sorulan on satırdan dokuzu düzeltilecek; `tarama/duzeltme-sorulari.md`, 2 |
+| Kitabın kendi hakkındaki sözleri | "Cilt II'de geri alınmaz" sözü kalır, onu bozan I 12.6 ve 12.7 düzeltilir; öteki üç söz yumuşatılır; `tarama/duzeltme-sorulari.md`, 4 |
 | Yeni konu | Eklenmez. Denetimin bulduğu eksikler soruldu: kurs programındaki on konu (ör. `operator>>`, `std::shared_future`) var olan bölümlere kısaca eklenir, ötekiler (ör. 17.1'de hizalı `new`) bir iki cümleyle giderilir; `tarama/duzeltme-sorulari.md`, 3 |
 | Cilt I örnekleri | C++23 ile de derlenir. 8.6 düzeltilene kadar (4. adım) o blok yalnızca uyarı verir |
 | Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |

@@ -16,6 +16,8 @@
 - Standart ufku kuralı netleşti (kullanıcı kararı, 2026-12-25): C++23'ten sonraki bir kusur raporu
   yalnızca kitaptaki cümle derlenen kodla çelişiyorsa işlenir; kusur raporu sayılmamış kütüphane
   düzeltmeleri işlenmez. Sekiz madde bu kararla kapatıldı.
+- **Standart Notu — C++23** kutusu artık yalnızca özelliğin asıl anlatıldığı yerde aranır; geçerken
+  anıldığı yerde atıf yeter (kullanıcı kararı, 2026-12-25).
 - `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulacak kapsam, karar ve terim
   konuları.
 
