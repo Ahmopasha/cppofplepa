@@ -52,7 +52,9 @@ açılsın.
 Eski iddia tablolarıyla karşılaştırmada çıktı. Kararların çoğunu 2026-10 ve 2026-11 panelleri
 "amaç dışı" ya da "basitleştirme" diye vermişti.
 
-**Gerekçesi ortadan kalkanlar** (öneri: karar geri alınsın):
+**Gerekçesi ortadan kalkanlar.** Karar (2026-12-25): hepsi geri alındı. Aşağıdaki 11 satırın 15
+maddesi (CWG 2561 satırı 1. bölümde ayrıca karara bağlandı) düzeltme geçişinde ele alınır; yeni
+cümleler panelden geçer.
 
 | Yer | Madde | Eski karar | Şimdi |
 |---|---|---|---|
@@ -69,20 +71,21 @@ Eski iddia tablolarıyla karşılaştırmada çıktı. Kararların çoğunu 2026
 | I 16.3 | 259e7b4a | Direktifin kapsamı için ek sözü panel ekletti | Söz geniş, gerekçesi yanlış ([namespace.udir]/2) |
 | II 10.2 | a677990f | Negatif genişlik "amaç dışı" sayıldı, davranış doğrulanmamıştı | Doğrulandı: `std::format_error` |
 
-**Yalnızca "bu kadarı yeterli mi" seçimi olanlar** (kuralda ayrılık yok):
+**Yalnızca "bu kadarı yeterli mi" seçimi olanlar** (kuralda ayrılık yok). Öneri: Cilt I 7.2 dışındakiler
+düzeltilsin; her biri bir sözcük ya da kısa bir ek.
 
-| Yer | Madde | Soru |
-|---|---|---|
-| I 0.4 | 08d714ec | Listeye `inline` olmayan değişkenler eklensin mi? |
-| I 1.3 | b2e7f294 | İsim alanındaki `const`'un iç bağlantısı burada da yazılsın mı (6.5'te var)? |
-| I 4.1 | 634101f3 | "C'deki anlamıyla ilgisi yoktur" C23'te doğru değil; 1.1'deki "C = C17" kaydı yeter mi? |
-| I 4.1 | 5d2f59fc | "`auto` doğru tür yazmayı garantilemek için vardır" yazarın görüşü olarak kalsın mı? |
-| I 7.2 | 03af730a | Önceki bildirimle birikme ve parametre paketi istisnası yazılsın mı? |
-| I 14.2 | 1a4867af | "Kullanıcı tanımlı tür"ün numaralandırma türlerini kapsadığı söylensin mi? |
-| II 7.2 | f5368e0f | Birincil ifade sayımına `requires` ifadesi eklensin mi? |
-| II 10.2 | 458ee770, b598279c | Hizalama varken `0`'ın etkisizliği yazılsın mı; "Tür" satırına "örneğin" yeter mi? |
-| II 16.5 | 91a38561 | Hazır son ek örneklerine `sv` eklensin mi, "örneğin" yeter mi? |
-| II 18.4 | eb6365d9 | `constinit`'in sıradan yerel değişkene yazılamadığı söylensin mi? |
+| Yer | Madde | Soru | Öneri |
+|---|---|---|---|
+| I 0.4 | 08d714ec | Listeye `inline` olmayan değişkenler eklensin mi? | Eklensin: birden çok dosyaya dahil edilen başlıktaki `int sayac = 0;` bağlama hatası verir |
+| I 1.3 | b2e7f294 | İsim alanındaki `const`'un iç bağlantısı burada da yazılsın mı (6.5'te var)? | Yazılsın, 6.5 atfıyla: bölüm C'den gelen okur için |
+| I 4.1 | 634101f3 | "C'deki anlamıyla ilgisi yoktur" C23'te doğru değil; 1.1'deki "C = C17" kaydı yeter mi? | "C17'deki" yazılsın: 1.1, C bilmeyene bölümü atlatıyor |
+| I 4.4 | 5d2f59fc | "`auto` doğru tür yazmayı garantilemek için vardır" yazarın görüşü olarak kalsın mı? | Yumuşatılsın: hemen alttaki öğüt uzun adı kısaltmayı öneriyor |
+| I 7.2 | 03af730a | Önceki bildirimle birikme ve parametre paketi istisnası yazılsın mı? | Kalsın: seyrek, Cilt I okuru için gereksiz ayrıntı |
+| I 14.2 | 1a4867af | "Kullanıcı tanımlı tür"ün numaralandırma türlerini kapsadığı söylensin mi? | Söylensin: 14.7 buna dayanıyor |
+| II 7.2 | f5368e0f | Birincil ifade sayımına `requires` ifadesi eklensin mi? | Liste "örneğin" ile açılsın, konu eklenmesin |
+| II 10.2 | 458ee770, b598279c | Hizalama varken `0`'ın etkisizliği yazılsın mı; "Tür" satırına "örneğin" yeter mi? | İlki yazılsın (`{:<08}` sıfırla doldurmaz); ikincisine "örneğin" yeter |
+| II 16.5 | 91a38561 | Hazır son ek örneklerine `sv` eklensin mi, "örneğin" yeter mi? | "örneğin" yeter |
+| II 18.4 | eb6365d9 | `constinit`'in sıradan yerel değişkene yazılamadığı söylensin mi? | Söylensin: okur denerse sentaks hatası alır |
 
 ## 3. Kitapta olmayan konular
 

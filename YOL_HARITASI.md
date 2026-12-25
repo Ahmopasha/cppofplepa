@@ -344,6 +344,7 @@ yanlış yere giden bir atıf.
 | Konu | Karar |
 |---|---|
 | Aylık 8 kısımlık tarama | Durdu; yerini bu sıra aldı |
+| Eski panel kararları | Gerekçesi ortadan kalkan 11 satır (15 madde) geri alındı; `tarama/duzeltme-sorulari.md`, 2 |
 | Yeni konu | Eklenmez. Denetim bir eksik bulursa (ör. 17.1'de hizalı `new`) kullanıcıya sorulur |
 | Cilt I örnekleri | C++23 ile de derlenir. 8.6 düzeltilene kadar (4. adım) o blok yalnızca uyarı verir |
 | Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |
