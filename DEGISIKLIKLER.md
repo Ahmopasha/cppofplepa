@@ -18,8 +18,8 @@
   düzeltmeleri işlenmez. Sekiz madde bu kararla kapatıldı.
 - **Standart Notu — C++23** kutusu artık yalnızca özelliğin asıl anlatıldığı yerde aranır; geçerken
   anıldığı yerde atıf yeter (kullanıcı kararı, 2026-12-25).
-- `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulacak kapsam, karar ve terim
-  konuları.
+- `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulan kapsam, eksik konu ve terim
+  soruları; hepsi 2026-12-25'te karara bağlandı.
 
 ### Araçlar
 

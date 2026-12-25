@@ -218,7 +218,8 @@ da öneklidir. İç isim alanındaki adlar tam nitelenir (`std::ranges::forward_
 üyeleri (`size()`, `join`, `value_type`) öneksiz yazılır.
 
 **Terimler.** Yeni bir terim ilk geçtiği yerde `**Türkçe karşılık** *(İngilizce terim)*`
-biçiminde tanıtılır ve `terim_sozlugu.md`'ye eklenir. Sözlüğün sonundaki üç soru,
+biçiminde tanıtılır ve `terim_sozlugu.md`'ye eklenir. Çevrilmeyen terim de tanıtıldığı yerde
+kalın, sonraki yerlerde italik yazılır (kullanıcı kararı, 2026-12-25). Sözlüğün sonundaki üç soru,
 karşılık seçerken sorulacak sorulardır. Sözlüğün 2. bölümü kitabın sonundaki "Terimler"
 bölümüne girer: her satıra tek terim yazılır, son sütun terimin ilk geçtiği başlıktır.
 Betik birden çok terimli satırı, yinelenen terimi ve var olmayan başlığı uyarır.

@@ -338,7 +338,8 @@ yanlış yere giden bir atıf.
 - Dokuz madde kullanıcı kararıyla kapatıldı: sekizinin tek dayanağı C++23'ten sonraki bir kusur
   raporuydu, biri (Cilt I 7.2) basitleştirme olarak kaldı.
   Yukarıdaki sayılar bu karardan sonrasınındır.
-- Düzeltmeden önce kullanıcıya sorulacaklar: `tarama/duzeltme-sorulari.md`.
+- Düzeltmeden önce kullanıcıya sorulacaklar `tarama/duzeltme-sorulari.md`'de toplandı ve
+  2026-12-25'te karara bağlandı; yalnızca ara sürüm sorusu Cilt I bitince sorulacak.
 
 #### Kararlar (kullanıcı, 2026-12-25)
 
@@ -347,6 +348,7 @@ yanlış yere giden bir atıf.
 | Aylık 8 kısımlık tarama | Durdu; yerini bu sıra aldı |
 | Eski panel kararları | Gerekçesi ortadan kalkan 11 satır (15 madde) geri alındı; "bu kadarı yeterli mi" sorulan on satırdan dokuzu düzeltilecek; `tarama/duzeltme-sorulari.md`, 2 |
 | Kitabın kendi hakkındaki sözleri | "Cilt II'de geri alınmaz" sözü kalır, onu bozan I 12.6 ve 12.7 düzeltilir; öteki üç söz yumuşatılır; `tarama/duzeltme-sorulari.md`, 4 |
+| Terimler | İki karşılığı olan kavramlarda tek karşılık kalır (ör. tutamaç, indis, son ek); İngilizcesi verilmeyen terimler tanıtılır; `tarama/duzeltme-sorulari.md`, 5 |
 | Yeni konu | Eklenmez. Denetimin bulduğu eksikler soruldu: kurs programındaki on konu (ör. `operator>>`, `std::shared_future`) var olan bölümlere kısaca eklenir, ötekiler (ör. 17.1'de hizalı `new`) bir iki cümleyle giderilir; `tarama/duzeltme-sorulari.md`, 3 |
 | Cilt I örnekleri | C++23 ile de derlenir. 8.6 düzeltilene kadar (4. adım) o blok yalnızca uyarı verir |
 | Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |

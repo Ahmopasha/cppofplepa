@@ -135,10 +135,11 @@ sütunundaki gibi; `BAKIM.md`'deki kutu kuralı da buna göre değişti.
 
 ## 5. Terimler
 
-Kitap genelini ilgilendirdiği için düzeltmeden önce tek seferde kararlaştırılır. Sayılar 2026-12-25'te
+**Karar (2026-12-25):** İki tablodaki bütün öneriler kabul edildi; düzeltme geçişinde kitaba ve
+sözlüğe uygulanır. Sayılar 2026-12-25'te
 kitap metninden ve ders notlarından (iki dosya birlikte) alındı; "—", notlarda yok demektir.
 
-**Aynı kavram, iki karşılık.** Öneri: soldaki karşılık kalsın, sağdaki ona çevrilsin.
+**Aynı kavram, iki karşılık.** Soldaki karşılık kalır, sağdaki ona çevrilir.
 
 | Kavram | Kalsın | Çevrilsin | Notlar | Gerekçe |
 |---|---|---|---|---|
@@ -160,7 +161,7 @@ kitap metninden ve ders notlarından (iki dosya birlikte) alındı; "—", notla
 
 **Tek tek kararlar:**
 
-| Konu | Öneri |
+| Konu | Karar |
 |---|---|
 | Yanlış İngilizce: "pessimistic move" (II 2.7), "life extension" (I 8.3, 12.17) | *pessimizing move* ve *lifetime extension* ([class.temporary]) yazılsın; sözlük de düzelsin |
 | İngilizcesi verilmeyen ya da sözlükte satırı olmayan terimler (80 dolayında; ör. tür çıkarımı, akıllı gösterici, imza, kısıt) | Hepsi ilk geçtiği yerde İngilizcesiyle tanıtılsın. Birden çok bölümde geçen sözlüğe de girsin |
