@@ -16,7 +16,7 @@ girsin mi? Kural bugün yalnızca kusur raporlarını istisna sayıyor.
 **Karar (2026-12-25):** Girmesin. Kitap C++23'ten sonraki değişikliklere göre düzenlenmez; sekiz
 madde bugünkü hâliyle "doğru" kalır.
 
-### Açık soru: C++23'ten sonraki kusur raporları
+### C++23'ten sonraki kusur raporları
 
 `BAKIM.md`, "Standart ufku" kusur raporlarını istisna sayıyor. Yukarıdaki karar bu istisnayı da
 kaldırıyor mu? Aşağıdaki 13 maddenin tek dayanağı, C++23 metninden (N4950) sonra kabul edilmiş bir
@@ -38,8 +38,14 @@ kusur raporu; C++23 metnine göre kitaptaki cümleler doğru.
 derlenen kodla çelişiyor. II 18.5'teki üç maddenin (aedf7700, 0bace1fc, 6d2fd308) yalnızca
 `[[noreturn]]` yarısı böyle bir rapora (CWG 2763) dayanıyor; `[[assume]]` yarısı C++23'te de geçerli.
 
-Öneri: yalnızca ilk iki satırdaki dört madde düzeltilsin, ötekiler "doğru" sayılsın. Kural da buna
-göre yazılsın: C++23'ten sonraki kusur raporu, kitaptaki cümle derlenen kodla çelişiyorsa işlenir.
+**Karar (2026-12-25):** İlk iki satırdaki dört madde düzeltilir, öteki dokuzu kapatıldı. Kural
+`BAKIM.md`, "Standart ufku"nda: C++23'ten sonraki bir kusur raporu yalnızca kitaptaki cümle derlenen
+kodla çelişiyorsa işlenir.
+
+**Açık soru:** Kapatılan dokuz maddeden fdb481d1 (I 31.1) de aslında derlenen kodla çelişiyor; karar
+sorulurken yanlış gruba yazılmıştı. 31.1, *attribute*'un listesi dışındaki bir yere yazılmasına
+sentaks hatası diyor, oysa `[[maybe_unused]] son: return;` iki derleyicide de derleniyor. Öneri: geri
+açılsın.
 
 ## 2. Eski kararları etkileyen bulgular
 
@@ -53,7 +59,7 @@ Eski iddia tablolarıyla karşılaştırmada çıktı. Kararların çoğunu 2026
 | II 1.1.1, 1.1.4, 1.2.1 | 74aed2f8, c560b2aa, da2e0e4a | Bit alanı ve yapısal bağlama istisnası, konu kitapta olmadığı için yazılmadı | Cilt I 12.11, 4.7 ve Cilt II 4.14'te anlatılıyor |
 | I 14.3 | 3c5d1448 | `operator!=` koşulu "C++23'ten itibaren" yazıldı; kusur raporu olduğu doğrulanamamıştı | P2468R2 kusur raporu olarak kabul edildi (N4918, CWG poll 3); C++20'de de geçerli |
 | I 8.6 | 1d9c1f09, ded11385 | "Sentaks hatası değildir" C++20'ye göre bırakıldı | C++23'te sentaks hatası; Cilt I örnekleri C++23'te de geçerli olmalı |
-| II 12.1 | 54207784, 23abcd06, 65f20070 | CWG 2561 "dar bir durum" sayıldı | Haziran 2024'te kusur raporu olarak kabul edildi |
+| II 12.1, 12.8 | 54207784, 23abcd06, 65f20070 | CWG 2561 "dar bir durum" sayıldı | **Karar (2026-12-25): düzeltilir** (bkz. 1. bölüm) |
 | II 12.1 | 3a8eb096 | `static` lambda kapsam dışı bırakıldı | `const` olmayan hâller sayıldığı için C++23'te liste eksik okunuyor |
 | I 0.3 | 46114374 | "bkz. Kısım 0.4" bırakıldı; 0.6 o gün yoktu | 0.6 2026-12-23'te eklendi, atıf oraya gitmeli |
 | I 0.3 | 1141aaad | Modüller 0.3'ün dışında tutuldu | Modül istisnasını 2.7, 11.3 ve 12.5 anıyor; 2.7'deki 3883621b ile birlikte bakılmalı |

@@ -65,7 +65,8 @@ Bellekten yazılmaz; her normatif iddia için standart metni açılır.
 - Çekirdek dil kusur raporları:
   `https://cplusplus.github.io/CWG/issues/cwg_defects.html`, tek kayıt `.../issues/<no>.html`.
   Mayıs 2023'ten sonra kusur raporu olarak kabul edilmiş kayıtlar (DR, DRWP, CD7 ve sonrası)
-  denetlenen bölümün adıyla aranır; C++26 yenilikleri kitaba girmez.
+  denetlenen bölümün adıyla aranır, ama yalnızca kitaptaki cümle derlenen kodla çelişiyorsa bulgu
+  sayılır (BAKIM.md, "Standart ufku"); C++26 yenilikleri kitaba girmez.
 - Kütüphane kusurları: `https://cplusplus.github.io/LWG/lwg-defects.html`
 - Önergeler: `https://wg21.link/pXXXXrN`; cppreference yalnızca yardımcıdır.
 

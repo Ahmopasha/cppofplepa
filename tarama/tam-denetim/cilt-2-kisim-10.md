@@ -136,7 +136,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 694e9f33 | cümle | C++23, doğrudan yazdırmak için iki fonksiyon ekledi: | [print.syn]; [print.fun]; N4861'de `<print>` yok; P2093R14. Alt düzey `vprint_*` fonksiyonları sayılmamış, yanıltmıyor | doğru |
 | d9e1a4ec | kod | 3 satır, ilki: `#include <print>` | İki derleyicide derlendi ve çalıştırıldı | uygun |
-| 568cc858 | cümle | Standart, `std::print`'in hızını belirtmez; davranışını, sonucu `std::vformat` ile bir ara yazıda toplayıp yazmak olarak tanımlar. | N4950 metniyle uyumlu ([print.fun]/7), ama P3107R5 (Mart 2024, N4982 LWG Poll 6: "Accept as a Defect Report") ve P3235R3 (Haziran 2024, N4987 LWG Poll 8: "Accept as a Defect Report") bunu değiştirdi. Artık bütün argümanların biçimlendiricisi izin veriyorsa (temel türler ve yazılar, örnekteki `30` dahil) sonuç, `std::FILE*` akımı kilitlenerek ara yazı olmadan doğrudan yazılır; ara yazı yalnızca ötekiler (ör. kullanıcının izin vermeyen biçimlendiricisi) içindir. Hızın belirtilmediği kısım doğru. | düzeltilmeli |
+| 568cc858 | cümle | Standart, `std::print`'in hızını belirtmez; davranışını, sonucu `std::vformat` ile bir ara yazıda toplayıp yazmak olarak tanımlar. | N4950 metniyle uyumlu ([print.fun]/7), ama P3107R5 (Mart 2024, N4982 LWG Poll 6: "Accept as a Defect Report") ve P3235R3 (Haziran 2024, N4987 LWG Poll 8: "Accept as a Defect Report") bunu değiştirdi. Artık bütün argümanların biçimlendiricisi izin veriyorsa (temel türler ve yazılar, örnekteki `30` dahil) sonuç, `std::FILE*` akımı kilitlenerek ara yazı olmadan doğrudan yazılır; ara yazı yalnızca ötekiler (ör. kullanıcının izin vermeyen biçimlendiricisi) içindir. Hızın belirtilmediği kısım doğru. Karar (kullanıcı, 2026-12-25): cümle C++23 metnine uyuyor; tek dayanak C++23'ten sonraki kusur raporu (P3107R5 ve P3235R3), işlenmeyecek. | kapatıldı |
 | ff2da828 | cümle | Programın **sıradan yazı sabiti kodlaması** *(ordinary literal encoding)* (gerçeklemeye bağlıdır) UTF-8 ise ve çıktı Unicode gösterebilen bir terminale gidiyorsa, yazı terminale işletim sisteminin Unicode arayüzüyle yazılır; bu durumda yazı geçerli UTF-8 değilse davranış tanımsızdır. | [print.fun]/2, /7; [ostream.formatted.print]/1, /3; [lex.charset]/8-9 (kodlama gerçeklemenin tanımladığıdır). LWG4044 (C++26 taslağı) koşulu "yalnızca yerel Unicode arayüzüyle gösterebilen" terminale daraltıyor; kusur raporu olarak işaretlenmediği için sayılmadı | doğru |
 | 44d11c76 | cümle | Öteki durumlarda yazı akıma olduğu gibi yazılır. | [print.fun]/7 ("Otherwise writes out to stream unchanged"), /12; [ostream.formatted.print]/3 | doğru |
 | bdb48970 | not | Standart Notu — C++23 | [print.syn] N4950'de var, N4861'de yok; kutuda önerge numarası yok | doğru |
@@ -230,7 +230,8 @@ karşılaştırıldı; 4 ayrılık çıktı. 2 yerde yeni denetim eski sonuca bi
   dayanarak `std::print`'in sonucu bir ara yazıda topladığını yazdırmış; yeni liste bunu
   "düzeltilmeli" sayıyor. Kusur raporu sayılan iki önergeden sonra, bütün biçimlendiriciler izin
   veriyorsa çıktı akım kilitlenerek ara yazı olmadan yazılır. Eski tablonun hız iddiasını çıkarma
-  kararı geçerli kalıyor.
+  kararı geçerli kalıyor. Sonra (2026-12-25) kullanıcı kararıyla kapatıldı: iki önerge C++23'ten
+  sonra kabul edildi.
 - **Eski kararı etkiliyor**, 458ee770 (satır 12; kuralda ayrılık yok, seçim): Yeni liste `0`
   satırında "hizalama da yazılmışsa etkisizdir" bilgisini eksik sayıyor. Panelde aynı bulgu "amaç
   dışı ayrıntı" diye reddedilmişti. Bilginin doğruluğunda iki taraf uyuşuyor; ayrılık yalnızca

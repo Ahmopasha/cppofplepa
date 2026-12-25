@@ -197,10 +197,12 @@ nedeni Cilt II 1.2.7'de.
 **Standart ufku.** Kitap, Necati Ergin'in kurslarında izlenen standartlara sadık kalır:
 Cilt I'in ufku C++20 (C++ kursu), Cilt II'nin ufku C++23'tür (İleri C++ kursu). Ufkun
 ötesindeki standartların değişiklikleri kitaba işlenmez. **Kusur raporları** *(defect
-report)* bunun istisnasıdır: geriye dönük uygulandıkları ve derleyiciler onları eski dil
-kiplerine de işlediği için, ufkun ötesindeki bir standart döneminde kabul edilmiş bir
-kusur raporu ufkun içindeki anlatımı da değiştirebilir (örnek: Cilt II 17.6'daki CWG
-1696). Ufuk, hocanın kurs programları
+report)* eski standartlara da uygulanır: C++23 metnine kadar kabul edilmiş olanlar, Cilt I'de de,
+kitaba işlenir. C++23 metninden (N4950) sonra kabul edilen bir kusur raporu yalnızca kitaptaki
+cümle derlenen kodla çelişiyorsa işlenir (kullanıcı kararı, 2026-12-25): kitap derlenen bir koda
+sentaks hatası diyor ya da derlenmeyen bir kodu geçerli gösteriyorsa (örnek: Cilt II 12.1, CWG
+2561). Derleyici burada yalnızca ölçüttür; düzeltmenin dayanağı yine raporun metnidir. Kusur
+raporu sayılmamış kütüphane düzeltmeleri işlenmez. Ufuk, hocanın kurs programları
 ([`necatiergin/kurs_programlari`](https://github.com/necatiergin/kurs_programlari))
 yeni bir standardı kapsadığında genişletilir. Kümülatif ilke ufukla birlikte uygulanır:
 Cilt I'deki bir cümle, Cilt II'nin ufkunda da doğru kalmalıdır.

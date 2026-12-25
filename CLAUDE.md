@@ -16,7 +16,8 @@ Bu depoda çalışan yapay zekâ oturumları için kurallar. Kitabın bakım ve 
   Derleyici adı, sürümü ya da derleyiciye özgü davranış metne girmez. Standart bir
   davranışı gerçeklemeye bağlı bıraktığında bu açıkça söylenir.
 - **Standart ufku.** Cilt I C++20, Cilt II C++23. C++26 değişiklikleri kitaba işlenmez
-  (istisna: eski kiplere de uygulanan kusur raporları; bkz. BAKIM.md).
+  (istisna: C++23'ten sonraki bir kusur raporu, kitaptaki cümle derlenen kodla çelişiyorsa; bkz.
+  BAKIM.md, "Standart ufku").
 
 ## Değişiklik akışı
 
