@@ -300,7 +300,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | 11–13 işaretlendi (24 düzeltme) |
 | 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | 14–15 işaretlendi (35 düzeltme) |
 | 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | 16 ve 18 işaretlendi (25 düzeltme) |
-| 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | iddia tablosu hiç olmadı |
+| 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | 19 işaretlendi (2 düzeltme); iddia tablosu hiç olmadı |
 | 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | |
 | 19 | Son sürüm | — | — | — | — | — | |
 
