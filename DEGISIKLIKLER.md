@@ -11,6 +11,8 @@
 - Tam denetimin işaretleme geçişi bitti: iki cildin bütün kısımları, ön metinler ve cilt geçişleri
   check-list ile denetlendi. 8.330 maddenin 607'si düzeltme bekliyor, 18'i yanlış cümle. Kitap
   metni henüz değişmedi; düzeltmeler hakem sınamasından sonra panelden geçecek.
+- `kapsam.md`, terim sözlüğü ve başvuru tabloları kitabın bugünkü metniyle karşılaştırıldı; 160
+  bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Dosyalar düzeltme geçişinin sonunda güncellenecek.
 - `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulacak kapsam, karar ve terim
   konuları.
 

@@ -56,11 +56,25 @@ Eski iddia tablolarıyla karşılaştırmada çıktı. Kararların çoğunu 2026
 
 Yeni konu eklenmez (2026-12-25); denetimin bulduğu eksikler sorulur.
 
+**Kurs programında olup kitapta eksik çıkanlar.** `kapsam.md` bunlara "anlatılıyor" diyordu; Aşama
+3'ün kuralı, programdaki konuların notlardaki derinlikte anlatılmasıydı. Öneri: hepsi eklensin.
+
+| Konu | Nereye | Durum |
+|---|---|---|
+| Kendi türü için `operator>>` | I 14.5, 26.7 | Hiç yok; yalnızca `operator<<` anlatılıyor |
+| `operator()` ve "fonksiyon nesnesi" terimi | I 14.5 | Terim I 29.1, 29.2, 32.1 ve 32.2'de tanımlanmadan kullanılıyor |
+| `operator->` ve `operator*` | I 14.5 | Yalnızca I 25.1'deki örnekte, bir cümle |
+| `*this` | I 12.6 | `return *this;` I 17.11 ve 22.4'te açıklanmadan kullanılıyor |
+| İç sınıfın, onu saran sınıfın `private` üyelerine erişimi | I 12.18 | Yalnızca dışarıdan erişim anlatılıyor |
+| `std::shared_future`; `get()`'in yalnızca bir kez çağrılabilmesi | II 15.5 | 2026-10-28 düzeltmesinde (`b9444f6`) gerekçesiz çıkmış |
+| `std::void_t` | II 4.8 | Hiç olmadı |
+| `std::get_new_handler` | II 17.4 | Hiç olmadı |
+| Ranges'ın temel araçları (`std::ranges::empty`, `data`, `std::ranges::range_value_t` gibi) | II 8.2 | `begin`, `end` ve `size` birer kez geçiyor, ötekiler yok |
+
+**Denetimin bulduğu öteki eksikler:**
+
 | Konu | Nereye | Madde |
 |---|---|---|
-| `std::shared_future`; `get()`'in yalnızca bir kez çağrılabilmesi | II 15.5 | 2026-10-28 düzeltmesinde (`b9444f6`) gerekçesiz çıkmış; `kapsam.md` hâlâ "anlatılıyor" diyor. Öneri: geri konsun |
-| `std::void_t` | II 4.8 | `kapsam.md` "anlatılıyor" diyor, kitapta hiç olmadı |
-| `std::get_new_handler` | II 17.4 | `kapsam.md` "anlatılıyor" diyor, kitapta hiç olmadı |
 | `extern template` | II 4.2 | 63120bb0 |
 | `static` lambda | II 12.1 | 3a8eb096 |
 | Hizalamalı `operator new` / `operator delete` | II 17.1 | bca32a73, 7003766f, 8a318d10 |
@@ -95,20 +109,30 @@ anlamda kullanımlar ayıklanmadı).
 | operand | operand 53, işlenen 6 | yok |
 | operator | operatör 197, işleç 3 | operatör |
 | input / output iterator | girdi 4 ve çıktı 2; giriş 1 ve çıkış 2 | girdi / çıktı iteratörü |
-| floating-point type | kayan noktalı 13, gerçek sayı türü 1 | gerçek sayı türü |
+| floating-point | kayan nokta(lı) 13, gerçek sayı 12 | gerçek sayı türü |
 | fundamental type | yerleşik tür 17, temel tür 16 | temel tür |
 | specifier | belirteç 26, belirleyici 13 | "erişim belirleyicisi" (access specifier) |
 | suffix | sonek 14, son ek 7 | yok |
 | string | yazı 127, dizge 4 | yazı |
-| ambiguous | çift anlamlı 20, belirsiz 15 | çift anlamlılık |
+| ambiguous | çift anlamlı 20, belirsiz 7 (öteki 8 "belirsiz" *indeterminate* gibi başka anlamlarda) | çift anlamlılık |
+| enumerator | numaralandırıcı 9, "sabit" 10 | numaralandırıcı |
+| forward declaration | ileri bildirim 2, ön bildirim 2 | ileri bildirim |
 
-- **Yanlış İngilizce karşılık:** "pessimistic move"; doğrusu *pessimizing move* (II 2.7 ve sözlük).
+- **Yanlış İngilizce karşılık** (öneri: ikisi de düzeltilsin): "pessimistic move", doğrusu *pessimizing
+  move* (II 2.7 ve sözlük); "life extension", doğrusu *lifetime extension* ([class.temporary]; I 8.3,
+  12.17 ve sözlük).
 - **Sözlükte olmayan, İngilizcesi verilmeyen yaklaşık 50 terim:** ör. "çağrılabilir" (callable),
   "gereklilik" (requirement), "fonksiyon imzası" (signature), "değerlendirilmeyen işlenen"
   (unevaluated operand). Tam liste, listelerde dayanağı "sözlükte yok" diyen maddeler.
 - **Cilt II 14'teki deyim adları** sözlüğe girsin mi: Pimpl, Fast Pimpl, Attorney-Client, Hidden
   Friend, Thread-Safe Interface, Strategy, Polymorphic Exception, Overloader, ADL Fallback, Return
   Type Resolver, Scope Guard, Nifty Counter, Exception Tracker/Dispatcher.
+- **"aralık" (range):** Cilt I'de çok kullanılıyor, ama hiçbir yerde `**aralık** *(range)*` diye
+  tanıtılmıyor; sözlük yerini II 8.2 gösteriyor. Öneri: I 23.7'de tanıtılsın.
+- **"deyim":** Hem *statement* hem *idiom* karşılığı olarak kullanılıyor. Öneri: ikisi de kalsın,
+  sözlüğe iki anlamı yazılsın.
+- **Çevrilmeyen terimin ilk geçişi** italik mi, kalın mı yazılsın? Kitapta ikisi de var, yazılı
+  kural yok.
 - **12.12:** Sözlük, "derleyicinin bildirmek zorunda olmadığı hata" karşılığının ilk yeri olarak
   12.12'yi gösteriyor, ama orada geçmiyor (99d627ab). Öneri: metin değil sözlük düzeltilsin.
 
