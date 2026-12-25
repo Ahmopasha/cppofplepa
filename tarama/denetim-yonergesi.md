@@ -23,6 +23,8 @@ Her maddeye sonuç yazılır. Bağlam için kitaptaki dosya baştan sona okunur.
   (hangi standartla geldi?), yaptırım (tanımsız mı, sentaks hatası mı, belirtilmemiş mi?),
   verilen gerekçe (standartta mı, yazarın yorumu mu?), listenin eksiksizliği. Yalnızca bir
   parçası doğrulanan iddiaya "doğru" yazılmaz. Cilt I'de iddia C++23'te de geçerli mi, bakılır.
+  İddia içermeyen cümlede: yanıltıyor mu, okurun kitabın bu noktasına kadar görmediği bir
+  kavramı açıklamadan ya da ileri atıf vermeden kullanıyor mu?
 - **kod:** Anlatılanı gösteriyor mu, yorumları ve söylenen çıktısı doğru mu? Kuşku varsa
   derlenip çalıştırılır. Aynı bölümün ya da kısmın öteki örnekleriyle birlikte okununca da
   geçerli mi?
