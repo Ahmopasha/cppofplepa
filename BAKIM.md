@@ -28,6 +28,25 @@ yoludur.
 
 ---
 
+## Doğruluk taraması
+
+Aylık taramada bir kısmın normatif iddiaları ("tanımsız davranıştır", "geçersizdir",
+"C++17'den beri") bir tabloya dökülür: iddia, standarttaki bölüm, sonuç ve iddiayı sınayan
+kod. Tablolar `tarama/<yıl-ay>/cilt-N-kisim-NN.md` dosyalarındadır; yöntemin tamamı
+`YOL_HARITASI.md`, "Aşama 2"dedir. Her tablo şu dört kurala uyar:
+
+1. Her normatif cümlenin tabloda bir satırı olur.
+2. "Doğru" sonucu, cümlenin bütün parçaları denetlenmeden verilmez.
+3. Bir bölümün panelden geçmiş olması, onu atlama nedeni sayılmaz.
+4. Her kısımda kusur raporu listesine de bakılır (çekirdek dil için CWG, kütüphane için
+   LWG): cildin dayandığı standart metninden sonra kabul edilenler ilgili satırda anılır.
+
+Kuralların nedeni: Cilt II Kısım 17'nin ikinci taramasında bulunan sorunlar ilk taramada da
+bulunabilirdi. Çoğunda cümle ilk tabloya yazılmamış, bir parçası denetlenmemiş ya da bölüm
+atlanmıştı.
+
+---
+
 ## Üst bilgi alanları
 
 | Alan | Anlamı |
@@ -100,7 +119,9 @@ const Myclass cm{};
 ## Kod örnekleri
 
 `python3 araclar/kod_denetimi.py` kitaptaki her `cpp` bloğunu derler: Cilt I'i
-`-std=c++20`, Cilt II'yi `-std=c++23` ile, `-pedantic-errors` bayrağıyla. Bloğun parça mı
+`-std=c++20`, Cilt II'yi `-std=c++23` ile, `-pedantic-errors` bayrağıyla. Kümülatif ilke
+gereği Cilt I'in blokları ikinci kez C++23 ile de denetlenir; düzeltmesi bekleyen blok
+araçtaki `KUMULATIF_BEKLEYENLER` listesine gerekçesiyle yazılır. Bloğun parça mı
 tam program mı olduğunu araç kendisi bulur; standart başlıkları ekler, gerekirse bloğu bir
 fonksiyon gövdesine koyar, aynı dosyadaki önceki bloğu bağlam olarak kullanır. Ayrıca:
 

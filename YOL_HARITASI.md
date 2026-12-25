@@ -76,7 +76,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 ## Aşama 2 — Sürekli teknik doğruluk taraması
 
-- [ ] **Ritim.** Her ay, `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; bütün
+- [x] **Ritim.** (2026-12-25'te durdu; yerini Aşama 5'teki bitirme planı aldı.) Her ay,
+  `son_kontrol` tarihi en eski olan yaklaşık 8 kısım taranır; bütün
   kısımlar (2026-12'de 52) yaklaşık altı ayda bir dolaşılır. İlk turda riskli konulardan
   başlanır: nesne ömrü, referanslar, taşıma, `constexpr`, ranges, *concurrency*.
 - [x] **Klasör klasör tarama (kullanıcı kararı, 2026-11).** İlk turun on kısmından sonra Cilt I
@@ -92,7 +93,8 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   Aşama 1'deki denetimden geçer. Kanıtı olmayan ya da derleyiciyle çelişen iddialar
   incelenir. Tablolar `tarama/<yıl-ay>/cilt-N-kisim-NN.md` dosyalarındadır; içlerindeki
   test kodlarını kod denetimi de derler. İlk tablo: Cilt II Kısım 17 (2026-10). Klasör
-  taramasında bütün kısımlara uygulandı (2026-10 – 2026-12).
+  taramasında bütün kısımlara uygulandı (2026-10 – 2026-12). Tabloların uyduğu kurallar:
+  BAKIM.md, "Doğruluk taraması".
 - [x] **Kümülatif ilke sorusu.** Cilt I dosyalarında: "Bu dosyadaki hangi cümle C++23'te ya
   da Cilt II'deki anlatım karşısında yanlış kalır?"
 - [x] **Bulguların işlenmesi.** Esaslı her düzeltme AI hakem panelinden (`cpp-kitap`
@@ -201,12 +203,119 @@ olan ama yanlış bir başlığa gitmesini önler (BAKIM.md, "Numaralandırma").
 
 ---
 
-## Aşama 5 — Düzenli bakım takvimi
+## Aşama 5 — Tam denetim ve düzenli bakım
+
+### Bitirme planı
+
+**Durum: onaylandı (kullanıcı, 2026-12-25).** Aşama 2'deki aylık ritmin yerini aldı.
+
+**Amaç.** Kitabı içerik olarak tamamlamak (kullanıcının hedefi, 2026-12-25). Bunun için
+kitabın tamamı bir kez, baştan ve eski sonuçlara güvenmeden denetlenir. Akıcılık bu planın
+dışındadır; ayrı bir aşamadır.
+
+#### Ne zaman bitmiş sayılır
+
+1. 52 kısmın, iki ön metnin ve bütün geçişlerin check-list'inde işaretsiz madde kalmadı.
+2. "Doğru" ya da "uygun" olmayan her madde düzeltildi ya da gerekçesiyle kapatıldı.
+3. Bütün kod blokları sorunsuz; Cilt I'inkiler hem C++20 hem C++23 ile.
+4. `kapsam.md`'deki 8 `yok` ve 10 `kısmen` satırı kullanıcı kararıyla kapandı.
+5. Terim sözlüğü, başvuru tabloları ve ciltler arası atıflar bir bütün olarak denetlendi.
+6. Son sürüm yayımlandı, PDF gözle kontrol edildi, açık okur bildirimi kalmadı.
+
+Denetim, kitapta hiç hata kalmadığını kanıtlamaz. Her cümleye bakıldığını, neye dayanarak
+"doğru" dendiğini ve kimin ikinci kez baktığını gösterir.
+
+#### Check-list
+
+`araclar/denetim_listesi.py` bir kısmın bütün cümlelerini, tablo satırlarını, kod bloklarını,
+kutularını ve atıflarını listeler; neyin listeye gireceğini denetleyen seçmez.
+Listeler `tarama/tam-denetim/cilt-N-kisim-NN.md` dosyalarında durur; içlerindeki test
+kodlarını kod denetimi de derler. Betik işaretsiz madde kalan kısmı bitmiş saymaz. Bir cümle
+sonradan değişirse yalnızca onun işareti düşer.
+
+| Madde | Neye bakılır | Ne yazılır |
+|---|---|---|
+| Normatif cümle, tablo satırı | Bütün parçaları standartta var mı? Cilt I'deyse C++23'te de doğru mu? Kusur raporu değiştirmiş mi? | Standarttaki bölüm, sınanabiliyorsa test kodu, sonuç |
+| Açıklama | Yanıltıyor mu? Okurun henüz görmediği bir kavramı bildiğini varsayıyor mu? | Uygun ya da sorun |
+| Kod bloğu | Derleniyor mu, çıktısı metinle aynı mı, anlatılanı gösteriyor mu? | Uygun ya da sorun |
+| Standart Notu | Sürüm ve önerge doğru mu? "Neden değişti" doğrulanabiliyor mu? | Önerge, sonuç |
+| Atıf | Gösterilen başlık o konuyu gerçekten anlatıyor mu? | Uygun ya da sorun |
+| Terim | Sözlüğe uyuyor mu, ilk geçtiği yerde tanıtılmış mı? | Uygun ya da sorun |
+
+Akıcı olmayan yer görülürse dokunulmaz, listenin sonuna not edilir; akıcılık aşaması oradan
+başlar.
+
+#### Bir kısım nasıl biter
+
+1. Liste çıkarılır ve bütün maddeler işaretlenir. Eski iddia tablosu bu sırada açılmaz.
+2. Eski tabloyla karşılaştırılır; ayrılan her sonuç yeniden denetlenir.
+3. **İkinci göz:** "doğru" denen iddiaların rastgele seçilmiş onda biri (en az on tanesi)
+   ayrı bir oturumda, ilk sonuç gösterilmeden yeniden denetlenir. Bir hata çıkarsa o kısmın
+   bütün "doğru"ları yeniden denetlenir.
+4. Düzeltmeler yazılır ve panelden geçer; önemsiz olanlar panele gitmez (`CLAUDE.md`).
+5. Kitaba işlenir. `son_kontrol` ve `DEGISIKLIKLER.md` güncellenir, denetimler çalıştırılır.
+6. Kısım özetlenir; commit kullanıcının onayıyla yapılır. Her kısım ayrı commit'tir.
+
+#### Sıra
+
+Kitabın kendi sırası izlenir: her kısım öncekilere dayanır ve okurun neyi bildiği ancak bu
+sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25); toplam 8.332 madde.
+"Öteki" sütunu atıf, başlık, şekil ve Standart Notu maddeleridir.
+
+| Adım | Kapsam | Cümle | Tablo satırı | Kod bloğu | Öteki | Toplam | Durum |
+|---|---|---|---|---|---|---|---|
+| 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | betik ve C++23 denetimi hazır; hakem sınaması 31 Aralık'ta |
+| 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | iddia tablosu hazır |
+| 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | |
+| 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | |
+| 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 8.6'da bilinen sorun |
+| 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | |
+| 6 | Cilt I 15–19 | 349 | 4 | 54 | 134 | 541 | |
+| 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | |
+| 8 | Cilt I 23 (birkaç commit'e bölünür) | 789 | 50 | 129 | 229 | 1.197 | |
+| 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | |
+| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | iddia tablosu hiç olmadı |
+| 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | |
+| 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | |
+| 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | |
+| 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | |
+| 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | |
+| 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | |
+| 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | iddia tablosu hiç olmadı |
+| 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | |
+| 19 | Son sürüm | — | — | — | — | — | |
+
+Geçiş paragrafı, başına geldiği kısımla birlikte denetlenir; sayılar onu da içerir.
+
+**Durup bakılacak yerler:** denemeden sonra (yöntem işe yaradı mı, bir kısım ne kadar
+sürüyor?), Cilt I bitince ve Cilt II bitince. Her birinde devam kararını kullanıcı verir.
+Denemenin ölçütü: check-list, iddia tablosunun bulduğu 15 sorunu yeniden buluyor mu, üstüne
+ne ekliyor?
+
+#### Kararlar (kullanıcı, 2026-12-25)
+
+| Konu | Karar |
+|---|---|
+| Aylık 8 kısımlık tarama | Durdu; yerini bu sıra aldı |
+| Yeni konu | Eklenmez. Denetim bir eksik bulursa (ör. 17.1'de hizalı `new`) kullanıcıya sorulur |
+| Cilt I örnekleri | C++23 ile de derlenir. 8.6 düzeltilene kadar (4. adım) o blok yalnızca uyarı verir |
+| Kurs programları | Otomatik iş kurulmaz, ayda bir elle bakılır |
+| Ara sürüm | Yalnızca Cilt I bitince sorulur; onun dışında tek sürüm en sonda |
+
+Deneme başarılı olursa check-list'in kuralları `BAKIM.md`, "Doğruluk taraması"na işlenir.
+
+#### Kitap tamamlandıktan sonra
+
+Kitaba yalnızca üç durumda dokunulur: okur bildirimi gelirse; yeni bir kusur raporu,
+check-list'te dayanak gösterilen bir maddeyi değiştirirse; hocanın programı yeni bir standardı
+kapsarsa (kullanıcı kararıyla). Akıcılık aşaması bundan bağımsızdır.
+
+### Bakım takvimi
 
 | Ne zaman | Ne |
 |---|---|
 | Her değişiklikte | `python3 araclar/derle.py --kati`; ilgili kod örneklerinin derlenmesi; değişen dosyaya atıf yapan yerlerin okunması; esaslı metinler için panel |
-| Ayda bir | 8 kısımlık doğruluk taraması; okur bildirimleri; hocanın `KURS_PROGRAMLARI` deposundaki iki programın takibi (değiştiğinde issue açan zamanlanmış bir iş) |
+| Ayda bir | Okur bildirimleri; hocanın `KURS_PROGRAMLARI` deposundaki iki programın elle takibi |
 | Her sürümde | Sürüm satırı, DEGISIKLIKLER.md, `vX.Y` etiketi, PDF'li GitHub Release, Leanpub yüklemesi, tanıtım metinlerindeki sayıların eşleşmesi, PDF'in gözle kontrolü |
 | Üç ayda bir | Kapsam tablosu, kaynak bağlantıları, panelin modelleri (`./panel.sh preflight`) |
 

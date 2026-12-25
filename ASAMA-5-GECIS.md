@@ -1,14 +1,14 @@
 # Aşama 5'e geçiş
 
-cppofplepa kitap bakımı, Aşama 5 (Düzenli bakım takvimi) başlangıcı. Önce `CLAUDE.md`,
+cppofplepa kitap bakımı, Aşama 5 (Tam denetim ve düzenli bakım) başlangıcı. Önce `CLAUDE.md`,
 `BAKIM.md`, `YOL_HARITASI.md` ("Aşama 2", "Aşama 5" ve "Akıcılık gözlemi") ve proje
 belleğini oku (`MEMORY.md`; özellikle cppofplepa-panel-akisi, cppofplepa-tarama-kapsami,
 ai-panel-model-guncelleme, iletisim-dili-turkce).
 
 Bu sohbette yapılacaklar (kullanıcı, 2026-12-25):
 
-1. Hakem programlarının sınanması (27 Aralık 05.40'tan sonra)
-2. Aylık doğruluk taraması (Aşama 5'in aylık işi)
+1. Hakem programlarının sınanması (31 Aralık'ta, kullanıcı haber verince)
+2. Doğruluk taraması (2026-12-25'ten beri: kitabın tam denetimi, bitirme planı)
 3. Akıcılık gözden geçirmesi (ayrı bir aşama; adı ve kapsamı başlarken kararlaştırılır)
 4. Aşama 5'in öteki düzenli işleri
 
@@ -20,10 +20,10 @@ ayrıca sorulur.
 
 1. `git status` ve `git log` ile aşağıdaki durumun hâlâ geçerli olduğunu, GitHub
    Actions'taki son işlerin geçtiğini denetle. Geçmediyse önce onu bildir.
-2. Tarihe bak. **27 Aralık 2026 05.40'tan önceyse** 1. iş başlayamaz (Gemini ve Codex
-   kotaları dolu). O zamana kadar 2. işin panel gerektirmeyen kısmı (iddia tablosu,
+2. **1. iş kullanıcının haberini bekler** (kullanıcı kararı, 2026-12-25; öngörülen tarih
+   31 Aralık 2026). O zamana kadar 2. işin panel gerektirmeyen kısmı (iddia tablosu,
    kaynak, test kodu) ya da 3. işin kapsam konuşması yapılabilir.
-3. "Kullanıcının vereceği kararlar"ın ilkini sor (zamanlanmış görev).
+3. "Kullanıcının vereceği kararlar"da açık kalanları sor.
 
 Önerilen sıra: 1 → 4'teki küçük kurulum → 2 → 3. Tarama ve akıcılık metinleri panele
 gider; panelin sağlam olduğu önce görülmeli. Bir kısmın doğruluğu akıcılığından önce ele
@@ -41,11 +41,18 @@ alınır: yanlış çıkacak bir cümleyi akıcı yapmak boşa emektir.
 
 ## 1. Hakem programlarının sınanması
 
-**Zamanlanmış görev:** `cppofplepa-asama3-bitir`, 27 Aralık 05.40'ta kendi oturumunda
-çalışacak biçimde açık. Metnindeki 1–5. adımlar eskidir (o işler `0915ebf` ve `47e9566`
-ile bitti); bellekteki cppofplepa-cpp23-ikinci-grup notu yalnızca sınamanın yapılmasını
-söylüyor. Kapatılmadan saati geçtiyse önce o oturumun sonucuna bak; sınama yapılmışsa
-yineleme (kota harcar).
+**Tarih:** 31 Aralık 2026; kullanıcı o gün haber verecek, haber gelmeden başlanmaz
+(kullanıcı kararı, 2026-12-25). Zamanlanmış görev (`cppofplepa-asama3-bitir`) aynı gün
+kapatıldı; metni eskidir, yeniden açılmaz.
+
+**Kotalar (kullanıcının bildirdiği, 2026-12-25):** Gemini açık. Codex 27 Aralık 05.23'e
+kadar dolu. Kimi ve Kimi Code ücretsiz düzeyde, kotaları açık; ücretli düzeye geçiş maaş
+gününe bağlı. Kimi'nin ayarlı modelinin (`k3.1-pro`) ücretsiz düzeyde çalışıp çalışmadığı
+denenmedi.
+
+**Geçici hakemler:** `config.yaml`'daki `bitis` 31 Aralık 00.00'a alındı (kullanıcı kararı,
+2026-12-25); o andan sonra Gemini ve Codex kendiliğinden döner. Panel sınamayı bekler. Daha
+önce gerekirse kullanıcıya sorulur: o zamana kadar üç hakemin üçü de Claude'dur.
 
 Adımlar:
 
@@ -64,37 +71,12 @@ Adımlar:
 5. Bellekte biten notları sil: ai-panel-gecici-hakemler, ai-panel-model-guncelleme,
    cppofplepa-cpp23-ikinci-grup (`MEMORY.md` satırlarıyla).
 
-## 2. Aylık doğruluk taraması
+## 2. Tam denetim (bitirme planı)
 
-Kural `YOL_HARITASI.md`, "Aşama 2": her ay `son_kontrol`'ü en eski olan yaklaşık 8 kısım.
-Önceki tur 2026-12-02'de bitti. `son_kontrol`'ü `2026-10` olan 56 dosyanın hepsi şu dokuz
-kısımda; bu yüzden ilk tur için dokuzu birden öneriliyor (Ekim turundaki sırayla):
-
-| Kısım | Dosya | Ekim'den kalan | Önceki tablo (`tarama/2026-10/`) |
-|---|---|---|---|
-| Cilt II 17 — Nesne Ömrü ve Bellek Yönetimi | 10 | 5 | `cilt-2-kisim-17.md` |
-| Cilt II 1 — Değer Kategorileri ve Referans Semantiği | 18 | 14 | `cilt-2-kisim-01.md` |
-| Cilt I 8 — Referanslar | 10 | 8 | `cilt-1-kisim-08.md` |
-| Cilt II 2 — Taşıma Semantiği ve Bildirim Kuralları | 10 | 6 | `cilt-2-kisim-02.md` |
-| Cilt II 3 — Kopyalama Eliminasyonu | 8 | 8 | `cilt-2-kisim-03.md` |
-| Cilt I 6 — Sabitler | 7 | 6 | `cilt-1-kisim-06.md` |
-| Cilt II 18 — Derleme Zamanı Hesaplamanın Evrimi | 7 | 5 | `cilt-2-kisim-18.md` |
-| Cilt II 8 — Ranges ve Views | 12 | 2 | `cilt-2-kisim-08.md` |
-| Cilt I 27 — *Concurrency*'ye Giriş | 5 | 2 | `cilt-1-kisim-27.md` |
-
-Kısım başına düzen (önceki turdaki gibi):
-
-1. Normatif iddialar tabloya dökülür: iddia, standarttaki bölüm, test kodu, sonuç. Yeni
-   dosya `tarama/<yıl-ay>/cilt-N-kisim-NN.md`. Önceki tablo başlangıç noktasıdır, kanıt
-   yerine geçmez.
-2. Özellikle bakılacaklar (öneri): önceki taramadan sonra değişen metin (`git log -p`), o
-   zamandan beri kabul edilen kusur raporları, tabloya girmemiş iddialar.
-3. Düzeltmeler panelden geçer (`cpp-kitap` ölçütü). Anlatım yalnızca üç durumda
-   düzeltilir: açıklamasız kavram, tanıtılmamış terim, anlatılanı göstermeyen örnek.
-4. Taranan dosyaların `son_kontrol`'ü değişmeseler de güncellenir; `DEGISIKLIKLER.md`
-   yazılır, denetimler çalıştırılır.
-5. Tur kararları gerekçeleriyle özetlenir; commit ve sonraki kısım kullanıcı onayını
-   bekler. Her kısım ayrı commit'tir.
+Kullanıcı 2026-12-25'te onayladı. Ölçütler, check-list'in kuralları, kısım başına düzen ve
+sıra `YOL_HARITASI.md`, "Aşama 5"te; burada yinelenmiyor. Aylık sekiz kısımlık tarama durdu.
+Kısım 17'nin iddia tablosu (`tarama/2026-12/cilt-2-kisim-17.md`) denemede karşılaştırma için
+kullanılacak.
 
 ## 3. Akıcılık gözden geçirmesi
 
@@ -109,7 +91,7 @@ Başlarken kullanıcıya sorulacaklar ve öneriler (hiçbiri karar değildir):
 
 | Soru | Öneri |
 |---|---|
-| Adı | "Aşama 6 — Akıcılık"; Aşama 5 süreklidir, bitmesi beklenmez |
+| Adı | "Aşama 6 — Akıcılık"; bitirme planından sonra |
 | Ne düzeltilir? | Yalnızca okuru durduran yer: belirsiz gönderme, iç içe uzun cümle, kopuk geçiş, çeviri kokan ifade. Akıcı metne dokunulmaz |
 | Ne değişmez? | Teknik iddialar, kod, terimler, başlık numaraları; hocanın anlatım sırası |
 | Nereden başlanır? | Tek kısımlık bir deneme: Cilt II Kısım 9 (kayıtlı sorun orada). Önce/sonra örnekleri görülür, kapsam ondan sonra kesinleşir |
@@ -121,7 +103,7 @@ Başlarken kullanıcıya sorulacaklar ve öneriler (hiçbiri karar değildir):
 | Ne zaman | İş | Bugünkü durum |
 |---|---|---|
 | Ayda bir | Okur bildirimleri (GitHub issue'ları) | Bildirim yok |
-| Ayda bir | Hocanın iki kurs programının takibi | 2026-12-25'te elle bakıldı, değişmemiş. Yol haritasındaki "değiştiğinde issue açan zamanlanmış iş" **kurulmadı** (karar bekliyor) |
+| Ayda bir | Hocanın iki kurs programının takibi | 2026-12-25'te elle bakıldı, değişmemiş. Otomatik iş kurulmayacak (kullanıcı kararı, 2026-12-25) |
 | Üç ayda bir | Kapsam tablosu, kaynak bağlantıları, panelin modelleri | İlk sefer Mart 2027 |
 | Her sürümde | `BAKIM.md`, "Sürüm yayımlamak" | Yayındaki sürüm 1.3 |
 | Araçlara dokununca | `actions/upload-artifact@v4` (`kod-denetimi.yml`) | GitHub, eski Node.js sürümü için uyarıyor; denetim çalışıyor |
@@ -129,12 +111,8 @@ Başlarken kullanıcıya sorulacaklar ve öneriler (hiçbiri karar değildir):
 
 ## Kullanıcının vereceği kararlar
 
-1. **Zamanlanmış görev:** sınama bu sohbette yapılacaksa 27 Aralık görevi kapatılsın mı?
-   Öneri: kapatılsın; metni eski, iki oturum aynı kotayı harcamasın. Açık kalırsa sınamayı
-   o yapar, bu sohbet sonucunu devralır.
-2. **Kurs programlarının takibi:** otomatik iş kurulsun mu? Öneri: aylık taramanın başında
-   elle bakmak yeterli (iki dosya, son değişiklik Eylül 2026); o zaman yol haritasındaki
-   satır buna göre düzeltilir.
+1. **Zamanlanmış görev:** karar verildi (2026-12-25), görev kapatıldı.
+2. **Kurs programlarının takibi:** karar verildi (2026-12-25), ayda bir elle bakılır.
 3. **Akıcılık aşamasının adı ve kapsamı:** 3. bölümdeki tablo.
 
 ## Kurallar ve teknik notlar

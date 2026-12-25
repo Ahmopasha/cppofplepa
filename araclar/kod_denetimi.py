@@ -6,6 +6,10 @@ Kitaptaki her ```cpp bloğunu ayrı bir dosyaya çıkarır ve derler. Cilt I'dek
 standart kütüphanenin başlıkları her bloğun önüne eklenir. ```c blokları C17 olarak
 derlenir.
 
+KÜMÜLATİF İLKE. Cilt I'de söylenen, Cilt II'nin ufkunda da doğru kalmalıdır. Bu yüzden
+Cilt I'in blokları ikinci kez, C++23 ile de denetlenir; rapordaki "(C++23)" bu denemedir.
+Düzeltmesi bekleyen blok KUMULATIF_BEKLEYENLER'e yazılır; yalnızca uyarı verir.
+
 YERLEŞİM. Blokların çoğu tam program değil, parçadır. Blok, en dıştaki bildirim ve
 deyimlerine ("parça") ayrılır ve şu yerleşimler sırayla denenir; ilk derlenen kaydedilir:
 
@@ -69,6 +73,7 @@ import tempfile
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CILT_STANDARDI = {"cilt-1-temel": "c++20", "cilt-2-ileri": "c++23"}
+KUMULATIF_CILT, KUMULATIF_STANDART = "cilt-1-temel", "c++23"
 C_STANDARDI = "c17"
 CALISMA_SURESI = 20     # saniye
 
@@ -130,6 +135,16 @@ DERLEYICI_FARKI_ISTISNALARI = [
      "ozet": "5ac5770083af", "derleyici": "clang++ 18",
      "gerekce": "Clang 18, C++20'nin eş isim şablonlarıyla sınıf şablonu argümanı çıkarımını "
                 "([over.match.class.deduct]/2, P1814R0) desteklemiyor; GCC 14'te geçiyor."},
+]
+
+# Cilt I'de C++20 ile doğru, C++23 ile sorunlu çıkan ve düzeltmesi bekleyen bloklar. Kayıt
+# bloğun içerik özetine bağlıdır: metin düzeltilince geçersiz olur ve buradan silinir (araç
+# testi bunu hatırlatır).
+KUMULATIF_BEKLEYENLER = [
+    {"yol": "cilt-1-temel/kisim-08-referanslar/08-06-geri-donus-degeri-olarak-referanslar.md",
+     "ozet": "e157253d1081",
+     "gerekce": "C++23'te `return x` ifadesindeki yerel `x` X-Value sayılır (P2266R3) ve `int&` ona "
+                "bağlanamaz; Cilt I Kısım 8'in tam denetiminde düzeltilecek."},
 ]
 
 # Derleyicinin bir adı bulamadığını söyleyen mesajlar (Clang ve GCC).
@@ -269,7 +284,11 @@ def bloklari_topla():
         for kok, _, dosyalar in sorted(os.walk(os.path.join(KOK, cilt))):
             for ad in sorted(dosyalar):
                 if ad.endswith(".md"):
-                    bloklar += dosyadaki_bloklar(os.path.join(kok, ad), std)
+                    yeni = dosyadaki_bloklar(os.path.join(kok, ad), std)
+                    bloklar += yeni
+                    if cilt == KUMULATIF_CILT:
+                        bloklar += [dict(b, std=KUMULATIF_STANDART, ikinci=True)
+                                    for b in yeni if b["dil"] == "cpp"]
     # Aşama 2 taramalarının test kodları (tarama/<tarih>/cilt-N-...md): dosya adının
     # başındaki cilt, standardı belirler.
     for kok, _, dosyalar in sorted(os.walk(os.path.join(KOK, "tarama"))):
@@ -570,7 +589,12 @@ class Derleyici:
 # ---------------------------------------------------------------------------
 
 def blok_adi(blok):
-    return re.sub(r"\W", "_", f"{blok['yol']}_{blok['satir']}")
+    return re.sub(r"\W", "_", f"{blok['yol']}_{blok['satir']}" + ("_ikinci" if blok.get("ikinci") else ""))
+
+
+def blok_yeri(blok):
+    """Rapor tablolarının ilk hücresi: dosya ve varsa ikinci denemenin standardı."""
+    return f"`{blok['yol']}`" + (" (C++23)" if blok.get("ikinci") else "")
 
 
 def birlesik(blok, onceki):
@@ -767,7 +791,7 @@ def blogu_denetle(der, blok, oncekiler, kayit=None):
              "dogrulanan": dogrulanan, "bozmayanlar": bozmayan}
     if not ic and re.search(r"\bint\s+main\s*\(", "\n".join(temiz)):
         sonuc["program"] = kaynak(sanal, dis, ic, haric, genel=genel)
-    if "c" in blok["isaretler"]:
+    if "c" in blok["isaretler"] and not blok.get("ikinci"):
         sonuc["c"], c_dogrulanan = c_denetle(der, blok, kayit)
         sonuc["dogrulanan"] += [(x, "C: " + m) for x, m in c_dogrulanan]
     return sonuc
@@ -821,6 +845,18 @@ def derleme_sorunu_mu(s):
     return s["durum"] in ("derlenmedi", "hata-satiri-sorunu") or s.get("c", "gecti") != "gecti"
 
 
+def bekleyenleri_isle(sonuclar, bekleyenler=None):
+    """C++23 denemesinde sorunlu çıkan ve düzeltmesi kayıtlı olan bloğu işaretler."""
+    bekleyenler = KUMULATIF_BEKLEYENLER if bekleyenler is None else bekleyenler
+    for ss in sonuclar.values():
+        for b, s in ss:
+            if b.get("ikinci") and sorunlu_mu(s) and derleme_sorunu_mu(s):
+                kayit = next((k for k in bekleyenler if k["yol"] == b["yol"]
+                              and k["ozet"] == blok_ozeti(b)), None)
+                if kayit:
+                    s["bekleyen"] = kayit["gerekce"]
+
+
 def derleyici_farklarini_isle(sonuclar, anahtarlar=None, istisnalar=None):
     """Bir blok bir derleyicide derleme sorunu verip başka birinde sorunsuzsa "derleyici-farki" olur.
 
@@ -838,7 +874,7 @@ def derleyici_farklarini_isle(sonuclar, anahtarlar=None, istisnalar=None):
     bloklara = {}
     for ad, ss in sonuclar.items():
         for b, s in ss:
-            bloklara.setdefault((b["yol"], b["satir"]), []).append((ad, b, s))
+            bloklara.setdefault((b["yol"], b["satir"], b["std"]), []).append((ad, b, s))
     for kayitlar in bloklara.values():
         sorunsuz = [ad for ad, _, s in kayitlar if not sorunlu_mu(s) and s["durum"] != "atlandi"]
         if not sorunsuz:
@@ -865,6 +901,8 @@ def calisma_sorunu_mu(s):
 
 
 def sorunlu_mu(s):
+    if s.get("bekleyen"):
+        return calisma_sorunu_mu(s)
     if s["durum"] == "derleyici-farki":
         # Gerekçeli kayıt yalnızca derleme farkını kapatır; aynı sonuçtaki çalışma zamanı
         # bulgusu açık kalır. Kaydı olmayan fark incelenmeden geçmez.
@@ -921,7 +959,14 @@ def rapor(derleyici_sonuclari, toplam):
                     ayr = {"uyari": c.get("uyari", ""), "zaman-asimi": f"{CALISMA_SURESI} sn'de bitmedi",
                            "derlenemedi": "sanitizer ile derlenemedi: " + " ".join(c.get("ayrinti", [])),
                            "beklenmeyen-cikis": " ".join(c.get("ayrinti", []))}[c["durum"]]
-                satirlar.append(f"| `{b['yol']}` | {b['satir']} | {durum} | {hucre(ayr)} |")
+                satirlar.append(f"| {blok_yeri(b)} | {b['satir']} | {durum} | {hucre(ayr)} |")
+            satirlar.append("")
+        bekleyen = [(b, s) for b, s in sonuclar if s.get("bekleyen")]
+        if bekleyen:
+            satirlar += ["### C++23'te düzeltme bekleyenler", "",
+                         "Cilt I'in C++20 ile doğru, C++23 ile sorunlu blokları (`KUMULATIF_BEKLEYENLER`).", "",
+                         "| Dosya | Satır | Neden |", "|---|---|---|"]
+            satirlar += [f"| {blok_yeri(b)} | {b['satir']} | {hucre(s['bekleyen'])} |" for b, s in bekleyen]
             satirlar.append("")
         farkli = [(b, s) for b, s in sonuclar if s["durum"] == "derleyici-farki" and s.get("istisna")]
         if farkli:
@@ -931,7 +976,7 @@ def rapor(derleyici_sonuclari, toplam):
                          "kod ya da derleyici sürümü değişirse kayıt geçersiz olur.", "",
                          "| Dosya | Satır | Bu derleyicide | Sorunsuz olduğu derleyici | Gerekçe |",
                          "|---|---|---|---|---|"]
-            satirlar += [f"| `{b['yol']}` | {b['satir']} | {hucre(s['fark'])} | {', '.join(s['fark_sorunsuz'])} "
+            satirlar += [f"| {blok_yeri(b)} | {b['satir']} | {hucre(s['fark'])} | {', '.join(s['fark_sorunsuz'])} "
                          f"| {hucre(s['istisna'])} |" for b, s in farkli]
             satirlar.append("")
         eksik = [(b, s) for b, s in sonuclar if s["durum"] == "derleyici-eksigi"]
@@ -939,9 +984,10 @@ def rapor(derleyici_sonuclari, toplam):
             satirlar += ["### Derleyicinin eksikleri", "",
                          "Bu bloklar standart C++'tır; bu derleyicinin kütüphanesi ilgili parçayı sunmuyor.", "",
                          "| Dosya | Satır | Açıklama |", "|---|---|---|"]
-            satirlar += [f"| `{b['yol']}` | {b['satir']} | {s['aciklama']} |" for b, s in eksik]
+            satirlar += [f"| {blok_yeri(b)} | {b['satir']} | {s['aciklama']} |" for b, s in eksik]
             satirlar.append("")
-        calisan = [(b, s["calisma"]) for b, s in sonuclar if s.get("calisma")]
+        calisan = [(b, s["calisma"]) for b, s in sonuclar
+                   if s.get("calisma") and not b.get("ikinci")]
         if calisan:
             satirlar += ["### Çalıştırılan örnekler", "",
                          "Beklenti, örneğin yorumlarında \"tanımsız\" geçip geçmediğine göre belirlenir. "
@@ -956,7 +1002,8 @@ def rapor(derleyici_sonuclari, toplam):
                 satirlar.append(f"| `{b['yol']}` | {b['satir']} | {c['beklenti']} | {c.get('sanitizer', '')} "
                                 f"| {hucre(sonuc)} | {hucre(cikti)} |")
             satirlar.append("")
-        dogrulanan = [(b, x, m) for b, s in sonuclar for x, m in s.get("dogrulanan", [])]
+        dogrulanan = [(b, x, m) for b, s in sonuclar if not b.get("ikinci")
+                      for x, m in s.get("dogrulanan", [])]
         if dogrulanan:
             satirlar += ["### Doğrulanan hata satırları", "",
                          "Kitabın hata verdiğini söylediği satırlar ve derleyicinin o satır için ilk mesajı.",
@@ -974,19 +1021,23 @@ def goster(der, bloklar, hedef):
     if not secilen:
         print(f"Blok bulunamadı: {hedef}")
         return
-    b = secilen[0]
+    for b in secilen:
+        blogu_goster(der, bloklar, b)
+
+
+def blogu_goster(der, bloklar, b):
     oncekiler = []
     for x in bloklar:
         if x is b:
             break
-        if x["yol"] == b["yol"]:
+        if x["yol"] == b["yol"] and x["std"] == b["std"]:
             s = blogu_denetle(der, x, oncekiler)
             if s.get("temiz"):
                 oncekiler.append(s["temiz"])
     kayit = []
     s = blogu_denetle(der, b, oncekiler, kayit)
     for yer, kod, hatalar in kayit:
-        print(f"===== {yer}")
+        print(f"===== {b['std']} {yer}")
         print(kod)
         for n, m in hatalar[:5]:
             print(f"  ! {n}: {m}")
@@ -1014,7 +1065,7 @@ def main():
     bloklar = bloklari_topla()
     dosyalara = {}
     for b in bloklar:
-        dosyalara.setdefault(b["yol"], []).append(b)
+        dosyalara.setdefault((b["yol"], b.get("ikinci", False)), []).append(b)
 
     sonuclar, anahtarlar = {}, {}
     with tempfile.TemporaryDirectory(prefix="kod-denetimi-") as gecici:
@@ -1032,6 +1083,7 @@ def main():
                          for bl in dosyalara.values()]
                 sonuclar[k] = [x for i in isler for x in i.result()]
 
+    bekleyenleri_isle(sonuclar)
     derleyici_farklarini_isle(sonuclar, anahtarlar)
     os.makedirs(arg.cikti, exist_ok=True)
     with open(os.path.join(arg.cikti, "kod_denetimi.md"), "w", encoding="utf-8", newline="\n") as f:
@@ -1045,6 +1097,9 @@ def main():
         sorun += n
         print(f"{ad}: {len(ss)} blok — " + ", ".join(f"{k} {v}" for k, v in sorted(say.items()))
               + f"; sorunlu {n}")
+        ikinci = [s for b, s in ss if b.get("ikinci")]
+        print(f"  Cilt I'in C++23 denemesi: {len(ikinci)} blok; düzeltme bekleyen "
+              f"{sum(1 for s in ikinci if s.get('bekleyen'))}")
     print("Rapor: " + os.path.relpath(os.path.join(arg.cikti, "kod_denetimi.md"), KOK))
     if os.environ.get("GITHUB_ACTIONS") == "true":
         # İş günlükleri ve özet yalnızca oturum açınca görünür; annotation'lar herkese açıktır.
@@ -1053,6 +1108,8 @@ def main():
                 if s["durum"] == "derleyici-farki" and s.get("istisna"):
                     ileti = f"{os.path.basename(ad)} (kayıtlı derleyici farkı): {s['fark']}"
                     print(f"::warning file={b['yol']},line={b['satir']}::{ileti[:900]}")
+                if s.get("bekleyen"):
+                    print(f"::warning file={b['yol']},line={b['satir']}::C++23: {s['bekleyen'][:900]}")
                 if sorunlu_mu(s):
                     ileti = f"{os.path.basename(ad)}: {sorun_ozeti(s)}".replace("%", "%25").replace("\n", " ")
                     print(f"::error file={b['yol']},line={b['satir']}::{ileti[:900]}")

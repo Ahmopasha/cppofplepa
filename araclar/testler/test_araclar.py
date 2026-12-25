@@ -21,6 +21,8 @@
 11. "kod: satir-satir" işaretli blokta her satır tek başına denetlenir: aynı adı bildiren satırlar
     geçer, bozuk satır ve hata vermesi beklenip derlenen satır sorun sayılır. "= /* ... */;"
     yer tutucusu bir değer yerine geçer.
+12. Kümülatif ilke: Cilt I'in blokları C++23 ile de denetlenir; düzeltme bekleyen kayıt bloğun
+    özetine bağlıdır, çalışma zamanı bulgusunu kapatmaz ve kitapta karşılığı olmalıdır.
 """
 import os
 import re
@@ -418,6 +420,40 @@ class TestDerleyiciFarki(unittest.TestCase):
             self.assertTrue(kd.sorun_ozeti(s).startswith("çalıştırma:"), kd.sorun_ozeti(s))
             rapor = kd.rapor({"g++-14": [(b, s)], "clang++-18": [(b, {"durum": "gecti"})]}, 1)
             self.assertIn("### Sorunlu bloklar", rapor)
+
+
+class TestKumulatifIlke(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bloklar = kd.bloklari_topla()
+
+    def test_volume_one_blocks_are_also_checked_as_cpp23(self):
+        cilt1 = [b for b in self.bloklar if b["yol"].startswith("cilt-1-temel/") and b["dil"] == "cpp"]
+        ilk = {(b["yol"], b["satir"]) for b in cilt1 if b["std"] == "c++20" and not b.get("ikinci")}
+        ikinci = {(b["yol"], b["satir"]) for b in cilt1 if b["std"] == "c++23" and b.get("ikinci")}
+        self.assertTrue(ilk)
+        self.assertEqual(ilk, ikinci)
+        self.assertFalse([b for b in self.bloklar if b.get("ikinci") and b not in cilt1])
+        adlar = [kd.blok_adi(b) for b in cilt1]
+        self.assertEqual(len(adlar), len(set(adlar)), "iki deneme ayni gecici dosyayi kullanmamali")
+
+    def test_pending_record_is_tied_to_block_content(self):
+        b = dict(blok(["int x;"]), ikinci=True)
+        kayit = {"yol": b["yol"], "ozet": kd.blok_ozeti(b), "gerekce": "bekliyor"}
+        for x, k, beklenen in ((b, kayit, False), (b, dict(kayit, ozet="eski"), True),
+                               (dict(b, ikinci=False), kayit, True)):
+            s = {"durum": "derlenmedi", "kip": "birim", "hatalar": [(1, "hata")]}
+            kd.bekleyenleri_isle({"clang++": [(x, s)]}, [k])
+            self.assertEqual(kd.sorunlu_mu(s), beklenen)
+        s = {"durum": "hata-satiri-sorunu", "bozmayanlar": [],
+             "calisma": {"beklenti": "tanımlı", "durum": "uyari", "uyari": "runtime error"}}
+        kd.bekleyenleri_isle({"clang++": [(b, s)]}, [kayit])
+        self.assertTrue(kd.sorunlu_mu(s), "kayit calisma zamani bulgusunu kapatmamali")
+
+    def test_pending_records_exist_in_book(self):
+        var = {(b["yol"], kd.blok_ozeti(b)) for b in self.bloklar if b.get("ikinci")}
+        for k in kd.KUMULATIF_BEKLEYENLER:
+            self.assertIn((k["yol"], k["ozet"]), var, "metin degisti: kaydi KUMULATIF_BEKLEYENLER'den silin")
 
 
 class TestCIKapsami(unittest.TestCase):

@@ -61,10 +61,12 @@ gecisler/                            kısımlar ve ciltler arasındaki geçiş p
 diyagramlar/                         kitaptaki şekillerin SVG kaynakları
 araclar/derle.py                     derleme betiği
 araclar/kod_denetimi.py              kod örneklerinin denetimi
+araclar/denetim_listesi.py           kitabın cümle cümle denetimi için check-list üretir
 araclar/svg_tikz.py                  şekilleri PDF için TikZ'e çeviren modül
 araclar/pdf/                         PDF biçimlendirmesi
 tarama/2026-11/cilt-1-kisim-00.md    bir kısmın tarama notu: normatif iddialar, kaynakları,
                                      sonuçları
+tarama/tam-denetim/                  tam denetimin check-list'leri
 terim_sozlugu.md                     Türkçe karşılıkların dizini; kitabın sonundaki
                                      "Terimler" bölümü buradan üretilir
 basvuru_tablolari.md                 karar ve başvuru tablolarının listesi; kitabın
