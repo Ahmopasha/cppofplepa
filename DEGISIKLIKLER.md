@@ -28,6 +28,9 @@
   üretir. Kitaptaki cümle değişince yalnızca o maddenin işareti düşer. On bir yeni test.
 - Kod denetimi Cilt I'in bloklarını C++23 ile de derliyor (kümülatif ilke). 492 bloktan
   biri, Cilt I 8.6'daki `return x` örneği, düzeltme bekliyor. Üç yeni test.
+- Kod denetimi: tam denetim listelerindeki altı sınama kodu GitHub'daki eski derleyici sürümlerinde
+  takılıyordu. Beşi gerekçeli derleyici farkı olarak kaydedildi; altıncısı (aralıkların `std::format`
+  ile biçimlenmesi, C++23) kütüphanede eksik parça olarak tanınıyor. Kitaptaki kodlar etkilenmedi.
 
 ## Sürüm 1.3 — Aralık 2026
 

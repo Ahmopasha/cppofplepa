@@ -115,6 +115,8 @@ BILINEN_EKSIKLER = [
      "std::stacktrace (C++23) bu standart kütüphanede yok"),
     (r"no member named '(par|par_unseq|seq|unseq)' in namespace 'std::execution'",
      "paralel algoritmalar (C++17) bu standart kütüphanede varsayılan olarak kapalı"),
+    (r"no member named '(format_kind|range_format)' in namespace 'std'|'(format_kind|range_format)' (is not a member of 'std'|has not been declared)",
+     "aralıkların biçimlenmesi (C++23, P2286R8) bu standart kütüphanede yok"),
 ]
 
 # Bir derleyicide sorunlu, başka bir derleyicide sorunsuz derleme sonuçları. Fark ancak burada
@@ -135,6 +137,27 @@ DERLEYICI_FARKI_ISTISNALARI = [
      "ozet": "5ac5770083af", "derleyici": "clang++ 18",
      "gerekce": "Clang 18, C++20'nin eş isim şablonlarıyla sınıf şablonu argümanı çıkarımını "
                 "([over.match.class.deduct]/2, P1814R0) desteklemiyor; GCC 14'te geçiyor."},
+    {"yol": "tarama/tam-denetim/cilt-1-kisim-03.md",
+     "ozet": "3ab763ff73c3", "derleyici": "g++ 14",
+     "gerekce": "GCC 14, CWG 2627'yi ([dcl.init.list]/7.4.1: genişliği hedef türe sığan bit alanından "
+                "dönüşüm daraltma değildir) uygulamıyor; Clang 18'de geçiyor."},
+    {"yol": "tarama/tam-denetim/cilt-1-kisim-31.md",
+     "ozet": "a29bb2826692", "derleyici": "clang++ 18",
+     "gerekce": "Clang 18, concept adından sonra attribute yazılmasını (CWG 2428, [temp.concept]/1) "
+                "desteklemiyor; GCC 14'te geçiyor."},
+    {"yol": "tarama/tam-denetim/cilt-1-kisim-31.md",
+     "ozet": "6650dcfb6dd7", "derleyici": "g++ 14",
+     "gerekce": "GCC, [[no_unique_address]]'in bit alanına yazılmasını ([dcl.attr.nouniqueaddr]/1: "
+                "\"other than a bit-field\") hata saymıyor, yalnızca uyarıyor; Clang hata veriyor."},
+    {"yol": "tarama/tam-denetim/cilt-2-kisim-16.md",
+     "ozet": "6be614193955", "derleyici": "g++ 14",
+     "gerekce": "GCC 14, C++20'nin \"ya hepsi niteleyicili ya hiçbiri\" kuralını C++23 kipinde de "
+                "uyguluyor; C++23'te farklı const'luktaki iki biçim bir arada bildirilebilir "
+                "([basic.scope.scope]/3.1, /4.3.1). Clang 18'de geçiyor."},
+    {"yol": "tarama/tam-denetim/cilt-2-kisim-18.md",
+     "ozet": "d33ee489d7b4", "derleyici": "g++ 14",
+     "gerekce": "GCC 14 hatayı veriyor ([expr.const]), ama kodun satırında değil kütüphane başlığında "
+                "gösteriyor; araç hatayı o satırda arıyor. Clang 18 doğru satırda bildiriyor."},
 ]
 
 # Cilt I'de C++20 ile doğru, C++23 ile sorunlu çıkan ve düzeltmesi bekleyen bloklar. Kayıt

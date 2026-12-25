@@ -185,6 +185,8 @@ struct Benim {
     auto end() const { return v.end(); }
 };
 
+static_assert(std::format_kind<Benim> == std::range_format::sequence);
+
 int main()
 {
     std::cout << std::format("{}", Benim{});      // [1, 2, 3]
