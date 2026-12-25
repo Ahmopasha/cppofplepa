@@ -285,7 +285,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 |---|---|---|---|---|---|---|---|
 | 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | betik ve C++23 denetimi hazır; hakem sınaması 31 Aralık'ta |
 | 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
-| 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0, 1 işaretlendi (21 düzeltme) |
+| 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 işaretlendi (46 düzeltme) |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | |
 | 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 8.6'da bilinen sorun |
 | 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | |
