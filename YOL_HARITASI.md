@@ -295,7 +295,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | 24–27 işaretlendi (19 düzeltme) |
 | 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 işaretlendi (24 düzeltme); iddia tablosu hiç olmadı |
 | 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | 1–3 işaretlendi (36 düzeltme) |
-| 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | |
+| 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 işaretlendi (55 düzeltme) |
 | 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | |
 | 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | |
 | 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | |
