@@ -171,6 +171,9 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 
 ## Aşama 4 — Okur tarafı
 
+**Kapandı** (kullanıcı kararı, 2026-12-25). Yazılacak işlerin hepsi Sürüm 1.2 ve 1.3 ile
+yayımlandı. Görünürlük maddesi sürer; web sürümü okur isterse yeniden açılır.
+
 | Öncelik | İş | Not |
 |---|---|---|
 | Yüksek | Terim sözlüğünü PDF'e eklemek (iki dilli dizin) | Sözlük depodaydı ama kitapta yoktu. Okur çoğu zaman İngilizce terimle ("copy elision") arar. **Yapıldı (2026-12-24):** kitabın sonunda, iki yönlü "Terimler" bölümü |
@@ -192,9 +195,9 @@ kadar GitHub'da tarayıcıdan okunabilir.
 kitabı 60–90 sayfa uzatır ve her taramada yeniden denetlenmesi gerekirdi. Kitap bir
 başvuru kitabıdır; konular zaten derlenerek denetlenen örneklerle anlatılıyor.
 
-Atıfların kalıcılığı da bu aşamada ele alınabilir: alt başlıklara numaradan bağımsız
-kimlikler vermek, araya başlık eklenince bir atfın var olan ama yanlış bir başlığa gitmesini
-önler (BAKIM.md, "Numaralandırma").
+Atıfların kalıcılığı bu aşamada ele alınmadı; web sürümü yapılırsa ondan önce ele alınır.
+Alt başlıklara numaradan bağımsız kimlikler vermek, araya başlık eklenince bir atfın var
+olan ama yanlış bir başlığa gitmesini önler (BAKIM.md, "Numaralandırma").
 
 ---
 

@@ -1,5 +1,8 @@
 # Aşama 4'e geçiş
 
+**Aşama 4 2026-12-25'te kapandı** (kullanıcı kararı). Bu belge aşamanın kaydı olarak
+durur; kurallar ve teknik notlar geçerliliğini korur.
+
 cppofplepa kitap bakımı, Aşama 4 (Okur tarafı) başlangıcı. Önce `CLAUDE.md`, `BAKIM.md`,
 `YOL_HARITASI.md` ("Aşama 4 — Okur tarafı") ve proje belleğini oku (`MEMORY.md`; özellikle
 cppofplepa-panel-akisi, iletisim-dili-turkce, cppofplepa-commit-mesaji).
@@ -10,7 +13,7 @@ program kurulması ve commit'ler ayrıca sorulur.
 
 ## İlk adım
 
-Yüksek öncelikli iki iş (terim sözlüğü, Issue formu) bitti ve Sürüm 1.2 2026-12-24'te
+Aşamanın yazılacak işleri bitti; Sürüm 1.2 2026-12-24'te, Sürüm 1.3 2026-12-25'te
 yayımlandı. Yeni bir oturum buradan sürer:
 
 1. `git status` ve `git log` ile aşağıdaki durumun hâlâ geçerli olduğunu, GitHub
@@ -18,13 +21,15 @@ yayımlandı. Yeni bir oturum buradan sürer:
 2. **Karar ve başvuru tabloları** bitti (2026-12-24): standarttan doğrulandı, panelden
    geçti, tek commit olarak `main`'de. **Diyagramlar** da bitti (2026-12-25).
 3. EPUB ve kısım sonu soruları yapılmayacak, web sürümü okur isterse yapılacak
-   ("Kullanıcının vereceği kararlar"). **Aşama 4'te yazılacak içerik kalmadı.** Sürüm
-   1.3'ün zamanı ve aşamanın kapanışı kullanıcıya sorulur.
+   ("Kullanıcının vereceği kararlar"). Aşama 4'te yazılacak içerik kalmadı.
+4. Süren işler `YOL_HARITASI.md`, "Aşama 5 — Düzenli bakım takvimi"nde: aylık doğruluk
+   taraması ve okur bildirimleri. Akıcılık gözden geçirmesine (aynı dosya, "Akıcılık
+   gözlemi") kullanıcı onayı olmadan başlanmaz.
 
 ## Durum (2026-12-25)
 
 - **Aşama 3 bitti** ve push edildi (`0915ebf`, `47e9566`); GitHub'daki iki iş de geçti.
-- **Aşama 4'te push edilenler** (GitHub'daki iki iş `11998d8` için geçti):
+- **Aşama 4'te push edilenler** (GitHub'daki iki iş `e1fc5f6` için geçti):
   - `7e4caf9`: terim sözlüğü PDF'te; bir sayfadan uzun kod bloğunun PDF'i durdurması
     düzeltildi.
   - `ca18538`: okur bildirimleri için GitHub formu.
@@ -32,16 +37,17 @@ yayımlandı. Yeni bir oturum buradan sürer:
   - `fbb34db`: Sürüm 1.2; `v1.2` etiketi bu commit'te.
   - `1b0337e`: karar ve başvuru tabloları.
   - `11998d8`: diyagramlar; EPUB ve web kararı.
+  - `e1fc5f6`: *dangling* terimleri; atlanan 18 kod bloğunun derlenmesi.
+  - `1898b86`: Sürüm 1.3; `v1.3` etiketi bu commit'te.
 - **Yerel denetimler temiz:** 546 dosya, 52 kısım; 963 kod bloğundan 955'i geçti, 2'si
   atlandı, 6'sı bu Mac'teki Clang'ın kütüphane eksiği, sorunlu blok yok. O 6 blok GCC 16
   ile derlendi ("Teknik notlar").
 - **Kapsam:** iki kurs programında 623 başlık anlatılıyor, 10 kısmen, 8 yok, 1 kullanıcı
   kararıyla dışarıda. "Yok" olanların notlarda karşılığı bulunamadı (`kapsam.md`).
-- **Sürüm:** yayındaki sürüm 1.2 (Aralık 2026, 476 sayfa). GitHub Release'deki PDF yerel
-  dosyayla aynı; Leanpub'da PDF, içindekiler ve tanıtım metni yenilendi, okurlara sürüm
-  notu gönderildi. Sonraki değişiklikler `DEGISIKLIKLER.md`'nin başındaki
-  "Yayımlanmamış" başlığına yazılıyor; karar tabloları ve diyagramlar orada, bir sonraki
-  sürüme girer. Tek iş için ara sürüm çıkarılmaz (kullanıcı kararı, 2026-12-24).
+- **Sürüm:** yayındaki sürüm 1.3 (Aralık 2026, 484 sayfa). GitHub Release'deki PDF yerel
+  dosyayla aynı; Leanpub'da PDF, içindekiler ve tanıtım metni yenilendi. Sonraki
+  değişiklikler `DEGISIKLIKLER.md`'nin başında yeni bir "Yayımlanmamış" başlığına yazılır.
+  Tek iş için ara sürüm çıkarılmaz (kullanıcı kararı, 2026-12-24).
 - **Aşama 2'nin aylık ritmi sürüyor** (ayda yaklaşık 8 kısım, `son_kontrol`'ü en eski
   olanlardan). Aşama 4 onun yerine geçmez.
 
@@ -107,6 +113,7 @@ Bekleyen karar yok.
 
 Verilmiş (2026-12-25):
 
+- **Aşama 4 kapandı.** Sürüm 1.3'ün yayımlanmasından sonra.
 - **EPUB yapılmayacak; web sürümü okur isterse yapılacak.** Gerekçesi `YOL_HARITASI.md`,
   "Aşama 4".
 - **Kısım sonu soruları yapılmayacak.** Gerekçesi aynı yerde.
@@ -172,6 +179,7 @@ Verilmiş (2026-12-24):
   `xelatex` bulunamazsa `PATH`'e `/Library/TeX/texbin` eklenir.
 - **Leanpub:** yüklenen PDF eskisinin yerine kendiliğinden geçer. "Publish" sayfası
   okurlara sürüm notu e-postası göndermek içindir; gönderme kararı kullanıcınındır.
+  "Author's Note" alanı yazarın sürüm geçmişinde kendine bıraktığı nottur; kısa yazılır.
 - **Yayın metinleri:** Release açıklaması ayrı bir dosyada hazırlanır (`cikti/`); başka
   notlarla aynı dosyada olunca tamamı yapıştırılabiliyor.
 - **Satır sınırı** 90 karakter; Python `len()` ile ölçülür (macOS `awk` bayt sayar).
