@@ -88,12 +88,14 @@ sütunundaki gibi. Cilt I 7.2 kapatıldı; ötekiler bir sözcük ya da kısa bi
 
 ## 3. Kitapta olmayan konular
 
-Yeni konu eklenmez (2026-12-25); denetimin bulduğu eksikler sorulur.
+**Karar (2026-12-25):** Aşağıdaki iki öneri de kabul edildi. On konu, kendi alt başlığı açılmadan, var
+olan bölümlere notlardaki derinlikte eklenir; öteki eksikler ilgili cümleye bir iki cümlelik ekle
+giderilir. Metinler panelden geçer. Bunların dışında yeni konu eklenmez.
 
 **Kurs programında olup kitapta eksik çıkanlar.** `kapsam.md` bunlara "anlatılıyor" diyordu.
 Kullanıcının 2026-12-03 kararı, notlarda olan konunun kitapta eksik kalmamasıydı; notlarda olmayan
 program konuları da Aşama 3'te kısaca eklenmişti. "Notlar" sütunu 2026-12-25'te notlardan bakılarak
-yazıldı. Öneri: hepsi, kendi alt başlığı açılmadan, var olan bölümlere notlardaki derinlikte eklensin.
+yazıldı. Hepsi eklenir.
 
 | Konu | Nereye | Kitapta | Notlar |
 |---|---|---|---|
@@ -109,7 +111,7 @@ yazıldı. Öneri: hepsi, kendi alt başlığı açılmadan, var olan bölümler
 | `std::void_t` | II 4.8 | Hiç olmadı | Yok; yalnızca programda |
 
 **Notlarda ve programda olmayanlar.** Konu olarak değil, kitaptaki bir cümleyi eksik bıraktıkları
-için çıktılar. Öneri: yeni konu açılmadan, o cümleye bir iki cümlelik ek yapılsın.
+için çıktılar. O cümleye bir iki cümlelik ek yapılır.
 
 | Eksik | Nereye | Madde |
 |---|---|---|
@@ -123,14 +125,12 @@ için çıktılar. Öneri: yeni konu açılmadan, o cümleye bir iki cümlelik e
 
 Ön metinlerdeki bu sözler bugünkü kitapla tutmuyor. Söz mü yumuşatılsın, kitap mı uydurulsun?
 
-- "Hiçbir şey Cilt II'de geri alınmaz" (8b629823, 460186d0): Cilt I 12.6 ve 12.7 açık nesne
-  parametresini hesaba katmıyor. Öneri: söz kalsın, 12.6 ve 12.7 düzeltilsin.
-- "C++23 ile gelenlerden kitapta yer alanlar Cilt II'dedir" (058cee48): Cilt I 14.2, 14.3 ve
-  24.2'de C++23 kuralları var. Öneri: söz yumuşatılsın.
-- "C++23 özelliği ilk geçtiği yerde kutuyla işaretlenir" (50e0df46): açık nesne parametresi 9.3
-  ve 12.1'de kutusuz geçiyor, ilk kutu 12.6'da.
-- "Cilt I'deki geçiş kutuları aynı bağları ters yönden kurar" (9f5f15e8, 80f1eaef): Cilt I'de altı
-  geçiş kutusu var; bağların çoğunu metin içi atıflar kuruyor. Öneri: söz yumuşatılsın.
+| Söz | Yer (madde) | Neden tutmuyor | Öneri |
+|---|---|---|---|
+| "Cilt I'in söylediği hiçbir şey Cilt II'de geri alınmaz" | I ve II ön metinleri (8b629823, 460186d0) | 12.6 her `static` olmayan üye fonksiyonda `this` olduğunu, 12.7 `const` nesnede yalnızca `const` fonksiyonların çağrılabildiğini söylüyor; C++23'ün açık nesne parametresi ikisini de bozuyor (II 16.3) | Söz kalsın; 12.6 ve 12.7'ye kısa bir kayıt ve II 16.3 atfı eklensin |
+| "C++23 ile gelenlerden kitapta yer alanlar Cilt II'dedir" | I ön metni (058cee48) | I 14.2, 14.3 ve 24.2'de yalnızca Cilt I'de anlatılan C++23 kuralları var | Söz yumuşatılsın: "çoğu Cilt II'dedir; Cilt I'de geçenler yerinde belirtilir" |
+| "C++23 özelliği ilk geçtiği yerde kutuyla işaretlenir" | II ön metni (50e0df46), I 0.2, `BAKIM.md` | Açık nesne parametresi II 9.3 ve 12.1'de, `std::exchange`'in `noexcept`'i II 2.9'da kutusuz | Söz ve kural yumuşatılsın: kutu asıl anlatıldığı yerdedir; geçerken anılan yerde atıf ya da "C++23'ten itibaren" sözü yeter |
+| "Geçiş kutuları konunun Cilt II'de nereden sürdüğünü gösterir" ve "aynı bağları ters yönden kurar" | I ön metni ve II açılışı (80f1eaef, 9f5f15e8) | Cilt I'de altı geçiş kutusu var; bağların çoğunu metin içi atıflar kuruyor | Söz yumuşatılsın: "geçiş kutuları ve metin içi atıflar" |
 
 ## 5. Terimler
 
