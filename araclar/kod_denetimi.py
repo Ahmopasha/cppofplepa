@@ -40,6 +40,8 @@ kitabın derlenmiş metnine girmez (`derle.py` bunları atar):
 
     <!-- kod: atla -->        blok derlenmez (sözde kod, tek başına anlamsız parça)
     <!-- kod: c -->           blok C olarak da derlenir
+    <!-- kod: satir-satir --> bloğun her satırı ayrı bir örnektir (ör. aynı adı bildiren
+                              seçenekler, ifade listesi); satırlar tek tek denetlenir
     <!-- kod-baglam
     struct Myclass { };
     -->                       yorumdaki kod bloğun önüne eklenir; "@kod@" satırı varsa
@@ -150,6 +152,7 @@ YERLESIM_HATASI = re.compile(
 
 BLOK = re.compile(r"^```(\S*)[ \t]*$")
 YORUM = re.compile(r"<!--\s*(kod(?:-baglam)?)\b(.*?)-->", re.S)
+YER_TUTUCU_DEGER = re.compile(r"=\s*/\*\s*\.\.\.\s*\*/\s*;")    # "T x = /* ... */;"
 ISARET = "/*@hata-satiri@*/"
 GOVDE_ADI = "kod_parcasi_"
 ORTAM = dict(os.environ, LC_ALL="C", LANG="C")    # GCC'nin düz tırnak kullanması için
@@ -365,7 +368,7 @@ def yerlesimler(blok):
 def kaynak(blok, disari, iceri, haric=(), isaretli=None, genel=("", "")):
     """Yerleşime göre derlenecek kaynak metni kurar. genel: (türler, değişkenler)."""
     def satir(i):
-        s = blok["satirlar"][i]
+        s = YER_TUTUCU_DEGER.sub("= {};", blok["satirlar"][i])
         return s + " " + ISARET if i == isaretli else s
     turler, degiskenler = genel
     kod = "\n".join(satir(i) for i in disari if i not in haric)
@@ -460,6 +463,8 @@ class Derleyici:
         self.komut = komut
         self.c_komut = c_derleyicisi(komut)
         self.gecici = gecici
+        # libc++ bazı standart parçaları (ör. <syncstream>, paralel algoritmalar) bu bayrakla açar.
+        self.ek = ["-fexperimental-library"] if "clang" in self.ad() and sys.platform == "darwin" else []
         self.onsoz_yolu = {}
         self.onsoz_bayraklari = {}
 
@@ -481,7 +486,7 @@ class Derleyici:
         self.onsoz_bayraklari[std] = ["-include", yol]
         if "clang" in self.ad():
             pch = yol + ".pch"
-            r = subprocess.run([self.komut, f"-std={std}", "-x", "c++-header", yol, "-o", pch],
+            r = subprocess.run([self.komut, f"-std={std}", *self.ek, "-x", "c++-header", yol, "-o", pch],
                                capture_output=True, text=True, env=ORTAM)
             if r.returncode == 0:
                 self.onsoz_bayraklari[std] = ["-include-pch", pch]
@@ -511,7 +516,7 @@ class Derleyici:
         yol = os.path.join(self.gecici, ad + ".cpp")
         with open(yol, "w", encoding="utf-8") as f:
             f.write(kod)
-        return self._calistir([self.komut, f"-std={std}", "-pedantic-errors", "-fsyntax-only",
+        return self._calistir([self.komut, f"-std={std}", *self.ek, "-pedantic-errors", "-fsyntax-only",
                                "-fmax-errors=20" if "g++" in self.ad() else "-ferror-limit=20",
                                *self.onsoz_bayraklari[std], yol], yol)
 
@@ -632,6 +637,47 @@ def c_denetle(der, blok, kayit=None):
     return "gecti", dogrulanan
 
 
+def satirlari_denetle(der, blok, kayit=None):
+    """"kod: satir-satir" işaretli blok: her satır bağlamın içinde tek başına denetlenir.
+
+    Bağlama uymayan satır (ör. ifade listesinin başındaki değişken bildirimi ya da bir üye
+    bildirimi) bir işlev gövdesinde, olmazsa bir sınıf içinde denenir. Bilerek hata veren
+    satır ise bağlamın içinde, tam o satırda hata vermelidir.
+    """
+    ad = blok_adi(blok)
+    kodlar, yorumlar = satirlari_cozumle(blok["satirlar"])
+    dogrulanan, bozmayan, hatalar = [], [], []
+    for i, (k, y) in enumerate(zip(kodlar, yorumlar)):
+        if not k.strip():
+            continue
+        if hata_satiri_mi(y):
+            kod = kaynak(blok, [i], [], isaretli=i)
+            hedef = next(n for n, s in enumerate(kod.split("\n"), 1) if ISARET in s)
+            _, bulunan = der.derle(kod, blok["std"], ad)
+            mesaj = next((m for n, m in bulunan if n == hedef), None)
+            satir = blok["satirlar"][i].strip()
+            if mesaj:
+                dogrulanan.append((satir, mesaj))
+            else:
+                bozmayan.append((satir, bulunan[0][1] if bulunan else "derlendi"))
+            denemeler = [("bağlam", kod, bulunan)]
+        else:
+            yalin, denemeler = dict(blok, baglam=""), []
+            for yer, kod in (("bağlam", kaynak(blok, [i], [])), ("gövde", kaynak(yalin, [], [i])),
+                             ("sınıf", kaynak(dict(yalin, baglam="struct Ornek {\n@kod@\n};"), [i], []))):
+                ok, bulunan = der.derle(kod, blok["std"], ad)
+                denemeler.append((yer, kod, bulunan))
+                if ok:
+                    break
+            else:
+                hatalar += denemeler[0][2]
+        if kayit is not None:
+            kayit += [(f"satır {i + 1} ({yer})", kod, h) for yer, kod, h in denemeler]
+    durum = "derlenmedi" if hatalar else "hata-satiri-sorunu" if bozmayan else "gecti"
+    return {"durum": durum, "kip": "satir-satir", "hatalar": hatalar, "dogrulanan": dogrulanan,
+            "bozmayanlar": bozmayan, "hata_satiri": len(dogrulanan) + len(bozmayan)}
+
+
 def blogu_denetle(der, blok, oncekiler, kayit=None):
     """Bloğu denetler. oncekiler: aynı dosyada önce gelen, derlenmiş blokların temiz satırları.
     Sonuç sözlüğünde 'durum':
@@ -639,6 +685,8 @@ def blogu_denetle(der, blok, oncekiler, kayit=None):
     """
     if "atla" in blok["isaretler"]:
         return {"durum": "atlandi"}
+    if "satir-satir" in blok["isaretler"]:
+        return satirlari_denetle(der, blok, kayit)
     if blok["dil"] == "c":
         c, dogrulanan = c_denetle(der, blok, kayit)
         return {"durum": "gecti" if c == "gecti" else "derlenmedi", "kip": "C", "c": c,

@@ -28,6 +28,28 @@
   TikZ'e çevirir (`araclar/svg_tikz.py`) ve eksik, kullanılmayan ya da alternatif metni
   olmayan şekli bildirir.
 
+### Düzeltmeler
+
+- "Sarkan referans", "sarkan gösterici" ve "sarkar" yerine *dangling reference*, *dangling
+  pointer*, *dangling iterator* ve "*dangling* hâle gelir" (kullanıcı kararı, 2026-12-25;
+  ders notlarındaki kullanım böyle). Terim Cilt I 8.2'de tanıtılıyor. Cilt II 8.10'un
+  başlığı "Dangling koruması" oldu. Terim sözlüğünde üç terim açıklamasıyla yer alıyor.
+- Cilt I 8.7: parametre tablosunda `const T*` ve `T*` satırları netleşti; "verilmeyebilir"
+  yerine "nesne olmayabilir (`nullptr` geçilebilir)".
+
+### Araçlar
+
+- Kod denetiminin atladığı 20 bloktan 18'i artık derleniyor: dokuzu bağlamla ya da
+  olduğu gibi, dokuzu yeni `kod: satir-satir` işaretiyle (her satırı ayrı bir örnek olan
+  bloklar tek tek denetlenir). `T x = /* ... */;` yer tutucusu da tanınıyor. Beş yeni
+  test.
+- macOS'ta Clang'a `-fexperimental-library` verilir; `std::osyncstream` ve paralel
+  algoritma örnekleri böylece yerelde de derleniyor.
+
+### Yol haritası
+
+- Kısım sonu soruları listeden çıktı; gerekçesi YOL_HARITASI.md, "Aşama 4".
+
 ## Sürüm 1.2 — Aralık 2026
 
 ### Eklemeler

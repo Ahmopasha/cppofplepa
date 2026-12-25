@@ -138,6 +138,6 @@ anlaşılır.
 
 > Argümanlardan biri geçici bir nesneyse (`std::max(i, 20)`, `std::clamp(0, 5, 45)`)
 > sonucu referansa bağlamayın: geçici nesne tam ifadenin sonunda yok olur; referans
-> döndüren bir çağrı aracılığıyla yapılan bağlanma ömrü uzatmaz (Kısım 8.3). Ona
-> bağlanan referans sarkan referans olur ve kullanımı tanımsız davranıştır. Sonucu bir
+> döndüren bir çağrı aracılığıyla yapılan bağlanma ömrü uzatmaz (Kısım 8.3). Ona bağlanan
+> referans *dangling reference* olur ve kullanımı tanımsız davranıştır. Sonucu bir
 > değişkene kopyalayın: `int c = std::clamp(0, 5, 45);`

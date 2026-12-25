@@ -46,7 +46,7 @@ decltype(auto) j = {x};        // sentaks hatası: {x} bir ifade değildir
 Bir fonksiyonun geri dönüş türü olarak yazıldığında aynı kural `return` deyimindeki
 ifadeye uygulanır. Çıkarılan tür referanssa ve ifade otomatik ömürlü bir yerel nesneyi,
 değerle alınan bir parametreyi, geçici bir nesneyi ya da bunların bir parçasını (örneğin
-bir veri elemanını ya da dizi elemanını) gösteriyorsa fonksiyon **sarkan referans**
+bir veri elemanını ya da dizi elemanını) gösteriyorsa fonksiyon **dangling reference**
 döndürür:
 
 ```cpp
@@ -57,10 +57,10 @@ decltype(auto) f2(Myclass m) { return m; }       // Myclass — parantezsiz isim
 decltype(auto) f3(int i) { return i + 1; }       // int     — PR-Value
 decltype(auto) f4(int i) { return i++; }         // int     — PR-Value
 
-decltype(auto) f5(int i) { return ++i; }         // int&: sarkan referans
-decltype(auto) f6(int i, int j) { return i >= j ? i : j; }   // int&: sarkan referans
-decltype(auto) f7() { return (Myclass{}.i); }    // int&&: sarkan referans
-decltype(auto) f8(Myclass m) { return (m); }     // Myclass&& (C++23): sarkan referans
+decltype(auto) f5(int i) { return ++i; }         // int&: dangling reference
+decltype(auto) f6(int i, int j) { return i >= j ? i : j; }   // int&: dangling reference
+decltype(auto) f7() { return (Myclass{}.i); }    // int&&: dangling reference
+decltype(auto) f8(Myclass m) { return (m); }     // Myclass&& (C++23): dangling reference
 ```
 
 `f2` ile `f8` arasındaki tek fark parantezdir. `return m;` nesneyi değerle döndürür;
@@ -86,8 +86,8 @@ decltype(auto) cagir(F&& f, Args&&... args)
 
 `f` `int&` döndürüyorsa `cagir` da `int&`, `int` döndürüyorsa `int`, `int&&` döndürüyorsa
 `int&&` döndürür; `f`'nin geri dönüş türü `void` ise `cagir`'ınki de `void` olur. Geri
-dönüş türü `auto` olsaydı referanslar düşer, sonuç değerle döndürülürdü; `auto&&`
-olsaydı, değer döndüren bir `f` için sarkan referans oluşurdu; çağrının ürettiği geçici
+dönüş türü `auto` olsaydı referanslar düşer, sonuç değerle döndürülürdü; `auto&&` olsaydı,
+değer döndüren bir `f` için *dangling reference* oluşurdu; çağrının ürettiği geçici
 nesnenin ömrü `return` ile uzamaz.
 
 Geri dönüş türü yazılmayan bir lambda da türü `auto` kurallarıyla çıkarır; sonucu olduğu
@@ -117,9 +117,9 @@ decltype(auto) cagir_ve_kaydet(F&& f, Args&&... args)
 
 `f` `int&`, `int` ya da `int&&` döndürdüğünde `return sonuc;` aynı türü verir; `int&&`
 durumunda deyimi geçerli kılan, `sonuc`'un C++23'ten itibaren `return`'de X-Value
-olmasıdır. `return (sonuc);` yazılsaydı, `f` değer döndürdüğünde sarkan referans oluşurdu.
-Bu biçim `void` döndüren bir `f` için kullanılamaz: `sonuc` `void` türünden olamaz, böyle
-bir çağrı sentaks hatasıdır.
+olmasıdır. `return (sonuc);` yazılsaydı, `f` değer döndürdüğünde *dangling reference*
+oluşurdu. Bu biçim `void` döndüren bir `f` için kullanılamaz: `sonuc` `void` türünden
+olamaz, böyle bir çağrı sentaks hatasıdır.
 
 **`decltype(auto)` geri dönüş türü, sonucu olduğu gibi iletmek için yazılmalı.** Yerel bir
 nesneyi ya da hesaplanan bir değeri döndüren fonksiyonda `auto` ya da açıkça yazılan tür

@@ -25,7 +25,12 @@ geçerlidir.
 > **C++23 ile:** Parametre yoksa parantezler bu durumda da yazılmayabilir:
 > `[] -> int { return 1; }` geçerlidir.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+auto ornek =
+@kod@
+;
+-->
 ```cpp
 []{ return 42; }                        // en kısa biçim
 [](int x) { return x * 2; }

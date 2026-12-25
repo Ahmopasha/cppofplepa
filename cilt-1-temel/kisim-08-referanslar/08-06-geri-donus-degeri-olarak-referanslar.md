@@ -44,4 +44,4 @@ nesnenin kendisi ya da elemanı, yaşamaya devam eden bir nesnenin veri elemanı
 parametreler dahil) sağlamaz. Referans parametreye (`const T&` ya da `T&&`) bağlanan nesne
 geçiciyse (argüman geçici bir değerse ya da tür dönüşümüyle geçici nesne oluştuysa; bkz.
 Kısım 8.4), o nesne çağrıyı içeren tam ifadenin sonunda yok olur; ona ya da elemanına
-dönen referans o noktadan sonra sarkar.
+dönen referans o noktadan sonra bir *dangling reference*'tır.

@@ -12,7 +12,16 @@ kutular: ["Standart Notu — C++20"]
 Köşeli parantez, lambdanın gövdesinde kullanacağı dış değişkenleri belirler. Buna
 **yakalama** *(capture)* denir.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+void ornek()
+{
+    int a = 10, b = 20;
+    auto l =
+@kod@
+    ;
+}
+-->
 ```cpp
 int a = 10, b = 20;
 
@@ -34,7 +43,7 @@ Seçim kuralı şudur:
 
 > **Lambda, yakaladığı referansların hayatından daha uzun yaşayacaksa referansla
 > yakalamayın.** Referansla yakalanan yerel bir değişken, lambda çalıştığında çoktan yok
-> olmuş olabilir; sonuç sarkan referanstır.
+> olmuş olabilir; sonuç bir *dangling reference*'tır.
 
 ```cpp
 auto olustur()
@@ -52,8 +61,8 @@ Sınıf üye fonksiyonunun içinde `[=]` yazmak, veri elemanlarını **kopyalama
 `static` olmayan bir üye (veri elemanı ya da üye fonksiyon) kullanılınca nesnenin kendisi
 (`*this`) referansla yakalanır ve bu üyeye o nesne üzerinden erişilir. Veri elemanı
 lambdanın kopyası değil asıl nesnenin elemanı olduğu için Kısım 24.4'teki kopya kısıtı ona
-uygulanmaz. Nesne yok olduktan sonra lambda çağrılırsa tanımsız davranıştır (sarkan
-referans). `[*this]` ise C++17'den itibaren nesneyi kopyalar.
+uygulanmaz. Nesne yok olduktan sonra lambda çağrılırsa tanımsız davranıştır
+(*dangling reference*). `[*this]` ise C++17'den itibaren nesneyi kopyalar.
 
 > **Standart Notu — C++20**
 > **C++20 öncesi:** `[=]`, gövdede `static` olmayan bir üye (veri elemanı ya da üye

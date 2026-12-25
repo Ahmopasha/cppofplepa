@@ -104,7 +104,9 @@ başlığı gösterir.
 | flat container | çevrilmedi | Cilt II 19.1 |
 | layout (mdspan) | yerleşim | Cilt II 11.10 |
 | life extension | ömrün uzatılması | Cilt I 8.3 |
-| dangling reference | sarkan referans | Cilt I 8.3 |
+| dangling reference | çevrilmedi; bağlandığı nesnenin ömrü bitmiş referans | Cilt I 8.2 |
+| dangling pointer | çevrilmedi; gösterdiği nesne yok edilmiş gösterici | Cilt I 15.3 |
+| dangling iterator | çevrilmedi; gösterdiği eleman artık var olmayan iteratör | Cilt II 8.10 |
 | full-expression | tam ifade | Cilt I 8.3 |
 | null reference | boş referans | Cilt I 8.2 |
 | materialization | çevrilmedi | Cilt II 1.1.5 |
@@ -475,6 +477,7 @@ başlığı gösterir.
 | heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
 | attribute | Ders notlarında çevrilmeden kullanılıyor; metinde *heap* gibi italik yazılır (*attribute*'lar); Cilt I 31.1 (kullanıcı kararı, 2026-12-22) |
 | function overloading, operator overloading, overload resolution, overload | Ders notlarında çevrilmeden kullanılıyor; "yükleme" bırakıldı. Kavram *overloading*, tek tek fonksiyonlar *overload*, eylem *overload* etmek diye, italik yazılır; Cilt I 9, 14 (kullanıcı kararı, 2026-12-23) |
+| dangling reference, dangling pointer, dangling iterator | Ders notlarında hep İngilizce geçiyor, "sarkan" hiç yok; *dangling reference* ve *dangling iterator* standardın da kullandığı adlardır. Metinde italik yazılır; görünüm gibi türler için "*dangling* hâle gelir" denir (kullanıcı kararı, 2026-12-25) |
 
 ---
 
@@ -529,3 +532,6 @@ sütunundaki öbekler uyarı vermez.
 | eşyordam | coroutine | |
 | eşzamansız | asynchronous | |
 | kendine atama | self-assignment | |
+| sarkan | dangling (reference, pointer, iterator) | |
+| sarkma | dangling | |
+| sarkar | dangling hâle gelir | |

@@ -30,9 +30,9 @@ tek elemanla sınırlı değildir (Kısım 8.7).
 
 **Sahiplenmeyen görünüm, kaynağa bağlıdır.** Aralık uyumlandırıcısıyla (Kısım 8.6) L-Value
 bir kap üzerine kurulan görünüm o kaba bakar: kapta yapılan değişiklikler görünümden
-görülür, kap yok olursa görünüm sarkar. Kısım 11.2'deki ömür uyarısı burada da aynen
-geçerlidir. Aralık uyumlandırıcısına verilen R-Value bir kap ise görünümün içindeki
-`std::ranges::owning_view`'a taşınır, bu yüzden görünüm sarkmaz.
+görülür, kap yok olursa görünüm *dangling* hâle gelir. Kısım 11.2'deki ömür uyarısı burada
+da aynen geçerlidir. Aralık uyumlandırıcısına verilen R-Value bir kap ise görünümün
+içindeki `std::ranges::owning_view`'a taşınır, bu yüzden görünüm *dangling* hâle gelmez.
 `std::ranges::filter_view` gibi bazı görünümler, üzerinde durduğu aralık
 `std::ranges::forward_range` olduğunda ilk `begin()` sonucunu önbelleğe alır; sonradan
 yapılan değişiklik bu ilk konumu güncellemez. Değişiklik önbellekteki iteratörü geçersiz

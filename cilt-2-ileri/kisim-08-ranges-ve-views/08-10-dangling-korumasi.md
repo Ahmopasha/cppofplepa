@@ -1,15 +1,16 @@
 ---
 cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
-baslik: "8.10 Sarkma koruması"
+baslik: "8.10 Dangling koruması"
 kaynak: "ders notları"
 son_kontrol: "2026-12 (C++23)"
 ---
 
-## 8.10 Sarkma koruması
+## 8.10 Dangling koruması
 
-Geçici bir kaptan iteratör döndürmek tehlikelidir; kap yok olduğunda iteratör sarkar.
-Ranges bunu tür sisteminde yakalar.
+Geçici bir kaptan iteratör döndürmek tehlikelidir; kap yok olduğunda geriye bir
+**dangling iterator**, yani elemanı artık var olmayan bir iteratör kalır. Ranges bunu tür
+sisteminde yakalar.
 
 ```cpp
 auto it = std::ranges::find(std::vector{1, 2, 3}, 2);

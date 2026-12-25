@@ -38,7 +38,12 @@ Aradaki katmanın sebebi, **çıplak göstericilerin de iteratör sayılmasıdı
 sınıf değildir; içine `value_type` yazamazsınız. `std::iterator_traits`, göstericiler için
 kısmi özelleştirilmiştir ve bu bilgileri onlar adına sunar.
 
-<!-- kod: atla -->
+<!-- kod-baglam
+namespace temsili {
+template<typename T> struct iterator_traits;
+@kod@
+}
+-->
 ```cpp
 template<typename T>
 struct iterator_traits<T*> {           // temsili

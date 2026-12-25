@@ -37,7 +37,13 @@ askıya alma noktasında** *(final suspend point)* durursa durumu yok etmek sizi
 sorumluluğunuzdadır; bu genellikle *coroutine*'in dönüş türünün sonlandırıcı işlevinde
 yapılır:
 
-<!-- kod: atla -->
+<!-- kod-baglam
+class Generator {
+    std::coroutine_handle<> tutamac;
+public:
+@kod@
+};
+-->
 ```cpp
 ~Generator() { if (tutamac) tutamac.destroy(); }
 ```

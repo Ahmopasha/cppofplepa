@@ -45,8 +45,10 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
   veren satır, tanımsız davranış) araç kendisi bulur: parçaları bir işlev gövdesine
   koyar, aynı dosyadaki önceki bloğu ve `araclar/kod_baglami.hpp`'deki yer tutucu adları
   bağlam olarak kullanır, hata satırlarını ve "tanımsız" yorumlarını okur. Okurun
-  görmeyeceği HTML yorumu yalnızca bunun yetmediği 82 blokta var (`kod: atla`,
-  `kod-baglam`, `kod: c`; bkz. BAKIM.md, "Kod örnekleri").
+  görmeyeceği HTML yorumu yalnızca bunun yetmediği 112 blokta var (`kod-baglam`,
+  `kod: satir-satir`, `kod: c`; bkz. BAKIM.md, "Kod örnekleri"). `kod: atla` yalnızca iki
+  blokta kaldı: bir sözde yazım (Cilt I 24.2) ve bilerek hatalı bir program (Cilt I
+  12.12).
 - [x] **`derle.py --kod`.** `araclar/kod_denetimi.py` her bloğu ayrı bir dosyaya çıkarır;
   Cilt I'i `-std=c++20`, Cilt II'yi `-std=c++23` ile, `-pedantic-errors` bayrağıyla
   derler. Yerelde Clang, GitHub Actions'ta GCC 14 ve Clang 18 kullanılır.
@@ -175,7 +177,6 @@ yapısaldır (başlık numaraları, atıflar, kutu listeleri); kodu derlemez.
 | Yüksek | GitHub Issue formu | BAKIM.md'deki altı değişiklik türü açılır liste olarak; dosya yolu ya da başlık numarası alanı. **Yapıldı (2026-12-24):** `.github/ISSUE_TEMPLATE/bildirim.yml` |
 | Orta | Karar ve başvuru tabloları | "Hangi kabı seçmeli?", "değer mi, referans mı, gösterici mi?", iteratör geçersizleşmesi, özel üye fonksiyonlar, tür çıkarımı. **Bitti, panelden geçti (2026-12-24):** dört yeni tablo ve kitabın sonunda "Başvuru Tabloları" listesi; özel üye fonksiyonların tablosu zaten vardı |
 | Okur isterse | Web sürümü (MkDocs Material ya da mdBook, GitHub Pages) | Kendiliğinden başlanmaz (karar aşağıda). Her alt başlık zaten ayrı dosya; arama ve kalıcı adres gelir. Her sayfaya dosya yolunu dolduran "bu sayfada hata bildir" bağlantısı |
-| Sonra | Kısım sonu soruları ("derlenir mi, tanımsız davranış mı?") | Aşama 1 bitmeden başlanmaz; cevaplar da derlenerek doğrulanır |
 | Sonra | Diyagramlar | Değer kategorileri, `vptr` yerleşimi, `vector` kapasite büyümesi. **Bitti, panelden geçti (2026-12-25):** bunlara `std::shared_ptr` kontrol bloğu ve sanal kalıtım eklendi; beş şekil |
 | Sürekli | Görünürlük | Türkçe C++ toplulukları ve LinkedIn'de duyuru; hocaya kitabı öğrencileriyle paylaşmak isteyip istemeyeceğini sormak |
 
@@ -186,6 +187,10 @@ yeterli buluyor; sitedeki bütün kitaplarda indirenlerin %90'ından fazlası PD
 %20'sinden azı EPUB'u almış. Uzun kod satırları da küçük ekranda bozuluyor. Web sürümünün
 kazancı arama motorlarında bulunmak ve başlıklara bağlantı verebilmektir; kitap o zamana
 kadar GitHub'da tarayıcıdan okunabilir.
+
+**Kısım sonu soruları yapılmayacak** (kullanıcı kararı, 2026-12-25). Yaklaşık 200 soru
+kitabı 60–90 sayfa uzatır ve her taramada yeniden denetlenmesi gerekirdi. Kitap bir
+başvuru kitabıdır; konular zaten derlenerek denetlenen örneklerle anlatılıyor.
 
 Atıfların kalıcılığı da bu aşamada ele alınabilir: alt başlıklara numaradan bağımsız
 kimlikler vermek, araya başlık eklenince bir atfın var olan ama yanlış bir başlığa gitmesini

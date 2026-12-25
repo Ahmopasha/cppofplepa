@@ -32,7 +32,7 @@ denetlenmez; sınırların dışına çıkmak tanımsız davranıştır. `std::m
 bellekte kaç eleman olduğunu bilmez; verilen uzunlukların gerektirdiği kadar eleman
 bulunmasını sağlamak programcının işidir, sağlanmazsa davranış tanımsızdır.
 `std::span`'deki ömür uyarısı burada da geçerlidir: `veri` yok olursa ya da belleği
-yeniden ayrılırsa `m` sarkar.
+yeniden ayrılırsa `m` *dangling* hâle gelir.
 
 Boyut sayısı türün parçasıdır. Uzunluğun nerede tutulduğunu ise nasıl yazıldığı
 belirler: `std::extents`'e sayı olarak yazılan uzunluk türde tutulur ve derleme

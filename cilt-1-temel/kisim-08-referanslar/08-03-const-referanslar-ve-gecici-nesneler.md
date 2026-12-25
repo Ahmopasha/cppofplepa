@@ -32,7 +32,7 @@ Bu uzatmanın en sık karşılaşılan iki istisnası vardır ve ikisi de hata k
 **Fonksiyondan döndürülen referans için geçerli değildir** (bkz. Kısım 8.6). Ve **referans
 veri elemanı, kurucu işlevin (bkz. Kısım 12) referans parametresinden ilk değer alıyorsa
 geçerli değildir**. Kurucu işleve argüman olarak verilen geçici nesne, kurucu işlev
-çağrısını içeren tam ifade bitince yok olur ve veri elemanı **sarkan referans**
-*(dangling reference)* olarak kalır.
+çağrısını içeren tam ifade bitince yok olur ve veri elemanı bir *dangling reference*
+(Kısım 8.2) olarak kalır.
 
 İki istisnanın gerekçesi: **Cilt II, Kısım 17.6.**

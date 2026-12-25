@@ -17,7 +17,18 @@ belirtmez.
 kaldığı yerden devam edebilen bir fonksiyondur. Askıya alındığında yerel değişkenleri ve
 çalışma noktası korunur.
 
-<!-- kod: atla -->
+<!-- kod-baglam
+struct Generator {
+    struct promise_type {
+        Generator get_return_object();
+        std::suspend_always initial_suspend();
+        std::suspend_always final_suspend() noexcept;
+        std::suspend_always yield_value(int);
+        void return_void();
+        void unhandled_exception();
+    };
+};
+-->
 ```cpp
 Generator sayilar()
 {

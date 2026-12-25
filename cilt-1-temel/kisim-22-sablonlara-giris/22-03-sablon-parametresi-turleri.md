@@ -16,7 +16,10 @@ argüman alır (Cilt II, Kısım 4.5). Cilt I'de ilk ikisiyle karşılaşırsın
 
 **Tür parametreleri** — şimdiye kadarki örneklerin çoğu.
 
-<!-- kod: atla -->
+<!-- kod-baglam
+@kod@
+void ornek(T);
+-->
 ```cpp
 template<typename T>
 ```

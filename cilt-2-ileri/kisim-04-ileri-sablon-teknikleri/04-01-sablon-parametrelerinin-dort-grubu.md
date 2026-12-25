@@ -12,7 +12,10 @@ Cilt I Kısım 22.3 üç biçimi tanıtmış, ilk ikisini kullanmıştı.
 
 **Tür parametreleri.**
 
-<!-- kod: atla -->
+<!-- kod-baglam
+@kod@
+void ornek(T);
+-->
 ```cpp
 template<typename T>
 ```

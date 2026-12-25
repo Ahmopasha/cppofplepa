@@ -20,7 +20,6 @@ C tarafında derlenmiş fonksiyonun ismiyle eşleşmesini sağlar. Bunun için b
 `extern "C"` yazılır; `extern "C" { … }` biçimiyle birden fazla fonksiyon birlikte C dil
 bağlantısıyla bildirilir:
 
-<!-- kod: atla -->
 ```cpp
 extern "C" void c_islevi(int);
 

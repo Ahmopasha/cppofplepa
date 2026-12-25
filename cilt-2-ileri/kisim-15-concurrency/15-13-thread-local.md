@@ -112,4 +112,4 @@ int main()
 Burada iş parçacığının başlatılması ile `join` erişimleri birlikte sıraladığı için data
 race yoktur. Böyle bir sıralama yoksa `thread_local` nesne de paylaşılan her veri gibi
 korunmalıdır. Ayrıca sahibi olan iş parçacığı bittiğinde nesne yok edilir ve gösterici
-sarkar.
+*dangling pointer* olur.

@@ -23,7 +23,15 @@ throw std::runtime_error{"mesaj"};      // doğru
 
 **Yakalarken `const` referans kullanın**, sınıf türünün kendisini değil:
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+void ornek()
+{
+    try { }
+@kod@
+    { }
+}
+-->
 ```cpp
 catch (const std::exception& ex)        // doğru
 catch (std::exception ex)               // yanlış

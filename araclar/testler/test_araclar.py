@@ -18,6 +18,9 @@
    sonunda bölünebilir, başlıktaki ve kısa kod olduğu gibi kalır (pandoc ve xelatex varsa).
 10. Diyagramlar: yol var olan bir SVG'yi gösterir ve alternatif metin taşır; kullanılmayan ya da
     PDF'e çevrilemeyen SVG bildirilir; PDF'te şeklin yerini TikZ çizimi alır.
+11. "kod: satir-satir" işaretli blokta her satır tek başına denetlenir: aynı adı bildiren satırlar
+    geçer, bozuk satır ve hata vermesi beklenip derlenen satır sorun sayılır. "= /* ... */;"
+    yer tutucusu bir değer yerine geçer.
 """
 import os
 import re
@@ -293,6 +296,46 @@ class TestDiyagramlar(unittest.TestCase):
                      '<text x="0" y="0">a<tspan>b</tspan></text>'):
             with self.assertRaises(ValueError, msg=kotu):
                 svg_tikz.cevir(self.SVG.format(kotu))
+
+
+@unittest.skipUnless(DERLEYICI, "C++ derleyicisi yok")
+class TestSatirSatir(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.gecici = tempfile.mkdtemp(prefix="satir-satir-")
+        cls.der = kd.Derleyici(DERLEYICI, cls.gecici)
+        bos = os.path.join(cls.gecici, "bos.hpp")
+        open(bos, "w").close()
+        cls.der.onsoz_bayraklari["c++23"] = ["-include", bos]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.gecici, ignore_errors=True)
+
+    def denetle(self, satirlar, baglam="void ornek()\n{\n@kod@\n}", isaretler=("satir-satir",)):
+        return kd.blogu_denetle(self.der, dict(blok(satirlar, isaretler), baglam=baglam), [])
+
+    def test_lines_are_checked_one_by_one(self):
+        satirlar = ["int x;      // birinci biçim", "int x{};", "", "int x = 5;"]
+        self.assertEqual(self.denetle(satirlar)["durum"], "gecti")
+        self.assertEqual(self.denetle(satirlar, isaretler=())["durum"], "derlenmedi")
+
+    def test_line_outside_context_falls_back_to_body_or_class(self):
+        lambda_baglami = "int a = 1;\nauto l =\n@kod@\n;"
+        self.assertEqual(self.denetle(["int a = 10, b = 20;", "[] { }"], lambda_baglami)["durum"], "gecti")
+        self.assertEqual(self.denetle(["explicit operator double() const;"])["durum"], "gecti")
+
+    def test_broken_line_is_reported(self):
+        self.assertEqual(self.denetle(["int x;", "int x = yok_boyle_ad;"])["durum"], "derlenmedi")
+
+    def test_error_line_must_fail(self):
+        s = self.denetle(["int x = 5;", "int* x = 5;   // sentaks hatası"])
+        self.assertEqual((s["durum"], len(s["dogrulanan"])), ("gecti", 1))
+        s = self.denetle(["int x = 5;    // sentaks hatası"])
+        self.assertEqual(s["durum"], "hata-satiri-sorunu")
+
+    def test_placeholder_value(self):
+        self.assertEqual(self.denetle(["int* p = /* ... */;", "int* q = p;"], "", ())["durum"], "gecti")
 
 
 class TestBeklenenCikis(unittest.TestCase):

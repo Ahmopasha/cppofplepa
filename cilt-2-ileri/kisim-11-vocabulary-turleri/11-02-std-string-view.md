@@ -28,14 +28,14 @@ yazı ona kopyalanır; bunun için dinamik bellek ayrılıp ayrılmadığını s
 (yaygın gerçeklemelerde kısa yazılar için küçük yazı optimizasyonu, Cilt I Kısım 20.6).
 `std::string_view` ile geçici `std::string` oluşmaz.
 
-**Tehlikesi sahiplenmemesidir.** Gösterdiği yazı yok olursa elinizde sarkan bir görünüm
-kalır:
+**Tehlikesi sahiplenmemesidir.** Gösterdiği yazı yok olursa elinizde *dangling* bir
+görünüm kalır:
 
 ```cpp
 std::string_view bozuk()
 {
     std::string s{"gecici"};
-    return s;              // s yok olacak, görünüm sarkacak
+    return s;              // s yok olacak, görünüm dangling olacak
 }
 ```
 
@@ -71,7 +71,7 @@ int main(int argc, char* argv[])
 ```
 
 `argv` ve `argv + argc` bir iteratör aralığıdır; her `char*`'dan bir `std::string_view`
-oluşturulur, yazılar kopyalanmaz. Görünümlerin sarkma tehlikesi yoktur: argüman yazıları
-`main` çalıştığı sürece geçerlidir, `args` da `main`'in yerel nesnesidir. Karşılaştırma
-da kolaylaşır: `args[1] == "--yardim"` yazıların içeriğini, `argv[1] == "--yardim"` ise
-iki göstericiyi karşılaştırır.
+oluşturulur, yazılar kopyalanmaz. Görünümler *dangling* hâle gelmez: argüman yazıları
+`main` çalıştığı sürece geçerlidir, `args` da `main`'in yerel nesnesidir. Karşılaştırma da
+kolaylaşır: `args[1] == "--yardim"` yazıların içeriğini, `argv[1] == "--yardim"` ise iki
+göstericiyi karşılaştırır.

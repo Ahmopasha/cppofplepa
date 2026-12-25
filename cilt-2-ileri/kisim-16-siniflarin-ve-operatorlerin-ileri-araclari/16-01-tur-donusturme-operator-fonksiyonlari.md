@@ -38,7 +38,14 @@ k + 1;                 // double aritmetiği
 > **Tür dönüştürme operatör fonksiyonlarını `explicit` yapın.** Dönüştüren kurucu işlevler
 > için verilen tavsiyenin (Cilt I 12.13) aynısı; sebep de aynı.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+struct Kesir { explicit operator double() const; };
+void ornek(Kesir k)
+{
+@kod@
+}
+-->
 ```cpp
 explicit operator double() const;
 

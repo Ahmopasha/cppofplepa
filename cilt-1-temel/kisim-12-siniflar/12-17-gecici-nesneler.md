@@ -12,7 +12,9 @@ son_kontrol: "2026-11 (C++20)"
 oluşur: dilin kurallarıyla örtülü olarak (örneğin `const` bir referans farklı türden bir
 değere bağlanırken, Kısım 2.4.5) ya da programcının açıkça yazdığı bir ifadeyle.
 
-<!-- kod: atla -->
+<!-- kod-baglam
+struct Myclass { Myclass(int); void func(); };
+-->
 ```cpp
 Myclass{12}.func();   // programcının oluşturduğu geçici nesne
 ```

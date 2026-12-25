@@ -30,7 +30,8 @@ operatörü ise dönüşüm yapmaz: gösterilen nesnenin üyelerine `r.get().siz
 erişilir.
 
 `std::reference_wrapper` boş olamaz: varsayılan kurucu işlevi yoktur ve geçici bir nesneye
-bağlanamaz. Gösterdiği nesnenin ömrünü uzatmaz; nesne yok edilmişse referans sarkar.
+bağlanamaz. Gösterdiği nesnenin ömrünü uzatmaz; nesne yok edilmişse geriye bir
+*dangling reference* (Kısım 8.2) kalır.
 
 ### `std::ref` ve `std::cref`
 

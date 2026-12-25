@@ -35,5 +35,6 @@ Gösterici `nullptr` tutabilir; referans ise ilk değer alırken geçerli bir ne
 fonksiyona) bağlanmak zorundadır. Bu yüzden tanımsız davranış içermeyen bir programda
 **boş referans** *(null reference)* diye bir şey yoktur ve referans parametre alan bir
 fonksiyonda boş gösterici denetimine gerek kalmaz. Bu, referansın her zaman kullanılabilir
-olduğu anlamına gelmez: bağlandığı nesnenin ömrü biterse referans sarkar (bkz. Kısım 8.3
-ve 8.6) ve onu kullanmak tanımsız davranıştır.
+olduğu anlamına gelmez: bağlandığı nesnenin ömrü referanstan önce bitebilir. Ömrü bitmiş
+bir nesneye bağlı kalan referansa **dangling reference** denir (bkz. Kısım 8.3 ve 8.6);
+onu kullanmak tanımsız davranıştır.

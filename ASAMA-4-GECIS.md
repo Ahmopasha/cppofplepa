@@ -17,22 +17,24 @@ yayımlandı. Yeni bir oturum buradan sürer:
    Actions'ta son iki işin geçtiğini denetle. Geçmediyse önce onu bildir.
 2. **Karar ve başvuru tabloları** bitti (2026-12-24): standarttan doğrulandı, panelden
    geçti, tek commit olarak `main`'de. **Diyagramlar** da bitti (2026-12-25).
-3. EPUB yapılmayacak, web sürümü okur isterse yapılacak ("Kullanıcının vereceği
-   kararlar"). Listede kalan iş **kısım sonu soruları**: önce kısa bir tasarım ve tek
-   kısımlık bir deneme öner, onayla başla.
+3. EPUB ve kısım sonu soruları yapılmayacak, web sürümü okur isterse yapılacak
+   ("Kullanıcının vereceği kararlar"). **Aşama 4'te yazılacak içerik kalmadı.** Sürüm
+   1.3'ün zamanı ve aşamanın kapanışı kullanıcıya sorulur.
 
 ## Durum (2026-12-25)
 
 - **Aşama 3 bitti** ve push edildi (`0915ebf`, `47e9566`); GitHub'daki iki iş de geçti.
-- **Aşama 4'te push edilenler** (GitHub'daki iki iş `1b0337e` için geçti):
+- **Aşama 4'te push edilenler** (GitHub'daki iki iş `11998d8` için geçti):
   - `7e4caf9`: terim sözlüğü PDF'te; bir sayfadan uzun kod bloğunun PDF'i durdurması
     düzeltildi.
   - `ca18538`: okur bildirimleri için GitHub formu.
   - `04c414c`: PDF biçimi (taşan satırlar, Standart Notu kutuları, sayfa başlıkları).
   - `fbb34db`: Sürüm 1.2; `v1.2` etiketi bu commit'te.
   - `1b0337e`: karar ve başvuru tabloları.
-- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 963 kod bloğundan 935'i geçti, 20'si
-  atlandı, 8'i derleyicinin kütüphane eksiği, sorunlu blok yok.
+  - `11998d8`: diyagramlar; EPUB ve web kararı.
+- **Yerel denetimler temiz:** 546 dosya, 52 kısım; 963 kod bloğundan 955'i geçti, 2'si
+  atlandı, 6'sı bu Mac'teki Clang'ın kütüphane eksiği, sorunlu blok yok. O 6 blok GCC 16
+  ile derlendi ("Teknik notlar").
 - **Kapsam:** iki kurs programında 623 başlık anlatılıyor, 10 kısmen, 8 yok, 1 kullanıcı
   kararıyla dışarıda. "Yok" olanların notlarda karşılığı bulunamadı (`kapsam.md`).
 - **Sürüm:** yayındaki sürüm 1.2 (Aralık 2026, 476 sayfa). GitHub Release'deki PDF yerel
@@ -52,13 +54,13 @@ yayımlandı. Yeni bir oturum buradan sürer:
 | Orta | Karar ve başvuru tabloları | **Bitti** (2026-12-24), panelden geçti (aşağıda) |
 | — | EPUB | **Yapılmayacak** (kullanıcı kararı, 2026-12-25) |
 | Okur isterse | Web sürümü | Kendiliğinden başlanmaz (kullanıcı kararı, 2026-12-25) |
-| Sonra | Kısım sonu soruları | Aşama 1 bittiği için engeli yok; yanıtlar derlenerek doğrulanır |
+| — | Kısım sonu soruları | **Yapılmayacak** (kullanıcı kararı, 2026-12-25) |
 | Sonra | Diyagramlar | **Bitti** (2026-12-25), panelden geçti (aşağıda) |
 | Sürekli | Görünürlük | Duyuruyu ve hocaya soruyu kullanıcı yapar |
 
 ### Terim sözlüğü (bitti)
 
-- `terim_sozlugu.md`'nin 2. bölümü (367 terim) kitabın sonundaki "Terimler" bölümüne iki
+- `terim_sozlugu.md`'nin 2. bölümü (369 terim) kitabın sonundaki "Terimler" bölümüne iki
   alfabetik liste olarak girer: İngilizce → Türkçe ve Türkçe → İngilizce. "çevrilmedi"
   satırları yalnızca birincide bulunur.
 - Her satırda tek terim olur; son sütundaki numaralar PDF'te başlığa giden bağlantılardır.
@@ -107,6 +109,9 @@ Verilmiş (2026-12-25):
 
 - **EPUB yapılmayacak; web sürümü okur isterse yapılacak.** Gerekçesi `YOL_HARITASI.md`,
   "Aşama 4".
+- **Kısım sonu soruları yapılmayacak.** Gerekçesi aynı yerde.
+- **"Sarkan" yerine *dangling*:** *dangling reference*, *dangling pointer* ve *dangling
+  iterator* çevrilmez (`terim_sozlugu.md`, 3 ve 6).
 
 Verilmiş (2026-12-24):
 
@@ -139,8 +144,9 @@ Verilmiş (2026-12-24):
 - **Dur ve sor:** editörün önerisinden ayrılma, kitap geneli karar (terim, kapsam, yer),
   birincil kaynaktan doğrulanamayan iddia, kritik kayıt, önceki bir kararın geri alınması.
 - **Terimler:** `terim_sozlugu.md`. "fonksiyon" yazılır, yalnızca "kurucu işlev" ve
-  "sonlandırıcı işlev" kalır; *overloading*, *concurrency*, *coroutine*, *asynchronous* ve
-  *self-assignment* çevrilmez. Yeni terim sorulurken notlardaki kullanım sayısı verilir.
+  "sonlandırıcı işlev" kalır; *overloading*, *concurrency*, *coroutine*, *asynchronous*,
+  *self-assignment* ve *dangling reference* çevrilmez. Yeni terim sorulurken notlardaki
+  kullanım sayısı verilir.
 - **Ufuk:** Cilt I C++20, Cilt II C++23. Derleyici adı ve davranışı metne girmez.
 
 ## Teknik notlar
@@ -155,6 +161,12 @@ Verilmiş (2026-12-24):
   yeni iş verme; sonucunu bekle.
 - **Panel betikleri** yaml için `~/ai-panel/.venv/bin/python3` ister. Uzun panel komutları
   arka planda çalıştırılır.
+- **GCC 16 bu Mac'te kurulu** (Homebrew, `g++-16`; kullanıcı onayı, 2026-12-25). Clang'ın
+  kütüphanesinde bulunmayan parçalar onunla denetlenir:
+  `python3 araclar/kod_denetimi.py --derleyici g++-16 --calistirma`. Dört blok beklenen
+  nedenle sorunlu görünür: Cilt II 13.7'nin üç bloğu (macOS paketinde `<stacktrace>`
+  kapalı; `-D_GLIBCXX_HAVE_STACKTRACE=1` ile derleniyor) ve Cilt II 17.6 (kayıtlı
+  derleyici farkı).
 - **`gh` kurulu değil.** Deponun herkese açık bilgileri `api.github.com`'dan okunabilir.
 - **Bu Mac'te PDF:** gereken paketlerin hepsi kurulu; `--pdf` 2026-12-24'te sınandı.
   `xelatex` bulunamazsa `PATH`'e `/Library/TeX/texbin` eklenir.

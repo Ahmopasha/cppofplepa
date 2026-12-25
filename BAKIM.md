@@ -128,7 +128,11 @@ Araç bir bloğu kendi başına derleyemiyorsa, bloğun hemen önüne okurun gö
 işaret konur. İşaretler kitabın derlenmiş metnine girmez:
 
 ```
-<!-- kod: atla -->                  sözde kod ya da tek başına anlamsız bir liste
+<!-- kod: atla -->                  sözde kod; blok derlenmez
+
+<!-- kod: satir-satir -->           her satır ayrı bir örnektir (aynı adı bildiren
+                                    seçenekler, ifade listesi); satırlar tek tek
+                                    denetlenir
 
 <!-- kod: c -->                     C ve C++ farkı örneği: blok C17 olarak da derlenir
 
@@ -144,8 +148,9 @@ public:
                                     blok o satırın yerine konur
 ```
 
-`atla` son çaredir: bağlam yazılabiliyorsa bağlam tercih edilir. Kitabın kendi metnindeki
-bir hata işaretle örtülmez; düzeltilir.
+`atla` son çaredir: bağlam yazılabiliyorsa bağlam, satırları birbirinden bağımsızsa
+`satir-satir` tercih edilir. Kitabın kendi metnindeki bir hata işaretle örtülmez;
+düzeltilir.
 
 ---
 

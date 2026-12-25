@@ -11,7 +11,14 @@ son_kontrol: "2026-11 (C++20)"
 C++'ta bir nesneye ilk değer vermenin beş temel yazımı vardır. Aralarındaki farklar çoğu
 zaman önemsiz görünür ama bazı durumlarda davranış değişir.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+struct Myclass { Myclass(int); };
+void ornek()
+{
+@kod@
+}
+-->
 ```cpp
 int x;              // default-initialization
 int x{};            // value-initialization

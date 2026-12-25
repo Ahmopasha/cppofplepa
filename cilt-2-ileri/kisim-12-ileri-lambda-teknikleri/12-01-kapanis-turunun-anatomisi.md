@@ -33,10 +33,11 @@ Buradan üç sonuç çıkar.
 **Kopyalanarak yakalanan değişkenler veri elemanına dönüşür.** Gövdede böyle bir
 değişkenin adı, kapanış nesnesindeki adsız veri elemanını gösterir. Referansla yakalanan
 bir değişken için veri elemanı bildirilip bildirilmediği belirtilmemiştir; gövdedeki ad,
-dışarıdaki değişkenin kendisini gösterir. Cilt I Kısım 24.3'teki sarkma tehlikesinin
-sebebi budur: değişken bir referans değilse ve ömrü bittikten sonra lambda çağrılırsa ad
-ömrü bitmiş bir nesneyi gösterir ve ona erişmek tanımsız davranıştır. Yakalanan değişken
-bir referanssa ad, bağlı olduğu nesneyi gösterir; belirleyici olan o nesnenin ömrüdür.
+dışarıdaki değişkenin kendisini gösterir. Cilt I Kısım 24.3'teki *dangling reference*
+tehlikesinin sebebi budur: değişken bir referans değilse ve ömrü bittikten sonra lambda
+çağrılırsa ad ömrü bitmiş bir nesneyi gösterir ve ona erişmek tanımsız davranıştır.
+Yakalanan değişken bir referanssa ad, bağlı olduğu nesneyi gösterir; belirleyici olan o
+nesnenin ömrüdür.
 
 **`operator()` varsayılan olarak `const`'tur.** `mutable` yazılırsa (Kısım 12.2) ya da
 C++23'te parametre listesinde `this` ile bildirilen bir parametre varsa (Kısım 12.6)

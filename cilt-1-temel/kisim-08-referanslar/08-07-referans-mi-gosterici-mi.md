@@ -36,8 +36,8 @@ Fonksiyon parametresinde seçim, fonksiyonun argümanla ne yapacağına bağlıd
 | Yerleşik türden ya da kopyalanması ucuz bir değeri okuyacak | `T` | Kısım 8.5 |
 | Kopyalanması pahalı ya da kopyalanamayan bir nesneyi okuyacak | `const T&` | Kısım 8.5 |
 | Çağıranın nesnesini değiştirecek | `T&` | Kısım 8.5 |
-| Nesne verilmişse okuyacak, verilmeyebilir | `const T*` | Kısım 8.7 |
-| Nesne verilmişse değiştirecek, verilmeyebilir | `T*` | Kısım 8.7 |
+| Nesne olmayabilir (`nullptr` geçilebilir); varsa yalnızca okuyacak | `const T*` | Kısım 8.7 |
+| Nesne olmayabilir (`nullptr` geçilebilir); varsa değiştirecek | `T*` | Kısım 8.7 |
 | Nesnenin kaynağını devralacak | `T&&` | Kısım 2.4.6, 13.7 |
 | Dinamik ömürlü nesnenin tek sahibi olacak | `std::unique_ptr<T>` | Kısım 25.2 |
 | Dinamik ömürlü nesnenin sahipliğini paylaşacak | `std::shared_ptr<T>` | Kısım 25.3 |

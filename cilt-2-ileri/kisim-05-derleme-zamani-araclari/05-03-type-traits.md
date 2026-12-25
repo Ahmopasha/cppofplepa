@@ -12,7 +12,16 @@ Standart kütüphanenin hazır meta fonksiyon koleksiyonudur. Üç gruba ayrıl�
 
 **Tür sorgulayanlar** — `value` üzerinden `bool` döndürür.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+struct Taban { };
+struct Turemis : Taban { };
+using T = Turemis;
+using U = Taban;
+bool ornek =
+@kod@
+;
+-->
 ```cpp
 std::is_integral<T>::value
 std::is_pointer<T>::value
@@ -24,7 +33,16 @@ std::is_nothrow_move_constructible<T>::value
 
 **Tür dönüştürenler** — `type` üzerinden tür döndürür.
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+using T = const int&;
+using A = int;
+using B = long;
+constexpr bool kosul = true;
+using Ornek =
+@kod@
+;
+-->
 ```cpp
 std::remove_reference<T>::type
 std::remove_const<T>::type
@@ -35,7 +53,13 @@ std::conditional<kosul, A, B>::type
 **Kısaltmalar.** Her sorgunun `_v` ekli değişken şablonu, her dönüşümün `_t` ekli eş isim
 şablonu vardır (bkz. Kısım 4.10).
 
-<!-- kod: atla -->
+<!-- kod: satir-satir -->
+<!-- kod-baglam
+using T = const int&;
+auto ornek = sizeof(
+@kod@
+);
+-->
 ```cpp
 std::is_integral_v<T>          // ::value yerine
 std::remove_reference_t<T>     // ::type yerine

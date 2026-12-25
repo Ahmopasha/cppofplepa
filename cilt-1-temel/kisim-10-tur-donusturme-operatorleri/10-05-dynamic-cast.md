@@ -12,7 +12,6 @@ Taban sınıfı çok biçimli (Kısım 17.6) olan kalıtım hiyerarşilerinde, t
 göstericisinin ya da referansının gerçekte hangi türemiş sınıfı gösterdiğini
 **çalışma zamanında denetleyerek** dönüşüm yapar.
 
-<!-- kod: atla -->
 ```cpp
 Sekil* s = /* ... */;
 Daire* d = dynamic_cast<Daire*>(s);

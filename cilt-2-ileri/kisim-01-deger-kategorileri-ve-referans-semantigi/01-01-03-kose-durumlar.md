@@ -52,7 +52,11 @@ static_cast<void(&&)()>(moo)     // L-Value
 
 **Lambda ifadesi PR-Value'dur:**
 
-<!-- kod: atla -->
+<!-- kod-baglam
+auto ornek =
+@kod@
+;
+-->
 ```cpp
 []() { return 31; }   // PR-Value
 ```

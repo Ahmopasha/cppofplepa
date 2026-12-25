@@ -13,7 +13,8 @@ kadar geri gelmez.
 
 **Çifte serbest bırakma.** Aynı adres iki kez `delete` edilir. Tanımsız davranıştır.
 
-**Sarkan gösterici.** `delete` edilmiş bir adresin üzerinden erişim yapılır.
+**Dangling pointer** (gösterdiği nesne yok edilmiş gösterici). `delete` edilmiş bir
+adresin üzerinden erişim yapılır.
 
 <!-- kod-baglam
 Myclass* p = new Myclass;
