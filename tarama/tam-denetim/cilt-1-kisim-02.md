@@ -204,7 +204,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 00c5db60 | cümle | Bölümün asıl işe yarar kısmı burasıdır. |  | uygun |
-| 83a399a0 | cümle | Üç referans türü ve bağladıkları: |  | uygun |
+| 83a399a0 | cümle | Üç referans türü ve bağladıkları: | Hafif: 8.9 "iki referans türü gördünüz: `T&` ve `T&&`" ve "Dilde başka bir referans türü yoktur" diyor; burada üç sayılıyor. Standartta iki tür vardır ([dcl.ref]/2: lvalue reference, rvalue reference); `const T&` ayrı bir tür değil, `const` türe L-Value referanstır. Tutarsızlık Kısım 8 denetiminde görüldü | biçim |
 | c8c052e6 | tablo | Referans: `T&`; Neyi bağlar: const olmayan L-Value; Neyi bağlamaz: R-Value, const L-Value | [dcl.init.ref]/5.1, 5.2 (N4861 ve N4950 aynı): const olmayan L-Value referansa R-Value ve const L-Value bağlanamaz; iki derleyicide sınandı | doğru |
 | 263b3f56 | tablo | Referans: `const T&`; Neyi bağlar: **her şeyi**; Neyi bağlamaz: — | [dcl.init.ref]/5.1, 5.3, 5.4: aynı türden L/R-Value, const olsun olmasın bağlanır. Tek dış istisna volatile nesnedir (5.4.3; `const int& r = v;` hata); volatile bu noktada anlatılmadığından sadeleştirme sayıldı, dönüştürülebilirlik koşulu aynı bölümün metninde var | doğru |
 | a731658d | tablo | Referans: `T&&`; Neyi bağlar: const olmayan R-Value; Neyi bağlamaz: L-Value | [dcl.init.ref]/5.3, 5.4.4 (N4861, N4950): aynı ya da türemiş türden L-Value bağlanamaz. const R-Value da bağlanmaz (5.4.3), hücrede yazmıyor; ilk sütundan ve bölümün son cümlesinden anlaşılıyor. Farklı türden L-Value'nun geçici nesneyle bağlandığı da aşağıda söyleniyor | doğru |
