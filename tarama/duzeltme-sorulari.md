@@ -1,8 +1,9 @@
 # Düzeltme geçişinden önce kullanıcıya sorulacaklar
 
 Tam denetimin işaretleme geçişinde çıkan ve oturumun kendiliğinden karar veremeyeceği konular
-(`CLAUDE.md`, "Değişiklik akışı"). Hiçbiri karar değildir. Cevap gelince buraya "Karar" olarak,
-tarihiyle yazılır. Sekiz haneli özetler `tarama/tam-denetim/` listelerindeki maddelerdir.
+(`CLAUDE.md`, "Değişiklik akışı"). Altında "Karar" yazmayan hiçbir öneri karar değildir. Cevap
+gelince buraya "Karar" olarak, tarihiyle yazılır. Sekiz haneli özetler `tarama/tam-denetim/`
+listelerindeki maddelerdir.
 
 ## 1. Kapsam: C++23'ten sonraki kütüphane düzeltmeleri
 
@@ -12,8 +13,33 @@ girsin mi? Kural bugün yalnızca kusur raporlarını istisna sayıyor.
 - **LWG 2592** (Cilt I 28.2 tablosu): adb48c5d, 81e41dc9, aa72b80a, 055525c5.
 - **LWG 4109 / P4037R1** (`<random>`): 5d328abe, c1a17a08, 5ae3c0b7, 327a0c2e.
 
-Öneri: girmesin; bu maddeler bugünkü hâliyle "doğru" kalır. "Girsin" denirse sekiz madde
-düzeltme listesine geçer ve benzer LWG kayıtları yeniden taranır.
+**Karar (2026-12-25):** Girmesin. Kitap C++23'ten sonraki değişikliklere göre düzenlenmez; sekiz
+madde bugünkü hâliyle "doğru" kalır.
+
+### Açık soru: C++23'ten sonraki kusur raporları
+
+`BAKIM.md`, "Standart ufku" kusur raporlarını istisna sayıyor. Yukarıdaki karar bu istisnayı da
+kaldırıyor mu? Aşağıdaki 13 maddenin tek dayanağı, C++23 metninden (N4950) sonra kabul edilmiş bir
+kusur raporu; C++23 metnine göre kitaptaki cümleler doğru.
+
+| Yer | Madde | Kusur raporu | Kitaptaki cümle |
+|---|---|---|---|
+| II 1.1.3 | 9117aa4a | CWG 2865 | Derlenen koda sentaks hatası diyor: `S s; const S cs;` varken `b ? s : cs` |
+| II 12.1, 12.8 | 54207784, 23abcd06, 65f20070 | CWG 2561 | Derlenmeyen koda izin veriyor: 12.6'daki `fak` fonksiyon göstericisine dönüşmez |
+| I 11.4 | a3722b73 | CWG 2531 | Çok seyrek bir yazımı kapsamıyor |
+| I 27.2 | 84ec644a | CWG 1953 | Nesnenin ömrünü bitirmek "yazma" sayılmıyor |
+| I 31.1, 31.2 | fdb481d1, 3084f953 | CWG 2733, CWG 2795 | Listede `goto` etiketi yok; "türü farklı" sözü biraz geniş |
+| II 1.1.3, 1.1.5 | 0224eff4, 7b42cff8 | CWG 2725, CWG 2813 | Seyrek iki istisna söylenmiyor |
+| II 3.3 | 3b81182f | CWG 2595 | "Uygun kurucu" tanımının bir koşulu eski metne göre |
+| II 10.6 | 568cc858 | P3107R5, P3235R3 | `std::print`'in ara yazıyla tanımlandığını söylüyor; artık her zaman öyle değil |
+| II 16.3 | b7d28651 | CWG 2813 | PR-Value nesneyle çağrı durumu söylenmiyor |
+
+İlk iki satırdaki dört madde iki derleyicide de sınandı (C++20 ve C++23 kipleri): kitaptaki cümle
+derlenen kodla çelişiyor. II 18.5'teki üç maddenin (aedf7700, 0bace1fc, 6d2fd308) yalnızca
+`[[noreturn]]` yarısı böyle bir rapora (CWG 2763) dayanıyor; `[[assume]]` yarısı C++23'te de geçerli.
+
+Öneri: yalnızca ilk iki satırdaki dört madde düzeltilsin, ötekiler "doğru" sayılsın. Kural da buna
+göre yazılsın: C++23'ten sonraki kusur raporu, kitaptaki cümle derlenen kodla çelişiyorsa işlenir.
 
 ## 2. Eski kararları etkileyen bulgular
 
