@@ -90,7 +90,8 @@ sütunundaki gibi. Cilt I 7.2 kapatıldı; ötekiler bir sözcük ya da kısa bi
 
 **Karar (2026-12-25):** Aşağıdaki iki öneri de kabul edildi. On konu, kendi alt başlığı açılmadan, var
 olan bölümlere notlardaki derinlikte eklenir; öteki eksikler ilgili cümleye bir iki cümlelik ekle
-giderilir. Metinler panelden geçer. Bunların dışında yeni konu eklenmez.
+giderilir. Metinler panelden geçer. Bunların dışında yeni konu eklenmez. Tabloya 2026-12-29'da on
+birinci satır eklendi: `std::ostreambuf_iterator` (kullanıcı kararı: bir cümleyle eklenir).
 
 **Kurs programında olup kitapta eksik çıkanlar.** `kapsam.md` bunlara "anlatılıyor" diyordu.
 Kullanıcının 2026-12-03 kararı, notlarda olan konunun kitapta eksik kalmamasıydı; notlarda olmayan
@@ -109,6 +110,7 @@ yazıldı. Hepsi eklenir.
 | `std::get_new_handler` | II 17.4 | Hiç olmadı | C++ ders 33: bir cümle |
 | Ranges'ın temel araçları (`std::ranges::empty`, `data`, `std::ranges::range_value_t` gibi) | II 8.2 | `begin`, `end` ve `size` birer kez geçiyor, ötekiler yok | Yalnızca örneklerde kullanılıyor |
 | `std::void_t` | II 4.8 | Hiç olmadı | Yok; yalnızca programda |
+| `std::ostreambuf_iterator` | II 14.12, `std::istreambuf_iterator` paragrafı | Hiç olmadı; bir cümle eklenir. Karakterleri kurulduğu akıma arka arkaya yazar ([ostreambuf.iterator.general]/1) | C++ ders 25: çıktı iteratörü örneği olarak, bir cümle |
 
 **Notlarda ve programda olmayanlar.** Konu olarak değil, kitaptaki bir cümleyi eksik bıraktıkları
 için çıktılar. O cümleye bir iki cümlelik ek yapılır.
