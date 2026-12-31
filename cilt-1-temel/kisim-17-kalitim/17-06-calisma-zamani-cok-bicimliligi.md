@@ -9,9 +9,10 @@ son_kontrol: "2026-12 (C++20)"
 ## 17.6 Çalışma zamanı çok biçimliliği
 
 Şimdiye kadar hangi fonksiyonun çağrılacağına derleyici derleme zamanında karar veriyordu;
-buna *static binding* denir. Kalıtım, kararın çalışma zamanına bırakılmasına imkân verir;
-buna *dynamic binding* veya *late binding* denir. Aynı çağrının, nesnenin gerçek türüne
-göre farklı fonksiyonları çalıştırmasına **çok biçimlilik** *(polymorphism)* denir.
+buna **static binding** denir. Kalıtım, kararın çalışma zamanına bırakılmasına imkân
+verir; buna **dynamic binding** veya **late binding** denir. Aynı çağrının, nesnenin
+gerçek türüne göre farklı fonksiyonları çalıştırmasına **çok biçimlilik** *(polymorphism)*
+denir.
 
 Bunun için taban sınıftaki fonksiyonu `virtual` olarak bildirirsiniz; böyle bir fonksiyona
 **sanal fonksiyon** *(virtual function)*, türemiş sınıfta aynı isim, parametre listesi ve

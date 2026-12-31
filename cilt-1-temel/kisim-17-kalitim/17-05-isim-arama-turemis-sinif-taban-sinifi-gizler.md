@@ -3,12 +3,13 @@ cilt: "I — Temel"
 kisim: "17 — Kalıtım"
 baslik: "17.5 İsim arama: türemiş sınıf taban sınıftaki ismi gölgeler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 17.5 İsim arama: türemiş sınıf taban sınıftaki ismi gölgeler
 
-Kalıtımla ilgili en sık karşılaşılan derleyici hatasının kaynağı budur.
+Kalıtımda sık düşülen bir tuzaktır: kod çoğu zaman derlenir, ama beklediğiniz fonksiyon
+çağrılmaz.
 
 ```cpp
 class Base {

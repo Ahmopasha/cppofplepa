@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-16-17)
 
@@ -33,15 +33,15 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 6a73a34d | cümle | **Kalıtım** *(inheritance)*, yeni bir sınıfın başka bir sınıfın üyelerini devralarak tanımlanmasıdır. | [class.derived]/2 (n4861: kurucular dışındaki üyeler devralınır; n4950: tabanın üyeleri türemiş sınıfın da üyesidir). Kurucular 17.12'de ayrıca ele alınıyor. | doğru |
 | f484b9cf | cümle | Devralınan sınıfa **taban sınıf** *(base class)*, devralan sınıfa **türemiş sınıf** *(derived class)* denir. | [class.derived]/2: base class, derived. | doğru |
 | 778a7885 | cümle | `public` kalıtımla kurulan ilişkiye **is-a** ilişkisi denir: her türemiş sınıf nesnesi, aynı zamanda bir taban sınıf nesnesidir. | [class.access.base]/1, /4 ve [conv.ptr]/3: public tabana dönüşüm her yerde erişilebilir; türemiş nesne taban alt nesnesi içerir ([class.derived]/3). is-a tasarım terimidir. | doğru |
-| 7f896767 | cümle | Bunun karşısında **has-a** ilişkisi vardır ve buna *composition* denir. | Tasarım terimi; Kısım 21.1 ile uyumlu. | uygun |
+| 3809bc95 | cümle | Bunun karşısında **has-a** ilişkisi vardır ve buna **composition** denir. | has-a ve composition sözlükte (Cilt I 17.1), tanıtıldıkları yerde kalın; sonraki cümle ilişkiyi veri elemanı barındırmakla tanımlıyor. | uygun |
 | 16a46ded | cümle | Bir sınıf, başka bir sınıf türünden veri elemanı barındırıyorsa ilişki has-a'dır. | Tanım; Kısım 21.1 ile aynı. | uygun |
 | c23c8940 | kod | 6 satır, ilki: `class Motor { /* ... */ };` | Arac yer tutucu; yorumlar doğru. | uygun |
 | ca63fc82 | cümle | Bu ayrım kalıtımı doğru kullanmanın temelidir. | İddia yok; yanıltmıyor. | uygun |
 | c210884b | cümle | Kod paylaşmak için kalıtım kurmayın; sorulacak soru "B, bir A mıdır?" sorusudur. | Tasarım öğüdü. | uygun |
-| 7a6cd168 | cümle | Cevap hayırsa composition kullanın. | Tasarım öğüdü. | uygun |
+| fa98ba31 | cümle | Cevap hayırsa *composition* kullanın. | Tasarım önerisi; terim önceden tanıtılmış. | uygun |
 | 382b6466 | cümle | Taban sınıf **tamamlanmış tür** olmak zorundadır. | [class.derived]/2: taban, 'incompletely defined class' olamaz (n4861 ve n4950). Test: iki derleyici de reddetti. | doğru |
 | 2ca71ac3 | cümle | Yalnızca bildirimi görülmüş bir sınıftan kalıtım yapılamaz. | [class.derived]/2; test: struct F; struct D : F {}; sentaks hatası. | doğru |
-| 0e9b3e11 | başlık | 17.1 Kalıtım ne işe yarar | Hafif: 'is-a' ve 'has-a' burada kalın yazılarak terim diye tanıtılıyor, ama terim_sozlugu.md'de ikisi de yok (composition var). | biçim |
+| 0e9b3e11 | başlık | 17.1 Kalıtım ne işe yarar | Giderildi: is-a relationship ve has-a relationship sözlüğe Cilt I 17.1 ile eklendi; dosyadaki öteki terimler de kayıtlı. | uygun |
 
 ## 17.2 Sözdizimi ve varsayılan kalıtım biçimi
 
@@ -78,23 +78,24 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | bc6be13b | atıf | Cilt I, Kısım 17.12 | 17.12 'Kalıtımla alınan kurucu işlevler'. | uygun |
 | aff6055d | başlık | 17.3 Türemiş nesne nasıl hayata gelir | İddia yok; yanıltmıyor. | uygun |
 
-## 17.4 upcasting
+## 17.4 Upcasting
 
 `cilt-1-temel/kisim-17-kalitim/17-04-upcasting.md`
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | dc78cff0 | cümle | Türemiş sınıf göstericisi taban sınıf göstericisine, türemiş sınıf nesnesi de taban sınıf referansına örtülü olarak dönüşür (değerle kopyalama için bkz. Kısım 17.9). | [conv.ptr]/3; [dcl.init.ref]/5 (reference-compatible). Erişim koşulu aynı paragrafta veriliyor. | doğru |
-| f79fd9d7 | cümle | Buna *upcasting* denir. | Yerleşik terim, sözlükte 'çevrilmedi'. | uygun |
-| 706ad4df | cümle | `public` kalıtımda her türemiş nesne zaten bir taban sınıf nesnesi olduğu için dönüşüm her yerde yapılabilir. | Hafif: [conv.ptr]/3 iki engel sayar, erişilemeyen taban ve çift anlamlı (ambiguous) taban. public kalıtımda da taban iki kez bulunuyorsa (Cilt II 6.11'deki elmas) dönüşüm sentaks hatasıdır; 'her yerde yapılabilir' bunu dışlıyor (test: struct D : B1, B2; A* p = &d; iki derleyicide hata). | eksik |
+| f287cde1 | cümle | Buna **upcasting** denir. | upcasting sözlükte çevrilmedi diye kayıtlı (Cilt I 17.4), tanıtıldığı yerde kalın. | uygun |
+| 85f185e2 | cümle | `public` kalıtımda her türemiş nesne zaten bir taban sınıf nesnesi olduğu için dönüşüm her yerde yapılabilir (istisnası, aynı taban sınıfın nesnede birden çok kez bulunabildiği çoklu kalıtımdır; Cilt II, Kısım 6.11). | [conv.ptr]/3 ve [class.access.base]/4-5 (iki sürüm): dönüşümü yalnızca erişilemeyen ya da çift anlamlı taban engeller; public kalıtımda erişim her yerde vardır. Yinelenen tabanda iki derleyici çift anlamlılık hatası verdi. | doğru |
 | 5c6c8a68 | cümle | `private` ya da `protected` kalıtımda taban sınıfa her yerden erişilemez; erişilemeyen yerde (ör. sınıfı yalnızca kullanan kodda) bu örtülü dönüşüm sentaks hatasıdır. | [class.access.base]/4–5, [conv.ptr]/3; test: private tabana dönüşüm sentaks hatası. | doğru |
 | 26cfd077 | cümle | Nerelerde geçerli olduğu Cilt II, Kısım 6.7'dedir. | 6.7 dönüşümün üyelerde ve friend'lerde yapılabildiğini söylüyor. | uygun |
-| 78e73bec | kod | 4 satır, ilki: `Der d;` | Hafif: blok 'Der d;' ile başlıyor, ama okurun gördüğü son Der (17.3) yalnızca Der(int) kurucusuna sahip; o tanımla bu satır sentaks hatasıdır (test edildi). Dönüşüm satırları doğru. | sorun |
+| 9c85a7c1 | kod | 4 satır, ilki: `Der d{5};` | Bağlamıyla iki derleyicide C++20 ve C++23 ile derlendi; üç dönüşüm de geçerli ([conv.ptr]/3, [dcl.init.ref]), son satır 17.9daki dilimlenmeye atıf veriyor. | uygun |
 | 90074326 | cümle | Çok biçimliliğin (Kısım 17.6) tamamı bu dönüşümün üzerine kuruludur: taban sınıf göstericisi veya referansı tutarsınız, ardındaki gerçek nesnenin ne olduğunu bilmeden çalışırsınız. | [class.virtual]/10 (Note 3) ile uyumlu; çok biçimlilik için 17.6'ya atıf var. | uygun |
 | f4169d72 | atıf | Cilt I, Kısım 17.9 | 17.9 değerle kopyalamayı anlatıyor. | uygun |
+| deb8af96 | atıf | Cilt II, Kısım 6.11 | Cilt II, Kısım 6.11 aynı taban sınıfın nesnede iki kez bulunduğu çoklu kalıtımı ve doğan çift anlamlılığı anlatıyor. | uygun |
 | 153629fc | atıf | Cilt II, Kısım 6.7 | 6.7 erişilebilir olduğu yerleri veriyor. | uygun |
 | 120503b3 | atıf | Cilt I, Kısım 17.6 | İddia yok; yanıltmıyor. | uygun |
-| fc24efc4 | başlık | 17.4 upcasting | Hafif: kitapta küçük harfle başlayan tek terim başlığı (karş. '6.4 Covariance'); 'Upcasting' beklenir. (21.1'deki has-a yazımı gereği küçüktür.) | biçim |
+| 0ba7786c | başlık | 17.4 Upcasting | Başlıktaki terim sözlükte (Cilt I 17.4), çevrilmeme gerekçesi 3. bölümde. | uygun |
 
 ## 17.5 İsim arama: türemiş sınıf taban sınıftaki ismi gölgeler
 
@@ -102,7 +103,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 404a7395 | cümle | Kalıtımla ilgili en sık karşılaşılan derleyici hatasının kaynağı budur. | Hafif: 'derleyici hatası' kitapta yalnızca burada geçiyor (terim 'sentaks hatası') ve derleyicinin kendi hatası gibi okunuyor; ayrıca hemen altındaki örnek hatasız derlenir, sonuç sessizce başka fonksiyonun çağrılmasıdır. | biçim |
+| 87e44f72 | cümle | Kalıtımda sık düşülen bir tuzaktır: kod çoğu zaman derlenir, ama beklediğiniz fonksiyon çağrılmaz. | Tuzağın tanıtımı; ayrıntı aynı başlıkta: ad türemiş sınıfta bulununca tabana bakılmaz ([class.member.lookup]). Yanıltmıyor. | uygun |
 | b66c2a1f | kod | 13 satır, ilki: `class Base {` | [class.member.lookup]; test: Der::func(double) çağrıldı. | uygun |
 | 281de093 | cümle | Üye ismi aranırken arama, ismi bulduğu ilk sınıfta durur. | [class.member.lookup]/4 (n4861), /3 (n4950): C'de bildirim bulunursa tabanlara bakılmaz. | doğru |
 | f957bc17 | cümle | `func` ismi `Der` içinde bulunduğu için taban sınıfa hiç bakılmaz. | Aynı paragraf; test edildi. | doğru |
@@ -120,8 +121,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| b50d8f81 | cümle | Şimdiye kadar hangi fonksiyonun çağrılacağına derleyici derleme zamanında karar veriyordu; buna *static binding* denir. | Terim sözlükte; [class.virtual]/10 Not ile uyumlu. | uygun |
-| 501ed24a | cümle | Kalıtım, kararın çalışma zamanına bırakılmasına imkân verir; buna *dynamic binding* veya *late binding* denir. | [class.virtual]/1 Not: 'Virtual functions support dynamic binding'. | doğru |
+| fa22ce6e | cümle | Şimdiye kadar hangi fonksiyonun çağrılacağına derleyici derleme zamanında karar veriyordu; buna **static binding** denir. | Terim sözlükte (Cilt I 17.6), kalın. Önceki kısımların örneklerinde sanal çağrı ya da fonksiyon göstericisi üzerinden çağrı yok, bu yüzden şimdiye kadar sözü doğru. | uygun |
+| 3b40b603 | cümle | Kalıtım, kararın çalışma zamanına bırakılmasına imkân verir; buna **dynamic binding** veya **late binding** denir. | [class.virtual]: sanal çağrıda çalışan fonksiyon nesnenin dinamik türüne bağlıdır. Terimler sözlükte (Cilt I 17.6). | doğru |
 | 05fb590c | cümle | Aynı çağrının, nesnenin gerçek türüne göre farklı fonksiyonları çalıştırmasına **çok biçimlilik** *(polymorphism)* denir. | [class.virtual]/10 Not, [expr.call]/2 (n4861 /3): son geçersiz kılan dinamik türe göre seçilir. | doğru |
 | 4add3a14 | cümle | Bunun için taban sınıftaki fonksiyonu `virtual` olarak bildirirsiniz; böyle bir fonksiyona **sanal fonksiyon** *(virtual function)*, türemiş sınıfta aynı isim, parametre listesi ve niteleyicilerle (ör. `const`) yeniden bildirilmesine **geçersiz kılma** *(overriding)* denir. | [class.virtual]/1–2 (n4861: ad, parametre listesi, cv, ref niteleyicisi; n4950: 'corresponds' + /7). Dönüş türü tanımın parçası değil, ayrı koşuldur (/8). | doğru |
 | 720c32f5 | cümle | En az bir sanal fonksiyon bildiren ya da devralan sınıfa **çok biçimli sınıf** *(polymorphic class)* denir. | [class.virtual]/1: n4861 'declares or inherits', n4950 'class with a virtual member function'. | doğru |
@@ -184,7 +185,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | e95eee5e | cümle | Türemiş sınıf nesnesini taban sınıf türüne **değerle** kopyalarsanız türemiş kısım kaybolur. | [class.copy.ctor]/14, [dcl.init.ref]/5: tabanın kopyalayan kurucusu yalnızca taban alt nesnesine bağlanır; test edildi. | doğru |
-| c4563f0e | cümle | Buna *object slicing* denir. | Hafif: sözlükteki karşılık 'nesne dilimlenmesi', ama metin yalnızca '*object slicing* denir' diyor; BAKIM'daki '**Türkçe** *(İngilizce)*' tanıtımı yapılmamış, 'dilimlenme' yalnızca başlıkta ve kod yorumlarında geçiyor. | biçim |
+| 02d45376 | cümle | Buna **nesne dilimlenmesi** *(object slicing)* denir. | Terim İngilizcesiyle tanıtılmış, sözlükte Cilt I 17.9. | uygun |
 | 17b0b1bf | cümle | Aşağıdaki örnekte `Sekil`, Kısım 17.6'daki soyut olmayan sınıftır; Kısım 17.8'deki soyut `Sekil` ile `Sekil s = d;` yazımı sentaks hatası olurdu, çünkü soyut sınıf türünden nesne oluşturulamaz. | [class.abstract]/2; test: soyut S ile 'S s = t;' sentaks hatası. | doğru |
 | bacd6e04 | kod | 5 satır, ilki: `Daire d;` | Test: s.ciz() → Sekil, r.ciz() → Daire. | uygun |
 | 0935c219 | cümle | Kural buradan çıkar: **çok biçimli davranış istiyorsanız gösterici veya referans kullanın, değer kullanmayın.** | [expr.call]/2, [class.virtual]/10 Not. | doğru |
@@ -200,15 +201,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 76db6419 | cümle | **Kod paylaşmak için kalıtım kurmayın.** Taban sınıfın arayüzünde türemiş sınıf için anlamsız olan bir öğe varsa o sınıftan kalıtım yapılmamalıdır. | Tasarım öğüdü. | uygun |
-| 529d9a15 | cümle | Bu duruma *improper inheritance* denir; doğru araç composition'dır. | Tasarım terimi; dil iddiası değil. Sözlük notu başlık maddesinde. | uygun |
-| 81c97e1f | cümle | **Kurucu ve sonlandırıcı işlevlerin içinden sanal fonksiyon çağırmayın.** Taban sınıfın kurucu işlevi çalışırken nesne henüz türemiş tür değildir; sanal çağrı türemiş sınıfa gitmez, taban sınıfta kalır. | Hafif: [class.cdtor]/4'e göre doğru, ama saf sanal fonksiyonda çağrı 'taban sınıfta kalmaz': kurucu ya da sonlandırıcıdan saf sanal fonksiyona sanal çağrı tanımsız davranıştır ([class.abstract]/6, iki sürümde de). Okur saf sanalı iki başlık önce 17.8'de gördü; Cilt II 6.2 de bunu söylemiyor. | eksik |
+| b17dd15c | cümle | Bu duruma **improper inheritance** denir; doğru araç *composition*'dır. | Terim kalın yazılıp açıklanıyor; normatif iddia yok. | uygun |
+| 81c97e1f | cümle | **Kurucu ve sonlandırıcı işlevlerin içinden sanal fonksiyon çağırmayın.** Taban sınıfın kurucu işlevi çalışırken nesne henüz türemiş tür değildir; sanal çağrı türemiş sınıfa gitmez, taban sınıfta kalır. | [class.cdtor]/4 (iki sürüm): çalışmakta olan kurucu ya da sonlandırıcının sınıfındaki son geçersiz kılan çağrılır. Eski sorun hemen ardından gelen saf sanal cümlesiyle giderildi ([class.abstract]/6). | doğru |
+| 66796d3c | cümle | Fonksiyon taban sınıfta saf sanalsa (Kısım 17.8) böyle bir sanal çağrı, fonksiyonun gövdesi yazılmış olsa bile tanımsız davranıştır. | [class.abstract]/6 (iki sürüm): soyut sınıfın kurucu ya da sonlandırıcı işlevinden, kurulan ya da yıkılan nesne için saf sanal fonksiyona sanal çağrı tanımsızdır; gövdenin yazılmış olması istisna sayılmaz. | doğru |
 | e5f50476 | cümle | Sonlandırıcı işlevde durum simetriktir. | [class.cdtor]/4 kurucu ve sonlandırıcıyı birlikte söyler; test edildi. | doğru |
 | a5a0d21b | cümle | Sebebi Cilt II, Kısım 6.2'de anlatılıyor; şimdilik kural olarak alın. | 6.2 sebebi anlatıyor. | uygun |
-| 41c6f96a | cümle | **Geçersiz kılan fonksiyonda farklı varsayılan argüman vermeyin.** Varsayılan argümanlar çalışma zamanında değil, derleme zamanında ve göstericinin **statik türüne** göre seçilir. | Hafif: [dcl.fct.default]/10 'gösterici ya da referansın statik türü' der; cümle yalnızca göstericiyi anıyor (7.4 ikisini de anıyor). Ayrıca 'statik tür' ilk kez burada geçiyor ama tanıtılmıyor, ileri atıf da yok; tanımı 19.1'de. | eksik |
+| 4332ea3e | cümle | **Geçersiz kılan fonksiyonda farklı varsayılan argüman vermeyin.** Varsayılan argümanlar çalışma zamanında değil, derleme zamanında ve göstericinin ya da referansın **statik türüne** *(static type)*, yani derleme zamanında bilinen türüne göre (Kısım 19.1) seçilir. | [dcl.fct.default]/10 (iki sürüm): sanal çağrı, nesneyi gösteren gösterici ya da referansın statik türüyle belirlenen bildirimin varsayılan argümanlarını kullanır. statik tür sözlükte Cilt I 17.10. | doğru |
 | 62a24f6a | cümle | Aşağıdaki kod, çağrılan gövde ile kullanılan argümanın uyuşmadığı, bulunması zor bir hata üretir: | [dcl.fct.default]/10; test: gövde Der, argüman 10. | doğru |
-| f509b495 | kod | 10 satır, ilki: `class Base {` | Hafif: gösterdiği şey ve yorumu doğru (test: Der::f, 10). Ama Base çok biçimli taban olduğu halde sanal sonlandırıcısı yok; 17.7'deki kalın kurala uymuyor. new ile oluşan nesne de silinmiyor; okur delete p eklerse tanımsız davranış olur. | sorun |
+| 3bb73639 | kod | 12 satır, ilki: `class Base {` | [dcl.fct.default]/10. Gövdeler eklenip çalıştırıldı: iki derleyicide iki sürümde Der::f 10 argümanıyla çağrıldı. | uygun |
+| 95e435df | atıf | Cilt I, Kısım 17.8 | Kısım 17.8 saf sanal fonksiyonu tanıtıyor. | uygun |
 | e4c401e1 | atıf | Cilt II, Kısım 6.2 | 6.2'nin üçüncü maddesi 17.10'a geri atıf veriyor. | uygun |
-| 37b1d059 | başlık | 17.10 Kaçınılması gereken üç şey | Hafif: dosyada geçen 'improper inheritance' sözlükte yok; 'statik tür'ün ilk geçtiği yer sözlükte 19.1 görünüyor, oysa 17.10. | biçim |
+| 5f09c186 | atıf | Cilt I, Kısım 19.1 | Kısım 19.1 statik ve dinamik türü tanımlıyor ve 17.10a geri atıf veriyor. | uygun |
+| 37b1d059 | başlık | 17.10 Kaçınılması gereken üç şey | Giderildi: improper inheritance sözlükte (Cilt I 17.10), statik türün ilk geçtiği yer Cilt I 17.10 olarak düzeltilmiş ve metinde İngilizcesiyle tanıtılmış. | uygun |
 
 ## 17.11 Türemiş sınıfta kopyalama ve taşıma
 
@@ -253,7 +257,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 8737b1af | kod | 19 satır, ilki: `class Belge {` | Derlendi, sayfa değerleri 40/1/12 (test). | uygun |
 | 05c3ad24 | cümle | Türemiş sınıf nesnesini kurmakta böyle kullanılan taban sınıf kurucu işlevine **kalıtımla alınan kurucu işlev** *(inherited constructor)* denir. | [class.inhctor.init]/1 'inherited'; sözlükte var. | doğru |
 | 425d0a24 | cümle | **Taban sınıf kısmını bu kurucu işlev, nesnenin geri kalanını derleyici kurar.** Türemiş sınıfın veri elemanları, varsayılan kurucu işlevi derleyici yazmış gibi hayata gelir: sınıf içi ilk değeri (Kısım 12.11) olan onu alır, olmayana default-initialization uygulanır. | [class.inhctor.init]/1: gerisi 'defaulted default constructor' gibi; [class.base.init]/9. CWG2504 yalnızca sanal tabanı ilgilendiriyor. | doğru |
-| f2e8b180 | cümle | `onayli_`'ya ilk değer verilmeseydi değeri belirsiz kalırdı. | Hafif: belirsiz değer yalnızca otomatik ya da dinamik ömürlü nesnede kalır ([basic.indet]/1); statik ömürlü nesne önce sıfırlanır. Örnekteki r, t, u, sınıfla aynı blokta yazılı; ad alanı kapsamında okunursa onayli_ false olur (test: global nesnede false). Kısım 12.10 bu ayrımı yapıyor. | eksik |
+| bd26a689 | cümle | `onayli_`'ya ilk değer verilmeseydi, otomatik ya da dinamik ömürlü bir `Rapor` nesnesinde değeri belirsiz kalırdı. | [class.inhctor.init]/1: öteki elemanlar varsayılan kurucu işlevle kuruluyormuş gibi ilk değer alır; [basic.indet]/1 otomatik ve dinamik ömürde değeri belirsiz bırakır, statik ömürde [basic.start.static]/2 sıfırlar. | doğru |
 | f1ea97f6 | cümle | Bu yüzden `using` ile kurucu işlev alan sınıfın veri elemanlarına sınıf içinde ilk değer verin. | Öğüt. | uygun |
 | 47148123 | cümle | **Kurucu işlevin özellikleri değişmez.** Varsayılan argümanları geçerlidir; `explicit` olan `explicit` kalır: | [namespace.udecl]/16 (n4861), /13 (n4950): tabanın kurucusu olduğu gibi aday olur; explicit için test: örtülü dönüşüm hata, varsayılan argüman geçerli. | doğru |
 | a9c8faac | kod | 3 satır, ilki: `Belge b{"taslak"};` | İki hata satırı da iki derleyicide hata verdi. | uygun |
@@ -264,7 +268,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f73c8203 | kod | 16 satır, ilki: `class Cihaz {` | y.no() derlendi; Yazici(int) dışarıdan kurulamıyor (test). | uygun |
 | 810175a6 | cümle | Türemiş sınıf kendi kurucu işlevlerini de yazabilir; aynı parametrelerle ikisi de varsa türemiş sınıfınki seçilir. | [namespace.udecl]/14 (n4861), /11 (n4950) D2(int) örneği; test: türemiş sınıfınki seçildi. | doğru |
 | 16518366 | cümle | Bu `using` bildiriminde yalnızca **doğrudan** taban sınıfın adı yazılabilir. | [namespace.udecl]/3; test: dolaylı taban sentaks hatası. | doğru |
-| 3c6446dc | cümle | Birden çok taban sınıf varsa durum için: **Cilt II, Kısım 6.10.** | Hafif: 'Birden çok taban sınıf varsa durum için: ...' cümlesinin kuruluşu bozuk. Atıf doğru. | biçim |
+| 8f66948e | cümle | Birden çok taban sınıfı olan sınıflar için: **Cilt II, Kısım 6.10.** | Cilt II, Kısım 6.10 birden çok tabandan kurucu işlev almayı ve çift anlamlılığı anlatıyor. | uygun |
 | d566ee1e | cümle | Bu bildirim en çok, taban sınıfa yeni veri elemanı eklemeyen küçük sınıflarda işe yarar; Kısım 18.4'te kendi hata sınıfınızı yazarken karşınıza çıkacak. | 18.4'teki VeritabaniHatasi tam bu biçimde. | uygun |
 | 3bf51e1e | atıf | Cilt I, Kısım 3.10 | 3.10 bileşik türü tanıtıyor. | uygun |
 | bb04c06b | atıf | Cilt I, Kısım 17.3 | İddia yok; yanıltmıyor. | uygun |

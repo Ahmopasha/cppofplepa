@@ -3,15 +3,15 @@ cilt: "I — Temel"
 kisim: "17 — Kalıtım"
 baslik: "17.9 Nesne dilimlenmesi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 17.9 Nesne dilimlenmesi
 
 Türemiş sınıf nesnesini taban sınıf türüne **değerle** kopyalarsanız türemiş kısım
-kaybolur. Buna *object slicing* denir. Aşağıdaki örnekte `Sekil`, Kısım 17.6'daki soyut
-olmayan sınıftır; Kısım 17.8'deki soyut `Sekil` ile `Sekil s = d;` yazımı sentaks hatası
-olurdu, çünkü soyut sınıf türünden nesne oluşturulamaz.
+kaybolur. Buna **nesne dilimlenmesi** *(object slicing)* denir. Aşağıdaki örnekte `Sekil`,
+Kısım 17.6'daki soyut olmayan sınıftır; Kısım 17.8'deki soyut `Sekil` ile `Sekil s = d;`
+yazımı sentaks hatası olurdu, çünkü soyut sınıf türünden nesne oluşturulamaz.
 
 ```cpp
 Daire d;

@@ -43,8 +43,9 @@ alınan kurucu işlev** *(inherited constructor)* denir.
 **Taban sınıf kısmını bu kurucu işlev, nesnenin geri kalanını derleyici kurar.** Türemiş
 sınıfın veri elemanları, varsayılan kurucu işlevi derleyici yazmış gibi hayata gelir:
 sınıf içi ilk değeri (Kısım 12.11) olan onu alır, olmayana default-initialization
-uygulanır. `onayli_`'ya ilk değer verilmeseydi değeri belirsiz kalırdı. Bu yüzden `using`
-ile kurucu işlev alan sınıfın veri elemanlarına sınıf içinde ilk değer verin.
+uygulanır. `onayli_`'ya ilk değer verilmeseydi, otomatik ya da dinamik ömürlü bir `Rapor`
+nesnesinde değeri belirsiz kalırdı. Bu yüzden `using` ile kurucu işlev alan sınıfın veri
+elemanlarına sınıf içinde ilk değer verin.
 
 **Kurucu işlevin özellikleri değişmez.** Varsayılan argümanları geçerlidir; `explicit`
 olan `explicit` kalır:
@@ -104,8 +105,8 @@ Yazici z{7};                           // sentaks hatası: Cihaz(int) protected
 ```
 
 Türemiş sınıf kendi kurucu işlevlerini de yazabilir; aynı parametrelerle ikisi de varsa
-türemiş sınıfınki seçilir. Bu `using` bildiriminde yalnızca **doğrudan** taban sınıfın
-adı yazılabilir. Birden çok taban sınıf varsa durum için: **Cilt II, Kısım 6.10.**
+türemiş sınıfınki seçilir. Bu `using` bildiriminde yalnızca **doğrudan** taban sınıfın adı
+yazılabilir. Birden çok taban sınıfı olan sınıflar için: **Cilt II, Kısım 6.10.**
 
 Bu bildirim en çok, taban sınıfa yeni veri elemanı eklemeyen küçük sınıflarda işe yarar;
 Kısım 18.4'te kendi hata sınıfınızı yazarken karşınıza çıkacak.
