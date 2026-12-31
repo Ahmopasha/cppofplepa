@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-18-19)
 
@@ -71,10 +71,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d7583f6c | kod | 6 satır, ilki: `#include <typeinfo>` | İki derleyicide derlendi; `typeid(*s) == typeid(Daire)` doğru. `<typeinfo>` içerilmesi zorunlu ([expr.typeid]/6, N4950 /7) ve örnekte var. | uygun |
 | 6cd3ba55 | cümle | İki nokta önemlidir. | Ardından iki madde geliyor. | uygun |
 | 785bbd45 | cümle | **`typeid(*s)` ile `typeid(s)` farklıdır.** | [expr.typeid]/2-3 (N4950 /3-4); test: `typeid(s) == typeid(Sekil*)`. | doğru |
-| 0aec085d | cümle | İlki nesnenin dinamik türünü, ikincisi göstericinin statik türünü (`Sekil*`) verir. | Hafif: `s` null ise `typeid(*s)` tür vermez, `std::bad_typeid` ile yakalanabilen hata gönderir ([expr.typeid]/2, N4950 /3; test: bad_typeid). Kısım 18.4 bu hata için okuru "Kısım 19.3"e gönderiyor, ama 19.3'te hiç geçmiyor. Null olmayan ve çok biçimli durumda cümle doğru. | eksik |
+| 79ff6780 | cümle | `Sekil` çok biçimli bir sınıf olduğu için (Kısım 17.6) ilki nesnenin dinamik türünü verir; `s` boş gösterici ise tür vermez, `std::bad_typeid` ile yakalanabilen bir hata gönderir (Kısım 18.4). | [expr.typeid]/2 (N4950 /3): çok biçimli glvalue'da dinamik tür, boş göstericide std::bad_typeid. Test edildi. | doğru |
+| 5209cfc1 | cümle | İkincisi göstericinin statik türünü (`Sekil*`) verir. | [expr.typeid] n4861 /3, n4950 /4: çok biçimli sınıf türünden olmayan ifadede statik tür verilir. typeid(s) == typeid(Sekil*) iki derleyicide doğru çıktı. | doğru |
 | 75bfc4d0 | cümle | **`name()` fonksiyonunun döndürdüğü yazı gerçeklemeye bağlıdır.** Biçimi gerçeklemeden gerçeklemeye değişebilir; bu yazıyı programın mantığında kullanmayın, yalnızca hata ayıklama çıktısında kullanın. | [type.info]/8: gerçeklemeye bağlı bir ntbs; /1: adlar belirtilmemiş ve programdan programa değişebilir. N4861 ve N4950 aynı. | doğru |
 | 2336e8ab | cümle | `typeid` ile `dynamic_cast` arasındaki fark, `typeid`'in **tam eşleşme** aramasıdır. | [expr.typeid]/2 (en türemiş nesnenin türü) ve [type.info]/3 (aynı tür); [expr.dynamic.cast]/8.1 türemiş türleri de kabul eder. | doğru |
-| cb130275 | cümle | `Daire`'den türetilmiş bir `RenkliDaire` nesnesi için `typeid(*s) == typeid(Daire)` yanlış olur, ama `dynamic_cast<Daire*>(s)` başarılı olur. | [expr.typeid]/2, [expr.dynamic.cast]/8.1 (public ve tek Daire alt nesnesi); test/t1.cpp: `==` yanlış, dönüşüm null değil. | doğru |
+| ed3796a3 | cümle | `Daire`'den türemiş bir `RenkliDaire` nesnesi için `typeid(*s) == typeid(Daire)` yanlış olur, ama `dynamic_cast<Daire*>(s)` başarılı olur. | [expr.typeid] en türemiş nesnenin türünü verir, [expr.dynamic.cast]/8.1 ise Daire alt nesnesini bulur. RenkliDaire ile deneme iki derleyicide yanlış ve başarılı sonuçlarını verdi. | doğru |
+| 5a19a096 | atıf | Cilt I, Kısım 17.6 | Kısım 17.6 çok biçimli sınıfı tanımlıyor ve sanal fonksiyonlu Sekil sınıfını veriyor. | uygun |
+| 959683c1 | atıf | Cilt I, Kısım 18.4 | Kısım 18.4 std::bad_typeid hatasının ne zaman gönderildiğini anlatıyor. | uygun |
 | 3513f6d6 | başlık | 19.3 `typeid` ve `std::type_info` | Başlık içerikle uyumlu. | uygun |
 
 ## 19.4 Ne zaman kullanmamalı
