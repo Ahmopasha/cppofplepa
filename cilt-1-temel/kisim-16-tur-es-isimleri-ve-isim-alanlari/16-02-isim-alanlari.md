@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "16 — Tür Eş İsimleri ve İsim Alanları"
 baslik: "16.2 İsim alanları"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 16.2 İsim alanları
@@ -28,7 +28,10 @@ namespace a::b::c { /* ... */ }      // C++17
 ```
 
 Aynı isim alanı **birden fazla yerde açılabilir**; parçalar birleşir. Standart kütüphane
-de bu şekilde, `std` isim alanını onlarca başlık dosyasına dağıtarak çalışır.
+de bu şekilde, `std` isim alanını onlarca başlık dosyasına dağıtarak çalışır. Ama `std`'yi
+siz açıp içine kendi bildirimlerinizi ekleyemezsiniz: standardın açıkça izin verdiği
+durumlar dışında (ör. standardın yasaklamadığı bir sınıf şablonunu, şablonun gereklerine
+uyarak kendi türünüz için özelleştirmek; Cilt II, Kısım 14.7) bu, tanımsız davranıştır.
 
 İsim alanına **isim alanı eş ismi** *(namespace alias)* verilebilir:
 

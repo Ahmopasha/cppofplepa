@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "16 — Tür Eş İsimleri ve İsim Alanları"
 baslik: "16.5 Argümana bağlı isim arama"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 16.5 Argümana bağlı isim arama
@@ -17,12 +17,20 @@ getline(std::cin, s1);          // std:: yazmadık
 ```
 
 `std::operator+` ve `std::getline`, `std` isim alanının içindedir ama nitelenmeden
-kullanılmışlardır. Çalışmalarının sebebi **argümana bağlı isim arama**
-*(argument-dependent name lookup, ADL)* mekanizmasıdır.
+kullanılmışlardır. Çalışmalarının sebebi argümana bağlı isim arama (ADL) mekanizmasıdır.
 
 Kural şudur: nitelenmemiş bir fonksiyon çağrısında ve operatör ifadelerinde, isim yalnızca
 normal kapsamlarda değil, **argümanların türlerinin ait olduğu isim alanlarında da**
-aranır.
+aranır. Argümanın türü bir sınıfsa taban sınıflarının (Kısım 17), bir şablondan
+üretilmişse (Kısım 22) tür olan şablon argümanlarının isim alanları da buna dahildir.
+
+Bu ek arama her nitelenmemiş fonksiyon çağrısında yapılmaz. Normal arama bir sınıf üyesi,
+blok içinde yazılmış bir fonksiyon bildirimi (`using` bildirimi bunun dışındadır) ya da
+fonksiyon veya fonksiyon şablonu olmayan bir şey (ör. bir değişken) bulursa argümanların
+isim alanlarına bakılmaz. Örneğin `swap` adlı bir üye fonksiyonun içinden, gövdede
+`using std::swap;` gibi bir bildirim yokken nitelenmeden yazılan `swap(a, b)`,
+argümanların isim alanındaki `swap`'i bulmaz. Operatör ifadelerinde ise sınıfın üye
+operatör fonksiyonları bu aramayı engellemez.
 
 `std::cin`'in türü `std::istream` olduğu için `getline` ismi `std` isim alanında da aranır
 ve bulunur. Argüman yerleşik bir türdense ya da yerleşik türden bir göstericiyse, ADL'in

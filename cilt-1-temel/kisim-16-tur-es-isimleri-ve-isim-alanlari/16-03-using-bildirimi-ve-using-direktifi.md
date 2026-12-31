@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "16 — Tür Eş İsimleri ve İsim Alanları"
 baslik: "16.3 `using` bildirimi ve `using` direktifi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 16.3 `using` bildirimi ve `using` direktifi
@@ -24,11 +24,14 @@ cout << "merhaba";      // artık nitelemeye gerek yok
 using namespace std;
 ```
 
-> **Başlık dosyasında isim alanı kapsamında (global ya da bir isim alanı içinde) `using
-> namespace` direktifini asla kullanmayın.** O başlığı dahil eden her dosya (direktif
-> bir isim alanı içindeyse, o isim alanını kullanan her kod), isteyip istemediğine
-> bakılmaksızın bütün isimleri kapsamına almış olur. Bu, isim alanlarının varlık
-> sebebini ortadan kaldırır ve çözülmesi zor çakışmalara yol açar.
+> **Başlık dosyasında isim alanı kapsamında (global ya da bir isim alanı içinde)
+> `using namespace` direktifini asla kullanmayın.** Direktif bulunduğu kapsama isim
+> eklemez, ama isim alanındaki bütün isimleri o kapsamda ve o kapsamdan yapılan aramalarda
+> görünür kılar. Global kapsamdaki direktiften, o başlığı dahil eden her dosya etkilenir;
+> bir isim alanının içindeki direktiften (ör. `L` isim alanında `using namespace std;`),
+> `L`'nin içindeki kod, ismi `L::cout` diye niteleyerek arayan kod ve kendi kapsamında
+> `using namespace L;` yazan kod etkilenir. Bu, isim alanlarının varlık sebebini ortadan
+> kaldırır ve çözülmesi zor çakışmalara yol açar.
 
 Kaynak dosyalarda ve fonksiyon gövdelerinde kullanımı kabul edilebilir, ama `using`
 bildirimi neredeyse her zaman daha iyidir: neyi getirdiğiniz koddan okunur.
