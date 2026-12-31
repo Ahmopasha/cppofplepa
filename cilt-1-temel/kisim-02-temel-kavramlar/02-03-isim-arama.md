@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.3 İsim arama"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 2.3 İsim arama
@@ -12,8 +12,11 @@ Derleyici bir isim gördüğünde onu bir varlıkla eşleştirmek zorundadır. B
 arama** *(name lookup)* denir.
 
 Kuralın tek cümlelik hâli şudur: **arama, ismin bulunduğu ilk kapsamda durur.** Bulunan
-ismin işe yarayıp yaramadığına bakılmaz; arama orada biter. Fonksiyon çağrılarında,
-argümanın türüne bağlı ek bir arama da yapılabilir (Kısım 16.5).
+ismin işe yarayıp yaramadığına bakılmaz; arama orada biter. Bunun bir istisnası, ardından
+`::` gelen isimdir: `Renk::Kirmizi` yazımındaki `Renk` aranırken yalnızca isim alanlarına,
+türlere ve sınıf şablonları gibi tür üreten şablonlara bakılır, aynı adlı bir değişken
+atlanır. Fonksiyon çağrılarında, argümanın türüne bağlı ek bir arama da yapılabilir
+(Kısım 16.5).
 
 ```cpp
 void func(int);
@@ -26,8 +29,9 @@ int main()
 }
 ```
 
-Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama,
-*function overload resolution*'dan **önce** ve ondan bağımsız yapılır. Sıra şudur:
+Bu davranış ilk bakışta hatalı görünür ama kasıtlıdır. İsim arama, aynı isimli
+fonksiyonlardan hangisinin çağrılacağının seçilmesinden, yani *function overload
+resolution*'dan (Kısım 9.3), **önce** ve ondan bağımsız yapılır. Sıra şudur:
 
 1. **İsim arama** — ismin hangi kapsamda olduğu bulunur
 2. ***Overload resolution*** — o kapsamdaki adaylar arasından uygun olan seçilir

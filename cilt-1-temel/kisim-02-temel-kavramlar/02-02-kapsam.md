@@ -17,23 +17,24 @@ Başlıca kapsamlar:
 
 | Kapsam | Nerede |
 |---|---|
-| İsim alanı kapsamı | `namespace` bloğu içinde ve global isim alanında |
-| Sınıf kapsamı | Sınıf bloğu içinde ve sınıf dışında yazılan üye tanımlarında (Kısım 12) |
-| Numaralandırma kapsamı | `enum` bloğu içinde; `enum class` olmayan bir `enum`'un sabitleri dıştaki kapsamda da görünür (Kısım 5) |
+| İsim alanı kapsamı | `namespace` bloğu içinde ve bütün blokların dışında, yani **global isim alanında** *(global namespace)* (Kısım 16) |
+| Sınıf kapsamı | Sınıf bloğu içinde ve sınıf dışında yazılan üye tanımlarının, üyenin adından (`Myclass::f`) sonraki bölümünde (Kısım 12) |
+| Numaralandırma kapsamı | `enum` bloğu içinde; `enum class` olmayan bir `enum`'un numaralandırıcıları dıştaki kapsamda da görünür (Kısım 5) |
 | Blok kapsamı | Süslü parantezler arasında; `if`, `switch`, `while` ve `for` başlığında bildirilen isimler için deyimin sonuna kadar |
-| Fonksiyon parametre kapsamı | Parametre listesinde; fonksiyon tanımında gövdenin sonuna kadar |
+| Fonksiyon parametre kapsamı | Parametrenin bildirildiği yerden fonksiyon bildiriminin, tanımda ise gövdenin sonuna kadar |
 | Şablon parametre kapsamı | Şablon parametre listesinde; şablon bildiriminin ya da tanımının sonuna kadar (Kısım 22) |
 
 Etiketler (`goto` hedefleri) ise fonksiyonun bütün gövdesinde geçerlidir.
 
-İç kapsamda dıştakiyle aynı isim bildirilirse, dıştaki isim **gölgelenir** *(name hiding;
-shadowing da denir)*. **Ancak bir parametreyi fonksiyon gövdesinin en dış bloğunda yeniden
-bildirmek gölgeleme değil, sentaks hatasıdır.** **`if`, `switch`, `while` ya da `for`
-başlığında bildirilen bir ismi denetlenen deyimin en dış bloğunda yeniden bildirmek de
+İç kapsamda dıştakiyle aynı isim bildirilirse, dıştaki isim **gölgelenir**
+*(name hiding; shadowing da denir)*. **Ancak bir parametreyi fonksiyon gövdesinin en dış
+bloğunda yeniden bildirmek gölgeleme değil, sentaks hatasıdır.** **`if`, `switch`, `while`
+ya da `for` başlığında bildirilen bir ismi denetlenen deyimin en dış bloğunda, `catch`
+parametresinin ismini `catch` bloğunun en dış bloğunda (Kısım 18.2) yeniden bildirmek de
 sentaks hatasıdır.** Şablon parametreleri ise kendi kapsamlarındaki hiçbir iç kapsamda
 yeniden bildirilemez (Kısım 22). Gölgelenen global bir isme `::x`, bir isim alanı üyesine
-isim alanının adıyla (`N::x`) erişilebilir; gölgelenen yerel bir isme erişmenin yolu
-yoktur:
+isim alanının adıyla (`N::x`) erişilebilir; gölgelenen yerel bir değişkene ise iç
+kapsamda kendi adıyla erişilemez:
 
 ```cpp
 int x = 10;          // global

@@ -28,6 +28,10 @@ Yazımın üç özelliği vardır: geri dönüş türü **yazılmaz** (isimden a
 parametresi dışında parametre almaz, ve `static` olamaz. Neredeyse her zaman `const`
 olmalıdır. C++23'ten itibaren nesne parametresi açıkça da yazılabilir (Kısım 16.3).
 
+Hedef tür bir referans da olabilir: `operator int&()` tanımlayan bir sınıfın nesnesiyle
+ilk değer alan `int&` türünden bir referans, fonksiyonun döndürdüğü `int` nesnesine
+doğrudan bağlanır; geçici bir `int` oluşmaz.
+
 Bu fonksiyonlar örtülü dönüşüm zinciri oluşturur ve beklenmedik yerlerde devreye girer:
 
 ```cpp

@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.8 Sabitlerin yazımı"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 2.8 Sabitlerin yazımı
@@ -15,11 +15,13 @@ maskeleri ve donanım kayıtlarında, onaltılık yazımdan daha açıktır.
 
 ```cpp
 int a = 0b1010;          // 10
-int maske = 0b0000'1111;
+int maske = 0b00001111;
 ```
 
 Sekizlik sabitler `0` ön ekiyle, onaltılık sabitler `0x` ile yazılır. Sekizlik yazım bir
-tuzaktır: başına sıfır koyduğunuz bir sayı sessizce sekizlik okunur.
+tuzaktır: başına sıfır koyduğunuz bir tamsayı, içinde `8` ya da `9` yoksa sessizce
+sekizlik okunur (`09` ise sentaks hatasıdır). `010.5` gibi gerçek sayı sabitlerinde
+baştaki sıfırın etkisi yoktur.
 
 ```cpp
 int x = 010;             // 8, 10 değil

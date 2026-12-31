@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.5 Tanımsız davranış ve akrabaları"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 2.5 Tanımsız davranış ve akrabaları
@@ -57,6 +57,7 @@ Farkı tek tabloda:
 | Belirtilmemiş | geçerli seçenekler kümesi var | hayır |
 | Gerçeklemeye bağlı | geçerli seçenekler kümesi var | **evet** |
 
-> **Tanımsız davranış içeren bir program "bazen çalışıyor" olamaz.** Test ortamında doğru
-> sonuç vermesi, kodun doğru olduğunu göstermez. Bu, C++'ta hata ayıklamanın en zor
+> **Tanımsız davranışın bazen doğru sonuç vermesi onu geçerli kılmaz.** Standart, tanımsız
+> bir işlemin yapıldığı çalıştırma için hiçbir şey garanti etmez. Programın test ortamında
+> doğru sonuç vermesi, kodun doğru olduğunu göstermez. Bu, C++'ta hata ayıklamanın en zor
 > tarafıdır ve tanımsız davranıştan kaçınmayı bir alışkanlık hâline getirmenin sebebidir.

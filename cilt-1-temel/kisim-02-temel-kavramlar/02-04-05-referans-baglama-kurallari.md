@@ -3,12 +3,14 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.4.5 Referans bağlama kuralları"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ### 2.4.5 Referans bağlama kuralları
 
-Bölümün asıl işe yarar kısmı burasıdır. Üç referans türü ve bağladıkları:
+Bölümün asıl işe yarar kısmı burasıdır. Dilde iki çeşit referans vardır: L-Value referans
+(`&`) ve R-Value referans (`&&`). `const T&` üçüncü bir çeşit değil, `const` bir türe
+L-Value referanstır; bağlayabildikleri farklı olduğu için tabloda ayrı satırı var:
 
 | Referans | Neyi bağlar | Neyi bağlamaz |
 |---|---|---|
@@ -27,9 +29,9 @@ const int& c = 10;    // geçerli          — const T& her şeyi bağlar
 int&& d = x;          // sentaks hatası   — T&& referansa aynı türden L-Value bağlanamaz
 ```
 
-`const T&` bir R-Value'ya şöyle bağlanır: gerekiyorsa geçici bir nesne oluşturulur ve
-referans ona bağlanır. Geçici nesnenin ömrü, referansın ömrü kadar uzar. Bu mekanizma ve
-istisnaları Kısım 8.3'te ayrıntılandırılıyor.
+`const T&` bir R-Value'ya şöyle bağlanır: gerekiyorsa bir **geçici nesne**
+*(temporary object)* oluşturulur ve referans ona bağlanır. Geçici nesnenin ömrü,
+referansın ömrü kadar uzar. Bu mekanizma ve istisnaları Kısım 8.3'te ayrıntılandırılıyor.
 
 Referans, türü kendisiyle uyumlu bir nesneye bağlanır: aynı türden ya da (Kısım 17.4'te
 göreceğiniz gibi) türemiş sınıftan bir nesneye. Referans, bağlandığı nesneden daha `const`
@@ -37,8 +39,8 @@ olabilir, daha az olamaz: `const int&` bir `int`'e doğrudan bağlanır, `int&` 
 `const int`'e bağlanamaz. Nesnenin türü, `const` farkı bir yana, referansın türüyle aynı
 ya da ondan türemiş değilse (ör. `int` ile `double`), `T&` bağlanamaz; `const T&` ve `T&&`
 ise, değer o türe dönüştürülebiliyorsa, dönüştürülmüş değeri tutan geçici bir nesneye
-bağlanır (sınıf türlerinde tür dönüştürme operatör fonksiyonları bu kuralı değiştirebilir;
-Cilt II, Kısım 16.1):
+bağlanır (sınıf türlerinde **tür dönüştürme operatör fonksiyonları**
+*(conversion function)* bu kuralı değiştirebilir; Cilt II, Kısım 16.1):
 
 ```cpp
 int ival = 100;

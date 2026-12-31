@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.4.3 Üçüncü kategori: X-Value"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ### 2.4.3 Üçüncü kategori: X-Value
@@ -13,15 +13,16 @@ bir nesne olur. Böyle bir nesnenin kaynaklarını kopyalamak yerine devralmak i
 `std::move` bunu işaretlemeye yarar:
 
 ```cpp
-std::string s1 = "uzun bir yazı";
-std::string s2 = std::move(s1);   // s1'in kaynağı kopyalanmaz, devralınır
+std::string s1(10000, 'A');
+std::string s2 = std::move(s1);   // s1'in kaynağı devralınabilir
 ```
 
 `std::move(s1)` ifadesinin kategorisi **X-Value**'dur. Hem bellekte bir yeri vardır
 (`s1` orada duruyor), hem de kaynağı devralınabilir.
 
 Üç kategori arasındaki ilişki şudur: X-Value, R-Value'ların bir alt kategorisidir. Bir
-R-Value ya geçici bir şeydir ya da `std::move` gibi bir araçla işaretlenmiş bir nesnedir.
+R-Value ya geçici bir şeydir ya da kaynağının devralınabileceği bilinen bir nesnedir; bunu
+çoğu zaman `std::move` gibi bir araçla siz bildirirsiniz.
 
 X-Value olmayan R-Value'lara **PR-Value** *(pure R-Value)* denir. Kısım 2.4.2'deki `10`,
 `x + 5` ve değer döndüren `foo()` birer PR-Value'dur. Böylece her ifade L-Value, X-Value

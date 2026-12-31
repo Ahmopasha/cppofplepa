@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** sürüyor
 
 ## Geçiş (kisim-15-16)
 
@@ -37,6 +37,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 7f1c637c | cümle | Yazımın üç özelliği vardır: geri dönüş türü **yazılmaz** (isimden anlaşılır), nesne parametresi dışında parametre almaz, ve `static` olamaz. | [class.conv.fct]/2 (nesne parametresi dışında parametre yok, static olmayan üye fonksiyon, bildirim belirleyicilerinde tür yok) ve /3 | doğru |
 | 9dea2f72 | cümle | Neredeyse her zaman `const` olmalıdır. | Tavsiye | uygun |
 | 792132c0 | cümle | C++23'ten itibaren nesne parametresi açıkça da yazılabilir (Kısım 16.3). | [class.conv.fct]/2 "no non-object parameters", [dcl.fct]/6-7; test: operator int(this K4) | doğru |
+| 1a320c4a | cümle | Hedef tür bir referans da olabilir: `operator int&()` tanımlayan bir sınıfın nesnesiyle ilk değer alan `int&` türünden bir referans, fonksiyonun döndürdüğü `int` nesnesine doğrudan bağlanır; geçici bir `int` oluşmaz. | [dcl.init.ref]/5.1.2 ve [over.match.ref]/1: referans, dönüşümün L-Value sonucuna doğrudan bağlanır. İki derleyicide adresin aynı nesneye ait olduğu doğrulandı. | doğru |
 | 0c7b7e78 | cümle | Bu fonksiyonlar örtülü dönüşüm zinciri oluşturur ve beklenmedik yerlerde devreye girer: | [conv.general]/7, [over.ics.user]/1-2, [class.conv.fct]/5 | doğru |
 | b5b0578b | kod | 2 satır, ilki: `if (k) { }             // double'a dönüşür, sonra bool'a` | [conv.general]/4, [over.match.oper]/3.3; test: decltype(k + 1) double | uygun |
 | bd296f86 | cümle | **Tür dönüştürme operatör fonksiyonlarını `explicit` yapın.** Dönüştüren kurucu işlevler için verilen tavsiyenin (Cilt I 12.13) aynısı; sebep de aynı. | Tavsiye; Cilt I 12.13'teki tavsiyeyle aynı gerekçe | uygun |

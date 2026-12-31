@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "2 — Temel Kavramlar"
 baslik: "2.4.2 İki temel kategori"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ### 2.4.2 İki temel kategori
@@ -40,5 +40,5 @@ Pratik ayırt etme yöntemi: **adresini alabiliyorsanız L-Value'dur.**
 &(x + 5)    // sentaks hatası   → x + 5 bir R-Value
 ```
 
-C dilinde bu ikisi dışında kategori yoktur. C++'ta üçüncü bir kategori vardır ve
-taşıma semantiğiyle birlikte gelmiştir.
+C++'ta üçüncü bir kategori daha vardır. Taşıma semantiğiyle birlikte gelmiştir; C dilinde
+karşılığı yoktur.
