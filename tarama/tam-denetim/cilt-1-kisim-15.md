@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** sürüyor
 
 ## Geçiş (kisim-14-15)
 
@@ -11,7 +11,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 1b039086 | cümle | Buraya kadarki örneklerde nesnelerin ömrü, tanımlandıkları yere bağlıydı: kapsam bitince ya da program sona erince hayatları da sona eriyordu. | Hafif: "Buraya kadarki örneklerde" genellemesi doğru değil: Kısım 13.5 ve 13.7'deki `Yazi` örnekleri `new char[...]` ile dinamik ömürlü dizi oluşturup `delete[]` ile bırakıyor; o dizinin ömrü tanımlandığı yere bağlı değil ([basic.stc.dynamic]/1). | eksik |
+| 1b039086 | cümle | Buraya kadarki örneklerde nesnelerin ömrü, tanımlandıkları yere bağlıydı: kapsam bitince ya da program sona erince hayatları da sona eriyordu. | Hafif: Giderilmedi. Kısım 13.5 ve 13.7'deki Yazi sınıfı new char[...] ile dinamik ömürlü dizi ayırıyor; o dizinin ömrü kapsama bağlı değil ([basic.stc.dynamic]/1) ve geçiş metni bunu ayırmıyor. | eksik |
 | 0afd0634 | cümle | Bu bölüm, ömrünü programcının elle yönettiği nesneleri ele alıyor; hem nasıl oluşturulup yok edildiklerini hem de modern C++'ta bunu neden doğrudan yapmamanız gerektiğini. | Kısım 15.2–15.5'in içeriğiyle uyuşuyor. | uygun |
 
 ## Kısım 15 — Dinamik Ömürlü Nesneler
@@ -58,13 +58,15 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | bdc3ab9b | cümle | `new` iki iş yapar: bellek ayırır ve nesneyi hayata getirir. | [expr.new]/1 ve /10 (bellek ayırma fonksiyonu), /22 (ilk değer verme), [basic.life]/1. Bellek ayırmayan placement new Cilt II 17.3'e atıfla ayrılıyor. | doğru |
 | 3967865c | cümle | `new Myclass{10}` örneğinde bu, kurucu işlevin çağrılmasıdır; `new int[100]` gibi yerleşik türde ilk değer belirtilmezse elemanlara değer verilmez ve bu değerleri okumak tanımsız davranıştır (default-initialization, Kısım 3.2); `new int[100]{}` yazılırsa elemanlar sıfırla ilk değer alır. | [expr.new]/22 (N4950 /23): ilk değer yoksa default-initialization, nesne belirsiz değerli; [basic.indet]/2: okumak tanımsız davranış; `{}` ile [dcl.init.aggr]/5 ve [dcl.init.list]/3: sıfır (test: toplam 0). unsigned char ve std::byte'ın kopyalanabilmesi (/2.1-2.4) `int` örneğini etkilemeyen bir ayrıntı. | doğru |
 | 8228b593 | cümle | `delete` de iki iş yapar: sınıf türünde sonlandırıcı işlevi çağırır ve belleği geri verir. | [expr.delete]/6 (sonlandırıcı işlev) ve /7 (serbest bırakma fonksiyonu). Destroying operator delete ayrıntı; yanıltmıyor. | doğru |
-| ea4cb797 | cümle | `std::malloc` ve `std::free` bunlardan yalnızca bellekle ilgili olanı yapar; sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine kullanılmamalıdır. | Hafif: "yalnızca bellekle ilgili olanı yapar" C++20'den beri geniş: [c.malloc]/5 (N4950 /4) ve [intro.object]/10-11'e göre `std::malloc` bazı türlerin (skalerler, diziler, [class.prop]/9'daki sınıflar; [basic.types]/9) nesnelerini de örtülü olarak oluşturur; yapmadığı şey kurucu/sonlandırıcı işlev çağırmak ve değer vermektir. Okur `malloc` ile alınan `int` alanına yazmanın geçersiz olduğu sonucuna varabilir. | eksik |
+| 1fd9a349 | cümle | `std::malloc` ve `std::free` ise kurucu ve sonlandırıcı işlev çağırmaz, nesneye ilk değer vermez; sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine kullanılmamalıdır. | [c.malloc]/2-3 (iki sürüm): malloc ve free C standardındaki işi yapar, operator new ve delete çağırmaz; ayrılan bellekteki değer belirsizdir. Kurucu işlev çağrısı new ifadesinin ilk değer vermesinden gelir ([expr.new]); ikinci yarı öğüttür. | doğru |
 | ee65382b | cümle | Küme parantezi içinde ilk değerler verilirse eleman sayısı yazılmayabilir; dizi bildiriminde olduğu gibi verilen değerlerden bulunur: | [expr.new]/8 (N4950 /7): boyutu belirtilmemiş dizide eleman sayısı verilen ilk değerlerden bulunur; ilk değer yazılmazsa sentaks hatası (test/t2.cpp). C++20 ufkunda geçerli (N4659'da köşeli parantez içi boş bırakılamıyor). | doğru |
 | 41162140 | kod | 4 satır, ilki: `int* b = new int[]{1, 2, 3};          // 3 eleman` | test/t1.cpp: ayrılan boyutlar 3 `int` ve 8 `char`; iki derleyici, C++20 ve C++23. [expr.new]/8, [dcl.init.string]/1. | uygun |
-| 2ac69af7 | cümle | **Eşleştirme kuralı kesindir.** `new` ile ayrılan `delete` ile, `new[]` ile ayrılan `delete[]` ile bırakılır. | Hafif: kural `new`'un yazımına bağlanmış ve "kesindir" denmiş; [expr.delete]/2'nin notu tersini söylüyor: `delete`'in biçimi `new` ifadesinin yazımıyla değil, ayrılan nesnenin türüyle eşleşir. `using Satir = int[4]; new Satir` köşeli parantezsiz yazılır ama `delete[]` ister (tür eş isimleri hemen sonraki kısımda). | eksik |
+| 589fd2a0 | cümle | **Eşleştirme kuralı kesindir.** Tek nesne `delete` ile, dizi `delete[]` ile bırakılır. | [expr.delete]/2 (n4861 ve n4950): tek nesne biçimi dizi olmayan new ile oluşturulan nesneyi, dizi biçimi dizi new sonucunu ister; aksi tanımsız davranıştır. | doğru |
 | 2bea4c9a | cümle | Karıştırmak tanımsız davranıştır. | [expr.delete]/2 (N4861, N4950): iki yönde de "If not, the behavior is undefined". | doğru |
+| acec0fc5 | cümle | Hangisinin yazılacağını `new` ifadesindeki köşeli parantez değil, ayrılan nesnenin türü belirler: bir dizi türüne `Satir` diye eş isim verilmişse (Kısım 16.1) `new Satir` de dizi ayırır ve `delete[]` ister. | [expr.delete]/2 notu (iki sürüm): delete yazımı new ifadesinin yazımına değil ayrılan nesnenin türüne uymalıdır. using Satir = int[4] ile new Satir iki derleyicide operator new[] çağırdı, delete[] ile bırakıldı. | doğru |
 | b7cc1779 | cümle | Değeri `nullptr` olan bir göstericiye `delete` ya da `delete[]` uygulamak güvenlidir ve hiçbir şey yapmaz; denetim yazmanıza gerek yoktur. | [expr.delete]/2, /6, /7: boş göstericide sonlandırıcı çağrılmaz; serbest bırakma fonksiyonunun çağrılıp çağrılmadığı belirtilmemiş, ama kütüphaneninki çağrılsa da etkisizdir ([basic.stc.dynamic.deallocation]/4, [new.delete.single]/17, N4950 /16). | doğru |
 | 25ac546a | atıf | Cilt I, Kısım 3.2 | 3.2 Default-initialization başlığı; çöp değer orada. | uygun |
+| d271a3f9 | atıf | Cilt I, Kısım 16.1 | Kısım 16.1 tür eş isimlerini, dizi türüne eş isim örneğiyle (using Dizi = int[10]) anlatıyor. | uygun |
 | 3da754ff | başlık | 15.2 `new` ve `delete` | Terimler sözlükle uyumlu; default-initialization Kısım 3.2'de tanıtılmış. | uygun |
 
 ## 15.3 Üç klasik hata
@@ -73,15 +75,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 70a8512f | cümle | **Bellek sızıntısı.** `delete` çağrılmadan gösterici kaybedilir. | Terimin tanımı; bildirilmesi zorunlu bir kural ihlali değil. | uygun |
+| ecad410f | cümle | **Bellek sızıntısı** *(memory leak)*. | Terim Türkçesi ve İngilizcesiyle tanıtılmış; sözlükte memory leak, bellek sızıntısı, Cilt I 15.3 olarak kayıtlı. | uygun |
+| f5f2529a | cümle | `delete` çağrılmadan gösterici kaybedilir. | Sızıntının tanımı; dinamik ömürlü nesnenin ömrü oluşturulduğu kapsamla sınırlı değildir ([expr.new]), delete çağrılmazsa bellek geri verilmez. | uygun |
 | 6e882db5 | cümle | Bellek, program bitene kadar geri gelmez. | [basic.stc.dynamic.deallocation]/5: bellek ancak serbest bırakma fonksiyonuyla geri verilir; [expr.new]/5 notu: ömür kapsamla sınırlı değil. | doğru |
-| 2ce86f08 | cümle | **Çifte serbest bırakma.** Aynı adres iki kez `delete` edilir. | Terimin tanımı; aradaki yeniden ayırma ve `nullptr` durumu 15.2'de ayrılmış. | uygun |
+| 0a2c3926 | cümle | **Çift serbest bırakma.** Aynı adres iki kez `delete` edilir. | Aynı adresi ikinci kez delete etmek tanımsız davranıştır ([basic.stc.dynamic]). İngilizcesi 13.11'de verildi. | doğru |
 | 731ea248 | cümle | Tanımsız davranıştır. | [expr.delete]/2, [basic.stc]/4 (geçersiz göstericiyi serbest bırakma fonksiyonuna vermek tanımsız; CWG 2822'den sonra [basic.compound]), [new.delete.single]/10. | doğru |
 | cad63a08 | cümle | **Dangling pointer** (gösterdiği nesne yok edilmiş gösterici). | Sözlükteki anlamla aynı (Cilt I 15.3). | uygun |
 | f7df76cd | cümle | `delete` edilmiş bir adresin üzerinden erişim yapılır. | Terimin tanımı; yaptırımı kod yorumunda. | uygun |
 | b637c1dc | kod | 3 satır, ilki: `delete p;` | `p->func()`: bellek bırakıldıktan sonra gösterici geçersiz, dolaylı erişim tanımsız ([basic.stc]/4, [basic.life]/6). Geçersiz göstericiye `nullptr` atamak geçerli. | uygun |
 | 10364857 | cümle | Üçü de derleyicinin bildirmek zorunda olmadığı, çalışma zamanında ortaya çıkan ve bazen hiç belirti vermeyen kusurlardır. | [intro.compliance]/1-2 ve [defns.undefined]: tanımsız davranışta bildirim zorunlu değil; sızıntı bir kural ihlali bile değil. | doğru |
-| 867d4911 | başlık | 15.3 Üç klasik hata | Hafif: "bellek sızıntısı" ve "çifte serbest bırakma" burada koyu yazıyla terim olarak tanıtılıyor ama İngilizceleri verilmemiş, sözlükte de yoklar; Kısım 13.11'de "çift serbest bırakma" yazıyor. | biçim |
+| 867d4911 | başlık | 15.3 Üç klasik hata | Giderildi: 15.3te memory leak ve double free İngilizceleriyle tanıtılıyor, ikisi de sözlükte; yazım Kısım 13.11 ile aynı (çift serbest bırakma). | uygun |
 
 ## 15.4 Bellek yetmezse
 
@@ -92,7 +95,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | db31a623 | cümle | Sıradan `new` ifadesi, bellek ayıramazsa `std::bad_alloc` ile yakalanabilen bir hata gönderir (hata gönderme ve yakalama: Kısım 18). | [expr.new]/20 (N4950 /21) notu, [basic.stc.dynamic.allocation]/4, [new.delete.single]/3; aşırı büyük dizi için `std::bad_array_new_length`, o da `std::bad_alloc`'tan türer ([expr.new]/9, [new.badlength]). | doğru |
 | 55d178dd | cümle | Bu biçim geriye `nullptr` döndürmez; C alışkanlığıyla dönüş değerini denetlemek anlamsızdır. | [basic.stc.dynamic.allocation]/4: hata göndermez diye bildirilmemiş ayırma fonksiyonu hiçbir zaman boş gösterici döndürmez. | doğru |
 | a149f322 | cümle | Bellek ayıramadığında hata göndermek yerine `nullptr` döndüren biçimi (`new (std::nothrow)`) aşağıda göreceğiz. | [new.delete.single]/5-9, [expr.new]/20 (N4950 /21). | doğru |
-| 7e55fc22 | kod | 6 satır, ilki: `try {` | Hafif: `p` `try` bloğunun içinde bildirilmiş ve bırakılmıyor; ayırma başarılı olursa blok bitince gösterici kaybolur, yani örnek 15.3'te tanımlanan sızıntının kendisi. Örnekte bunu söyleyen bir yorum ya da `delete[]` yok. Yakalama kısmı doğru, derleniyor. | sorun |
+| 1328b320 | kod | 8 satır, ilki: `try {` | İki derleyicide C++20 ve C++23 ile derlendi, çalıştı. Ayırma başarısızsa bad_alloc yakalanır ([new.delete.single]/4, [expr.new]). | uygun |
 | 062b339d | cümle | Hata göndermeyen bir biçimi de vardır: | [new.delete.single]/5-8 ve [new.delete.array]: bellek yetmezliği `nullptr` ile bildirilir (önceki cümle kapsamı "bellek ayıramadığında" diye sınırlıyor). | doğru |
 | 1ae4167a | kod | 2 satır, ilki: `int* p = new (std::nothrow) int[1'000'000'000];` | [expr.new]/9, /20: başarısızlıkta değer `nullptr`; iki derleyicide derlendi. | uygun |
 | 0026ef7c | cümle | Pratikte bellek yetmezliğinden kurtulmak çoğu uygulamada mümkün değildir; bu hatayı yakalamak yerine programın düzgün sonlanmasını sağlamak daha gerçekçidir. | Uygulama önerisi; dil iddiası yok. | uygun |

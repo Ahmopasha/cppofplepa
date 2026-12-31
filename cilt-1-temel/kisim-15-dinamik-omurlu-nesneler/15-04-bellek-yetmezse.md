@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "15 — Dinamik Ömürlü Nesneler"
 baslik: "15.4 Bellek yetmezse"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 15.4 Bellek yetmezse
@@ -16,6 +16,8 @@ yerine `nullptr` döndüren biçimi (`new (std::nothrow)`) aşağıda göreceği
 ```cpp
 try {
     int* p = new int[1'000'000'000];
+    // ...
+    delete[] p;
 }
 catch (const std::bad_alloc& ex) {
     // ...

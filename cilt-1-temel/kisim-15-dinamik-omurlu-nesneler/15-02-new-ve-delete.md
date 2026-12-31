@@ -24,8 +24,9 @@ bu, kurucu işlevin çağrılmasıdır; `new int[100]` gibi yerleşik türde ilk
 belirtilmezse elemanlara değer verilmez ve bu değerleri okumak tanımsız davranıştır
 (default-initialization, Kısım 3.2); `new int[100]{}` yazılırsa elemanlar sıfırla ilk
 değer alır. `delete` de iki iş yapar: sınıf türünde sonlandırıcı işlevi çağırır ve belleği
-geri verir. `std::malloc` ve `std::free` bunlardan yalnızca bellekle ilgili olanı yapar;
-sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine kullanılmamalıdır.
+geri verir. `std::malloc` ve `std::free` ise kurucu ve sonlandırıcı işlev çağırmaz,
+nesneye ilk değer vermez; sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine
+kullanılmamalıdır.
 
 Küme parantezi içinde ilk değerler verilirse eleman sayısı yazılmayabilir; dizi
 bildiriminde olduğu gibi verilen değerlerden bulunur:
@@ -38,8 +39,10 @@ delete[] b;
 delete[] s;
 ```
 
-**Eşleştirme kuralı kesindir.** `new` ile ayrılan `delete` ile, `new[]` ile ayrılan
-`delete[]` ile bırakılır. Karıştırmak tanımsız davranıştır.
+**Eşleştirme kuralı kesindir.** Tek nesne `delete` ile, dizi `delete[]` ile bırakılır.
+Karıştırmak tanımsız davranıştır. Hangisinin yazılacağını `new` ifadesindeki köşeli
+parantez değil, ayrılan nesnenin türü belirler: bir dizi türüne `Satir` diye eş isim
+verilmişse (Kısım 16.1) `new Satir` de dizi ayırır ve `delete[]` ister.
 
 Değeri `nullptr` olan bir göstericiye `delete` ya da `delete[]` uygulamak güvenlidir ve
 hiçbir şey yapmaz; denetim yazmanıza gerek yoktur.
