@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "1 — C ve C++ İçindeki C"
 baslik: "1.2 Tür sistemi farkları"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 1.2 Tür sistemi farkları
@@ -29,4 +29,5 @@ harfler bu kümede değildir.
 sizeof('A');        // C'de sizeof(int), C++'ta 1
 ```
 
-**Yazı sabitlerinin türü `const char[N]`'dir.** C'de `char[N]`'dir (bkz. Kısım 6.2).
+**`"abc"` gibi ön eksiz yazı sabitlerinin *(string literal)* türü `const char[N]`'dir.**
+C'de `char[N]`'dir (bkz. Kısım 6.2).
