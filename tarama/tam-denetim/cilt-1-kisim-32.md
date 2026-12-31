@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-31-32)
 
@@ -22,7 +22,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | c3021d5f | atıf | Cilt I, Kısım 32 | Kısım 32 başlığı | uygun |
-| 4a9048d8 | başlık | Kısım 32 — Çağrılabilir Nesneler | Hafif: Kısmın adı olan "çağrılabilir (nesne)" terimi (callable object, [func.def]/4) kitapta hiçbir yerde İngilizcesiyle tanıtılmıyor (ilk geçtiği yer 23.7, kalın ama İngilizcesiz) ve terim_sozlugu.md'de satırı yok | biçim |
+| 4a9048d8 | başlık | Kısım 32 — Çağrılabilir Nesneler | Giderildi: çağrılabilir 23.7'de kalın ve İngilizcesiyle (callable) tanıtılıyor, sözlükte Cilt I 23.7 satırı var. | uygun |
 
 ## 32.1 `std::reference_wrapper`
 
