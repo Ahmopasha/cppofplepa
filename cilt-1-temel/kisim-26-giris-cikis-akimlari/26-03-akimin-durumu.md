@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "26 — Giriş–Çıkış Akımları"
 baslik: "26.3 Akımın durumu"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 26.3 Akımın durumu
@@ -44,4 +44,7 @@ kurulmaz. Bir sonraki okuma boşluk karakterlerini atlarken girdinin sonuna var�
 başarısız olur ve `x`'i değiştirmez; döngü bir fazla döner.
 
 Bir hata oluştuktan sonra akım kullanılamaz hâle gelir; `clear()` ile durum sıfırlanmadan
-sonraki okumalar çalışmaz.
+sonraki okumalar çalışmaz. `clear()` yalnızca durumu değiştirir, akımdaki karakterlere
+dokunmaz: sayı beklenirken `abc` geldiyse bu karakterler akımda kalır ve aynı okuma yine
+başarısız olur. Bu yüzden durum sıfırlandıktan sonra hatalı karakterler `ignore` ile
+atılır (Kısım 26.2).

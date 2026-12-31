@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "26 — Giriş–Çıkış Akımları"
 baslik: "26.4 Manipülatörler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 26.4 Manipülatörler
@@ -23,9 +23,10 @@ std::cout << std::boolalpha << true << '\n';
 ```
 
 Biçim ayarları **kalıcıdır**: sonraki işlemleri etkiler. İstisnası **alan genişliğidir**
-*(field width)*: `std::setw` yalnızca bir sonraki değerin yazımına (örnekte `42`) ya da
-`>>` ile bir sonraki `std::string` ya da `char` dizisi okumasına uygulanır; sayı okuması
-onu kullanmaz.
+*(field width)*: `std::setw` ile verilen genişlik, onu kullanan ilk işlemden sonra
+sıfırlanır. Sayı (örnekte `42`), karakter, yazı ve gösterici yazımı ile `>>` kullanılarak
+yapılan `std::string` ya da `char` dizisi okuması bu işlemlerdendir; sayı okuması
+genişliği kullanmaz.
 
 `std::endl` ile `'\n'` arasındaki fark bilinmelidir: `std::endl` satır sonu yazar
 **ve tamponu boşaltır.** Boşaltma maliyetlidir; döngü içinde `std::endl` kullanmayın,

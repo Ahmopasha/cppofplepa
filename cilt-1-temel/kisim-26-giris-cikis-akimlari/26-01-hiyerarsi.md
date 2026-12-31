@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "26 — Giriş–Çıkış Akımları"
 baslik: "26.1 Hiyerarşi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 26.1 Hiyerarşi
@@ -11,7 +11,8 @@ son_kontrol: "2026-11 (C++20)"
 Bu kısımda giriş ve çıkış, **akım** *(stream)* denen nesnelerle yapılır. Akım sınıfları
 bir kalıtım hiyerarşisidir. Tepedeki `std::ios_base` şablon olmayan bir sınıftır; şemadaki
 öteki sınıflar karakter türüyle parametrelenen sınıf şablonlarıdır. Günlük kullandığınız
-tür isimleri, `char` açılımlarının tür eş isimleridir (Kısım 16.1).
+tür isimleri, bu şablonların `char` ile kullanılan hâllerinin tür eş isimleridir
+(Kısım 16.1).
 
 ```
                  ios_base
@@ -26,10 +27,12 @@ tür isimleri, `char` açılımlarının tür eş isimleridir (Kısım 16.1).
 
 `std::cout`'un türü olan `std::ostream`, `std::basic_ostream<char>` demektir. Şemanın
 altında dosya akımları (Kısım 26.5) ve **yazı akımları** *(string streams)* (Kısım 26.6)
-vardır.
+vardır. Şemada yer almayan `std::basic_iostream<>` hem `std::basic_istream<>`'den hem
+`std::basic_ostream<>`'den türer; hem okuyup hem yazabilen `std::fstream` ve
+`std::stringstream` onun altındadır.
 
 `char` için dört standart akım nesnesi vardır: `std::cin` (giriş), `std::cout` (çıkış),
-`std::cerr` (hata) ve `std::clog` (hata); `wchar_t` için de `w` önekli dört karşılığı
+`std::cerr` (hata) ve `std::clog` (hata); `wchar_t` için de `w` ön ekli dört karşılığı
 (`std::wcout` gibi) vardır. Çıkış önce **tampona** *(buffer)* yazılıp toplu aktarılabilir.
 `std::cerr`'in tamponu varsayılan olarak her çıkış işleminden sonra boşaltılır;
 `std::cout` ve `std::clog` için standart bunu istemez.

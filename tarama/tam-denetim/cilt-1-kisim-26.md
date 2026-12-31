@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-25-26)
 
@@ -32,11 +32,12 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 45812a8a | cümle | Bu kısımda giriş ve çıkış, **akım** *(stream)* denen nesnelerle yapılır. | Tanıtım cümlesi; 'akım (stream)' sözlükte, ilk geçtiği yer 26.1. | uygun |
 | c1f78979 | cümle | Akım sınıfları bir kalıtım hiyerarşisidir. | [iostream.forward.overview]/1-5 | doğru |
 | d36cf75a | cümle | Tepedeki `std::ios_base` şablon olmayan bir sınıftır; şemadaki öteki sınıflar karakter türüyle parametrelenen sınıf şablonlarıdır. | [ios.syn] (class ios_base; şablon değil), [iosfwd.syn] (ötekiler charT parametreli sınıf şablonu) | doğru |
-| ad8de4bf | cümle | Günlük kullandığınız tür isimleri, `char` açılımlarının tür eş isimleridir (Kısım 16.1). | Hafif: İddia doğru ([iosfwd.syn]: using istream = basic_istream<char>). Ama 'açılım' sözlükte yok (specialization: özelleştirme, instantiation: örnekleme); kitapta bu anlamda yalnızca burada geçiyor, Cilt II 4.5, 4.17 ve 12.9'da paket açmanın sonucunu anlatıyor. | biçim |
-| 850806d8 | kod | 8 satır, ilki: `ios_base` | Hafif: Şemada basic_iostream, basic_fstream ve basic_stringstream yok ve eksik olduğu söylenmiyor; giriş ve çıkış kolları birbirinden ayrı görünüyor. Oysa basic_iostream iki koldan birden türer, basic_fstream ile basic_stringstream onun altındadır ([iostream.forward.overview]/1, /5). Kitap 26.5'te std::fstream'i, 29.1'de std::stringstream'i açıklamadan kullanıyor. | sorun |
+| a5e0aee6 | cümle | Günlük kullandığınız tür isimleri, bu şablonların `char` ile kullanılan hâllerinin tür eş isimleridir (Kısım 16.1). | [iostream.forward.overview]/7 ve bildirimleri: istream, ostream gibi adlar şablonların char özelleştirmelerinin typedef adlarıdır. static_assert ile sınandı. | doğru |
+| 850806d8 | kod | 8 satır, ilki: `ios_base` | Giderildi: şemada olmayan std::basic_iostream ile std::fstream ve std::stringstream'in yeri şemanın altındaki cümlede söyleniyor. | uygun |
 | f05b1e01 | cümle | `std::cout`'un türü olan `std::ostream`, `std::basic_ostream<char>` demektir. | [iosfwd.syn], [ostream.syn]: using ostream = basic_ostream<char>; [narrow.stream.objects]: ostream cout | doğru |
 | 70fd7139 | cümle | Şemanın altında dosya akımları (Kısım 26.5) ve **yazı akımları** *(string streams)* (Kısım 26.6) vardır. | [iostream.forward.overview]/3-4; [file.streams], [string.streams] | doğru |
-| 9c9d2fa0 | cümle | `char` için dört standart akım nesnesi vardır: `std::cin` (giriş), `std::cout` (çıkış), `std::cerr` (hata) ve `std::clog` (hata); `wchar_t` için de `w` önekli dört karşılığı (`std::wcout` gibi) vardır. | [narrow.stream.objects]/1-6 (cerr ve clog ikisi de stderr), [wide.stream.objects]/1-6; n4861 ile aynı | doğru |
+| 9d9c8779 | cümle | Şemada yer almayan `std::basic_iostream<>` hem `std::basic_istream<>`'den hem `std::basic_ostream<>`'den türer; hem okuyup hem yazabilen `std::fstream` ve `std::stringstream` onun altındadır. | [iostream.forward.overview]/1 ve /5, [iostreamclass]: basic_iostream iki koldan türer, basic_fstream ile basic_stringstream onun altındadır. is_base_of ile sınandı. | doğru |
+| 8b3fe502 | cümle | `char` için dört standart akım nesnesi vardır: `std::cin` (giriş), `std::cout` (çıkış), `std::cerr` (hata) ve `std::clog` (hata); `wchar_t` için de `w` ön ekli dört karşılığı (`std::wcout` gibi) vardır. | [narrow.stream.objects]/1-6 ve [wide.stream.objects]: dört char, dört wchar_t nesnesi; cerr ve clog stderr'e bağlıdır. | doğru |
 | ef379b15 | cümle | Çıkış önce **tampona** *(buffer)* yazılıp toplu aktarılabilir. | [stream.buffers], [filebuf.virtuals]/10: çıktı put alanında birikip overflow/sync ile aktarılır | doğru |
 | e23ac9d5 | cümle | `std::cerr`'in tamponu varsayılan olarak her çıkış işleminden sonra boşaltılır; `std::cout` ve `std::clog` için standart bunu istemez. | [narrow.stream.objects]/5 (unitbuf kurulu), /3 ve /6 (cout, clog için istenmiyor); [ios.fmtflags] unitbuf; [ostream.sentry]/4; test: bayrak yalnızca cerr'de kurulu | doğru |
 | dcf5c448 | cümle | Hiyerarşinin varlığı pratik bir kazanç sağlar: `std::ostream&` parametreli bir fonksiyon, ekrana da dosyaya da yazı akımına da yazabilir. | [iostream.forward.overview]/4 | doğru |
@@ -86,7 +87,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | b894e017 | cümle | `eofbit`, bir okuma girdinin sonuna vardığında kurulur; kurulu olmaması, bir sonraki okumanın başarılı olacağını göstermez. | [ios.iostate] eofbit; [istream.formatted.reqmts]/1 | doğru |
 | 8b720100 | cümle | Girdi, çoğu metin dosyasında olduğu gibi, son sayıdan sonra satır sonuyla bitiyorsa son sayının okunması başarılı olur ama `eofbit` kurulmaz. | [facet.num.get.virtuals]/3, /5: aşama 2 satır sonunda biter, in == end değildir; test: satır sonu yoksa eofbit kuruluyor | doğru |
 | ce5c60cf | cümle | Bir sonraki okuma boşluk karakterlerini atlarken girdinin sonuna varır, başarısız olur ve `x`'i değiştirmez; döngü bir fazla döner. | [istream.sentry]/2: boşluk atlanırken eof gelirse failbit \| eofbit, okuma denenmez ve x'e yazılmaz; test edildi | doğru |
-| c96b0a7d | cümle | Bir hata oluştuktan sonra akım kullanılamaz hâle gelir; `clear()` ile durum sıfırlanmadan sonraki okumalar çalışmaz. | Hafif: Durum temizlenmeden okumanın başarısız olacağı doğru ([istream.sentry]/2). Ama clear() yalnızca durumu değiştirir ([iostate.flags]/4-5); en sık hatada, yani sayı beklenirken başka karakter gelmesinde, o karakter akımda kalır ([facet.num.get.virtuals]/3) ve clear() sonrasındaki aynı okuma yine başarısız olur (test: "abc 5"). Okur clear()'ın yettiğini sanır. | eksik |
+| c96b0a7d | cümle | Bir hata oluştuktan sonra akım kullanılamaz hâle gelir; `clear()` ile durum sıfırlanmadan sonraki okumalar çalışmaz. | Giderildi: clear'ın karakterlere dokunmadığı ve ignore gerektiği hemen ardından söyleniyor. Dayanak [istream.formatted.reqmts]/1, [iostate.flags]/3-5. | doğru |
+| 00f46baa | cümle | `clear()` yalnızca durumu değiştirir, akımdaki karakterlere dokunmaz: sayı beklenirken `abc` geldiyse bu karakterler akımda kalır ve aynı okuma yine başarısız olur. | [iostate.flags]/3-5: clear yalnızca durumu değiştirir; [facet.num.get.virtuals]/3 (2. aşama): izin verilmeyen karakter akımdan alınmaz. Test: 'abc 5' clear sonrasında yine başarısız. | doğru |
+| d866f25e | cümle | Bu yüzden durum sıfırlandıktan sonra hatalı karakterler `ignore` ile atılır (Kısım 26.2). | [istream.unformatted]/1: ignore da sentry kurar, bu yüzden önce durum sıfırlanmalıdır. Test: clear ve ignore sonrasında 5 okundu. | doğru |
+| 999a7b26 | atıf | Cilt I, Kısım 26.2 | 26.2 ignore'un tek ve iki argümanlı kullanımını anlatıyor. | uygun |
 | f97bd485 | başlık | 26.3 Akımın durumu; tablo: Değer / Anlamı |  | uygun |
 
 ## 26.4 Manipülatörler
@@ -99,7 +103,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 54055f58 | cümle | `std::hex` gibi argümansız biçim ayarları `<ios>`, `std::setw` gibi argüman alanlar `<iomanip>`, `std::endl` `<ostream>` başlığındadır. | [ios.syn], [iomanip.syn], [ostream.syn]; n4861 ile aynı | doğru |
 | 3d5c0f85 | kod | 5 satır, ilki: `#include <iomanip>` | Çıktı: ........42, 3.14, ff, true (iki derleyici, iki standart). | uygun |
 | c8434774 | cümle | Biçim ayarları **kalıcıdır**: sonraki işlemleri etkiler. | [std.ios.manip] (setf), [std.manip]/5-6 (fill, precision); test: hex sonraki sayıda da sürüyor | doğru |
-| a7acec49 | cümle | İstisnası **alan genişliğidir** *(field width)*: `std::setw` yalnızca bir sonraki değerin yazımına (örnekte `42`) ya da `>>` ile bir sonraki `std::string` ya da `char` dizisi okumasına uygulanır; sayı okuması onu kullanmaz. | Hafif: Okuma yarısı ve öteki türlerin yazımı doğru ([facet.num.put.virtuals]/5, [ostream.inserters.character]/1, [string.view.io]/1, [istream.extractors]/7-9, [string.io]/1-2). Ama 'bir sonraki değerin yazımı' her değer için geçerli değil: aynı bölümün örneğindeki std::boolalpha açıkken bool yazımında standart metni dolgu da width(0) da tanımlamıyor ([facet.num.put.virtuals]/6; LWG 2703 açık). Test: setw(6) << true << 1 bir gerçeklemede genişliği true'ya, ötekinde 1'e uyguluyor. | eksik |
+| 44553625 | cümle | İstisnası **alan genişliğidir** *(field width)*: `std::setw` ile verilen genişlik, onu kullanan ilk işlemden sonra sıfırlanır. | [facet.num.put.virtuals]/5 (3. aşama), [ostream.inserters.character]/1 ve /4, [string.io]/2: genişliği kullanan işlem width(0) çağırır. | doğru |
+| 42391cc1 | cümle | Sayı (örnekte `42`), karakter, yazı ve gösterici yazımı ile `>>` kullanılarak yapılan `std::string` ya da `char` dizisi okuması bu işlemlerdendir; sayı okuması genişliği kullanmaz. | [facet.num.put.virtuals]/5, [ostream.inserters.character]/1 ve /4, [string.io]/2, [istream.extractors]/9; [facet.num.get.virtuals] genişlikten söz etmez. Test: int okumasından sonra genişlik değişmedi. | doğru |
 | d796b19d | cümle | `std::endl` ile `'\n'` arasındaki fark bilinmelidir: `std::endl` satır sonu yazar **ve tamponu boşaltır.** | [ostream.manip]/2: put(widen('\n')), sonra flush() | doğru |
 | acd67785 | cümle | Boşaltma maliyetlidir; döngü içinde `std::endl` kullanmayın, `'\n'` yeterlidir. | Uygulama öğüdü; standart maliyetten söz etmez, metin de standarda dayandırmıyor. | uygun |
 | fbbc38ed | başlık | 26.4 Manipülatörler | manipülatör ve alan genişliği tanıtılmış, sözlükte. | uygun |
@@ -138,7 +143,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | ba42a65f | cümle | Kısım 14.5'te anlatıldı; burada tekrarlanmıyor. | 14.5'te anlatılıyor. | uygun |
-| 764ff06c | cümle | Özet: global fonksiyon olmak zorundadır, akımı referansla alır ve referansla döndürür. | [over.binary.general]/1: üye olsaydı sol operand kendi sınıfı olurdu; 'global' 14.3-14.4'te üye olmayan anlamında (sınıf içinde tanımlanan friend dahil) | doğru |
+| a5b35d0a | cümle | Özet: sınıfın üyesi olamaz, sınıfın bulunduğu isim alanında yazılır, akımı referansla alır ve referansla döndürür. | [over.binary]/1 (n4950 [over.binary.general]/1): üye operatörde sol operand sınıfın nesnesi olur; akım solda olduğu için fonksiyon üye olamaz. İsim alanı ve referans öğütleri 14.3 ve 14.5 ile uyumlu. | doğru |
+| fdc3d00f | cümle | Okuma için `>>` de aynı biçimde yazılır, ancak okunan nesneyi `const` olmayan referansla alır; onun örneği de Kısım 14.5'tedir. | 14.5'teki operator>> örneği okunan nesneyi const olmayan referansla alıyor; örnek iki derleyicide derlenip çalıştırıldı. | doğru |
 | fffe9d2f | kod | 4 satır, ilki: `std::ostream& operator<<(std::ostream& os, const Kesir& k)` | Derlendi: 1/2 | uygun |
 | b460aa1c | cümle | Akım nesnesini `std::ostream&` olarak alın, `std::cout` olarak değil; fonksiyonunuz böylece dosya ve yazı akımlarıyla da çalışır. | [iostream.forward.overview]/4: dosya ve yazı akımları basic_ostream'den türer | doğru |
 | 64b40a3c | atıf | Cilt I, Kısım 14.5 | 14.5 akım operatörlerini anlatıyor. | uygun |
