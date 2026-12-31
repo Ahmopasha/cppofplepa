@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** sürüyor
 
 ## Geçiş (kisim-21-22)
 
@@ -31,13 +31,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| d90a0718 | cümle | Şablonlar, **tek bir kodun birden fazla türe hizmet etmesini** sağlar. | Genel tanıtım cümlesi; [temp.class.general]/1 ile uyumlu. | uygun |
+| 65133e8f | cümle | **Şablonlar** *(templates)*, tek bir kodun birden fazla türe hizmet etmesini sağlar. | [temp.pre]/1: şablon bir sınıf, fonksiyon ya da değişken ailesi tanımlar. Terim İngilizcesiyle tanıtılmış, sözlükte var. | doğru |
+| 25719e01 | cümle | Kodu belirli bir türe bağlamadan yazmaya **jenerik programlama** *(generic programming)* denir. | Terim tanımı; İngilizcesiyle tanıtılmış, sözlükte Cilt I 22.1 ile kayıtlı. Standarda dayanan bir iddia yok. | uygun |
 | a7caed09 | cümle | Aynı algoritmayı her tür için ayrı ayrı yazmak yerine, türü bir parametre hâline getirirsiniz: | İddia içermeyen giriş cümlesi. | uygun |
 | c93c6bb3 | kod | 3 satır, ilki: `int    enbuyuk(int a, int b)       { return a > b ? a : b; }` | İki overload geçerli. | uygun |
 | a7831b94 | kod | 2 satır, ilki: `template<typename T>` | Derlendi (iki derleyici, C++20 ve C++23). | uygun |
 | d0cfa096 | cümle | `typename` yerine `class` yazmak da mümkündür; ikisi bu bağlamda aynıdır. | [temp.param]/2: type-parameter-key içinde class ile typename arasında anlam farkı yoktur (N4861 ve N4950 aynı); 'bu bağlamda' kaydı doğru. | doğru |
 | 369c17d3 | cümle | Yeni kodda `typename` tercih edilir, çünkü parametre bir sınıf olmak zorunda değildir. | Yazım önerisi; gerekçesi [temp.arg.type]/1 ile uyumlu (argüman herhangi bir type-id olabilir). | uygun |
-| d1f355c6 | başlık | 22.1 Jenerik programlama | Hafif: başlıktaki 'jenerik programlama' terimi metinde hiç geçmiyor, İngilizcesiyle (generic programming) tanıtılmıyor ve sözlükte yok; sözlükte 'generic' yalnızca 'genelleştirilmiş lambda'da karşılık bulmuş. Kısmın ana terimi 'şablon' da (template) ne burada ne sözlükte İngilizcesiyle veriliyor. | sorun |
+| d1f355c6 | başlık | 22.1 Jenerik programlama | Giderilmiş: 22.1'in ilk paragrafı "Şablonlar (templates)" ve "jenerik programlama (generic programming)" terimlerini tanıtıyor. İkisi de sözlükte var. | uygun |
 
 ## 22.2 Fonksiyon şablonları
 
@@ -45,11 +46,12 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 5b7d9a0b | cümle | Çağrı yapıldığında derleyici, argümanlara bakarak `T`'nin ne olduğunu **çıkarır.** | [temp.deduct.call]/1, [temp.over]/1. | doğru |
+| bb3f93a3 | cümle | Çağrı yapıldığında derleyici, argümanlara bakarak `T`'nin ne olduğunu çıkarır. | [temp.deduct.call]/1 ve [temp.deduct.type]/2: T, çağrının argümanlarından çıkarılır; açıkça yazma seçeneği hemen altta veriliyor. | doğru |
+| 2ae6b6d5 | cümle | Buna **şablon argüman çıkarımı** *(template argument deduction)* denir. | [temp.deduct]: standart terim template argument deduction; sözlükte Cilt I 22.2 ile kayıtlı. | doğru |
 | 4bedef40 | kod | 3 satır, ilki: `enbuyuk(3, 5);        // T = int` | static_assert ile sınandı: int, double, const char* (iki derleyici, C++20 ve C++23). | uygun |
 | 2aad2ed3 | cümle | Çıkarımı istemiyorsanız türü açıkça yazabilirsiniz: | [temp.arg.explicit]/1, /3. | doğru |
 | 5b850b67 | kod | 1 satır, ilki: `enbuyuk<double>(3, 5.2);` | T = double; derlendi (iki derleyici, C++20 ve C++23). | uygun |
-| 3983d28c | cümle | Çıkarımın başarısız olduğu bir durum yaygındır: iki argümanın türü farklıysa `T` tek bir değere karar veremez. | Hafif: koşul 'argümanların türü farklıysa' diye geniş yazılmış. Ölçüt argüman türlerinin değil, her argümandan çıkarılan T'nin farklı olmasıdır ([temp.deduct.type]/2); değer parametresinde üst düzey const düşer, dizi göstericiye çürür ([temp.deduct.call]/2). `const int ci; enbuyuk(ci, 5)` ve `enbuyuk("a", "bcd")` (const char[2] ile const char[4]) argüman türleri farklı olduğu hâlde geçerlidir (iki derleyicide sınandı). | eksik |
+| 049ab93e | cümle | Çıkarımın başarısız olduğu bir durum yaygındır: iki argümandan `T` için farklı türler çıkarılırsa derleyici birini seçemez. | [temp.deduct.type]/2: farklı P/A çiftleri farklı değer verirse çıkarım başarısız olur (N4861 ve N4950). enbuyuk(3, 5.2) iki derleyicide de hata. | doğru |
 | bce711b3 | kod | 2 satır, ilki: `enbuyuk(3, 5.2);           // sentaks hatası` | İlk çağrı iki derleyicide de hata, ikincisi geçerli (iki derleyici, C++20 ve C++23). | uygun |
 | 6da4b060 | cümle | Şablon argüman çıkarımının kuralları, Kısım 4.2'deki `auto` kurallarıyla aynı temele dayanır. | [dcl.type.auto.deduct]: auto için çıkarım, fonksiyon çağrısındaki şablon argüman çıkarımı kurallarıyla ([temp.deduct.call]) yapılır; N4861 ve N4950'de aynı. Küme parantezi farkı Kısım 4.5'te; 'aynı temele dayanır' bunu dışlamıyor. | doğru |
 | 8b29e982 | cümle | **Fonksiyon şablonları, aynı isimli şablon olmayan fonksiyonlarla ve başka fonksiyon şablonlarıyla *overload* edilebilir.** | [temp.pre]/7, [temp.over.link]/1, [temp.over]/1. | doğru |
@@ -67,7 +69,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 929e00fb | cümle | Derleyici bir şablonun tür parametreleri yerine kendi uydurduğu benzersiz türler, `N` gibi tür olmayan parametreleri yerine benzersiz değerler koyar ve böylece elde edilen fonksiyon parametresi türüyle ötekinde çıkarım yapmayı dener; sonra aynısını ters yönde yapar. | [temp.func.order]/3, /4; [temp.deduct.partial]/2. Şablon şablon parametresi de aynı biçimde ele alınır; cümle örneklerdeki iki biçimle sınırlı. | doğru |
 | 2838b880 | cümle | Çıkarım yalnızca bir yönde başarılıysa, kendi türüyle ötekinde çıkarım yapılabilen şablon daha özeldir: 2'nin gösterici türüyle 1'de çıkarım başarılı, 1'in gösterici olmayan türüyle 2'de başarısızdır. | [temp.deduct.partial]/8, /10; [temp.func.order]/4'teki f(T), f(T*) örneği. | doğru |
 | 6306498d | cümle | İki yönde de başarısızsa hiçbiri daha özel değildir. | [temp.deduct.partial]/10; ek ölçütler (/11 ve [temp.func.order]/6) yalnızca iki yön de başarılıysa işler. | doğru |
-| ed87d0b0 | cümle | İki yönde de başarılıysa buradaki örneklerde yine hiçbiri daha özel olmaz; bu durum için ek ölçütler de vardır, örneğin kavramlarla kısıtlanmış şablonlarda (Cilt II, Kısım 7.7). | Hafif: 'buradaki örneklerde' gönderimi boşta: 1-4 arasındaki hiçbir çiftte çıkarım iki yönde de başarılı olmuyor (1-2, 1-3, 1-4, 2-4 tek yönde; 2-3 ve 3-4 hiçbir yönde), okur olmayan bir örneği arar. Ek ölçütlere ilişkin söz doğru ([temp.deduct.partial]/9, /11; [temp.func.order]/6). | biçim |
+| 2da53082 | cümle | İki yönde de başarılıysa (buradaki örneklerde böyle bir çift yoktur) ek ölçütlere bakılır; örneğin kavramlarla kısıtlanmış şablonlarda kısıtlar karşılaştırılır (Cilt II, Kısım 7.7). | [temp.deduct.partial]/9 ve 11, [temp.func.order]/2 ve 6 (N4861 ve N4950 aynı). goster'in altı çifti tek tek denetlendi, iki yönde başarılı çift yok. | doğru |
 | 1ea3c7cc | cümle | Dönüşümleri eşit en iyi uygun adaylar kısmi sıralamayla da ayrılamıyorsa çağrı çift anlamlıdır. | [over.match.best.general]/2-/3: sıradan çağrıda kısmi sıralamadan sonra gelen ölçütler (miras alınan kurucu, yeniden yazılmış aday, deduction guide) buradaki şablonlara uygulanmaz. | doğru |
 | 0f8c31a1 | cümle | `goster(a)` çağrısında dizinin göstericiye çürümesi tam uyum sayıldığı (Kısım 9.6) ve dönüşümler karşılaştırılırken hesaba katılmadığı için 2 ile 3 dönüşümlerle ayrılmaz; kısmi sıralamada ise 2 ile 3'te iki yön de başarısızdır, çünkü orada dizi türü göstericiye çürümez, gösterici türü de diziye referansla eşleşmez. | [over.ics.rank]/3.2.1 (Lvalue Transformation hesaba katılmaz), [over.ics.scs]; [temp.deduct.partial]/5, /8: diziden göstericiye dönüşüm uygulanmaz. Yalnız 2 ile 3 varken de çift anlamlı; sınandı. | doğru |
 | fe374ebe | cümle | Yalnızca 1 ile 3 olsaydı `goster(a)` 3'ü seçerdi: 3'ün dizi türüyle 1'de çıkarım başarılıdır, tersi değil. | [temp.deduct.partial]/8, /10; yalnız 1 ile 3 bırakılarak sınandı, 3 seçiliyor. | doğru |
@@ -81,7 +83,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f2ca9371 | atıf | Cilt II, Kısım 7.7 | II 7.7 kısıtla sıralamayı anlatıyor. | uygun |
 | 2ffc6d16 | atıf | Cilt I, Kısım 9.6 | 9.6 dizinin çürümesini tam uyum sayıyor. | uygun |
 | 199a9e0e | atıf | Cilt I, Kısım 9.2 | 9.2'deki tablo geri dönüş türü için buraya geri atıf veriyor. | uygun |
-| 61f7480e | başlık | 22.2 Fonksiyon şablonları | Hafif: bu başlığın temel kavramı 'şablon argüman çıkarımı' ilk burada geçiyor, ama İngilizcesiyle (template argument deduction) tanıtılmıyor ve sözlükte yok. Öteki yeni terimler (daha özel, kısmi sıralama) tanıtılmış ve sözlükte var. | sorun |
+| 61f7480e | başlık | 22.2 Fonksiyon şablonları | Giderilmiş: ilk paragraf "şablon argüman çıkarımı (template argument deduction)" terimini tanıtıyor. Sözlükte Cilt I 22.2 ile kayıtlı. | uygun |
 
 ## 22.3 Şablon parametresi türleri
 
@@ -126,10 +128,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 28d1c664 | cümle | C++17'den itibaren, kurucu işlev argümanlarından çıkarım yapılabilir: | N4659 [over.match.class.deduct] ve [dcl.type.class.deduct] var, N4140'ta bu bölümler yok; N4950 [over.match.class.deduct]/1. | doğru |
 | 9ba1cee7 | kod | 1 satır, ilki: `Kutu k3{42};      // Kutu<int> — C++17` | decltype(k3) == Kutu<int> sınandı (iki derleyici, C++20 ve C++23). | uygun |
 | 9ac2b2ed | cümle | Bu mekanizmaya **CTAD** *(class template argument deduction)* denir; sınırları: **Cilt II, Kısım 4.7.** | Terim standardın adıyla: [over.match.class.deduct] 'Class template argument deduction'; atıf 4.7'ye doğru. | doğru |
-| 987d0025 | cümle | **Sınıf şablonunun üye fonksiyonları sınıf dışında da tanımlanabilir.** Tanım, sınıf şablonunun `template<...>` başlığıyla başlar; fonksiyonun adı `Sayac<T>::` ile nitelenir (Kısım 12.5). | Hafif: 'sınıf şablonunun template<...> başlığıyla başlar' sözü harfiyen uygulanırsa, hemen önceki 22.3'te gösterilen varsayılan şablon argümanlı şablonlarda (ör. Tampon) sentaks hatası verir: sınıf dışındaki üye tanımında varsayılan şablon argümanı yazılamaz ([temp.param]/12); `template<typename T = int, std::size_t N = 10> void Tampon<T,N>::f() {}` iki derleyicide de hata. Kuralın kendisi doğru: eşdeğer template-head ([temp.class.general]/3). | eksik |
+| 78cb241e | cümle | **Sınıf şablonunun üye fonksiyonları sınıf dışında da tanımlanabilir.** Tanım, sınıf şablonunun `template<...>` başlığıyla başlar (varsayılan şablon argümanları burada yazılamaz); fonksiyonun adı `Sayac<T>::` ile nitelenir (Kısım 12.5). | [temp.mem.func]/1 ve [temp.param]/12 (sınıf dışındaki üye tanımında varsayılan şablon argümanı yazılamaz; N4861 ve N4950). Yazılınca iki derleyici de hata verdi. | doğru |
 | eefdf4dd | cümle | Tanımlar yine başlık dosyasına konur (Kısım 22.5): | 22.5'teki 'genellikle' ve açık örnekleme istisnasına atıf veriyor; [temp.pre]/10 ile uyumlu. | uygun |
 | b12ee268 | kod | 20 satır, ilki: `template<typename T>` | Derlendi ve çalıştırıldı; son ek ++ eski değeri döndürüyor (iki derleyici, C++20 ve C++23). | uygun |
-| 3274d1e0 | cümle | Sınıf şablonunun kapsamında şablonun adı tek başına tür adı olarak kullanılırsa, ardına şablon parametreleri açılı ayraç (`<>`) içinde eklenmiş gibi anlaşılır: `Sayac`, `Sayac<T>` demektir. | [temp.local]/1: tür adı olarak kullanılan injected-class-name şablon argüman listesiyle eşdeğerdir; şablon adı olarak kullanım 'tek başına tür adı olarak' kaydıyla dışarıda. | doğru |
+| 77ca28e2 | cümle | Sınıf şablonunun kapsamında şablonun adı tek başına tür adı olarak kullanılırsa, ardına şablon parametreleri açılı parantez (`<>`) içinde eklenmiş gibi anlaşılır: `Sayac`, `Sayac<T>` demektir. | [temp.local]/1: tür adı olarak kullanılan sınıf adı, şablon adının ardına <> içinde parametreler eklenmiş hâline eşdeğerdir (N4950 aynı kuralı şablon argüman listesiyle söyler). is_same ile sınandı. | doğru |
 | 97464a4d | cümle | Sınıf dışındaki tanımda sınıf kapsamı, fonksiyonun nitelenmiş adından (`Sayac<T>::operator++`) sonra başlar. | N4950 [basic.scope.class]/1 (declarator-id'den sonraki kısım), N4861 [basic.scope.class]/4. | doğru |
 | 37848a7c | cümle | Parametre listesi ve gövde kapsamın içindedir; ondan önce yazılan geri dönüş türü ise dışındadır; orada `Sayac` adı `<T>` olmadan yazılırsa sentaks hatası olur. | [basic.scope.class]; dönüş türünde yalın `Sayac` sınıf türü yer tutucusu olur ve orada kullanılamaz ([dcl.type.class.deduct]/2); iki derleyici de hata veriyor. Sondan yazılan dönüş türü kapsamın içindedir, cümle 'ondan önce yazılan' diyor. | doğru |
 | a9325bd9 | cümle | **Bir sınıfın ya da sınıf şablonunun içinde şablon bildirilebilir.** Böyle bir şablona **üye şablon** *(member template)* denir. | [temp.mem]/1. /2 (yerel sınıf, sonlandırıcı) ve /3 (virtual) sınırları var; cümle 'bildirilebilir' der, bunları yalanlamaz. | doğru |
@@ -152,7 +154,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 062b36b0 | atıf | Cilt I, Kısım 13.2 | 13.2 derleyicinin yazdığı kopyalama fonksiyonlarını anlatıyor. | uygun |
 | 641ae095 | atıf | Cilt I, Kısım 12.3 | 12.3 private erişimi anlatıyor. | uygun |
 | 06eda662 | atıf | Cilt II, Kısım 4.9 | II 4.9 bağımlı üye şablonda template sözcüğünü anlatıyor. | uygun |
-| a1b14e93 | başlık | 22.4 Sınıf şablonları | Hafif: `<>` işareti burada 'açılı ayraç', kitabın öteki yerlerinde (Cilt I 29.2, Cilt II 4.3) 'açılı parantez' diye geçiyor; sözlükte ikisi de yok. Üye şablon ve CTAD tanıtımı uygun. | sorun |
+| a1b14e93 | başlık | 22.4 Sınıf şablonları | Giderilmiş: 22.4 artık "açılı parantez" diyor, Cilt I 29.2 ve Cilt II 4.3 ile aynı. Kitapta "açılı ayraç" kalmadı. | uygun |
 
 ## 22.5 Örnekleme
 
@@ -161,13 +163,15 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 8814f503 | cümle | Şablon bir kod değil, **kod üreten bir şablondur.** | Betimleme; dil iddiası yok. | uygun |
-| 336c4513 | cümle | Derleyici, kullanıldığını gördüğü her farklı şablon argümanı bileşimi için ayrı bir sürüm üretir. | Hafif: 'kullanıldığını gördüğü her' bileşim için sürüm üretildiği doğru değil; sınıf şablonu ancak tamamlanmış tür gerektiren (ya da tamamlanmış olması anlamı etkileyen) kullanımda, fonksiyon şablonu ancak tanımının bulunması gereken kullanımda örneklenir ([temp.inst]/2, /5). /6'daki örnekte `Z<char>* p;` örnekleme gerektirmez; `N<int>* p` içindeki static_assert(sizeof(T)==0) iki derleyicide de tetiklenmedi. Bölümün devamı bu sınırı yalnızca üye fonksiyonlar için söylüyor. | eksik |
+| 6f0bbfad | cümle | Derleyici, tanımını gerektirecek biçimde kullanıldığını gördüğü her farklı şablon argümanı bileşimi için ayrı bir sürüm üretir. | [temp.inst]/2, 4 ve 5: tanımı gerektiren bağlamda, bildirilmiş özelleştirmesi olmayan her bileşim için örtülü örnekleme yapılır (N4861 ve N4950). | doğru |
 | 50bcfa4d | cümle | Buna **örnekleme** *(instantiation)* denir. | Terim tanıtımı; sözlükle uyumlu ([temp.spec.general]). | uygun |
-| 837a98aa | cümle | İki sonucu vardır. | İddia içermiyor. | uygun |
+| cf8e2453 | cümle | (Örneğin yalnızca `Kutu<int>*` türünden bir gösterici tanımlamak `Kutu<int>` sınıfının üretilmesini gerektirmez.) | [temp.inst]/2: sınıf şablonu yalnızca tamamlanmış tür gerektiğinde ya da tamlık anlamı etkilediğinde örneklenir. Tanımı int için geçersiz bir şablona gösterici tanımlamak iki derleyicide de derlendi. | doğru |
+| 9f4f3325 | cümle | Derleyicinin kullanıma bakarak yaptığı örnekleme **örtülü örneklemedir** *(implicit instantiation)*; programcı da bir bildirimle örnekleme isteyebilir, bu **açık örneklemedir** *(explicit instantiation)*. | [temp.inst]/2-5 ve [temp.explicit]/1-2; açık örnekleme dilbilgisinde bir bildirimdir ([dcl.pre]). İki terim de sözlükte Cilt I 22.5 ile kayıtlı. | doğru |
+| ca65a573 | cümle | Örneklemenin iki sonucu vardır. | Sonraki iki paragrafı tanıtan cümle; normatif iddia yok. | uygun |
 | 7816f4f0 | cümle | **Bir sınıf şablonu örtülü olarak örneklendiğinde, sanal olmayan üye fonksiyonlarının tanımları yalnızca gerektiğinde üretilir.** Bu örneklemede üye fonksiyonların yalnızca bildirimleri üretilir; bir üye fonksiyonun tanımı, fonksiyon çağrıldığında ya da başka bir yolla tanımına gerek duyulduğunda üretilir (sanal üye fonksiyonlar kullanılmasalar da üretilebilir). | [temp.inst]/3.1, /4, /11 (sanal üyeler için belirtilmemiş). Silinmiş üyelerin tanımı da örneklenir (/3.2), ama gövdeleri yoktur; anlatılan sonucu değiştirmez. | doğru |
 | 78276875 | cümle | Bu yüzden bir sınıf şablonu, sanal olmayan bazı üye fonksiyonlarının tanımı (gövdesi) belirli şablon argümanları için geçersiz olsa bile, o fonksiyonlar kullanılmadıkça kullanılabilir; bir üye fonksiyonun parametre ya da dönüş türü o argümanlar için geçersizse sınıf şablonunun o argümanlarla örneklenmesi sentaks hatasıdır. | [temp.inst]/3 ve Örnek 3 (C<void>); gövdesi geçersiz üyeli S<int> derlendi, parametre türü geçersiz P<int> iki derleyicide de hata. | doğru |
 | bedfacb0 | cümle | **Şablon tanımları genellikle başlık dosyasına konur.** Derleyici, örnekleme yapabilmek için şablonun tanımını görmek zorundadır; yalnızca bildirimi görmesi yetmez. | [temp.pre]/10, [temp.inst]/2 (yalnız bildirilmiş şablon tamamlanmamış tür verir). | doğru |
-| da8ce202 | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonunun tanımını yalnızca bir kaynak dosyaya koyar, onu başka bir çeviri biriminde tanımını gerektirecek biçimde kullanırsanız (örneğin çağırırsanız) ve kullanılan şablon argümanları için **açık örnekleme** *(explicit instantiation)* yapılmamışsa program hatalıdır; standart bunun bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3). | [temp.pre]/10 (no diagnostic required), N4861'de aynı; iki dosyalı denemede bağlayıcı hatası, açık örneklemeyle sorunsuz. | doğru |
+| cb5756af | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonunun tanımını yalnızca bir kaynak dosyaya koyar, onu başka bir çeviri biriminde tanımını gerektirecek biçimde kullanırsanız (örneğin çağırırsanız) ve kullanılan şablon argümanları için açık örnekleme yapılmamışsa program hatalıdır; standart bunun bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3). | Hafif: [temp.pre]/10 (N4861 ve N4950) tanımın örneklemenin yapıldığı yerden erişilebilir (reachable) olmasını ister; C++20'de tanımı yalnızca bir modül arayüzünün kaynak dosyasında duran şablon import eden birimde geçerlidir (g++-16 ile derlenip çalıştı). 0.3, 2.7 ve 11.1 modül istisnasını söylüyor, bu cümle söylemiyor; modülsüz programlarda doğru. | eksik |
 | 7a3d6958 | cümle | Sınıf şablonunun kendi tanımı görünmüyorsa tamamlanmış tür gerektiren kullanım (Kısım 2.6) sentaks hatasıdır. | [temp.inst]/2 ve Örnek 2; Bil<int> b; iki derleyicide de hata. | doğru |
 | d7ab3484 | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonlarının tanımlarını kaynak dosyada tutmanın yolu, kullanılacak şablon argümanları için tanımın bulunduğu kaynak dosyada açık örnekleme yapmaktır; sınıf şablonunun açık örneklenmesi, kendisinden önce tanımlanmış üye fonksiyonların tanımlarını kullanılmasalar da üretir: Cilt II, Kısım 4.2. | [temp.pre]/10, [temp.explicit]/7, /10, /11; iki dosyalı denemeyle ve kullanılmayan üyesi geçersiz S<int>'in açık örneklenmesiyle sınandı. inline, constexpr ve dönüş türü çıkarılan fonksiyonların dışarıda kaldığını atıf verilen II 4.2 söylüyor. | doğru |
 | c1693214 | cümle | Şablonlar, Kısım 2.7'deki ODR istisnasının kapsamındadır: sınıflar ve `inline` fonksiyonlar (Kısım 11) gibi, bütün tanımlar aynı olmak koşuluyla birden fazla çeviri biriminde tanımlanabilirler. | [basic.def.odr]/14 (N4861 /13): templated entity; modül istisnası atıf verilen 2.7'de söyleniyor. | doğru |
@@ -176,7 +180,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2cdaf33b | atıf | Cilt II, Kısım 4.2 | II 4.2 açık örneklemeyi ve sınırlarını anlatıyor. | uygun |
 | efcdb932 | atıf | Cilt I, Kısım 2.7 | 2.7 ODR istisnasında şablonları sayıyor. | uygun |
 | 453f5408 | atıf | Cilt I, Kısım 11 | Kısım 11 inline ile ODR ilişkisini anlatıyor. | uygun |
-| e188161a | başlık | 22.5 Örnekleme | Hafif: metin 'örtülü olarak örneklendiğinde' diyor, ama örtülü örnekleme *(implicit instantiation)* burada tanıtılmıyor; terim ancak Cilt II 4.2'de tanıtılıyor ve sözlükte ilk yeri orası. Karşıtı olan açık örnekleme de iki paragraf sonra, ne olduğu söylenmeden geçiyor; ayrım okura açık değil. | sorun |
+| e188161a | başlık | 22.5 Örnekleme | Giderilmiş: ilk paragraf örtülü (implicit instantiation) ve açık örneklemeyi (explicit instantiation) tanımlarıyla tanıtıyor. İkisi de sözlükte Cilt I 22.5 ile kayıtlı. | uygun |
 
 ## 22.6 Bundan sonrası
 

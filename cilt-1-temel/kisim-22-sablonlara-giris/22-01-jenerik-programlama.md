@@ -3,12 +3,13 @@ cilt: "I — Temel"
 kisim: "22 — Şablonlara Giriş"
 baslik: "22.1 Jenerik programlama"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 22.1 Jenerik programlama
 
-Şablonlar, **tek bir kodun birden fazla türe hizmet etmesini** sağlar.
+**Şablonlar** *(templates)*, tek bir kodun birden fazla türe hizmet etmesini sağlar. Kodu
+belirli bir türe bağlamadan yazmaya **jenerik programlama** *(generic programming)* denir.
 
 Aynı algoritmayı her tür için ayrı ayrı yazmak yerine, türü bir parametre hâline
 getirirsiniz:

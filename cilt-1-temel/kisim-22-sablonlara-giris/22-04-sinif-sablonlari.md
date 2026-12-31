@@ -33,8 +33,9 @@ Bu mekanizmaya **CTAD** *(class template argument deduction)* denir; sınırlar�
 **Cilt II, Kısım 4.7.**
 
 **Sınıf şablonunun üye fonksiyonları sınıf dışında da tanımlanabilir.** Tanım, sınıf
-şablonunun `template<...>` başlığıyla başlar; fonksiyonun adı `Sayac<T>::` ile nitelenir
-(Kısım 12.5). Tanımlar yine başlık dosyasına konur (Kısım 22.5):
+şablonunun `template<...>` başlığıyla başlar (varsayılan şablon argümanları burada
+yazılamaz); fonksiyonun adı `Sayac<T>::` ile nitelenir (Kısım 12.5). Tanımlar yine başlık
+dosyasına konur (Kısım 22.5):
 
 ```cpp
 template<typename T>
@@ -63,7 +64,7 @@ Sayac<T> Sayac<T>::operator++(int)     // geri dönüş türünde <T> yazılır
 ```
 
 Sınıf şablonunun kapsamında şablonun adı tek başına tür adı olarak kullanılırsa, ardına
-şablon parametreleri açılı ayraç (`<>`) içinde eklenmiş gibi anlaşılır: `Sayac`,
+şablon parametreleri açılı parantez (`<>`) içinde eklenmiş gibi anlaşılır: `Sayac`,
 `Sayac<T>` demektir. Sınıf dışındaki tanımda sınıf kapsamı, fonksiyonun nitelenmiş adından
 (`Sayac<T>::operator++`) sonra başlar. Parametre listesi ve gövde kapsamın içindedir;
 ondan önce yazılan geri dönüş türü ise dışındadır; orada `Sayac` adı `<T>` olmadan

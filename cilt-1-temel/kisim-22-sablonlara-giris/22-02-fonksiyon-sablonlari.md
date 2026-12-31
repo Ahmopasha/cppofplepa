@@ -8,7 +8,8 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 22.2 Fonksiyon şablonları
 
-Çağrı yapıldığında derleyici, argümanlara bakarak `T`'nin ne olduğunu **çıkarır.**
+Çağrı yapıldığında derleyici, argümanlara bakarak `T`'nin ne olduğunu çıkarır. Buna
+**şablon argüman çıkarımı** *(template argument deduction)* denir.
 
 <!-- kod-baglam
 template<typename T>
@@ -30,8 +31,8 @@ T enbuyuk(T a, T b) { return a > b ? a : b; }
 enbuyuk<double>(3, 5.2);
 ```
 
-Çıkarımın başarısız olduğu bir durum yaygındır: iki argümanın türü farklıysa `T` tek bir
-değere karar veremez.
+Çıkarımın başarısız olduğu bir durum yaygındır: iki argümandan `T` için farklı türler
+çıkarılırsa derleyici birini seçemez.
 
 <!-- kod-baglam
 template<typename T>
@@ -114,14 +115,14 @@ parametresi türüyle ötekinde çıkarım yapmayı dener; sonra aynısını ter
 Çıkarım yalnızca bir yönde başarılıysa, kendi türüyle ötekinde çıkarım yapılabilen şablon
 daha özeldir: 2'nin gösterici türüyle 1'de çıkarım başarılı, 1'in gösterici olmayan
 türüyle 2'de başarısızdır. İki yönde de başarısızsa hiçbiri daha özel değildir. İki yönde
-de başarılıysa buradaki örneklerde yine hiçbiri daha özel olmaz; bu durum için ek ölçütler
-de vardır, örneğin kavramlarla kısıtlanmış şablonlarda (Cilt II, Kısım 7.7). Dönüşümleri
-eşit en iyi uygun adaylar kısmi sıralamayla da ayrılamıyorsa çağrı çift anlamlıdır.
-`goster(a)` çağrısında dizinin göstericiye çürümesi tam uyum sayıldığı (Kısım 9.6) ve
-dönüşümler karşılaştırılırken hesaba katılmadığı için 2 ile 3 dönüşümlerle ayrılmaz; kısmi
-sıralamada ise 2 ile 3'te iki yön de başarısızdır, çünkü orada dizi türü göstericiye
-çürümez, gösterici türü de diziye referansla eşleşmez. Yalnızca 1 ile 3 olsaydı
-`goster(a)` 3'ü seçerdi: 3'ün dizi türüyle 1'de çıkarım başarılıdır, tersi değil.
+de başarılıysa (buradaki örneklerde böyle bir çift yoktur) ek ölçütlere bakılır; örneğin
+kavramlarla kısıtlanmış şablonlarda kısıtlar karşılaştırılır (Cilt II, Kısım 7.7).
+Dönüşümleri eşit en iyi uygun adaylar kısmi sıralamayla da ayrılamıyorsa çağrı çift
+anlamlıdır. `goster(a)` çağrısında dizinin göstericiye çürümesi tam uyum sayıldığı
+(Kısım 9.6) ve dönüşümler karşılaştırılırken hesaba katılmadığı için 2 ile 3 dönüşümlerle
+ayrılmaz; kısmi sıralamada ise 2 ile 3'te iki yön de başarısızdır, çünkü orada dizi türü
+göstericiye çürümez, gösterici türü de diziye referansla eşleşmez. Yalnızca 1 ile 3
+olsaydı `goster(a)` 3'ü seçerdi: 3'ün dizi türüyle 1'de çıkarım başarılıdır, tersi değil.
 
 Fonksiyon şablonlarında geri dönüş türü ve `template<...>` başlığı da imzanın parçasıdır
 (Kısım 9.2'deki tablo). Bu yüzden fonksiyon parametreleri ve geri dönüş türleri aynı olsa
