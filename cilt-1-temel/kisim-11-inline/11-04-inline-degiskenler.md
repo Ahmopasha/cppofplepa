@@ -4,7 +4,7 @@ kisim: "11 — `inline`"
 baslik: "11.4 `inline` değişkenler"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 11.4 `inline` değişkenler
@@ -22,7 +22,10 @@ inline int genel_sayac = 0;
 ```
 
 `inline` değişken de birden çok çeviri biriminde tanımlanabilir ve bütün çeviri birimleri
-aynı değişkeni kullanır; Kısım 11.1'deki iki koşul burada da geçerlidir.
+aynı değişkeni kullanır; Kısım 11.1'deki koşullar burada da geçerlidir. Değişkenin
+ortak olması için dış bağlantılı (Kısım 1.3) olması gerekir: sınıf dışında `static` da
+yazarsanız ya da değişkeni isimsiz bir isim alanına (Kısım 16.4) koyarsanız her çeviri
+biriminin kendi değişkeni olur.
 
 En çok işe yaradığı yer sınıfların `static` veri elemanlarıdır. Kısım 12.14'te göreceğiniz
 gibi, `static` veri elemanı sınıf içinde bildirilir ve bir kaynak dosyada ayrıca
