@@ -3,12 +3,12 @@ cilt: "I — Temel"
 kisim: "21 — Composition"
 baslik: "21.1 has-a ilişkisi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 21.1 has-a ilişkisi
 
-Bir sınıfın, başka bir sınıf türünden veri elemanı barındırmasına **composition** denir.
+Bir sınıfın, başka bir sınıf türünden veri elemanı barındırmasına *composition* denir.
 Kurulan ilişki has-a ilişkisidir (bkz. Kısım 17.1).
 
 ```cpp
@@ -21,6 +21,6 @@ class Araba {
 };
 ```
 
-Kalıtımla karşılaştırması Kısım 17.1'de verildi; sorulacak soru "B bir A mıdır" idi.
-Cevap hayırsa composition kullanılır. Pratikte composition, kalıtımdan **çok daha sık**
+Kalıtımla karşılaştırması Kısım 17.1'de verildi; sorulacak soru "B bir A mıdır" idi. Cevap
+hayırsa *composition* kullanılır. Pratikte *composition*, kalıtımdan **çok daha sık**
 ihtiyaç duyulan araçtır.
