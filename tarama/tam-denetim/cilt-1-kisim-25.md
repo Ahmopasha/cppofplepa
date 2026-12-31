@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-24-25)
 
@@ -40,7 +40,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2ebff056 | atıf | Cilt I, Kısım 15.5 | 15.5 çıplak `new`/`delete` kullanmamayı anlatıyor | uygun |
 | b5694e6b | atıf | Cilt I, Kısım 18.5 | 18.5 yığının geri sarılmasını ve sızıntıyı anlatıyor | uygun |
 | d52a2625 | atıf | Cilt I, Kısım 13.5 | 13.5 derleyicinin yazdığı kopyalamanın göstericiyi kopyalamasını anlatıyor | uygun |
-| 9ac7c5d9 | başlık | 25.1 Çözdükleri problem | Hafif: Kısmın ana terimi "akıllı gösterici" burada (ve daha önce geçtiği 0.2, 15.5 ve 18.6'da) kalın yazım ve İngilizcesiyle *(smart pointer)* tanıtılmıyor; terim sözlüğünde de satırı yok. | biçim |
+| 9ac7c5d9 | başlık | 25.1 Çözdükleri problem | Giderildi: 0.2'deki tabloda İngilizcesi (smart pointers) verildi, sözlüğe Cilt I 0.2 (ayrıntısı 25.1) satırı eklendi. | uygun |
 
 ## 25.2 `std::unique_ptr`
 
@@ -90,7 +90,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 65eddd1d | cümle | İki nesne birbirini `std::shared_ptr` veri elemanlarıyla gösterirse, her birinin sayacı ötekinin elemanı yüzünden sıfıra düşmez; nesneler kendiliğinden yok edilmez ve bellek sızar. | [util.smartptr.shared.dest]/1.1; test: iki nesne kapsam sonunda yok edilmedi, bir taraf `std::weak_ptr` olunca edildi | doğru |
 | 1c3bd202 | cümle | Buna **döngüsel başvuru** *(reference cycle)* denir. | Terim tanıtımı; sözlükte reference cycle — döngüsel başvuru, 25.4 | uygun |
 | 32473e28 | cümle | `std::weak_ptr`, bir nesneyi sahiplenmeden gözlemler; sayacı artırmaz. | [util.smartptr.weak.general]/1, [util.smartptr.weak.dest]/1, [util.smartptr.shared.obs]: use_count yalnızca `std::shared_ptr`'ları sayar; test: sayı 2 kaldı | doğru |
-| 8af79929 | kod | 4 satır, ilki: `std::weak_ptr<Myclass> w = p;` | Hafif: Koddaki yorumda "shared_ptr verir" `std::` öneksiz yazılmış; BAKIM.md kod yorumlarında da önek istiyor. Kodun kendisi derlendi ve doğru çalışıyor. | biçim |
+| 4dc6006d | kod | 4 satır, ilki: `std::weak_ptr<Myclass> w = p;` | [util.smartptr.weak.const]/4 ve [util.smartptr.weak.obs]/3: lock nesne yaşıyorsa sahip, yoksa boş std::shared_ptr verir. Test iki derleyicide beklendiği gibi. | uygun |
 | 4c3e5e84 | cümle | Kullanılacağı yerde `lock()` ile geçici bir `std::shared_ptr`'a çevrilir; nesne yok olmuşsa boş döner. | [util.smartptr.weak.obs]/3: expired() ? shared_ptr<T>() : shared_ptr<T>(*this) | doğru |
 | ea7888e7 | başlık | 25.4 `std::weak_ptr` | döngüsel başvuru İngilizcesiyle tanıtılmış, sözlükte 25.4 olarak var | uygun |
 
@@ -100,16 +100,21 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 368ee48a | cümle | **Varsayılan tercihiniz `std::unique_ptr` olsun.** Sayaç tutmaz, yalnızca göstericiyi ve **silici** *(deleter)* denen, nesneyi yok etmek için kullanılan işlemi (varsayılanı `delete`; Cilt II, Kısım 17.9) saklar; sahipliği de açıkça yazar. | Hafif: Silicinin varsayılanı `delete` diye veriliyor; 25.2'de tanıtılan dizi sürümünde (`std::unique_ptr<T[]>`) varsayılan silici `delete[]` çağırır ([unique.ptr.runtime.general]/1.5, [unique.ptr.dltr.dflt1]/5). db71218d ile aynı kök. Cümlenin geri kalanı doğru ([unique.ptr.general]/1-3). | eksik |
+| fbc9ada4 | cümle | **Varsayılan tercihiniz `std::unique_ptr` olsun.** Sayaç tutmaz, yalnızca göstericiyi ve | [unique.ptr]/1-3 (n4950 [unique.ptr.general]): nesne göstericiyi ve siliciyi saklar, tek sahiptir; sayaç tanımlanmaz. | doğru |
+| 58276c89 | cümle | **silici** *(deleter)* denen, nesneyi yok etmek için kullanılan işlemi (varsayılanı `delete`, dizi sürümünde `delete[]`; Cilt II, Kısım 17.9) saklar; sahipliği de açıkça yazar. | [unique.ptr]/2-3, [unique.ptr.dltr.dflt]/4 (delete) ve [unique.ptr.dltr.dflt1]/5 (delete[]). Silici burada tanıtılıyor, 17.9 özel siliciyi anlatıyor. | doğru |
 | b9c5c1cb | cümle | Gerçekten paylaşılan sahiplik gerekiyorsa `std::shared_ptr`'a geçin; döngüsel başvuru riski varsa bir tarafı `std::weak_ptr` yapın. | Tavsiye; [util.smartptr.shared.general]/1 ve 25.4 ile tutarlı | uygun |
 | ce18a2d8 | cümle | Üç kural daha: | Geçiş cümlesi | uygun |
 | 8598864d | cümle | **Aynı çıplak adresi iki akıllı göstericiye vermeyin.** İkisi de sahiplendiğini sanır ve nesne iki kez yok edilir. | [util.smartptr.shared.const]/6-7: göstericiden kurulan her `std::shared_ptr` kendi sahipliğini kurar (use_count() == 1); [util.smartptr.shared.cast] notları "delete the same object twice" | doğru |
 | 75893612 | kod | 3 satır, ilki: `Myclass* raw = new Myclass;` | ASan double-free verdi; [expr.delete]/2 | uygun |
-| db71218d | cümle | **`new` ile oluşturulmamış bir nesnenin adresini akıllı göstericiye vermeyin.** Akıllı gösterici nesneyi varsayılan olarak `delete` ile siler; örneğin otomatik ömürlü (Kısım 15.1) bir nesneyi `delete` etmek tanımsız davranıştır. | Kural yalnızca `new` ile oluşturulmamış nesneyi dışlıyor ve silmenin `delete` ile yapıldığını söylüyor. `new int[10]` sonucunu `std::unique_ptr<int>`'e ya da `std::shared_ptr<int>`'e vermek bu kurala uyar görünür, ama `delete` ile `new[]` eşleşmediği için tanımsız davranıştır ([expr.delete]/2; ASan alloc-dealloc-mismatch verdi); `delete[]`i yalnızca `T[]` biçimi çağırır ([unique.ptr.runtime.general]/1.5, [util.smartptr.shared.const]/6). Kitap dizi sürümünü (25.2) verirken de Cilt II 17.9'da da bunu söylemiyor. | eksik |
+| db71218d | cümle | **`new` ile oluşturulmamış bir nesnenin adresini akıllı göstericiye vermeyin.** Akıllı gösterici nesneyi varsayılan olarak `delete` ile siler; örneğin otomatik ömürlü (Kısım 15.1) bir nesneyi `delete` etmek tanımsız davranıştır. | Giderildi: aynı paragrafa new[] ile oluşturulan dizinin tek nesne sürümüne verilmemesi eklendi. Dayanak [expr.delete]/2, [unique.ptr.dltr.dflt]/4, [util.smartptr.shared.const]/5. | doğru |
+| e8b2338d | cümle | `new[]` ile oluşturulmuş bir diziyi de `std::unique_ptr<int>` ya da `std::shared_ptr<int>` gibi tek nesne sürümüne vermeyin: `delete[]` yerine `delete` çalışır, bu da tanımsız davranıştır (Kısım 15.2). | [expr.delete]/2 ve [util.smartptr.shared.const]/5; tek nesne sürümünün silicisi delete çağırır ([unique.ptr.dltr.dflt]/4). Test: ASan alloc-dealloc-mismatch verdi. | doğru |
+| cf054012 | cümle | `delete[]`'i dizi sürümü (`std::unique_ptr<int[]>`, Kısım 25.2) kullanır. | [unique.ptr.runtime]/1.5 (n4950 [unique.ptr.runtime.general]/1.5) ve [unique.ptr.dltr.dflt1]/5: dizi sürümünün varsayılan silicisi delete[] çağırır. | doğru |
 | 3dbd9ca2 | cümle | **Akıllı göstericileri kaplarda tutabilirsiniz.** `std::vector<std::unique_ptr<Sekil>>`, çok biçimli nesneleri bir arada tutmanın standart yoludur (bkz. Kısım 17.9 — dilimlenme olmaması için gösterici gerekir). | [unique.ptr.general]/4 taşınabilirlik; `std::vector<std::unique_ptr<Sekil>>` testi doğru sonlandırıcıyı çalıştırdı; `virtual` sonlandırıcı koşulu 17.7'de anlatılmış, Sekil onu taşıyor. "Standart yol" burada yaygın yol anlamında | doğru |
 | 67bad8ee | cümle | Özel silici tanımlama, kontrol bloğunun ayrıntıları ve `std::enable_shared_from_this`: **Cilt II, Kısım 17.9.** | Yönlendirme; üç konu da Cilt II 17.9'da | uygun |
 | a568637f | atıf | Cilt II, Kısım 17.9 | Cilt II 17.9 özel siliciyi, kontrol bloğunu ve `enable_shared_from_this`i anlatıyor | uygun |
 | 6f3bf1a0 | atıf | Cilt I, Kısım 15.1 | 15.1 otomatik ömrü anlatıyor | uygun |
+| 2314a857 | atıf | Cilt I, Kısım 15.2 | 15.2 new ile delete, new[] ile delete[] eşleştirme kuralını ve karıştırmanın tanımsız davranış olduğunu anlatıyor. | uygun |
+| 886a5e6d | atıf | Cilt I, Kısım 25.2 | 25.2 std::unique_ptr'ın dizi sürümünü örnekle gösteriyor. | uygun |
 | 008ba8ab | atıf | Cilt I, Kısım 17.9 | Cilt I 17.9 dilimlenmeyi ve gösterici/referans gereğini anlatıyor | uygun |
 | 7d5f6428 | başlık | 25.5 Hangisini seçmeli | silici İngilizcesiyle tanıtılmış, sözlükte 25.5 olarak var | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->

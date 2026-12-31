@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "25 — Akıllı Göstericiler"
 baslik: "25.4 `std::weak_ptr`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 25.4 `std::weak_ptr`
@@ -20,7 +20,7 @@ auto p = std::make_shared<Myclass>();
 ```cpp
 std::weak_ptr<Myclass> w = p;
 
-if (auto s = w.lock()) {     // hâlâ yaşıyorsa shared_ptr verir
+if (auto s = w.lock()) {     // hâlâ yaşıyorsa std::shared_ptr verir
     s->func();
 }
 ```
