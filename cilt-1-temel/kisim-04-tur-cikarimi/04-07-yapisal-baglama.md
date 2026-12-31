@@ -32,7 +32,7 @@ int main()
 ```
 
 İlk değer `=` ile, `{}` ile ya da `()` ile verilebilir; her biçimde ilk değer tek bir
-ifadedir ve bu ifade bir dizi ya da bir sınıf türünden olmalıdır.
+ifadedir ve bu ifade bir dizi ya da `union` olmayan bir sınıf türünden olmalıdır.
 
 **İsimler ayrı değişkenler değildir.** Derleyici önce koddan adıyla erişilemeyen bir
 değişken oluşturur ve ilk değeri ona verir; köşeli parantezdeki isimler bu gizli
@@ -99,8 +99,9 @@ int main()
 ```
 
 Bir sınıfın veri elemanları üzerinden ayrıştırılabilmesi için bütün `static` olmayan veri
-elemanları yapısal bağlama bildiriminin bulunduğu yerde erişilebilir olmalı ve hepsi aynı
-sınıfta bildirilmiş olmalıdır; erişim denetimi Kısım 12.3'te, kalıtım Kısım 17'de
+elemanları yapısal bağlama bildiriminin bulunduğu yerde erişilebilir olmalı, hepsi aynı
+sınıfta bildirilmiş olmalı ve sınıfın elemanları arasında, türüne de kendisine de ad
+verilmemiş bir `union` bulunmamalıdır; erişim kontrolü Kısım 12.3'te, kalıtım Kısım 17'de
 anlatılıyor. Standart kütüphanedeki `std::pair` ve `std::tuple` gibi bazı türler de, veri
 elemanları üzerinden değil kütüphanenin sağladığı bir arayüz üzerinden ayrıştırılabilir;
 bu türlerde öğe sayısını ve sırasını bu arayüz belirler (Cilt II, Kısım 4.14).

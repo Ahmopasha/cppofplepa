@@ -8,7 +8,8 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 4.6 Sondan yazılan geri dönüş türü
 
-Geri dönüş türü, parametre listesinden **sonra** yazılabilir:
+Geri dönüş türü, parametre listesinden **sonra** yazılabilir. Buna **sondan yazılan geri
+dönüş türü** *(trailing return type)* denir:
 
 ```cpp
 auto func(int x, int y) -> int;
@@ -17,10 +18,11 @@ auto func(int x, int y) -> int;
 Buradaki `auto` bir tür çıkarımı yapmaz; yalnızca "geri dönüş türü ileride yazılacak"
 işaretidir.
 
-Faydası, geri dönüş türünün parametrelere bağlı olduğu durumlarda ortaya çıkar. Normal
-yazımda parametreler henüz bildirilmemiş olduğu için isimlerine başvuramazsınız; sondan
-yazımda başvurabilirsiniz. Bu, esas olarak şablon yazarken (Kısım 22) gerekir: geri dönüş
-türü parametrelerden `decltype` ile hesaplanır (Cilt II, Kısım 1.1.4).
+Faydası, geri dönüş türünün karmaşık olduğu (örneğin bir dizi referansı, Kısım 8.8) ya da
+parametrelere bağlı olduğu durumlarda ortaya çıkar. Normal yazımda parametreler henüz
+bildirilmemiş olduğu için isimlerine başvuramazsınız; sondan yazımda başvurabilirsiniz.
+Buna esas olarak şablon yazarken (Kısım 22) gerek duyulur: geri dönüş türü parametrelerden
+`decltype` ile hesaplanır (Cilt II, Kısım 1.1.4).
 
 C++14'ten itibaren geri dönüş türü tamamen çıkarılabilir:
 

@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-03-04)
 
@@ -12,8 +12,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | d684d999 | cümle | İlk değer veren ifadenin türünü derleyici zaten bilir; değişkenin türünü ayrıca yazmak çoğu zaman aynı bilgiyi ikinci kez vermektir. | İddia yumuşak ('çoğu zaman'); auto'nun amacıyla uyumlu ([dcl.spec.auto.general]/4). | uygun |
-| 0779b96b | cümle | Kısım 3.9'da `auto` ile küme parantezi için verilen uyarının ayrıntısı da bu bölümde, 4.5'te. | Hafif: '4.5'te' yazımında 'Kısım' yok. BAKIM.md atıfların 'Kısım 12.13' biçiminde olmasını istiyor; bu atıf listede de madde olarak çıkmamış, numara kayarsa gözden kaçabilir. İçerik doğru. | biçim |
+| a52613d3 | cümle | Kısım 3.9'da `auto` ile küme parantezi için verilen uyarının ayrıntısı da bu bölümde, Kısım 4.5'te. | 3.9'daki uyarı 4.5'e gönderiyor, 4.5 ayrıntıyı veriyor. | uygun |
 | 01d44baa | atıf | Cilt I, Kısım 3.9 | 3.9'un son paragrafı auto ile küme parantezi uyarısını veriyor ve 4.5'e yönlendiriyor. | uygun |
+| 905cddd8 | atıf | Cilt I, Kısım 4.5 | 4.5 auto ile küme parantezini anlatıyor. | uygun |
 
 ## Kısım 4 — Tür Çıkarımı
 
@@ -22,7 +23,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | e45bcf47 | atıf | Cilt I, Kısım 4 | Kısım başlığı var. | uygun |
-| 7cea7809 | başlık | Kısım 4 — Tür Çıkarımı | Hafif: Kısmın temel terimi 'tür çıkarımı' ne burada ne metinde ilk geçtiği 4.6'da İngilizcesiyle (type deduction) tanıtılıyor; terim_sozlugu.md'de de yok. | biçim |
+| 7cea7809 | başlık | Kısım 4 — Tür Çıkarımı | Terim ilk geçtiği 4.1'de İngilizcesiyle tanıtılıyor ve sözlükte Cilt I 4.1 olarak var. | uygun |
 
 ## 4.1 `auto`
 
@@ -31,10 +32,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 94ee1655 | cümle | `auto`, değişkenin türünü ilk değer veren ifadeden çıkarmasını derleyiciye bırakır. | [dcl.spec.auto.general]/4; [dcl.type.auto.deduct]/2.2 (N4861 ve N4950). | doğru |
+| f0f6dc7b | cümle | Buna **tür çıkarımı** *(type deduction)* denir. | [dcl.type.auto.deduct]/1 (placeholder type deduction). | doğru |
 | b06c9031 | kod | 3 satır, ilki: `auto x = 10;          // int` | Türler is_same ile doğrulandı: int, double, const char*. Test: iki derleyici, C++20 ve C++23. | uygun |
 | a61283cd | cümle | İlk değer vermek zorunludur; çıkarılacak bir şey olmadan `auto` kullanılamaz. | [dcl.spec.auto.general]/4: her bildirimciyi boş olmayan bir ilk değer izlemeli; bağlam değişken bildirimi. | doğru |
 | b5acccc2 | kod | 1 satır, ilki: `auto x;      // sentaks hatası` | İki derleyici de C++17/20/23'te reddediyor; [dcl.spec.auto.general]/4. | uygun |
-| 634101f3 | cümle | C ile aynı yazılan bu anahtar sözcüğün C'deki anlamıyla hiçbir ilgisi yoktur; C++11 ile anlamı tamamen değiştirildi. | Hafif: C17'ye göre doğru (ömür belirteci; [diff.cpp03.dcl.dcl], [intro.refs] ISO/IEC 9899:2018), ama C23'te auto tür çıkarımı için de kullanılıyor (WG14 N3007, cppreference c/language/auto; iki derleyicinin C23 kipinde 'auto x = 10;' geçerli). 'Hiçbir ilgisi yoktur' sürüm belirtmeden yazılmış; 'C derken C17' sınırı yalnızca Kısım 1.1'de. | eksik |
+| fce07cf1 | cümle | C ile aynı yazılan bu anahtar sözcüğün C17'deki anlamıyla hiçbir ilgisi yoktur; C++11 ile anlamı tamamen değiştirildi. | C11/C17 6.7.1: auto bir storage-class specifier'dır; n3337 [diff.cpp03.dcl.dcl]: C++11 bu anlamı kaldırıp türün ilk değerden çıkarılmasını getirdi. | doğru |
 | ce182c4f | başlık | 4.1 `auto` | Yeni terim yok. | uygun |
 
 ## 4.2 Üç çıkarım kalıbı
@@ -91,7 +93,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 5d2f59fc | cümle | `auto` kodu kısaltmak için değil, **doğru tür yazmayı garantilemek** için vardır. | Hafif: Yazarın öğüdü dilin amacı gibi yazılmış; standart böyle bir amaç söylemiyor. Özelliğin önergesi N1607 (2.1) tersine, karmaşık türleri yazmanın zahmetini de gerekçe sayıyor; hemen alttaki ilk madde de uzun tür adını kısaltmayı öneriyor. 'Garanti' de fazla: std::vector<bool>'da auto x = v[0]; bool değil vekil nesne türü verir (test). | gerçekleme |
+| 7e46c11b | cümle | `auto`'yu yalnızca kodu kısaltmak için değil, **türü yanlış yazma olasılığını azaltmak** için kullanın. | Öneri; dil iddiası yok. | uygun |
 | 6b8e4e3c | cümle | Kullanılması gereken yerler: | Liste girişi. | uygun |
 | ad1316d0 | cümle | Tür ismi uzun ve açıkça yazmanın hiçbir bilgi katmadığı durumlar (`std::vector<int>::iterator` yerine `auto`; iteratörler: Kısım 23.2) | Öneri; 23.2 atfı iteratörleri gösteriyor. | uygun |
 | 298ec5e5 | cümle | Adıyla yazılamayan türler (lambda ifadelerinin türü, Kısım 24) | [expr.prim.lambda.closure]/1: 'unique, unnamed non-union class type'. | doğru |
@@ -121,11 +123,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 52085de7 | cümle | Küme parantezi `auto` ile birlikte farklı davranır: | Giriş cümlesi; aşağıda ayrıntılanıyor. | uygun |
 | 957767af | kod | 4 satır, ilki: `auto a1 = 10;      // int` | a1-a3 türleri is_same ile doğrulandı, a4 iki derleyicide hata (C++17/20/23). | uygun |
 | 38bdd6ca | cümle | Kural: `auto` ile küme parantezi yerine eşittir ve tek değer yazın: `auto a1 = 10;`. | Öneri; 3.9'daki öneriyle tutarlı. | uygun |
-| 9f832f25 | not | Standart Notu — C++17 | Hafif: Sürüm ve eski/yeni davranış doğru (N3922, C++17; [diff.cpp14.dcl.dcl]). 'Neden değişti'deki 'sık hataya yol açıyordu' gerekçesi N3681, N3912 ve N3922'de yok (bkz. 04590629). | gerçekleme |
+| 9f832f25 | not | Standart Notu — C++17 | N3922 ve [diff.cpp14.dcl.dcl]: eski ve yeni davranış, sürüm doğru; [dcl.type.auto.deduct]/2.2, /4. Doğrulanamayan sık hata gerekçesi kalkmış, yeni gerekçe N3681'de var. | doğru |
 | 3b3849d8 | cümle | **C++17 öncesi:** `auto a2{10};` ve `auto a4{10, 20};` yazımları da `std::initializer_list<int>` üretiyordu. | N3337 [dcl.spec.auto]/6 ve N4140 /7: küme parantezli her ilk değer için initializer_list<U>; N4659 [diff.cpp14.dcl.dcl] örneği. | doğru |
 | 92f799f4 | cümle | **C++17 ile:** Eşittirsiz yazılan tek elemanlı küme parantezi türü tek elemandan, `auto x = eleman;` yazımındaki gibi çıkarır (`auto a2{10};` → `int`); çok elemanlı olan sentaks hatasıdır. | N3922; [dcl.type.auto.deduct]/2.2 (N4950 2.2.2); [diff.cpp14.dcl.dcl]; test a2, a4. | doğru |
 | 2f6c7368 | cümle | `auto a3 = {10};` ise hâlâ `std::initializer_list<int>` üretir. | [dcl.type.auto.deduct]/3 örneği (x4); test a3. | doğru |
-| 04590629 | cümle | **Neden değişti:** Önceki davranış sezgiye aykırıydı ve `auto` ile küme parantezini bir arada kullanan kodda sık hataya yol açıyordu. | Hafif: İlk yarı dayanaklı (N3681 'counter-intuitive and surprising'; [diff.cpp14.dcl.dcl] 'More intuitive deduction behavior'). 'Sık hataya yol açıyordu' önergelerde yok: N3681 öğretilebilirlik ve ömür sorunlarından söz ediyor, N3912'deki ölçüm bu kullanımın çok seyrek olduğunu söylüyor. | gerçekleme |
+| a403abcc | cümle | **Neden değişti:** Önceki davranış sezgiye aykırıydı. | N3681: auto ile öteki türler arasındaki fark counter-intuitive diye nitelenir; [diff.cpp14.dcl.dcl] gerekçesi de More intuitive deduction behavior. | doğru |
 | 159ae9ab | atıf | Cilt I, Kısım 3.9 | 3.9 auto ile küme parantezi uyarısını içeriyor. | uygun |
 | 0ed70f7a | başlık | 4.5 `auto x{...}` tuzağı | Yeni terim yok. | uygun |
 
@@ -135,12 +137,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 0de4ef70 | cümle | Geri dönüş türü, parametre listesinden **sonra** yazılabilir: | [dcl.fct]/2: trailing-return-type parametre bildiriminden sonra gelir. | doğru |
+| 2cb470d7 | cümle | Geri dönüş türü, parametre listesinden **sonra** yazılabilir. | [dcl.fct]/2. | doğru |
+| b7ce66df | cümle | Buna **sondan yazılan geri dönüş türü** *(trailing return type)* denir: | [dcl.fct]/2, trailing-return-type; sözlükte Cilt I 4.6. | doğru |
 | 98828a03 | kod | 1 satır, ilki: `auto func(int x, int y) -> int;` | Derleniyor; geri dönüş türü int. Test: iki derleyici, C++20 ve C++23. | uygun |
 | fc5f688f | cümle | Buradaki `auto` bir tür çıkarımı yapmaz; yalnızca "geri dönüş türü ileride yazılacak" işaretidir. | [dcl.spec.auto.general]/2-3 ve [dcl.fct]/2: tür sondaki yazımdan alınır. | doğru |
-| 49a92d33 | cümle | Faydası, geri dönüş türünün parametrelere bağlı olduğu durumlarda ortaya çıkar. | Hafif: Fayda parametreye bağlı türlerle sınırlı gösteriliyor. [dcl.fct]'in notu, geri dönüş türünün karmaşık olduğu durumları da sayıyor (auto fpif(int)->int(*)(int)); kitabın 8.8'deki tablo3 örneği de bu yazımı dizi referansı için kullanıp buraya atıf veriyor. | eksik |
+| 853f4913 | cümle | Faydası, geri dönüş türünün karmaşık olduğu (örneğin bir dizi referansı, Kısım 8.8) ya da parametrelere bağlı olduğu durumlarda ortaya çıkar. | [dcl.fct] notu: declarator-id önünde yazılması karmaşık olan türlerde yararlıdır, örneği decltype(t + u). 8.8'deki dizi referansı örneği derleniyor. | doğru |
 | 086001ff | cümle | Normal yazımda parametreler henüz bildirilmemiş olduğu için isimlerine başvuramazsınız; sondan yazımda başvurabilirsiniz. | N4861 [basic.scope.param]/1, N4950 [basic.scope.param]/1.1: kapsam parametre listesinde başlar, bildirimin sonuna uzanır. | doğru |
-| c3465d0b | cümle | Bu, esas olarak şablon yazarken (Kısım 22) gerekir: geri dönüş türü parametrelerden `decltype` ile hesaplanır (Cilt II, Kısım 1.1.4). | [dcl.fct] notu: auto add(T t, U u) -> decltype(t + u) örneği; test derlendi. | doğru |
+| 2c568b5e | cümle | Buna esas olarak şablon yazarken (Kısım 22) gerek duyulur: geri dönüş türü parametrelerden `decltype` ile hesaplanır (Cilt II, Kısım 1.1.4). | [dcl.fct] notundaki add şablonu örneği; Cilt II 1.1.4 decltype kurallarını anlatıyor. | doğru |
 | 3cd63e84 | cümle | C++14'ten itibaren geri dönüş türü tamamen çıkarılabilir: | N3638; N4140 [dcl.spec.auto]/2. | doğru |
 | 2b09141d | kod | 1 satır, ilki: `auto kare(int x) { return x * x; }    // int çıkarılır` | Geri dönüş türü int olarak doğrulandı. Test: iki derleyici, C++20 ve C++23. | uygun |
 | 3902c8df | cümle | Bu kullanımda geri dönüş türü tanımdaki `return` deyiminden çıkarılır, hiç `return` deyimi yoksa `void` olur; bu yüzden fonksiyonu kullanan bir ifadeden (örneğin çağrıdan) önce türün çıkarılmış olması gerekir. | [dcl.spec.auto.general]/3, /9 (auto için void), /11 (türü çıkarılmamış fonksiyon ifadede kullanılamaz); test. | doğru |
@@ -153,13 +156,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d8a85ec0 | kod | 6 satır, ilki: `auto kirp(double x)` | Hata yorumdaki satırda, iki derleyicide de (int / double uyuşmazlığı). | uygun |
 | 5d4de26f | cümle | İkinci deyimi `return 0.0;` yapmak ya da geri dönüş türünü yazmak (`auto kirp(double x) -> double`) yeter. | İki düzeltme de derlendi ve çalıştırıldı (kirp, kirp2). | doğru |
 | b9e435be | cümle | Kural, geri dönüş türü yazılmamış lambda ifadelerinde de aynıdır (Kısım 24.2). | [expr.prim.lambda]: tür yazılmamışsa auto sayılır, [dcl.spec.auto] uygulanır; test: double/int karışımı hata. | doğru |
+| 4f80034b | atıf | Cilt I, Kısım 8.8 | 8.8 diziye referans döndürmeyi sondan yazımıyla da gösteriyor. | uygun |
 | 174a09e3 | atıf | Cilt I, Kısım 22 | Kısım 22 Şablonlara Giriş. | uygun |
 | 84b7c8ed | atıf | Cilt II, Kısım 1.1.4 | Cilt II 1.1.4 decltype'ın sonucunu nasıl bulduğunu anlatıyor. | uygun |
 | 4313c25b | atıf | Cilt I, Kısım 0.3 | 0.3 'çeviri birimi' terimini tanıtıyor. | uygun |
 | b8dff315 | atıf | Cilt I, Kısım 11.1 | 11.1 inline'ın birden çok çeviri biriminde tanıma izin verdiğini anlatıyor. | uygun |
 | ae81fad9 | atıf | Cilt II, Kısım 5.4 | Cilt II 5.4 if constexpr'i anlatıyor (orada 'seçilmeyen dal' deniyor); atıf if constexpr'in kendisi için. | uygun |
 | cc89c5cb | atıf | Cilt I, Kısım 24.2 | 24.2 lambdada geri dönüş türünün return'lerden çıkarıldığını söylüyor, 4.6'ya geri atıf veriyor. | uygun |
-| 47f2cd1d | başlık | 4.6 Sondan yazılan geri dönüş türü | Hafif: 'Sondan yazılan geri dönüş türü' burada ilk kez geçiyor ama İngilizcesi (trailing return type, [dcl.fct]) ne bölümde ne kitabın başka yerinde veriliyor; sözlükte de yok. | biçim |
+| 47f2cd1d | başlık | 4.6 Sondan yazılan geri dönüş türü | Terim bölümde İngilizcesiyle tanıtılıyor ve sözlükte Cilt I 4.6 olarak var. | uygun |
 
 ## 4.7 Yapısal bağlama
 
@@ -171,7 +175,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | e0d7045b | cümle | `struct` ile tanımlanan yapılar C++'ta birer sınıf türüdür; sınıf ile `struct` ilişkisi Kısım 12.1'de, veri elemanları Kısım 12.2'de, `static` veri elemanları Kısım 12.14'te anlatılıyor. | [class.pre]/1: class-key struct bir sınıf tanımlar. | doğru |
 | ceb2ab31 | cümle | İsimler köşeli parantezde yazılır: | Giriş cümlesi; söz dizimi örnekte görülüyor. | uygun |
 | ea19e2e7 | kod | 10 satır, ilki: `struct Veri { int m1, m2, m3; };` | Çalıştırıldı, yorumlardaki dokuz değer doğru. Test: iki derleyici, C++20 ve C++23. | uygun |
-| 9c8bf55d | cümle | İlk değer `=` ile, `{}` ile ya da `()` ile verilebilir; her biçimde ilk değer tek bir ifadedir ve bu ifade bir dizi ya da bir sınıf türünden olmalıdır. | Hafif: [dcl.pre] (N4950 /6, N4861 /8) 'array or non-union class type' der. union da bir sınıf türü olduğu için ([class.pre]/1) 'sınıf türünden' koşulu fazla geniş; union nesnesi iki derleyicide de reddediliyor. | eksik |
+| 53fb43e8 | cümle | İlk değer `=` ile, `{}` ile ya da `()` ile verilebilir; her biçimde ilk değer tek bir ifadedir ve bu ifade bir dizi ya da `union` olmayan bir sınıf türünden olmalıdır. | n4950 [dcl.pre]/6, n4861 [dcl.pre]: üç biçimde de tek assignment-expression, dizi ya da union olmayan sınıf türü. Test: iki öğeli liste, union ve int hata. | doğru |
 | 5a1eea88 | cümle | **İsimler ayrı değişkenler değildir.** Derleyici önce koddan adıyla erişilemeyen bir değişken oluşturur ve ilk değeri ona verir; köşeli parantezdeki isimler bu gizli değişkenin öğelerine bağlanır. | [dcl.struct.bind]/1 (benzersiz adlı e değişkeni), /3-5 (v_i'ler e'nin öğelerini gösteren adlar). Bu kural N4861 ile N4950'de aynı. | doğru |
 | 0fda9bf5 | cümle | `auto` ile bu değişken ilk değerden kurulan ayrı bir nesnedir; `a` gibi bir diziyle ilk değer verildiğinde dizi göstericiye çürümez, kopyalanır. | [dcl.struct.bind]/1: ref-qualifier yoksa e, A dizi türündendir ve elemanlar tek tek ilk değer alır; CWG2506 bunu değiştirmiyor; test. | doğru |
 | 3a25d234 | cümle | Özgün nesnenin öğelerini değiştirmek için referans biçimi kullanılır: | Yönlendirme cümlesi; örnekte doğrulandı. | uygun |
@@ -185,7 +189,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f27d03f2 | cümle | **Veri elemanları üzerinden ayrıştırılan bir sınıfta isimler `static` olmayan veri elemanlarına bildirim sırasıyla bağlanır.** Sıradan veri elemanlarına (referans ve `mutable` olmayan elemanlar; bkz. Kısım 12.10, Kısım 12.15) bağlanan bir ismin türü, elemanın bildirilen türüdür; gizli değişken `const` ise (örneğin `const auto` ya da `const auto&` yazıldığında, ya da `auto&` bir `const` nesneye bağlandığında) bu türe `const` eklenir. | [dcl.struct.bind]/5 (N4861: cv T_i; N4950, CWG2312: e.m_i'nin türü); referans ve mutable'ın dışlanması iki metinle de uyumlu; test ci, di: const int. | doğru |
 | 75be6982 | cümle | Veri elemanı bir diziyse ismin türü de o dizi türüdür, gösterici türü değildir: | [dcl.struct.bind]/5: tür elemanın bildirilen türü; test: decltype(p) int[10]. | doğru |
 | 8bf0ba44 | kod | 8 satır, ilki: `struct Kayit { int x; int a[10]; };` | decltype(i) int, decltype(p) int[10], decltype(ci) const int olarak doğrulandı. Test: iki derleyici, C++20 ve C++23. | uygun |
-| f91fd86d | cümle | Bir sınıfın veri elemanları üzerinden ayrıştırılabilmesi için bütün `static` olmayan veri elemanları yapısal bağlama bildiriminin bulunduğu yerde erişilebilir olmalı ve hepsi aynı sınıfta bildirilmiş olmalıdır; erişim denetimi Kısım 12.3'te, kalıtım Kısım 17'de anlatılıyor. | Hafif: Koşul listesi eksik. [dcl.struct.bind]/5 ayrıca sınıfın isimsiz union üyesi olmamasını ister; bütün elemanları erişilebilir ve aynı sınıfta olan struct S { int a; union { int b; float c; }; }; ayrıştırılamıyor (iki derleyicide test). | eksik |
+| c3e689a1 | cümle | Bir sınıfın veri elemanları üzerinden ayrıştırılabilmesi için bütün `static` olmayan veri elemanları yapısal bağlama bildiriminin bulunduğu yerde erişilebilir olmalı, hepsi aynı sınıfta bildirilmiş olmalı ve sınıfın elemanları arasında, türüne de kendisine de ad verilmemiş bir `union` bulunmamalıdır; erişim kontrolü Kısım 12.3'te, kalıtım Kısım 17'de anlatılıyor. | [dcl.struct.bind]/5, dört koşul da sınandı. Denetçinin bulduğu terim farkı giderildi: 'erişim kontrolü' (12.3'ün başlığı). | doğru |
 | 76cbcc36 | cümle | Standart kütüphanedeki `std::pair` ve `std::tuple` gibi bazı türler de, veri elemanları üzerinden değil kütüphanenin sağladığı bir arayüz üzerinden ayrıştırılabilir; bu türlerde öğe sayısını ve sırasını bu arayüz belirler (Cilt II, Kısım 4.14). | [dcl.struct.bind]/4: tuple_size<E> tamamlanmışsa sayı ve öğeler tuple_size, tuple_element ve get'ten gelir; pair ile test. | doğru |
 | 1f3127f6 | atıf | Cilt I, Kısım 12.1 | 12.1 class ile struct farkını anlatıyor. | uygun |
 | 542b5551 | atıf | Cilt I, Kısım 12.2 | 12.2 veri elemanlarını tanıtıyor. | uygun |

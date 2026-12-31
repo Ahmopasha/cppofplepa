@@ -3,12 +3,13 @@ cilt: "I — Temel"
 kisim: "4 — Tür Çıkarımı"
 baslik: "4.4 `auto` ne zaman kullanılmalı"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 4.4 `auto` ne zaman kullanılmalı
 
-`auto` kodu kısaltmak için değil, **doğru tür yazmayı garantilemek** için vardır.
+`auto`'yu yalnızca kodu kısaltmak için değil, **türü yanlış yazma olasılığını azaltmak**
+için kullanın.
 
 Kullanılması gereken yerler:
 
