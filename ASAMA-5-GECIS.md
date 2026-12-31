@@ -40,6 +40,10 @@ alınır: yanlış çıkacak bir cümleyi akıcı yapmak boşa emektir.
 
 ## 1. Hakem programlarının sınanması
 
+**Sonuç (2026-12-31): geçti.** Gemini, Codex (`gpt-6.3-astra`) ve Kimi cevap verdi; 200 testin
+hepsi geçti (agy 1.6.7, claude 2.1.357, codex 0.180.0, kimi 2.9.0). Panelin asıl hakemleri
+(Gemini, Codex, Claude) döndü. Aşağıdaki bölüm sınamadan önceki kayıttır.
+
 **Tarih:** 31 Aralık 2026; kullanıcı o gün haber verecek, haber gelmeden başlanmaz
 (kullanıcı kararı, 2026-12-25). Zamanlanmış görev (`cppofplepa-asama3-bitir`) aynı gün
 kapatıldı; metni eskidir, yeniden açılmaz.

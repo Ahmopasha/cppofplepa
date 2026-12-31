@@ -10,7 +10,7 @@
   check-list ile baştan denetlenecek. Aylık sekiz kısımlık tarama durdu.
 - Tam denetimin işaretleme geçişi bitti: iki cildin bütün kısımları, ön metinler ve cilt geçişleri
   check-list ile denetlendi. 8.330 maddenin 598'i düzeltme bekliyor, 17'si yanlış cümle. Kitap
-  metni henüz değişmedi; düzeltmeler hakem sınamasından sonra panelden geçecek.
+  metni henüz değişmedi; düzeltmeler panelden geçecek (hakem sınaması 2026-12-31'de geçti).
 - `kapsam.md`, terim sözlüğü ve başvuru tabloları kitabın bugünkü metniyle karşılaştırıldı; 160
   bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Dosyalar düzeltme geçişinin sonunda güncellenecek.
 - Standart ufku kuralı netleşti (kullanıcı kararı, 2026-12-25): C++23'ten sonraki bir kusur raporu

@@ -259,8 +259,8 @@ başlar.
 
 #### İki geçiş: önce işaretleme, sonra düzeltme
 
-Panel, hakem sınamasını (31 Aralık) bekler; işaretleme beklemez. Aynı iş iki kez yapılmasın
-diye her kısım ikiye bölünür:
+Panel hakem sınamasını bekledi, işaretleme beklemedi; sınama 2026-12-31'de geçti. Aynı iş iki kez
+yapılmasın diye her kısım ikiye bölünür:
 
 | Geçiş | Adımlar | Ne zaman | Commit |
 |---|---|---|---|
@@ -272,7 +272,7 @@ diye her kısım ikiye bölünür:
 - Düzeltilen cümlenin işareti düşer ve yalnızca o madde yeniden denetlenir. Bu, sınama daha
   erken yapılsaydı da gerekecekti; ek iş değildir.
 - Sınama geçmezse yalnızca düzeltme geçişi bekler, işaretler geçerli kalır.
-- Panel sınamadan önce çalıştırılmaz: bugünkü üç hakem de Claude'dur, sonucu yeni hakemlerle
+- Panel sınamadan önce çalıştırılmadı: o günkü üç hakem de Claude'du, sonucu yeni hakemlerle
   yinelemek gerekirdi.
 
 #### Sıra
@@ -283,7 +283,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 
 | Adım | Kapsam | Cümle | Tablo satırı | Kod bloğu | Öteki | Toplam | Durum |
 |---|---|---|---|---|---|---|---|
-| 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | betik ve C++23 denetimi hazır; hakem sınaması 31 Aralık'ta |
+| 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | bitti: betik, C++23 denetimi ve hakem sınaması (geçti, 2026-12-31) |
 | 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
 | 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 işaretlendi (48 düzeltme) |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 işaretlendi (31 düzeltme) |
