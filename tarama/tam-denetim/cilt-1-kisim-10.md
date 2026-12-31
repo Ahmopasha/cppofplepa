@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-09-10)
 
@@ -11,7 +11,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 2c1969d4 | cümle | *Overload resolution*, derleyicinin kendiliğinden yaptığı dönüşümleri sıralar ve en iyisini seçer. | Hafif: overload resolution örtülü dönüşüm dizilerini karşılaştırır, ama seçtiği dönüşüm değil fonksiyondur ([over.match]/1 'selecting the best function to call', [over.match.best]/2); argüman sayısı ve şablon olup olmamak gibi ölçütler de vardır. Cümle 'dönüşümleri sıralar ve en iyisini seçer' diyor; Kısım 9.3 doğrusunu söylüyor | eksik |
+| 673f7f5d | cümle | *Overload resolution*, argümanlar için gereken örtülü dönüşümleri karşılaştırır ve çağrılacak fonksiyonu en çok buna göre seçer. | [over.match.best]/2: önce örtülü dönüşüm dizileri karşılaştırılır; 'en çok' sözü ek ölçütlere yer bırakıyor. | doğru |
 | 5fca34f5 | cümle | Bu bölüm madalyonun öbür yüzüne bakıyor: dönüşümü programcının açıkça istediği durumlara. | Geçiş cümlesi, iddia yok | uygun |
 
 ## Kısım 10 — Tür Dönüştürme Operatörleri
@@ -21,7 +21,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | f8deb356 | atıf | Cilt I, Kısım 10 | Kısım 10 tür dönüştürme operatörleri | uygun |
-| 87f1ae80 | başlık | Kısım 10 — Tür Dönüştürme Operatörleri | Hafif: kısmın ana terimi 'tür dönüştürme operatörü' ne burada ne 10.1'de İngilizcesiyle (type conversion operator, cast) tanıtılmış, terim_sozlugu.md'de de yok. 2.4.5 ve 9.5'te geçen 'tür dönüştürme operatör fonksiyonu' (conversion function, Cilt II 16.1) neredeyse aynı ad; farkları söylenmiyor | biçim |
+| 87f1ae80 | başlık | Kısım 10 — Tür Dönüştürme Operatörleri | Giderildi: 10.1'de cast operator karşılığıyla tanıtılıyor, sözlükte 10.1 ile var, tür dönüştürme operatör fonksiyonundan farkı da 10.1'de söyleniyor. | uygun |
 
 ## 10.1 Neden dört ayrı operatör
 
@@ -33,9 +33,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 4ae218d7 | kod | 1 satır, ilki: `int* p = (int*)q;` | Test: void* → int* C tarzı dönüşüm iki derleyicide geçerli | uygun |
 | a24b6e86 | cümle | Bu yazım her şeyi yapar: `const`luk kaldırır, ilgisiz gösterici türlerini birbirine çevirir, sayısal dönüşüm yapar. | [expr.cast]/4: const_cast, static_cast ve reinterpret_cast'in yaptıklarını kapsar; 'her şeyi' sayılan üç işle açıklanıyor | doğru |
 | 232adb86 | cümle | Ne yaptığı okunmaz, aranamaz ve niyeti belirsizdir. | Değerlendirme cümlesi | uygun |
-| 6802da73 | cümle | C++ bunu dört ayrı operatöre böldü. | [expr.cast]/2: dynamic_cast, static_cast, reinterpret_cast, const_cast | doğru |
+| e689f877 | cümle | C++ bunu dört ayrı **tür dönüştürme operatörüne** *(cast operator)* böldü. | [expr.dynamic.cast], [expr.static.cast], [expr.reinterpret.cast], [expr.const.cast]: dört operatör; sözlükte 10.1 ile var. | doğru |
 | a3ac3e20 | cümle | Her biri yalnızca belirli bir dönüşüm sınıfını yapar. | [expr.static.cast]/5, [expr.const.cast]/1, [expr.reinterpret.cast]/1: sayılanlar dışında dönüşüm yapılamaz; [expr.dynamic.cast]/1-5 | doğru |
-| 35d2917e | cümle | Kazancı üç yönlüdür: niyetiniz koddan okunur, yanlış dönüşüm sentaks hatası verir, ve kod tabanında dönüşümleri arayabilirsiniz. | Hafif: 'yanlış dönüşüm sentaks hatası verir' fazla geniş. Hata veren, operatörün yapamadığı dönüşümdür ([expr.static.cast]/5; test: static_cast<int*>(double*) hata). Yanlış aşağı dönüşüm static_cast ile derlenir ve davranış tanımsızdır ([expr.static.cast]/11 (N4861), /12 (N4950); test: iki derleyicide uyarısız derleniyor), reinterpret_cast de ilgisiz türleri hatasız çevirir; 10.2 ve 10.4 bunu kendileri söylüyor | eksik |
+| 4aa9722f | cümle | Kazancı üç yönlüdür: niyetiniz koddan okunur, operatörün yapmadığı bir dönüşümü istemek sentaks hatasıdır, ve kod tabanında dönüşümleri arayabilirsiniz. | [expr.static.cast], [expr.reinterpret.cast]/1 ve [expr.const.cast]/1: sayılanlar dışında dönüşüm yapılamaz. static_cast ile double* -> int* reddedildi. | doğru |
+| 4f142483 | cümle | Bu operatörler, bir sınıfın kendi nesnelerinin başka bir türe nasıl dönüşeceğini tanımlayan tür dönüştürme operatör fonksiyonlarıyla (Cilt II, Kısım 16.1) karıştırılmamalıdır. | [class.conv.fct]: dönüşüm fonksiyonu sınıfın kendi nesnesinden başka türe dönüşümü tanımlar; Cilt II 16.1 ile uyumlu. | doğru |
+| b660457c | atıf | Cilt II, Kısım 16.1 | Cilt II 16.1 tür dönüştürme operatör fonksiyonlarını anlatıyor. | uygun |
 | 1c609990 | başlık | 10.1 Neden dört ayrı operatör | Başlık içerikle uyuşuyor; terim tanıtımı kısım başlığında değerlendirildi | uygun |
 
 ## 10.2 `static_cast`
@@ -71,7 +73,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 39a236ef | cümle | Birbiriyle ilgisiz gösterici ya da referans türleri arasında, ve gösterici ile tamsayı arasında dönüşüm yapar. | [expr.reinterpret.cast]/4-7, /11 (N4861, N4950) | doğru |
-| 4c1643de | cümle | Nesneyi değiştirmez; nesne göstericisi ve referansı dönüşümlerinde aynı adresi başka türden bir gösterici ya da referans olarak verir (hedef türün hizalama koşulu (Cilt II, Kısım 17.8) sağlanıyorsa); bu gösterici ya da referans üzerinden erişim aşağıdaki kurala bağlıdır. | [expr.reinterpret.cast]/7, /11 (geçici ya da kopya yok); [expr.static.cast]/13 (N4861), /14 (N4950): hizalama sağlanmıyorsa sonuç belirtilmemiş, yoksa gösterici değeri değişmez | doğru |
+| cd38f9a9 | cümle | Nesneyi değiştirmez; nesne göstericisi ve referansı dönüşümlerinde aynı adresi başka türden bir gösterici ya da referans olarak verir (hedef türün **hizalama** *(alignment)* koşulu (Cilt II, Kısım 17.8) sağlanıyorsa); bu gösterici ya da referans üzerinden erişim aşağıdaki kurala bağlıdır. | [expr.reinterpret.cast]/7, /11 ve [expr.static.cast]/13 (N4950 /14): hizalama sağlanıyorsa adres aynıdır, sağlanmıyorsa değer belirsizdir. | doğru |
 | 11be3a22 | kod | 2 satır, ilki: `int x = 65;` | Test: iki derleyici, *p okunabiliyor | uygun |
 | 76840e40 | cümle | Gösterici ile tamsayı arasındaki eşleme gerçeklemeye bağlıdır; standart yalnızca yeterince geniş bir tamsayıya çevrilip aynı gösterici türüne geri çevrilen göstericinin özgün değerini koruyacağını güvence altına alır. | [expr.reinterpret.cast]/4-5 (N4861, N4950): gidiş dönüş özgün değeri verir, eşleme bunun dışında gerçeklemeye bağlı | doğru |
 | 5bae808f | cümle | Nesneye kendi türünden farklı türde bir gösterici ya da referans üzerinden erişmek, `char`, `unsigned char` ve `std::byte` (Cilt II, Kısım 11.7) gibi istisnalar dışında tanımsız davranıştır (**katı örtüşme kuralı** *(strict aliasing)*, Cilt II, Kısım 11.7); örnekteki `p` üzerinden `x`'i okumak bu istisnalardandır. | [basic.lval]/11 (N4861, N4950): char, unsigned char, std::byte; işaretli/işaretsiz karşılık 'gibi' ile kapsanıyor. CWG 2901 (DR) istisna listesini değiştirmiyor | doğru |
@@ -79,7 +81,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 873ce87a | atıf | Cilt II, Kısım 17.8 | Cilt II 17.8 hizalamayı anlatıyor | uygun |
 | 95c7e088 | atıf | Cilt II, Kısım 11.7 | Cilt II 11.7 std::byte ve örtüşme kuralının istisnasını anlatıyor | uygun |
 | b9d66ecd | atıf | Cilt II, Kısım 11.8 | Cilt II 11.8 std::bit_cast | uygun |
-| af7a2810 | başlık | 10.4 `reinterpret_cast` | Hafif: 'katı örtüşme kuralı (strict aliasing)' ilk kez burada tanıtılıyor, ama sözlük ilk geçtiği yer olarak Cilt II 11.7'yi gösteriyor. 'Hizalama' da kitapta ilk kez burada geçiyor (sözlükte Cilt II 17.8), İngilizcesi (alignment) verilmiyor, yalnızca ileri atıf var | biçim |
+| af7a2810 | başlık | 10.4 `reinterpret_cast` | Giderildi: strict aliasing ve alignment karşılıkları 10.4'te veriliyor, sözlük ikisi için de 10.4'ü gösteriyor. | uygun |
 
 ## 10.5 `dynamic_cast`
 

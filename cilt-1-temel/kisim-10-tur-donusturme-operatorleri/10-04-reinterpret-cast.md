@@ -3,16 +3,16 @@ cilt: "I — Temel"
 kisim: "10 — Tür Dönüştürme Operatörleri"
 baslik: "10.4 `reinterpret_cast`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 10.4 `reinterpret_cast`
 
 Birbiriyle ilgisiz gösterici ya da referans türleri arasında, ve gösterici ile tamsayı
 arasında dönüşüm yapar. Nesneyi değiştirmez; nesne göstericisi ve referansı dönüşümlerinde
-aynı adresi başka türden bir gösterici ya da referans olarak verir (hedef türün hizalama
-koşulu (Cilt II, Kısım 17.8) sağlanıyorsa); bu gösterici ya da referans üzerinden erişim
-aşağıdaki kurala bağlıdır.
+aynı adresi başka türden bir gösterici ya da referans olarak verir (hedef türün
+**hizalama** *(alignment)* koşulu (Cilt II, Kısım 17.8) sağlanıyorsa); bu gösterici ya da
+referans üzerinden erişim aşağıdaki kurala bağlıdır.
 
 ```cpp
 int x = 65;
