@@ -163,12 +163,7 @@ DERLEYICI_FARKI_ISTISNALARI = [
 # Cilt I'de C++20 ile doğru, C++23 ile sorunlu çıkan ve düzeltmesi bekleyen bloklar. Kayıt
 # bloğun içerik özetine bağlıdır: metin düzeltilince geçersiz olur ve buradan silinir (araç
 # testi bunu hatırlatır).
-KUMULATIF_BEKLEYENLER = [
-    {"yol": "cilt-1-temel/kisim-08-referanslar/08-06-geri-donus-degeri-olarak-referanslar.md",
-     "ozet": "e157253d1081",
-     "gerekce": "C++23'te `return x` ifadesindeki yerel `x` X-Value sayılır (P2266R3) ve `int&` ona "
-                "bağlanamaz; Cilt I Kısım 8'in tam denetiminde düzeltilecek."},
-]
+KUMULATIF_BEKLEYENLER = []
 
 # Derleyicinin bir adı bulamadığını söyleyen mesajlar (Clang ve GCC).
 EKSIK_AD = [

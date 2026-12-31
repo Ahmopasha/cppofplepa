@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-07-08)
 
@@ -49,7 +49,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 5f71b267 | cümle | **Referansa ilk değer vermek zorunludur.** | [dcl.init.ref]/1, [dcl.ref]/5; istisnalar iki cümle sonra | doğru |
 | d021852f | kod | 1 satır, ilki: `int& r;      // sentaks hatası` | [dcl.init.ref]/3 örneği `int& r1; // error`; Clang ve GCC, C++20/23'te hata | uygun |
-| 354491a9 | cümle | İstisnalar, ilk değerin başka bir yerden geldiği bildirimlerdir: `extern` bildirimi (tanım başka yerdedir), sınıf tanımı içindeki referans veri elemanı bildirimi (bkz. Kısım 12), parametre bildirimi (fonksiyon parametresine ilk değeri çağrı, `catch` yan tümcesindeki parametreye yakalanan hata nesnesi verir; bkz. Kısım 18.2) ve referans döndüren fonksiyonun dönüş türü (ilk değerini `return` deyimi verir; bkz. Kısım 8.6). | [dcl.init.ref]/3 ve [dcl.ref]/5: parametre, dönüş türü, sınıf içi eleman bildirimi, `extern`; `catch` için [except.handle]/14; dönüş için [stmt.return]/2. Aralık tabanlı `for` bildirimi standartta `= *begin` ile ilk değer alan bildirime denk ([stmt.ranged]/1), ayrı istisna değil | doğru |
+| 4dcd1790 | cümle | İstisnalar, ilk değerin başka bir yerden geldiği bildirimlerdir: `extern` bildirimi (tanım başka yerdedir), sınıf tanımı içindeki referans veri elemanı bildirimi (bkz. Kısım 12), parametre bildirimi (fonksiyon parametresine ilk değeri çağrı, `catch` bloğundaki parametreye yakalanan hata nesnesi verir; bkz. Kısım 18.3) ve referans döndüren fonksiyonun dönüş türü (ilk değerini `return` deyimi verir; bkz. Kısım 8.6). | [dcl.init.ref]/3; [except.handle]/15, N4950 /14. Denetçinin bulduğu 'yan tümce' 'catch bloğu' yapıldı; 'hata nesnesi' burada anılıyor, atıf verilen 18.3'te tanıtılıyor. | doğru |
 | 406f7b4e | cümle | **Referans bir kez bağlandıktan sonra başka bir nesneye bağlanamaz.** Sonraki atamalar referansa değil, bağlandığı nesneye yapılır. | [dcl.init.ref]/2 ve notu, [expr.ass] | doğru |
 | 80d0ee24 | kod | 4 satır, ilki: `int x = 10, y = 99;` | [dcl.init.ref]/2; çıktı 99 | uygun |
 | 33405ced | cümle | Gösterici `nullptr` tutabilir; referans ise ilk değer alırken geçerli bir nesneye (ya da fonksiyona) bağlanmak zorundadır. | [dcl.ref]/5 (geçerli nesne ya da fonksiyon), [basic.compound]/3.3; CWG453 (Mart 2024 DR) ifadeyi değiştirdi ama nesne ya da fonksiyona bağlanma zorunluluğu ve boş göstericiden bağlamanın tanımsızlığı sürüyor | doğru |
@@ -57,7 +57,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c3710136 | cümle | Bu, referansın her zaman kullanılabilir olduğu anlamına gelmez: bağlandığı nesnenin ömrü referanstan önce bitebilir. | [basic.life]/2 ve /7: referansın ömrü nesneninkinden bağımsız | doğru |
 | e4c7bdb4 | cümle | Ömrü bitmiş bir nesneye bağlı kalan referansa **dangling reference** denir (bkz. Kısım 8.3 ve 8.6); onu kullanmak tanımsız davranıştır. | [basic.life]/7 (n4861 ve n4950): nesneye erişim, üye fonksiyon çağrısı vb. tanımsız; 'dangling reference' adı [class.temporary]/6.12 notunda. Standardın izin verdiği sınırlı kullanımlar (değere bağlı olmayanlar) sadeleştirmeyle atlanmış, yanıltmıyor | doğru |
 | f34a8e53 | atıf | Cilt I, Kısım 12 | Referans veri elemanlarının ilk değeri 12.10'da anlatılıyor | uygun |
-| 2d164dd8 | atıf | Cilt I, Kısım 18.2 | Hafif: 18.2 `catch` yazımını gösteriyor ama parametrenin ilk değerini hata nesnesinden aldığını söylemiyor; cümlenin dayandığı 'hata nesnesi' terimi ve parametrenin ondan ilk değer alması 18.3'te | sorun |
+| c473b313 | atıf | Cilt I, Kısım 18.3 | 18.3 yakalama parametresini ve hata nesnesini anlatıyor. | uygun |
 | 758702b8 | atıf | Cilt I, Kısım 8.6 | 8.6 referans döndürmeyi anlatıyor | uygun |
 | ff718a52 | atıf | Cilt I, Kısım 8.3 | 8.3 dangling reference'a götüren iki durumu anlatıyor | uygun |
 | accd3344 | başlık | 8.2 İki değişmez kural | 'boş referans' ve 'dangling reference' tanıtılmış, ikisi de sözlükte 8.2 ile kayıtlı | uygun |
@@ -69,25 +69,32 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 2da4c9ff | cümle | Kısım 2.4.5'te `const T&`'nin R-Value bağlayabildiğini görmüştük. | 2.4.5'teki tablo ve [dcl.init.ref]/5.2-5.4 | doğru |
-| d3b21c70 | cümle | Bunun mekanizması şudur: derleyici geçici bir nesne oluşturur ve referansı ona bağlar. | Hafif: 'R-Value' X-Value'yu da kapsar, ama X-Value'ya bağlanırken geçici nesne oluşmaz, referans var olan nesneye doğrudan bağlanır ([dcl.init.ref]/5.3; `const int& r = std::move(x);` sonrası `&r == &x`, Clang ve GCC). 8.1 bu ayrımı yapıyor, 2.4.5 'gerekiyorsa' diyor; burada koşul düşmüş | eksik |
+| cadb552e | cümle | R-Value, `100` gibi geçici bir değerse bunun mekanizması şudur: derleyici geçici bir nesne oluşturur ve referansı ona bağlar. | [dcl.init.ref]/5.3-5.4 ve [class.temporary]: PR-Value'dan geçici nesne oluşturulur, referans ona bağlanır. | doğru |
+| 211d52ef | cümle | (Var olan bir nesneyi belirten bir X-Value'ya bağlanırken türler uyumluysa, bit alanları (Kısım 8.4) dışında, geçici nesne oluşmaz.) | [dcl.init.ref]/5.3.1: bit alanı olmayan X-Value'ya, türler uyumluysa doğrudan bağlanılır. | doğru |
 | b6baf701 | kod | 1 satır, ilki: `const int& r = 100;      // arka planda geçici bir nesne var` | [dcl.init.ref]/5.3, [conv.rval]/1 | uygun |
 | ec5a2ffe | cümle | Normalde geçici nesnenin hayatı, onu içeren **tam ifadenin** *(full-expression)* sonunda biter. | [class.temporary]/4; istisnalar /5-/7'de (C++23'te aralık tabanlı `for`, P2718R0 dahil), 'Normalde' sözcüğü yer bırakıyor | doğru |
 | 3643b815 | cümle | Tam ifade, başka bir ifadenin parçası olmayan ifadedir; çoğu zaman `;` ile biten bir deyimin ifadesidir. | [intro.execution]/5.6; bildirimdeki tam ifade sonraki cümlede | doğru |
 | 5877d2c5 | cümle | Bir bildirimde değişkenin ilk değer alması da ilk değer ifadeleriyle birlikte tek bir tam ifadedir. | [intro.execution]/5.4: init-declarator, ilk değer verenin ifadeleriyle birlikte tam ifadedir; n4861 ve n4950 aynı | doğru |
 | 68c3680b | cümle | Referansa ilk değer verilirken oluşan geçici nesne o referansa bağlandığında ise ömrü **referansın ömrü kadar uzatılır**; başka bir referans ya da referans döndüren bir çağrı aracılığıyla yapılan bağlanma ömrü uzatmaz. | [class.temporary]/6: ifade biçimleri listesi (/6.1-/6.8) dışındaki bağlamalar uzatmaz; istisnalar /6.9-/6.12, en önemli ikisi bölümün devamında | doğru |
 | 9365871c | cümle | Bu, `const T&` için de `T&&` için de geçerlidir. | [class.temporary]/6 L-Value ve R-Value referans ayırmıyor; örneği `int&& a = ...` | doğru |
-| 89ad5832 | cümle | Bu uzatmaya *life extension* denir. | Hafif: standart metnindeki ad 'lifetime extension'dır ([class.temporary]/6 notu: 'lifetime extension applies recursively'); 'life extension' standartta geçmiyor. Sözlük ilkesi standart terimi birincil sayıyor; sözlükte, 12.17'de de aynı yazım var | biçim |
+| d9d9e75b | cümle | Buna **ömrün uzatılması** *(lifetime extension)* denir. | Terim burada İngilizcesiyle tanıtılıyor; sözlük 8.3'ü gösteriyor. | uygun |
 | 997cb684 | kod | 2 satır, ilki: `const std::string& r = std::string{"merhaba"};` | [class.temporary]/6.1; geçici nesne r'nin ömrü boyunca yaşar | uygun |
 | 5722428e | cümle | Bu uzatmanın en sık karşılaşılan iki istisnası vardır ve ikisi de hata kaynağıdır. | [class.temporary]/6.9-/6.12 dört istisna sayıyor; ikisi (/6.11 dönüş, /6.9 parametre) seçilmiş ve 'en sık karşılaşılan' denmiş, liste tam diye sunulmamış | doğru |
-| af572c32 | cümle | **Fonksiyondan döndürülen referans için geçerli değildir** (bkz. Kısım 8.6). | [class.temporary]/6.11: return deyiminde bağlanan geçici nesnenin ömrü uzamaz; n4861 ve n4950 aynı (P2748R5 C++26, kapsam dışı) | doğru |
+| aebf0fa7 | cümle | **Fonksiyondan döndürülen referans için geçerli değildir**: `const std::string& f() { return "abc"; }` fonksiyonunda `return` deyiminin oluşturduğu geçici nesne o deyimin sonunda yok olur, çağırana bir *dangling reference* (Kısım 8.2) döner. | [class.temporary]/6.11: return deyimindeki geçici nesnenin ömrü uzatılmaz, tam ifadenin sonunda yok olur. | doğru |
 | 9c1f8337 | cümle | Ve **referans veri elemanı, kurucu işlevin (bkz. Kısım 12) referans parametresinden ilk değer alıyorsa geçerli değildir**. | [class.temporary]/6.9: parametreye bağlanan geçici nesne yalnızca tam ifadenin sonuna kadar yaşar; elemanın parametre üzerinden bağlanması /6'daki biçimlerden değil | doğru |
-| 31f59969 | cümle | Kurucu işleve argüman olarak verilen geçici nesne, kurucu işlev çağrısını içeren tam ifade bitince yok olur ve veri elemanı bir *dangling reference* (Kısım 8.2) olarak kalır. | Hafif: [class.temporary]/6.9'a uygun, ama C++23'te kesin değil: kurucu çağrısı aralık tabanlı `for`'un aralık ifadesindeyse geçici nesne tam ifadenin sonunda yok olmaz, döngü boyunca yaşar ([class.temporary]/7, P2718R0). Test: `for (int i : Sar{G{}})` C++20'de ~G döngüden önce, C++23'te sonra | eksik |
+| 589e277d | cümle | Kurucu işleve argüman olarak verilen geçici nesne, kurucu işlev çağrısını içeren tam ifade bitince yok olur ve veri elemanı bir *dangling reference* olarak kalır. | [class.temporary]/6.9: parametreye bağlanan geçici nesne çağrıyı içeren tam ifadenin sonuna kadar yaşar. C++23'teki for istisnası aynı bölümün kutusunda. | doğru |
 | 6a883f72 | cümle | İki istisnanın gerekçesi: **Cilt II, Kısım 17.6.** | Cilt II 17.6 iki istisnanın gerekçesini veriyor | uygun |
+| 03a7f8b3 | not | Standart Notu — C++23 | N4950 [class.temporary]/5, /7 ve [stmt.ranged]; P2644R1 ile P2718R0 açılıp okundu, kutu ikisiyle de uyumlu. | doğru |
+| 9c96d320 | cümle | **C++23 öncesi:** Aralık tabanlı `for` döngüsü (Kısım 23.3), `:`'dan sonra yazılan ifadeyi arka planda bir referansa bağlar. | [stmt.ranged]/1: for-range-initializer 'auto&& range' değişkenine bağlanır (N4659, N4861 ve N4950'de aynı). | doğru |
+| 7f6faa85 | cümle | Bu ifadede oluşan geçici nesneler için yalnızca yukarıdaki kurallar geçerliydi: ömrü uzatılmayanlar döngü başlamadan yok olurdu. | N4861 [class.temporary]/5-6: üç istisna dışında geçici nesne tam ifadenin, yani döngüden önceki ilk değer vermenin sonunda yok olur. | doğru |
+| 078858d7 | cümle | **C++23 ile:** Bu ifadede oluşan geçici nesneler, çağrılan fonksiyonların değerle alınan parametreleri dışında, döngü bitene kadar yaşar. | N4950 [class.temporary]/7: fonksiyon parametresi nesneleri dışındakiler referansın ömrü boyunca yaşar. Test: geçici nesne döngüden sonra yok oldu. | doğru |
+| ebb0d994 | cümle | **Neden değişti:** Geçici bir nesnenin elemanına referans döndüren bir çağrının sonucunda dolaşmak (`for (char c : kisi_getir().ad())` gibi) beklenmedik biçimde tanımsız davranışa yol açıyordu (P2644R1; standart metni P2718R0). | P2644R1 'getData().getValue()' türü çağrıları bozuk, tanımsız davranış ve şaşırtıcı diye anlatıyor; P2718R0 onun standart metni. | doğru |
 | ef6e7f50 | atıf | Cilt I, Kısım 2.4.5 | 2.4.5 `const T&`'nin R-Value bağladığını anlatıyor | uygun |
-| 81b5d9e1 | atıf | Cilt I, Kısım 8.6 | Hafif: 8.6 yalnızca yerel nesneye ve parametreye bağlı geçiciye referans döndürmeyi anlatıyor; buradaki istisna, yani `return` deyiminde oluşan geçici nesne (`const std::string& f() { return "abc"; }`, [class.temporary]/6.11) orada hiç geçmiyor | sorun |
-| d184c16a | atıf | Cilt I, Kısım 12 | Kurucu işlev 12.8'de | uygun |
+| e6d01556 | atıf | Cilt I, Kısım 8.4 | 8.4 bit alanlarına doğrudan bağlanılamadığını söylüyor. | uygun |
 | a542a756 | atıf | Cilt I, Kısım 8.2 | dangling reference 8.2'de tanıtılıyor | uygun |
+| d184c16a | atıf | Cilt I, Kısım 12 | Kurucu işlev 12.8'de | uygun |
 | 156ed6ff | atıf | Cilt II, Kısım 17.6 | 17.6 başlığı ve konusu uyuşuyor | uygun |
+| a910be29 | atıf | Cilt I, Kısım 23.3 | 23.3 aralık tabanlı for'u anlatıyor. | uygun |
 | b91774dd | başlık | 8.3 `const` referanslar ve geçici nesneler | tam ifade ve life extension tanıtılmış, sözlükte 8.3 ile kayıtlı (İngilizce ad için bkz. 89ad5832) | uygun |
 
 ## 8.4 Tür uyumu
@@ -97,15 +104,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 6614e207 | cümle | Referansın nesneye doğrudan bağlanabilmesi için türler uyumlu olmalıdır: aynı tür ya da türemiş sınıftan bir nesne için taban sınıf türü (bkz. Kısım 17); her ikisinde de referansa `const` eklenebilir, bağlanan ifadenin `const` niteliği ise (nesnenin kendisi `const` olmasa bile) düşürülemez; düşürmek geçici nesne oluşturmaz, sentaks hatasıdır. | [dcl.init.ref]/4, /5.1, /5.4.3; CWG2801 (Kasım 2023 DR) ilişkili türde geçici nesne oluşmasını tümden kapatıyor. Benzer türler (`const int* const&` ile `int*`, CWG2352) atlanmış, dönüşüm operatörü istisnası 2.4.5'te; yanıltmayan sadeleştirme | doğru |
-| 25b81a24 | cümle | Türler uyumluysa referans nesneye doğrudan bağlanır. | Hafif: tür uyumu tek başına yetmez. `T&&` aynı türden bir L-Value'ya bağlanmaz (`int&& r = x;` sentaks hatası, [dcl.init.ref]/5.4.4; 2.4.5 bunu söylüyor) ve bit alanına hiçbir referans doğrudan bağlanmaz ([dcl.init.ref]/5.1.1, [class.bit]/3; 12.11). Cümle ikisini de kapsayacak kadar genel | eksik |
+| 6aeae946 | cümle | Türler uyumluysa ve referans o ifadenin değer kategorisine bağlanabiliyorsa (Kısım 2.4.5) nesneye doğrudan bağlanır; bit alanlarına (Kısım 12.11) ise doğrudan bağlanılamaz. | [dcl.init.ref]/5.1, 5.3 ve [class.bit]/3: bit alanına referans doğrudan bağlanmaz, const referans geçici nesneye bağlanır (test edildi). | doğru |
+| 5d0d2b55 | cümle | Türler uyumlu olduğu hâlde değer kategorisi uymuyorsa (ör. `int` türünden bir değişkene `int&&` bağlamak) geçici nesne oluşturulmaz, sentaks hatasıdır. | [dcl.init.ref]/5.4.4; 'int&& r = i;' iki derleyicide C++20 ve C++23'te reddedildi. | doğru |
 | 7f7115aa | cümle | Türler uyumlu değilse: | Örneği tanıtan geçiş | uygun |
 | f1df38f2 | kod | 3 satır, ilki: `int ival = 100;` | [dcl.init.ref]/5.2 ve /5.4.2; standardın `double& rd3 = i;` ve `const double& rcd2 = 2;` örnekleri; iki derleyicide, iki kipte doğrulandı | uygun |
 | ca46937f | cümle | İkincisinin neden geçerli olduğu 8.3'ten çıkar: derleyici `ival`'den bir `double` geçici nesnesi üretip referansı ona bağlar. | [dcl.init.ref]/5.4.2 | doğru |
-| d682789b | cümle | Bu da `const` olmayan referansların neden aynı şeyi yapamadığını açıklar: `dr = 5.0;` yazsaydınız geçici nesneyi değiştirmiş olurdunuz, `ival` etkilenmezdi. | '`const` olmayan referanslar' `T&&`'yi de kapsar, oysa `double&& r = ival;` geçerlidir ve tam da bu geçici nesneye bağlanır; `r = 5.0;` `ival`'i değiştirmez ([dcl.init.ref]/5.4.2, standardın `double&& rrd3 = i3;` örneği; iki derleyicide denendi). Yasak yalnızca `const` olmayan L-Value referans içindir (/5.2); 2.4.5 de `T&&`'nin bağlandığını söylüyor, iki bölüm çelişiyor | eksik |
+| f2f68e4c | cümle | Bu da `T&`'nin, yani `const` olmayan L-Value referansın neden aynı şeyi yapamadığını açıklar: `dr = 5.0;` yazsaydınız geçici nesneyi değiştirmiş olurdunuz, `ival` etkilenmezdi. | [dcl.init.ref]/5.2: const olmayan L-Value referans dönüşümle oluşan geçici nesneye bağlanmaz; 'double& dr = ival;' reddedildi. | doğru |
 | 54b50723 | cümle | Dil, sessizce yanlış çalışacak bu koda izin vermez. | [dcl.init.ref]/5.2: `double& dr = ival;` sentaks hatası; gerekçe yazarın yorumu ve standarda mal edilmiyor | doğru |
+| 09ccd190 | cümle | (`double&& rr = ival;` ise geçerlidir; `rr` de `ival`'e değil, ondan üretilen geçici nesneye bağlanır.) | [dcl.init.ref]/5.4 ve standarttaki rrd3 örneği; test: rr değişince ival değişmedi. | doğru |
 | 8d942bb4 | cümle | Benzer biçimde, `const` bir nesneyi `const` olmayan bir referansa bağlayamazsınız: | [dcl.init.ref]/4, /5.2, /5.4.3; `T&` ve `T&&` için de geçerli | doğru |
 | eb44a0d8 | kod | 3 satır, ilki: `const int cx = 5;` | [dcl.init.ref]/5.1-/5.2; `int& r = cx;` iki derleyicide hata | uygun |
 | 95237f67 | atıf | Cilt I, Kısım 17 | Taban sınıf referansına dönüşüm 17.4'te | uygun |
+| f4557bad | atıf | Cilt I, Kısım 2.4.5 | 2.4.5 referans bağlama kurallarını veriyor. | uygun |
+| 720d2d9c | atıf | Cilt I, Kısım 12.11 | 12.11 bit alanını anlatıyor. | uygun |
 | 387e7a3f | başlık | 8.4 Tür uyumu | Terimler sözlüğe uyuyor; taban/türemiş sınıf ileri atıflı | uygun |
 
 ## 8.5 Fonksiyon parametresi olarak referanslar
@@ -115,16 +126,22 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 47e203a9 | cümle | Referansların asıl kullanım yeri burasıdır. | Yazarın değerlendirmesi, dil iddiası yok | uygun |
-| 2d43dc8b | cümle | Parametreyi referans yapmanın iki ayrı sebebi olabilir ve hangisi için yaptığınızı `const` ile belirtirsiniz. | Hafif: kitabın kendisi üçüncü bir sebep sayıyor: kaynağı devralmak için `T&&` (2.4.6 ve 8.7'deki tablo). Bu sebep `const` ile de ayırt edilmez; 'iki ayrı sebep' okurun az önce gördüğü 2.4.6 ile çelişiyor | eksik |
+| 6a2efe70 | cümle | Parametreyi L-Value referans yapmanın iki ayrı sebebi olabilir ve hangisi için yaptığınızı `const` ile belirtirsiniz. | Tasarım önerisi; iddia içermiyor. | uygun |
+| 63d8b8d4 | cümle | (Argümanın kaynağını devralmak için kullanılan `T&&` parametre Kısım 13.7'de.) | Yönlendirme; 13.7 taşımayı ve T&& parametreyi anlatıyor. | uygun |
 | acb6023b | cümle | **Okumak için alıyorsanız `const T&`.** Kopyalama maliyeti doğmaz, çağıran koda kısıtlama gelmez. | [dcl.init.ref]/5.1-5.4: `const T&` L-Value'ya doğrudan bağlanır, R-Value ve dönüştürülebilir değerleri de kabul eder; [expr.call]/9 notu | doğru |
 | 4e09495b | kod | 1 satır, ilki: `void yazdir(const std::string& s);` | Bildirim geçerli | uygun |
-| 408bd401 | cümle | **Değiştirmek için alıyorsanız `T&`.** Fonksiyonun çağıranın nesnesini değiştireceği, imzadan okunur. | [expr.call]/9 notu: referans parametre argümanı değiştirebilir; R-Value kabul etmez ([dcl.init.ref]/5.2); C++ Core Guidelines F.17 | doğru |
+| ac7ea0ef | cümle | **Değiştirmek için alıyorsanız `T&`.** Fonksiyonun çağıranın nesnesini değiştireceği, imzadan (Kısım 9.2) okunur. | [expr.call]/9 notu: referans parametre argümanı değiştirebilir; R-Value kabul etmez ([dcl.init.ref]/5.2). Sonradan yalnızca 'imza' için 9.2 atfı eklendi. | doğru |
 | eca6a980 | kod | 1 satır, ilki: `void buyut(std::string& s);` | Bildirim geçerli | uygun |
-| ddd23c52 | cümle | **Okuma amaçlı kullanılan referans ve göstericiler `const` olmalı, yazma amaçlı kullanılanlar olmamalıdır.** Bu ayrımı tutarlı uygularsanız, fonksiyon imzası tek başına ne yaptığını anlatır. | Yazım önerisi; C++ Core Guidelines F.16, F.17 | uygun |
+| 9b10053a | cümle | **Parametre referans ya da gösterici olacaksa, okumak için `const T&` ya da `const T*`, değiştirmek için `T&` ya da `T*` kullanın** (Kısım 6.4). | Kullanım önerisi; 6.4 göstericilerde const'u anlatıyor. | uygun |
+| ce4bce82 | cümle | Bu ayrımı tutarlı uygularsanız, fonksiyon imzası tek başına ne yaptığını anlatır. | Tavsiyenin gerekçesi; normatif iddia yok. | uygun |
 | 1e407e1f | cümle | Yerleşik türlerde (`int`, `double`, gösterici) okuma için referans kullanmanın kazancı yoktur; değerle geçin. | Yazım önerisi; C++ Core Guidelines F.16 aynı gerekçeyi veriyor (2.4.6 aynı şeyi 'genellikle' diyerek söylüyor) | uygun |
 | 753e815d | cümle | Referans, kopyalaması pahalı olan türler içindir. | Okuma parametresi bağlamında öneri; değiştirme amacı yukarıda ayrıca söylenmiş | uygun |
-| 479e6bf8 | cümle | `call-by-value` ile `call-by-reference` arasında birinin diğerine mutlak üstünlüğü yoktur; hangisinin doğru olduğu türün kopyalama maliyetine ve fonksiyonun niyetine bağlıdır. | Öneri; [dcl.init.ref]/2 ve [expr.call]/6 ile çelişmiyor | uygun |
-| 53edb4a1 | başlık | 8.5 Fonksiyon parametresi olarak referanslar | Hafif: `call-by-value` ve `call-by-reference` terimleri ilk kez burada, tanıtılmadan ve kod yazımıyla geçiyor; ikisi de terim sözlüğünde yok (Cilt II 3.3 de `call-by-value`'yu kullanıyor) | biçim |
+| 57d75e5d | cümle | Argümanı değerle geçirmek (parametre, argümandan ilk değer alan ayrı bir nesnedir) **call-by-value**, referansla geçirmek **call-by-reference** diye anılır. | [expr.call] (N4861 /7, N4950 /6): her parametreye karşılık gelen argümandan ilk değer verilir. | doğru |
+| 09a4e2ed | cümle | Birinin diğerine mutlak üstünlüğü yoktur; hangisinin doğru olduğu türün kopyalama maliyetine ve fonksiyonun niyetine bağlıdır. | Tasarım değerlendirmesi; normatif iddia yok. | uygun |
+| 7eb6fd5e | atıf | Cilt I, Kısım 13.7 | 13.7 taşımayı anlatıyor. | uygun |
+| 8e57ae18 | atıf | Cilt I, Kısım 9.2 | 9.2 imzayı tanımlıyor; 7.3 ve 7.4 de aynı yere atıf veriyor. | uygun |
+| 15164e4b | atıf | Cilt I, Kısım 6.4 | 6.4 const ile gösterici bildirimlerini anlatıyor. | uygun |
+| 53edb4a1 | başlık | 8.5 Fonksiyon parametresi olarak referanslar | Giderildi: call-by-value ve call-by-reference 8.5'te kalın yazılıp açıklanıyor, ikisi de sözlükte 8.5 ile var. | uygun |
 
 ## 8.6 Geri dönüş değeri olarak referanslar
 
@@ -137,14 +154,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 0d549256 | cümle | (Nesne türüne R-Value referans (`T&&`) döndüren bir çağrı ise X-Value'dur; bkz. Kısım 2.4.3.) | [expr.call]/13: nesne türüne `T&&` X-Value; fonksiyon türüne `T&&` L-Value olduğundan 'nesne türüne' kaydı yerinde (test: decltype((fr()))) | doğru |
 | 48c85602 | kod | 5 satır, ilki: `int& eleman(std::vector<int>& v, int i)` | İki kipte derlendi; vec[3] 42 oldu | uygun |
 | b253faa6 | cümle | **Yerel bir nesneye referans döndürmeyin.** | Kural; C++ Core Guidelines F.43. `static` yerelin istisna olduğu e9f1812b'de | uygun |
-| ded11385 | kod | 5 satır, ilki: `int& bozuk()` | C++23'te derlenmez: `return x;` ifadesindeki yerel `x` move-eligible olduğundan X-Value'dur ([expr.prim.id.unqual]/3-4, P2266R3), `int&` ona bağlanamaz ([dcl.init.ref]/5.2). Clang ve GCC C++20'de yalnızca uyarı, C++23'te hata verdi. Cilt I örneği C++23'te anlattığı durumu göstermiyor; `const int&` dönüşlü biçimi iki kipte de derleniyor | sorun |
-| 1d9c1f09 | cümle | Bu kod sentaks hatası değildir. | C++20'de doğru, C++23'te yanlış: aynı kod sentaks hatasıdır ([expr.prim.id.unqual]/4, P2266R3; Clang ve GCC C++23'te reddetti). Değerle alınan parametre döndüren `int& p(int x) { return x; }` için de aynısı geçerli | düzeltilmeli |
+| 003fa235 | kod | 5 satır, ilki: `const int& bozuk()` | İki derleyicide C++20 ve C++23 ile derlendi; metin sonucun dangling reference olduğunu söylüyor. | uygun |
+| 1d9c1f09 | cümle | Bu kod sentaks hatası değildir. | Giderildi: örnek artık 'const int&' döndürüyor, C++20 ve C++23'te iki derleyicide de geçerli; 'int&' yazımının C++23 farkı ayrıca açıklanıyor. | doğru |
 | dd7c7a0d | cümle | Dönen referans, artık var olmayan bir nesneyi gösterir; kullanmak tanımsız davranıştır. | [basic.stc.auto]/1, [basic.life]/1.5 ve /7. Cümle derlenen (C++20) örnek için doğru; C++23'te örnek derlenmediğinden 1d9c1f09 ile birlikte ele alınmalı | doğru |
+| 10adb95c | cümle | (Geri dönüş türü `int&` yazılsaydı kod C++20'de yine sentaks hatası vermezdi; C++23'ten itibaren ise verir, çünkü buradaki `return x;` deyiminde `x` X-Value sayılır ve `int&` ona bağlanamaz; bağlanma kuralı Kısım 2.4.5'te, bu değişiklik Cilt II, Kısım 1.1.2'de.) | N4861 [class.copy.elision]/3, N4950 [expr.prim.id.unqual]/4, P2266R3. 'int&' yazımı C++20'de derlendi, C++23'te iki derleyicide reddedildi. | doğru |
 | a7888209 | cümle | Kural: referans döndürüyorsanız, döndürdüğünüz şeyin **fonksiyon çağrısından daha uzun yaşadığından** emin olun. | Kural; C++ Core Guidelines F.43, [basic.life]/7 | uygun |
 | e9f1812b | cümle | Çağıranın referansla verdiği ve çağrıdan sonra da yaşayan bir nesnenin kendisi ya da elemanı, yaşamaya devam eden bir nesnenin veri elemanı ve `static` ömürlü nesneler bu koşulu sağlar; `static` olmayan yerel nesneler (değerle alınan parametreler dahil) sağlamaz. | [basic.stc.static]/1, [basic.stc.auto]/1, [expr.call]/6 (parametrenin ömrü en geç tam ifadenin sonunda biter); blok kapsamında `thread_local` `static`'i de içerir ([dcl.stc]/3). `return` deyiminde oluşan geçici nesne listede yok, bkz. 81b5d9e1 (8.3) | doğru |
-| 56faca98 | cümle | Referans parametreye (`const T&` ya da `T&&`) bağlanan nesne geçiciyse (argüman geçici bir değerse ya da tür dönüşümüyle geçici nesne oluştuysa; bkz. Kısım 8.4), o nesne çağrıyı içeren tam ifadenin sonunda yok olur; ona ya da elemanına dönen referans o noktadan sonra bir *dangling reference*'tır. | Hafif: [class.temporary]/6.9'a uygun, ama C++23'te kesin değil: çağrı aralık tabanlı `for`'un aralık ifadesindeyse geçici nesne döngü boyunca yaşar ([class.temporary]/7, P2718R0). Standardın kendi örneği tam bu durum: `for (auto e : f1(g())) {} // OK` ([stmt.ranged]/1). Test: C++20'de nesne döngüden önce, C++23'te sonra yok edildi | eksik |
+| 48b96fd5 | cümle | Referans parametreye (`const T&` ya da `T&&`) bağlanan nesne geçiciyse (argüman geçici bir değerse ya da tür dönüşümüyle geçici nesne oluştuysa; bkz. Kısım 8.4), o nesne çağrıyı içeren tam ifadenin sonunda yok olur (C++23'teki `for` istisnası Kısım 8.3'te); ona ya da elemanına dönen referans o noktadan sonra bir *dangling reference*'tır. | [class.temporary]/6.9; for istisnası N4950 /7. | doğru |
 | 9d62ab36 | atıf | Cilt I, Kısım 2.4.3 | 2.4.3 X-Value'yu tanıtıyor (çağrı ifadesi için kuralın kendisi 2.4.4'te) | uygun |
+| 35c928df | atıf | Cilt I, Kısım 2.4.5 | 2.4.5 bağlanma kurallarını veriyor. | uygun |
+| 9b788a92 | atıf | Cilt II, Kısım 1.1.2 | Cilt II 1.1.2 C++23 değişikliğini anlatıyor. | uygun |
 | 5fed8d9e | atıf | Cilt I, Kısım 8.4 | 8.4 tür dönüşümüyle oluşan geçici nesneyi anlatıyor | uygun |
+| 5b6468ee | atıf | Cilt I, Kısım 8.3 | 8.3'teki Standart Notu for istisnasını anlatıyor. | uygun |
 | d11e09b6 | başlık | 8.6 Geri dönüş değeri olarak referanslar | Terimler sözlüğe uyuyor; dangling reference 8.2'de tanıtıldı | uygun |
 
 ## 8.7 Referans mı gösterici mi
@@ -161,7 +182,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 9ea5bcf3 | tablo | Nesne midir; Gösterici: evet; Referans: hayır | [basic.types.general]/8, [basic.pre]/3 | doğru |
 | 97ba6a37 | cümle | Seçim kuralı şudur: | Öneriyi tanıtıyor | uygun |
 | a02ade01 | cümle | **Referans kullanabildiğiniz her yerde referans, zorunda kaldığınız yerde gösterici kullanın.** | Yazım önerisi; C++ Core Guidelines F.60 ile uyumlu | uygun |
-| 2ac5d7ae | cümle | Göstericiye zorunda kaldığınız durumlar bellidir: bağlantının isteğe bağlı olması gerekiyorsa (yokluğu `nullptr` ile ifade edilir), sonradan başka bir nesneye yönlendirmeniz gerekiyorsa, ya da bir dizide tutmanız gerekiyorsa. | Hafif: liste 'bellidir' diye tam sunuluyor, ama yeniden bağlama ve dizide tutma göstericiyi zorunlu kılmaz: `std::reference_wrapper` ikisini de sağlar ([refwrap.general]/1, [refwrap.assign]/1) ve kitap bunu 32.1'de tam bu iş için anlatıyor. `new`'in döndürdüğü adres (Kısım 15) ve dizi üzerinde gösterici aritmetiği de listede yok | eksik |
+| c601003c | cümle | Göstericiye en çok şu durumlarda gerek duyarsınız: bağlantının isteğe bağlı olması gerekiyorsa (yokluğu `nullptr` ile ifade edilir), sonradan başka bir nesneye yönlendirmeniz gerekiyorsa, ya da bir dizide tutmanız gerekiyorsa. | [dcl.ref]/5: referans dizisi ve null referans yok; [dcl.init.ref]/2: referans ilk değerden sonra başka nesneye yönlendirilemez. | doğru |
+| 200785b3 | cümle | Son ikisinde göstericinin yerini `std::reference_wrapper` da tutabilir (Kısım 32.1). | [refwrap]: kopyalanıp atanabilen sarmalayıcı, atama yeniden yönlendirir. Dizi ve yeniden yönlendirme test edildi. | doğru |
 | fbf0ca89 | cümle | Fonksiyon parametresinde seçim, fonksiyonun argümanla ne yapacağına bağlıdır. | Tabloyu tanıtıyor | uygun |
 | 0eff0726 | cümle | Tabloda `T` belirli bir türün yerini tutar, şablon parametresi değildir (Kısım 8.9): | Tablodaki `T&&`'nin forwarding reference sanılmasını önlüyor; [temp.deduct.call]/3 | uygun |
 | aa2404ff | tablo | Fonksiyon ne yapacak: Yerleşik türden ya da kopyalanması ucuz bir değeri okuyacak; Parametre: `T`; Ayrıntısı: Kısım 8.5 | Öneri; C++ Core Guidelines F.16; 8.5 ile tutarlı | uygun |
@@ -180,6 +202,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | b39bb08a | atıf | Cilt I, Kısım 13.7 | 13.7 kaynağın devralınmasını anlatıyor | uygun |
 | 660c049c | atıf | Cilt I, Kısım 25.2 | 25.2 tek sahipliği ve devrini anlatıyor | uygun |
 | 2bb27619 | atıf | Cilt I, Kısım 25.3 | 25.3 paylaşılan sahipliği anlatıyor | uygun |
+| 62390c96 | atıf | Cilt I, Kısım 32.1 | 32.1 std::reference_wrapper'ı anlatıyor. | uygun |
 | 95a141da | atıf | Cilt I, Kısım 8.9 | 8.9 şablon parametresi `T&&`'yi anlatıyor | uygun |
 | cc3b0e4b | başlık | 8.7 Referans mı gösterici mi; tablo:  / Gösterici / Referans; Değer mi, referans mı, gösterici mi; tablo: Fonksiyon ne yapacak / Parametre / Ayrıntısı | Başlıklar ve tablo sütunları içerikle uyuşuyor; dinamik ömür ve akıllı göstericiler ileri atıflı | uygun |
 
@@ -216,10 +239,12 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d6ff4f62 | cümle | Bildirimde yazılan `T&&` biçim olarak R-Value referanstır; ancak `T` çağrıdan çıkarılıyorsa, yani `T` çağrıda açıkça yazılmayıp argümanın türünden belirleniyorsa, L-Value argümanla yapılan çağrıda parametre L-Value referans olur: | [temp.deduct.call]/3: forwarding reference R-Value referanstır, L-Value argümanda 'A'ya L-Value referans' kullanılır; [dcl.ref]/6. Test: `g(x)` L-Value referans, `g<int>(x)` hata | doğru |
 | b37493e8 | kod | 3 satır, ilki: `void f(Myclass&& x);        // R-Value referans; yalnızca R-Value'ya bağlanır` | `f(m)` iki derleyicide hata, `g` L-Value aldı; farklı türden L-Value'da `f`'nin dönüşümle oluşan geçici nesneye bağlanması 2.4.5'te anlatıldı | uygun |
 | c8a33882 | cümle | Bu kullanıma **forwarding reference** denir. | [temp.deduct.call]/3 terimi tanımlıyor | doğru |
-| 8b9718e7 | cümle | Şablon yazmaya başlayana kadar bu ayrım sizi ilgilendirmez. | Hafif: forwarding reference şablon yazmadan da karşılaşılan `auto&&` ile oluşur ([dcl.type.auto.deduct]/3); 4.2 `auto&& x = expr;` kalıbını 'forwarding reference'tır (Kısım 8.9)' diye buraya yolluyor, 23.3 döngüde öneriyor. 8.9 `auto&&`'yi hiç anmayıp ayrımın şablona kadar ilgilendirmediğini söylüyor | eksik |
+| bde80259 | cümle | Aynı çıkarım `auto&& x = expr;` yazımında da yapılır (Kısım 4.2). | [dcl.type.auto.deduct] ve [temp.deduct.call]/3: aynı çıkarım kuralı. Test: L-Value ile int&, PR-Value ile int&&. | doğru |
+| 53c0532f | cümle | Şablon yazmaya başlayana kadar bu ayrımla en çok orada karşılaşırsınız. | Okura yönelik değerlendirme; normatif iddia yok. | uygun |
 | 53c77b7f | cümle | Kuralın ayrıntısı ve neden böyle tasarlandığı: **Cilt II, Kısım 1.2.** | Cilt II 1.2.1-1.2.5 kuralı ve gerekçesini veriyor | uygun |
 | 12d1ee51 | atıf | Cilt I, Kısım 13 | Taşıma 13.7'de | uygun |
 | 9e87e133 | atıf | Cilt I, Kısım 22 | Fonksiyon şablonları 22.2'de | uygun |
+| ef1c8ff0 | atıf | Cilt I, Kısım 4.2 | 4.2 auto&& çıkarımını anlatıyor. | uygun |
 | 05183d95 | atıf | Cilt II, Kısım 1.2 | Cilt II 1.2 başlığı ve konusu uyuşuyor | uygun |
 | 951a2d58 | başlık | 8.9 Şablonlarda `T&&` | forwarding reference tanıtılmış ve sözlükte 8.9 ile kayıtlı | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->

@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "8 — Referanslar"
 baslik: "8.2 İki değişmez kural"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 8.2 İki değişmez kural
@@ -16,8 +16,8 @@ int& r;      // sentaks hatası
 
 İstisnalar, ilk değerin başka bir yerden geldiği bildirimlerdir: `extern` bildirimi (tanım
 başka yerdedir), sınıf tanımı içindeki referans veri elemanı bildirimi (bkz. Kısım 12),
-parametre bildirimi (fonksiyon parametresine ilk değeri çağrı, `catch` yan tümcesindeki
-parametreye yakalanan hata nesnesi verir; bkz. Kısım 18.2) ve referans döndüren
+parametre bildirimi (fonksiyon parametresine ilk değeri çağrı, `catch` bloğundaki
+parametreye yakalanan hata nesnesi verir; bkz. Kısım 18.3) ve referans döndüren
 fonksiyonun dönüş türü (ilk değerini `return` deyimi verir; bkz. Kısım 8.6).
 
 **Referans bir kez bağlandıktan sonra başka bir nesneye bağlanamaz.** Sonraki atamalar

@@ -22,9 +22,10 @@ Seçim kuralı şudur:
 > **Referans kullanabildiğiniz her yerde referans, zorunda kaldığınız yerde gösterici
 > kullanın.**
 
-Göstericiye zorunda kaldığınız durumlar bellidir: bağlantının isteğe bağlı olması
+Göstericiye en çok şu durumlarda gerek duyarsınız: bağlantının isteğe bağlı olması
 gerekiyorsa (yokluğu `nullptr` ile ifade edilir), sonradan başka bir nesneye
-yönlendirmeniz gerekiyorsa, ya da bir dizide tutmanız gerekiyorsa.
+yönlendirmeniz gerekiyorsa, ya da bir dizide tutmanız gerekiyorsa. Son ikisinde
+göstericinin yerini `std::reference_wrapper` da tutabilir (Kısım 32.1).
 
 ### Değer mi, referans mı, gösterici mi
 

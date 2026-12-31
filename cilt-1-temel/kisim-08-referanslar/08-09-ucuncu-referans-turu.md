@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "8 — Referanslar"
 baslik: "8.9 Şablonlarda `T&&`"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 8.9 Şablonlarda `T&&`
@@ -24,5 +24,6 @@ template<typename T>
 void g(T&& x);              // T çağrıdan çıkarılırsa L-Value da alır
 ```
 
-Bu kullanıma **forwarding reference** denir. Şablon yazmaya başlayana kadar bu ayrım sizi
-ilgilendirmez. Kuralın ayrıntısı ve neden böyle tasarlandığı: **Cilt II, Kısım 1.2.**
+Bu kullanıma **forwarding reference** denir. Aynı çıkarım `auto&& x = expr;` yazımında da
+yapılır (Kısım 4.2). Şablon yazmaya başlayana kadar bu ayrımla en çok orada
+karşılaşırsınız. Kuralın ayrıntısı ve neden böyle tasarlandığı: **Cilt II, Kısım 1.2.**
