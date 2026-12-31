@@ -285,15 +285,15 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 |---|---|---|---|---|---|---|---|
 | 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | bitti: betik, C++23 denetimi ve hakem sınaması (geçti, 2026-12-31) |
 | 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
-| 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 işaretlendi (48 düzeltme) |
-| 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 işaretlendi (31 düzeltme) |
-| 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 işaretlendi (41 düzeltme) |
-| 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | 12–14 işaretlendi (52 düzeltme) |
-| 6 | Cilt I 15–19 | 349 | 4 | 54 | 134 | 541 | 15–19 işaretlendi (30 düzeltme) |
-| 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | 20–22 işaretlendi (17 düzeltme) |
-| 8 | Cilt I 23 | 789 | 50 | 129 | 229 | 1.197 | 23 işaretlendi (37 düzeltme) |
-| 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | 24–27 işaretlendi (18 düzeltme) |
-| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 işaretlendi (23 düzeltme); iddia tablosu hiç olmadı |
+| 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 düzeltildi (48 madde, 2026-12-31) |
+| 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 düzeltildi (31 madde, 2026-12-31) |
+| 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 düzeltildi (41 madde, 2026-12-31) |
+| 5 | Cilt I 12–14 | 278 | 6 | 49 | 124 | 457 | 12–14 düzeltildi (52 madde, 2026-12-31) |
+| 6 | Cilt I 15–19 | 349 | 4 | 54 | 134 | 541 | 15–19 düzeltildi (30 madde, 2026-12-31) |
+| 7 | Cilt I 20–22 | 150 | 0 | 34 | 69 | 253 | 20–22 düzeltildi (17 madde, 2026-12-31) |
+| 8 | Cilt I 23 | 789 | 50 | 129 | 229 | 1.197 | 23 düzeltildi (37 madde, 2026-12-31) |
+| 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | 24–27 düzeltildi (18 madde, 2026-12-31) |
+| 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 düzeltildi (23 madde, 2026-12-31); iddia tablosu hiç olmadı |
 | 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | 1–3 işaretlendi (52 düzeltme) |
 | 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 işaretlendi (55 düzeltme) |
 | 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | 7–10 işaretlendi (40 düzeltme) |

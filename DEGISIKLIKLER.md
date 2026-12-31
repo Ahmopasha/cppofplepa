@@ -9,8 +9,8 @@
 - Aşama 5'e bitirme planı yazıldı (kullanıcı onayı, 2026-12-25): kitabın tamamı bir
   check-list ile baştan denetlenecek. Aylık sekiz kısımlık tarama durdu.
 - Tam denetimin işaretleme geçişi bitti: iki cildin bütün kısımları, ön metinler ve cilt geçişleri
-  check-list ile denetlendi. 8.330 maddenin 598'i düzeltme bekliyor, 17'si yanlış cümle. Kitap
-  metni henüz değişmedi; düzeltmeler panelden geçecek (hakem sınaması 2026-12-31'de geçti).
+  check-list ile denetlendi. 8.330 maddenin 598'inde sorun bulundu, 17'si yanlış cümleydi.
+  Cilt I'in 297 maddesi düzeltildi (bkz. "Düzeltmeler"); Cilt II ve kitap geneli sırada.
 - `kapsam.md`, terim sözlüğü ve başvuru tabloları kitabın bugünkü metniyle karşılaştırıldı; 160
   bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Dosyalar düzeltme geçişinin sonunda güncellenecek.
 - Standart ufku kuralı netleşti (kullanıcı kararı, 2026-12-25): C++23'ten sonraki bir kusur raporu
@@ -21,13 +21,39 @@
 - `tarama/duzeltme-sorulari.md`: düzeltmeden önce kullanıcıya sorulan kapsam, eksik konu ve terim
   soruları; hepsi 2026-12-25'te karara bağlandı.
 
+### Düzeltmeler
+
+- Cilt I (Kısım 0–32): tam denetimin bulduğu 297 madde ele alındı. Metin, dokuz parça hâlinde AI
+  hakem panelinden geçti; değişen maddeler ayrıca bağımsız olarak yeniden denetlendi. Dayanaklar
+  `tarama/tam-denetim/` listelerinde. Okuru en çok ilgilendirenler:
+  - 8.6: `int&` döndüren fonksiyonda `return x;` (yerel `x`) C++23'te sentaks hatasıdır; kod ve
+    anlatım iki standartta da doğru.
+  - 8.3: aralık tabanlı `for`'daki geçici nesnelerin ömrü C++23'te uzuyor (Standart Notu kutusu).
+  - 2.4: C++23'te `return` deyimindeki yerel nesne ifadesinin değer kategorisi.
+  - 2.7, 7.4, 11.1: tek tanım kuralının ve `inline`'ın koşulları; modüllerin farkı.
+  - 9.2, 9.7: imzanın tam tanımı; overload seçiminde nesne argümanı ve ek ölçütler.
+  - 12.6, 12.7: C++23'ün açık nesne parametresi `this` ve `const` anlatımını nasıl etkiliyor.
+  - 14.3: yer değiştirmiş `operator==` biçiminin denenmediği durum.
+  - 17.10: kurucu ve sonlandırıcı işlevden saf sanal çağrı; varsayılan argümanın statik türe
+    bağlanması.
+  - 21.5: bağlı liste örneği düğümleri siliyor ve *composition* örneği sayılmıyor.
+  - 23.5, 23.13–23.15, 23.17, 23.25: kapların ortak işlemleri, geçersizleşme güvencesini bozan
+    işlemler, `std::vector<bool>`'un referans türleri, NaN'lı çiftlerin karşılaştırılması.
+  - 25.5: varsayılan silicinin dizilere ve `new` ile oluşturulmamış nesnelere neden uymadığı.
+  - 27.2: yarış koşulu ile data race'in farkı.
+  - 31.1: `[[maybe_unused]]` etikete, `[[deprecated]]` *concept*'e de yazılabilir.
+- Cilt I: terimlerin çoğu artık ilk anlatıldıkları yerde İngilizceleriyle tanıtılıyor. Terim
+  sözlüğüne yeni terimler eklendi, yer sütunu düzeltilen metne göre güncellendi.
+- Cilt II 16.1: tür dönüştürme operatör fonksiyonunun hedef türü referans da olabilir (Cilt I 2.4'teki
+  yeni atıfın dayanağı).
+
 ### Araçlar
 
 - `araclar/denetim_listesi.py`: bir kısmın bütün cümlelerini, tablo satırlarını, kod
   bloklarını, kutularını ve atıflarını maddelere ayırıp `tarama/tam-denetim/` altında liste
   üretir. Kitaptaki cümle değişince yalnızca o maddenin işareti düşer. On bir yeni test.
-- Kod denetimi Cilt I'in bloklarını C++23 ile de derliyor (kümülatif ilke). 492 bloktan
-  biri, Cilt I 8.6'daki `return x` örneği, düzeltme bekliyor. Üç yeni test.
+- Kod denetimi Cilt I'in bloklarını C++23 ile de derliyor (kümülatif ilke). Üç yeni test. Takılan
+  tek blok, Cilt I 8.6'daki `return x` örneği, düzeltildi; bekleyen blok kalmadı.
 - Kod denetimi: tam denetim listelerindeki altı sınama kodu GitHub'daki eski derleyici sürümlerinde
   takılıyordu. Beşi gerekçeli derleyici farkı olarak kaydedildi; altıncısı (aralıkların `std::format`
   ile biçimlenmesi, C++23) kütüphanede eksik parça olarak tanınıyor. Kitaptaki kodlar etkilenmedi.
