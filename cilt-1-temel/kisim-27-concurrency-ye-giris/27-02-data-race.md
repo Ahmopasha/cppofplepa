@@ -13,10 +13,11 @@ sağlanmasıdır:
 
 1. Farklı iş parçacıklarından iki erişim **aynı bellek konumuna** yapılıyor,
 2. Bu iki erişimden **en az biri yazma**,
-3. Bu iki erişimden **en az biri atomik değil** (sıradan okuma ve yazmalar atomik
-   değildir; atomik işlemler için bkz. Cilt II, Kısım 15.8) ve aralarında
-   **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3; bu sıranın adı
-   *happens-before*'dur, ayrıntısı Cilt II, Kısım 15.1).
+3. Bu iki erişimden **en az biri atomik** *(atomic)* **değil** (atomik bir işlemi başka iş
+   parçacıkları yarıda göremez: ya hiç yapılmamış ya da bütünüyle yapılmış görürler;
+   sıradan okuma ve yazmalar atomik değildir; atomik işlemler için bkz. Cilt II,
+   Kısım 15.8) ve aralarında **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3;
+   bu sıranın adı *happens-before*'dur, ayrıntısı Cilt II, Kısım 15.1).
 
 Üçü birden sağlanıyorsa ortada bir **data race** vardır ve bu, **tanımsız davranıştır**
 (bkz. Kısım 2.5).
@@ -56,8 +57,8 @@ derleyiciye, optimizasyon seviyesine ve işlemci mimarisine göre değişir.
 
 İki terim karıştırılır ama aynı şey değildirler.
 
-**Yarış koşulu** *(race condition)*, programın doğruluğunun işlemlerin zamanlamasına
-bağlı olmasıdır. Bir mantık hatasıdır.
+**Yarış koşulu** *(race condition)*, programın doğruluğunun işlemlerin zamanlamasına bağlı
+olmasıdır. Bir mantık hatasıdır.
 
 **Data race**, yukarıdaki üç koşulun sağlanmasıdır. Bellek modeline ilişkin bir kural
 ihlalidir.
@@ -82,7 +83,11 @@ denetim ile işlem arasındaki boşlukta durum değişebilir.
 Tersi de mümkündür: senkronize olmayan bir erişimin mantıksal sonucu doğru çıkabilir ama
 yine de data race vardır ve program tanımsız davranıştadır.
 
-**Kural: data race her zaman hatadır; yarış koşulu bazen kabul edilebilir.**
+**Kural: data race her zaman tanımsız davranıştır; yarış koşulu ise tek başına tanımsız
+davranış değildir, ama programın yanlış sonuç vermesine, kimi zaman da tanımsız davranışa
+yol açabilir.** İlki aşağıdaki stratejilerden biriyle, örneğin erişimleri senkronize
+ederek; ikincisi zamanlamaya bağlılığı kaldırarak, örneğin denetim ile işlemi tek kilit
+altında birleştirip araya başka bir iş parçacığının girmesini önleyerek giderilir.
 
 ### Neden test ederek bulunamaz
 
@@ -102,7 +107,9 @@ gerçekleşen erişimleri görürler.
 Tanımdaki üç koşuldan **herhangi birini** kırmak yeterlidir.
 
 **Paylaşmayın.** Her iş parçacığı kendi verisiyle çalışsın; sonuçlar sonda birleştirilsin.
-Bu, üç stratejinin en hızlısı ve en güvenlisidir.
+Çalışırken paylaşılan veri olmadığı için bu aşamada ne kilit gerekir ne de iş parçacıkları
+birbirini bekler; sonuçlar birleştirilmeden önce ise iş parçacıklarının bitmesi
+beklenmelidir.
 
 **Değiştirmeyin.** Paylaşılan veri `const` ise ve `mutable` eleman (bkz. Kısım 12.15) gibi
 yollarla gizlice yazılmıyorsa, bütün erişimler okuma olur ve ikinci koşul sağlanmaz. Sabit

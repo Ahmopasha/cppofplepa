@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-26-27)
 
@@ -22,9 +22,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 6e6ccb40 | cümle | Bu bölüm bilinçli olarak dardır. |  | uygun |
 | 525df70b | cümle | Yeni mezundan *concurrent* kod **yazması** beklenmez, ama **okuması** beklenir. | Yazarın hedefi; dil iddiası değil. | uygun |
-| 84cacbd1 | cümle | Bölüm, okuyabilmek için gereken asgari kavramları verir; kalan her şey Cilt II Kısım 15'tedir. | Kapsam cümlesi; Cilt II'nin kapsamı fd33e54c'de. | uygun |
+| edbe5011 | cümle | Bölüm, okuyabilmek için gereken asgari kavramları verir; konunun devamı Cilt II Kısım 15'tedir. | Cilt II 15 kendini Cilt I 27'nin devamı diye tanıtıyor; 'kalan her şey' iddiası kaldırılmış. | uygun |
 | db82b6df | atıf | Cilt I, Kısım 27 | Başlık atfı. | uygun |
-| fd33e54c | atıf | Cilt II, Kısım 15 | Hafif: Cilt II Kısım 15 konuyu sürdürüyor, ama 'kalan her şey' orada değil: std::latch, std::barrier ([thread.coord]) ve atomik çitler ([atomics.fences]) Cilt II'nin hiçbir yerinde geçmiyor. | sorun |
+| fd33e54c | atıf | Cilt II, Kısım 15 | Giderildi: cümle artık yalnızca konunun Cilt II Kısım 15'te sürdüğünü söylüyor; orası gerçekten devamıdır. | uygun |
 | a7d1ec26 | başlık | Kısım 27 — *Concurrency*'ye Giriş | concurrency ve concurrent sözlükte (çevrilmedi, Cilt I 27). | uygun |
 
 ## 27.1 İş parçacığı
@@ -54,7 +54,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f04148a7 | cümle | Tanımı üç koşulun aynı anda sağlanmasıdır: | [intro.races]/2, /21 (sinyal işleyicileri dışarıda bırakan sadeleştirme) | doğru |
 | c127203d | cümle | Farklı iş parçacıklarından iki erişim **aynı bellek konumuna** yapılıyor, | [intro.races]/2, /21.1; [intro.memory]/3 | doğru |
 | 84ec644a | cümle | Bu iki erişimden **en az biri yazma**, | Hafif: C++20 ve C++23 metnine uyuyor ([intro.races]/2: biri değiştirir, öteki okur ya da değiştirir). Ama kusur raporu CWG 1953 (Kasım 2024, DR) 'çakışma'yı genişletti: bir nesnenin ömrünü başlatmak ya da bitirmek de yazma gibi sayılır. Bir iş parçacığı nesneyi yok ederken ötekinin onu okuması, yok etme hiçbir şey yazmasa da data race'tir; okur bunu tanımın dışında sanar. Karar (kullanıcı, 2026-12-25): cümle C++23 metnine uyuyor; tek dayanak C++23'ten sonraki kusur raporu (CWG 1953), işlenmeyecek. | kapatıldı |
-| 56ff969c | cümle | Bu iki erişimden **en az biri atomik değil** (sıradan okuma ve yazmalar atomik değildir; atomik işlemler için bkz. Cilt II, Kısım 15.8) ve aralarında **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3; bu sıranın adı *happens-before*'dur, ayrıntısı Cilt II, Kısım 15.1). | [intro.races]/21 (en az biri atomik değil, hiçbiri ötekinden önce gerçekleşmiyor), /9-10; farklı iş parçacıkları arasında bu sıra ancak senkronizasyonla kurulur | doğru |
+| 706c9574 | cümle | Bu iki erişimden **en az biri atomik** *(atomic)* **değil** (atomik bir işlemi başka iş parçacıkları yarıda göremez: ya hiç yapılmamış ya da bütünüyle yapılmış görürler; sıradan okuma ve yazmalar atomik değildir; atomik işlemler için bkz. Cilt II, Kısım 15.8) ve aralarında **senkronizasyonla kurulan bir sıra yok** (bkz. Kısım 27.3; bu sıranın adı *happens-before*'dur, ayrıntısı Cilt II, Kısım 15.1). | [intro.races]/21: en az biri atomik olmayan ve hiçbiri ötekine göre happens-before olmayan çakışan erişimler. Cilt II 15.8 ve 15.1 atıfları doğru. | doğru |
 | f59b3d99 | cümle | Üçü birden sağlanıyorsa ortada bir **data race** vardır ve bu, **tanımsız davranıştır** (bkz. Kısım 2.5). | [intro.races]/21: data race tanımsız davranıştır; n4861 ile aynı | doğru |
 | 97db927e | kod | 9 satır, ilki: `int sayac = 0;                        // paylaşılan` | Yorum doğru. Testte 200000, 102992 ve 100000 çıktı; ThreadSanitizer data race bildirdi. | uygun |
 | 0db35d58 | cümle | `++sayac` tek bir işlem gibi görünür ama üç adımdır: oku, artır, yaz. | [expr.pre.incr]/1 (x += 1), [expr.ass]/6: okuma, toplama, yazma; atomik değil | doğru |
@@ -76,7 +76,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 3eec38d1 | cümle | Burada hiçbir data race yoktur; her erişim senkronize. | [thread.mutex.requirements.mutex.general]/8, /24 (iki çağrı da kilitli varsayımıyla) | doğru |
 | 6642f8fa | cümle | Yine de program yanlıştır, çünkü denetim ile işlem arasındaki boşlukta durum değişebilir. | [thread.mutex.class]/1: iki çağrı arasında kilit bırakılır, başka iş parçacığı alabilir | doğru |
 | 7feead71 | cümle | Tersi de mümkündür: senkronize olmayan bir erişimin mantıksal sonucu doğru çıkabilir ama yine de data race vardır ve program tanımsız davranıştadır. | [intro.races]/21 | doğru |
-| 1641db73 | cümle | **Kural: data race her zaman hatadır; yarış koşulu bazen kabul edilebilir.** | İlk yarısı doğru ([intro.races]/21). İkinci yarısı aynı başlıktaki tanımla çelişiyor: yarış koşulu 'programın doğruluğunun zamanlamaya bağlı olması' ve 'bir mantık hatası' diye tanımlanmışken (b0036878, 9f37703a) burada 'bazen kabul edilebilir' deniyor; hangi durumda ve neden kabul edilebileceği hiçbir yerde söylenmiyor. Verilen örnek de programı 'yanlış' diye niteliyor. | eksik |
+| d4b24b2a | cümle | **Kural: data race her zaman tanımsız davranıştır; yarış koşulu ise tek başına tanımsız davranış değildir, ama programın yanlış sonuç vermesine, kimi zaman da tanımsız davranışa yol açabilir.** İlki aşağıdaki stratejilerden biriyle, örneğin erişimleri senkronize ederek; ikincisi zamanlamaya bağlılığı kaldırarak, örneğin denetim ile işlemi tek kilit altında birleştirip araya başka bir iş parçacığının girmesini önleyerek giderilir. | [intro.races]/21: data race tanımsız davranıştır; yarış koşulu için çekirdek dilde böyle bir kural yoktur. Verilen giderme yolları doğru. | doğru |
 | 0fd9f89f | cümle | Data race'in belirtisi, başka etkenlerin yanında iş parçacıklarının hangi sırayla ilerlediğine göre de değişebilir. |  | uygun |
 | 23363a21 | cümle | Standart bu sırayı belirlemez; aynı program her çalıştırmada farklı davranabilir. | [intro.multithread.general]/1 notu (iç içe geçme), [intro.progress]/7-8: ilerleme sırası belirlenmez | doğru |
 | 2e09df35 | cümle | Bir program yıllarca sorunsuz çalışıp, farklı bir makinede veya farklı bir derleyici sürümüyle bozulabilir. |  | uygun |
@@ -85,7 +85,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 76180f7b | cümle | Çalışma anında erişimleri izleyen denetim araçları yardımcı olur ama garanti vermez; yalnızca o çalıştırmada gerçekleşen erişimleri görürler. | Araç adı verilmiyor; çalışan yolu gözlemekle sınırlı oldukları doğru. | uygun |
 | 79b6267c | cümle | Tanımdaki üç koşuldan **herhangi birini** kırmak yeterlidir. | [intro.races]/21: koşullar birlikte aranır | doğru |
 | 0654c6c0 | cümle | **Paylaşmayın.** Her iş parçacığı kendi verisiyle çalışsın; sonuçlar sonda birleştirilsin. | [intro.races]/2: çakışan erişim kalmaz. | uygun |
-| 984ce930 | cümle | Bu, üç stratejinin en hızlısı ve en güvenlisidir. | Hafif: Standart hız hakkında bir şey söylemez ve sıralama gerekçesiz, kesin yazılmış. İkinci strateji de (değişmeyen veriyi paylaşmak) senkronizasyon gerektirmez ve veriyi kopyalatmaz; 'üç stratejinin en hızlısı' her zaman doğru değildir. | gerçekleme |
+| 2ccc2fde | cümle | Çalışırken paylaşılan veri olmadığı için bu aşamada ne kilit gerekir ne de iş parçacıkları birbirini bekler; sonuçlar birleştirilmeden önce ise iş parçacıklarının bitmesi beklenmelidir. | [intro.races]/21: paylaşılan erişim yoksa data race olmaz; [thread.thread.member]/4: iş parçacığının bitişi join dönüşüyle senkronize olur. | doğru |
 | f350e0d3 | cümle | **Değiştirmeyin.** Paylaşılan veri `const` ise ve `mutable` eleman (bkz. Kısım 12.15) gibi yollarla gizlice yazılmıyorsa, bütün erişimler okuma olur ve ikinci koşul sağlanmaz. | [dcl.type.cv]/4 (const nesneyi değiştirmek tanımsız, mutable dışında), [intro.races]/2 | doğru |
 | 33a68f07 | cümle | Sabit veriyi kaç iş parçacığının okuduğunun önemi yoktur. | [intro.races]/2: iki okuma çakışmaz | doğru |
 | e3554ffd | cümle | Aksi belirtilmedikçe standart kütüphane fonksiyonları, başka iş parçacıklarının erişebildiği nesnelerden yalnızca `const` olmayan argümanları (üye fonksiyonlarda `this` dahil) üzerinden eriştiklerini değiştirebilir. | [res.on.data.races]/1, /3; n4861 ile aynı | doğru |
@@ -99,7 +99,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 124ac1b1 | atıf | Cilt I, Kısım 2.5 | 2.5 tanımsız davranış. | uygun |
 | 9b6910ab | atıf | Cilt I, Kısım 12.15 | 12.15 mutable. | uygun |
 | 7ef44fdc | atıf | Cilt II, Kısım 15 | 15.1 ve 15.8. | uygun |
-| 4f406043 | başlık | 27.2 Data race; Neden "yanlış sonuç" demek yetmiyor; Yarış koşulundan farkı; Neden test ederek bulunamaz; Üç kaçınma stratejisi | Hafif: data race, yarış koşulu (race condition) ve deadlock sözlüğe uygun. Ama tanımın üçüncü koşulunun dayandığı 'atomik' (atomic) ilk kez burada geçiyor; İngilizcesi verilmiyor, ne demek olduğu söylenmiyor (yalnızca ileri atıf var) ve sözlükte yok. | biçim |
+| 4f406043 | başlık | 27.2 Data race; Neden "yanlış sonuç" demek yetmiyor; Yarış koşulundan farkı; Neden test ederek bulunamaz; Üç kaçınma stratejisi | Giderildi: atomik İngilizcesiyle tanıtılıp kısaca açıklanıyor; sözlükte Cilt I 27.2 satırı var. | uygun |
 
 ## 27.3 `mutex` ve `lock_guard`
 
