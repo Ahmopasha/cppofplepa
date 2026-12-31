@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.6 Big-Three"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.6 Big-Three
@@ -15,5 +15,6 @@ yönetiyorsa kopyalaması da özel olmalıydı. Bu gözlem bir kurala dönüşü
 > fonksiyonundan **birini** yazmanız gerekiyorsa, muhtemelen **üçünü birden** yazmanız
 > gerekiyordur.
 
-Üçünden birini yazmanız, sınıfın derleyicinin varsayabileceğinden daha karmaşık bir şey
-yönettiği anlamına gelir. Diğer ikisinin varsayılan hâli de büyük ihtimalle yanlıştır.
+Üçünden birini yazmanız çoğunlukla sınıfın bir kaynak yönettiği anlamına gelir; o durumda
+diğer ikisinin varsayılan hâli de büyük ihtimalle yanlıştır. En sık karşılaşılan istisna,
+taban sınıfa yalnızca `virtual` olsun diye yazılan sonlandırıcı işlevdir (Kısım 17.7).

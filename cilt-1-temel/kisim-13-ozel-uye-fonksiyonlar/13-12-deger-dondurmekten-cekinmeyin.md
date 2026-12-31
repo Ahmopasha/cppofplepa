@@ -3,20 +3,22 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.12 Değer döndürmekten çekinmeyin"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.12 Değer döndürmekten çekinmeyin
 
-Sınıf türünden değer döndüren bir fonksiyon yazdığınızda, "burada bir kopyalama oluyor,
-optimize etmeliyim" diye düşünmeyin. Döndürülen ifade aynı türden bir PR-Value ise
-standart, C++17'den beri kopyalayan ya da taşıyan kurucu işlevin çağrılmamasını zorunlu
-kılar; dönüş değerinden yeni bir nesneye ilk değer verildiğinde de (`Myclass y = foo();`)
-kopya ya da taşıma olmaz. Fonksiyon gövdesinde tanımlanmış, dönüş türüyle aynı türden
-yerel (`static` olmayan) bir nesne döndürüldüğünde ise kopyalamanın elenmesine izin verir
-ama bunu zorunlu kılmaz; elenmezse önce taşıma denenir; taşıyan fonksiyon yoksa nesne
-kopyalanır (Kısım 13.7). Değerle alınmış bir parametre döndürüldüğünde eleme olmaz, ama
-yine önce taşıma denenir.
+Gövdesinde oluşturduğu bir nesneyi değerle döndüren bir fonksiyon yazdığınızda, "burada
+bir kopyalama oluyor, optimize etmeliyim" diye düşünmeyin. Döndürülen ifade aynı türden
+bir PR-Value ise standart, C++17'den beri kopyalayan ya da taşıyan kurucu işlevin
+çağrılmamasını zorunlu kılar; dönüş değerinden yeni bir nesneye ilk değer verildiğinde de
+(`Myclass y = foo();`) kopya ya da taşıma olmaz. Fonksiyon gövdesinde tanımlanmış, dönüş
+türüyle aynı türden yerel (`static` olmayan) bir nesne döndürüldüğünde ise kopyalamanın
+elenmesine izin verir ama bunu zorunlu kılmaz; elenmezse önce taşıma denenir; taşıyan
+fonksiyon yoksa nesne kopyalanır (Kısım 13.7). Değerle alınmış bir parametre
+döndürüldüğünde eleme olmaz, ama yine önce taşıma denenir. (Bir veri elemanı, global bir
+nesne ya da `static` yerel bir nesne değerle döndürülürken ise kopya gerçekten oluşur;
+Kısım 13.3.)
 
 Doğrusu budur:
 

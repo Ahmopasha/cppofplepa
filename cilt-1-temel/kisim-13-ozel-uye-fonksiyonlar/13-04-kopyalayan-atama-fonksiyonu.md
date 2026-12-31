@@ -3,13 +3,15 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.4 Kopyalayan atama fonksiyonu"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.4 Kopyalayan atama fonksiyonu
 
-Aynı türden nesneler birbirine atandığında çağrılır. Geri dönüş türü, zincirleme atamayı
-mümkün kılmak için sınıfın kendisine referanstır:
+Hayattaki bir nesneye aynı türden bir L-Value atandığında çağrılır (`const` olmayan
+bir R-Value atandığında, varsa taşıyan atama fonksiyonu seçilir; Kısım 13.7). Geri dönüş
+türü, zincirleme atamayı mümkün kılmak için sınıfın kendisine referanstır; gövde
+geleneksel olarak `return *this;` ile biter (Kısım 12.6). Bildirimi şöyledir:
 
 <!-- kod-baglam
 class Myclass {

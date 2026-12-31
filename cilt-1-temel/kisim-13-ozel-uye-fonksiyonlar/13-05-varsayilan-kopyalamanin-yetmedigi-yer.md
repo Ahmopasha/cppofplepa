@@ -3,13 +3,15 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.5 Varsayılan kopyalamanın yetmediği yer"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.5 Varsayılan kopyalamanın yetmediği yer
 
-Sınıfınız bir **kaynak** yönetiyorsa, yani veri elemanları arasında dinamik bellek
-adresi, dosya tanıtıcısı, soket gibi bir şey varsa, üye üye kopyalama yanlış sonuç verir.
+Sınıfınız bir **kaynak** yönetiyorsa, yani dinamik bellek, açık dosya, soket gibi bir
+şeyin geri verilmesinden doğrudan kendisi sorumluysa, üye üye kopyalama yanlış sonuç
+verir. (Başkasının yönettiği bir nesneyi yalnızca gösteren bir gösterici elemanında ise
+üye üye kopyalama doğrudur.)
 
 ```cpp
 class Yazi {

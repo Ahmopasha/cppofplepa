@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.11 Sık yapılan hatalar"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.11 Sık yapılan hatalar
@@ -21,8 +21,8 @@ fonksiyonu, önce eski kaynağı serbest bırakıp sonra yenisini kopyalıyorsa,
 durumunda kendi kaynağını serbest bırakıp ardından serbest bırakılmış bellekten
 kopyalamaya çalışır; bu tanımsız davranıştır.
 
-**Taşıyan fonksiyonda kaynağı devralınmış nesneyi kaynağın sahibi olarak bırakmak.** Kısım
-13.7'de anlatıldı; çift serbest bırakmaya yol açar.
+**Taşıyan fonksiyonda kaynağı devralınmış nesneyi kaynağın sahibi olarak bırakmak.**
+Kısım 13.7'de anlatıldı; **çift serbest bırakmaya** *(double free)* yol açar.
 
 **Big-Five'ı ezberleyip Rule of Zero'yu atlamak.** Beş fonksiyonu doğru yazabiliyor olmak,
 onları yazmanız gerektiği anlamına gelmez.

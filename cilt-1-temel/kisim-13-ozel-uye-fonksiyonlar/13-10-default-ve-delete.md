@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.10 `= default` ve `= delete`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.10 `= default` ve `= delete`
@@ -18,8 +18,9 @@ public:
 };
 ```
 
-Bir fonksiyonun **hiç olmamasını** istiyorsanız `= delete` kullanılır. Silinmiş bir
-fonksiyonu çağırmak sentaks hatasıdır:
+Bir fonksiyonun **çağrılmasını yasaklamak** istiyorsanız `= delete` kullanılır. `= delete`
+ile bildirilmiş bir fonksiyon yok sayılmaz: *overload resolution*'a katılır, seçilirse
+çağrı sentaks hatasıdır:
 
 ```cpp
 class Myclass {

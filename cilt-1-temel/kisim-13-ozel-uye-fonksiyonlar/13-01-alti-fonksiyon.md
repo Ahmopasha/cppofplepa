@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.1 Altı fonksiyon"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.1 Altı fonksiyon
@@ -15,8 +15,8 @@ fonksiyon vardır; bunlara **özel üye fonksiyonlar** *(special member function
 |---|---|
 | Varsayılan kurucu işlev | Argümansız nesne oluşturulurken |
 | Sonlandırıcı işlev | Nesnenin hayatı biterken |
-| Kopyalayan kurucu işlev | Aynı türden bir nesneden **hayata gelirken** |
-| Kopyalayan atama fonksiyonu | Hayattaki bir nesneye aynı türden atama yapılırken |
+| **Kopyalayan kurucu işlev** *(copy constructor)* | Aynı türden bir nesneden **hayata gelirken** |
+| **Kopyalayan atama fonksiyonu** *(copy assignment operator)* | Hayattaki bir nesneye aynı türden atama yapılırken |
 | Taşıyan kurucu işlev | Kaynağı devralınacak bir nesneden hayata gelirken |
 | Taşıyan atama fonksiyonu | Hayattaki bir nesneye kaynak devralınarak atanırken |
 
