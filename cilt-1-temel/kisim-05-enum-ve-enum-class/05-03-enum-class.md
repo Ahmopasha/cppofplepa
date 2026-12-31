@@ -3,12 +3,13 @@ cilt: "I — Temel"
 kisim: "5 — `enum` ve `enum class`"
 baslik: "5.3 `enum class`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 5.3 `enum class`
 
-C++11 üç sorunu birden çözmek için **kapsamlandırılmış** `enum` türlerini ekledi.
+C++11 üç sorunu birden çözmek için **kapsamlandırılmış `enum`** *(scoped enumeration)*
+türlerini ekledi.
 
 ```cpp
 enum class Renk { Kirmizi, Yesil, Mavi };
@@ -21,8 +22,8 @@ isim seçimi yanıltıcıdır. `enum struct` yazımı da aynı anlama gelir.
 
 Üç sorun da çözülür:
 
-**Sabitler kendi kapsamlarındadır.** `Renk::Kirmizi` ile `Meyve::Kirmizi` bir arada
-bulunabilir.
+**Numaralandırıcılar yalnızca kendi kapsamlarındadır.** `Renk::Kirmizi` ile
+`Meyve::Kirmizi` bir arada bulunabilir.
 
 **Tamsayı türlerine örtülü dönüşüm yoktur.** Gerçekten istiyorsanız `static_cast` (Kısım
 10.2) ile açıkça dönüştürürsünüz:

@@ -3,13 +3,17 @@ cilt: "I — Temel"
 kisim: "5 — `enum` ve `enum class`"
 baslik: "5.2 Kapsamlandırılmamış `enum`'un üç sorunu"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 5.2 Kapsamlandırılmamış `enum`'un üç sorunu
 
-**Birinci sorun: numaralandırma sabitlerinin ayrı bir kapsamı yoktur.** Sabitler, `enum`
-türünün bildirildiği kapsama sızar.
+`class` ya da `struct` yazılmadan, yalnızca `enum` ile bildirilen türlere
+**kapsamlandırılmamış** `enum` denir (Kısım 1.8). Üç sorunları vardır.
+
+**Birinci sorun: numaralandırıcılar dıştaki kapsama sızar.** `Renk::Kirmizi` yazılabilir,
+ama `Kirmizi` adı `enum` türünün bildirildiği kapsama da girer ve oradaki aynı adlı
+isimlerle çakışabilir.
 
 ```cpp
 enum Renk  { Kirmizi, Yesil, Mavi };
@@ -34,10 +38,10 @@ ileride kaldırılabileceğini bildirir. Tamsayıyla karşılaştırma (`Kirmizi
 tamsayıya dönüşüm ise artık önerilmeyenler arasında değildir.
 
 **Üçüncü sorun: temel tür belirtilmezse seçim gerçeklemeye kalır.** Kapsamlandırılmamış
-bir `enum`'un temel türünü belirtmezseniz, bütün sabitleri tutabilen bir tamsayı türünü
-gerçekleme seçer: temel tür gerçeklemeye bağlıdır, `sizeof` değeri de bu seçime göre
-değişir. Böyle bir `enum` ileri bildirilemez de (Kısım 2.6), çünkü temel türü ancak tanımı
-görülünce belli olur:
+bir `enum`'un temel türünü belirtmezseniz, bütün numaralandırıcıların değerlerini
+tutabilen bir tamsayı türünü gerçekleme seçer: temel tür gerçeklemeye bağlıdır, `sizeof`
+değeri de bu seçime göre değişir. Böyle bir `enum` ileri bildirilemez de (Kısım 2.6),
+çünkü temel türü ancak tanımı görülünce belli olur:
 
 ```cpp
 enum Renk;            // sentaks hatası: temel tür bilinmiyor

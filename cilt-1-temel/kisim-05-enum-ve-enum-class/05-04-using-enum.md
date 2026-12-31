@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "5 — `enum` ve `enum class`"
 baslik: "5.4 `using enum`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 5.4 `using enum`
@@ -26,8 +26,8 @@ void yazdir(Renk r)
 }
 ```
 
-Sabitler yalnızca o kapsamda nitelenmeden kullanılabilir; `enum class`'ın sağladığı
-diğer güvenceler korunur.
+Numaralandırıcılar yalnızca o kapsamda nitelenmeden kullanılabilir; `enum class`'ın
+sağladığı diğer güvenceler korunur.
 
 Kapsamlandırılmış bir `enum`'un numaralandırıcıları kendi kapsamı (Kısım 2.2) dışında
 nitelenerek kullanılır. C++20'den itibaren `using enum` bildirimiyle bir kapsamda toplu

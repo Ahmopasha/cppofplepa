@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "5 — `enum` ve `enum class`"
 baslik: "5.1 Numaralandırma türleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 5.1 Numaralandırma türleri
@@ -15,8 +15,8 @@ tanımlar.
 enum Renk { Kirmizi, Yesil, Mavi };
 ```
 
-Değerler varsayılan olarak sıfırdan başlar ve birer artar. İstediğiniz sabite değer
-verebilirsiniz; sonrakiler oradan devam eder.
+Değerler varsayılan olarak sıfırdan başlar ve birer artar. İstediğiniz numaralandırıcıya
+değer verebilirsiniz; sonrakiler oradan devam eder.
 
 ```cpp
 /*
