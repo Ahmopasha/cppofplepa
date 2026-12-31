@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-19-20)
 
@@ -55,8 +55,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 10c84602 | cümle | `at` ise `size()` ve ötesi için `std::out_of_range` gönderir. | [string.access]: at, pos >= size() ise out_of_range | doğru |
 | 84339999 | cümle | Birleştirme `+` ve `+=` ile yapılır. | [string.op.plus], [string.op.append] | doğru |
 | 60ef7df4 | cümle | **Bir `std::string`, başka bir `std::string` ile ya da sonunda boş karakter bulunan bir karakter dizisiyle karşılaştırılabilir.** Böyle bir diziye **C yazısı** *(null-terminated string)* denir (Kısım 20.1). | [string.cmp]/1, [string.syn]: basic_string ile basic_string ve const charT*; C yazısı terimi sözlükte 20.2 | doğru |
-| 8333f2f3 | cümle | Karşılaştırma karakter karakter, sözlük sırasıyla yapılır; biri ötekinin baş kısmıysa kısa olan küçüktür. | Hafif: "sözlük sırası"nın karakter değerlerine dayandığı söylenmiyor. char_traits<char>::lt karakterleri unsigned char değerleriyle karşılaştırır ([char.traits.specializations.char]/2, [string.view.ops] compare); test: "Zeynep" < "ahmet" true, UTF-8 "ç" < "d" false. Okur gerçek sözlük sırası bekler. Baş kısım kuralı doğru | eksik |
-| 63d880fc | cümle | Standart bu karşılaştırmalar için global `operator==` ve `operator<=>` fonksiyonları bildirir; `!=` ve dört sıralama operatörü (`<`, `<=`, `>`, `>=`) ve C yazısının sol işlenen olduğu karşılaştırmalar C++20'den itibaren bunlar kullanılarak yeniden yazılır; C yazısı soldaysa işlenenlerin yeri de değiştirilir (Kısım 14.5). | Hafif: İddia doğru ([string.syn], [string.cmp], [over.match.oper]/3.4, n4950 /9-10), ama "işlenen" kitabın yerleşik karşılığı değil: atıf verilen 14.5 ile 14.2 ve 14.3 aynı kavrama "operand" diyor, "işlenen" burada tanıtılmadan kullanılıyor | biçim |
+| fae8a873 | cümle | Karşılaştırma karakter karakter, karakterlerin `unsigned char` olarak sayısal değerleriyle yapılır; biri ötekinin baş kısmıysa kısa olan küçüktür. | [string.cmp]/1, [string.view.ops] compare ve [char.traits.specializations.char]/2 (eq ve lt unsigned char için == ve < gibidir; eşitse uzunluk belirler); N4861 ve N4950 aynı. Test: "\x7f" < "\xff" iki derleyicide de doğru. | doğru |
+| 6428d4ce | cümle | Bu, bir dilin alfabe sırası değildir: örneğin ASCII kodlamasında bütün büyük harfler küçük harflerden önce gelir. | Sıra unsigned char değerlerine göredir ([char.traits.specializations.char]/2); ASCII'de A-Z 65-90, a-z 97-122. Kodlama örnek olarak ve adıyla anılmış. | doğru |
+| 064a1fa1 | cümle | Standart bu karşılaştırmalar için global `operator==` ve `operator<=>` fonksiyonları bildirir; `!=` ve dört sıralama operatörü (`<`, `<=`, `>`, `>=`) ve C yazısının sol operand olduğu karşılaştırmalar C++20'den itibaren bunlar kullanılarak yeniden yazılır; C yazısı soldaysa operandların yeri de değiştirilir (Kısım 14.3 ve 14.5; Cilt II, Kısım 16.4). | [string.cmp]: yalnızca == ve <=>, ikişer biçimle, sağda const charT*; yeniden yazma ve ters sıra [over.match.oper]/3.4 (N4861 ve N4950). "Global", 14.3 ve 23.2'deki gibi üye olmayan anlamında. | doğru |
 | b9f3e843 | cümle | `operator==` ve `operator<=>`'nin ikişer *overload*'u vardır: biri iki `std::string`, öteki solda `std::string`, sağda C yazısı alır. | [string.syn], [string.cmp]: ikişer imza, (basic_string, basic_string) ve (basic_string, const charT*); n4950'de de aynı | doğru |
 | df0c13c7 | cümle | `==`, `!=`, `<`, `<=`, `>`, `>=` ifadelerinin sonucu `bool`'dur. | [string.cmp]: operator== bool döndürür; [over.match.oper] (n4861 /8-9, n4950 /9-10): (x <=> y) @ 0 ve !(x == y); static_assert ile sınandı | doğru |
 | f0ff476b | cümle | Bir karakterle karşılaştırma için fonksiyon yoktur: | [string.syn]: charT alan karşılaştırma yok; s == 'm' iki derleyicide ve iki standartta sentaks hatası | doğru |
@@ -67,7 +68,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | b66fe7b2 | atıf | Cilt I, Kısım 22 | 22.4 sınıf şablonlarını anlatıyor | uygun |
 | 2190714c | atıf | Cilt I, Kısım 20.3 | 20.3 npos'u size_type türünden diye anlatıyor | uygun |
 | c1444d24 | atıf | Cilt I, Kısım 20.1 | 20.1 sonunda boş karakter bulunan dizileri anlatıyor | uygun |
-| ba6fff6b | atıf | Cilt I, Kısım 14.5 | Hafif: Atıf "işlenenlerin yeri de değiştirilir" sözünün hemen ardında, ama 14.5 yalnızca != ve sıralama ifadelerinin yeniden yazıldığını söylüyor; operandların yer değiştirmesi orada yok. Bu, 14.3'ün Standart Notu'nda (==, != için) ve Cilt II 16.4'te (<=> için) anlatılıyor | sorun |
+| 085e0da3 | atıf | Cilt I, Kısım 14.3 | 14.3'ün Standart Notu == ve != ifadelerinde operandların yer değiştirmesini anlatıyor. | uygun |
+| ba6fff6b | atıf | Cilt I, Kısım 14.5 | Giderilmiş: atıf artık "Kısım 14.3 ve 14.5; Cilt II, Kısım 16.4". Yeniden yazma 14.5'te, operandların yer değiştirmesi 14.3'te (==, !=) ve Cilt II 16.4'te (<=>) anlatılıyor. | uygun |
+| 1cacfb05 | atıf | Cilt II, Kısım 16.4 | Cilt II 16.4 <=> ile yeniden yazmayı, != için == kullanımını ve ters çevrilmiş adayları anlatıyor. | uygun |
 | 413a79c6 | başlık | 20.2 Oluşturma ve temel işlemler | C yazısı ilk geçtiği yerde İngilizcesiyle tanıtılmış, sözlükte var ("işlenen" için 63d880fc) | uygun |
 
 ## 20.3 Arama ve `npos`
@@ -76,13 +79,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 98cd22c7 | cümle | `find` ailesi, aranan şeyin indisini döndürür. | Hafif: Birden çok eşleşmede hangi indisin verildiği ve "aranan şey"in altı fonksiyonda aynı olmadığı söylenmiyor. find/rfind bütün yazıyı arar (en küçük/en büyük konum); find_first_of/find_last_of verilen karakterlerden herhangi birini, _not_of biçimleri verilenlerin dışında bir karakteri arar ([string.view.find]). Tek örnek find("abc") olduğundan okur find_first_of("abc")'yi "abc"nin ilk geçtiği yer sanabilir; test: "xxbyyabc"de find 5, find_first_of 2 | eksik |
+| f224fe29 | cümle | `find`, aranan yazının ya da karakterin ilk geçtiği yerin indisini döndürür. | [string.find]/1-3 ve [string.view.find]/3-5: koşulları sağlayan en küçük konum (varsayılan pos 0); N4861 ve N4950 aynı. | doğru |
 | 0215e141 | cümle | Bulamazsa `std::string::npos` döndürür. | [string.find], [string.view.find]: konum bulunamazsa npos. LWG 4259 yalnızca size_type'ı size_t olmayan türleri etkiler, std::string'i değil | doğru |
 | cb5acb50 | kod | 4 satır, ilki: `auto i = s.find("abc");` |  | uygun |
 | ed0166e1 | cümle | `npos`, `std::string::size_type` türünden temsil edilebilen en büyük değerdir. | [basic.string] özeti: npos = -1, size_type'a dönüşünce en büyük değer ([conv.integral]/3); n4950'de constexpr size_type(-1), değer aynı; static_assert ile sınandı | doğru |
-| 0dbec951 | cümle | **İşaretsiz bir türdür**; `-1` ile karşılaştırmayın, `int` değişkene atamayın. | Hafif: Özne yanlış: npos bir tür değil, işaretsiz size_type türünden bir sabittir ([basic.string] özeti: static const size_type npos). "İşaretsiz bir türdür" sözü bir önceki cümlenin öznesi olan npos'a bağlanıyor. Öğütler yerinde | düzeltilmeli |
+| 687e5f6d | cümle | Bu tür **işaretsizdir**; değeri `-1` ile karşılaştırmayın, `int` değişkene atamayın. | [basic.string]: size_type allocator_traits'ten gelir, std::string için std::size_t, yani işaretsizdir; npos size_type(-1). Kalanı öğüt. | doğru |
 | 28c3c891 | kod | 2 satır, ilki: `int i = s.find("abc");     // yanlış — npos int'e sığmaz` | npos int ile temsil edilemez; dönüşüm geçerlidir, sentaks hatası olduğu söylenmiyor ([conv.integral]/3) | uygun |
-| 46fbc413 | cümle | Diğer arama fonksiyonları: `rfind`, `find_first_of`, `find_last_of`, `find_first_not_of`, `find_last_not_of`. | [string.find]/1: altı fonksiyonun tam listesi; C++23'ün contains'i bool döndürür. Aralarındaki fark için 98cd22c7 | doğru |
+| 5714ae54 | cümle | Öteki arama fonksiyonları da bulamadıklarında `npos` döndürür: | [string.view.find]/8, 11, 14, 17, 20: beş fonksiyon da bulamazsa npos döndürür; test edildi. | doğru |
+| b5c83a3c | cümle | `rfind`, aranan yazının ya da karakterin **son** geçtiği yeri bulur. | [string.view.find]/6-8: koşulları sağlayan en büyük konum (varsayılan pos npos). | doğru |
+| df1e3f9c | cümle | `find_first_of` ve `find_last_of`, sırasıyla, verilen karakterlerden **herhangi birinin** ilk ve son geçtiği yeri bulur. | [string.view.find]/9-14: str'nin herhangi bir elemanına eşit karakterin en küçük ve en büyük konumu. | doğru |
+| 135c004f | cümle | `find_first_not_of` ve `find_last_not_of`, sırasıyla, verilen karakterlerin **dışında** kalan ilk ve son karakterin yerini bulur. | [string.view.find]/15-20: str'nin hiçbir elemanına eşit olmayan karakterin en küçük ve en büyük konumu. | doğru |
+| ece22801 | cümle | `"xxbyyabc"` yazısında `find("abc")` bu yüzden 5, `find_first_of("abc")` ise 2 döndürür. | [string.view.find]/3-5 ve 9-11; iki derleyicide C++20 ve C++23 ile çalıştırıldı: find 5, find_first_of 2. | doğru |
 | 493e782d | başlık | 20.3 Arama ve `npos` |  | uygun |
 
 ## 20.4 Değiştirme işlemleri
@@ -91,7 +98,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 185f00e5 | kod | 7 satır, ilki: `s.append("ek");` | Hafif: substr satırının yorumunda kütüphane adı öneksiz ("yeni bir string döndürür"); BAKIM.md kod yorumlarında da std:: ister, Cilt II 11.2 aynı şeyi "yeni bir std::string" diye yazıyor. Çağrılar doğru, sırayla çalıştırıldı | biçim |
+| 61a79766 | kod | 7 satır, ilki: `s.append("ek");` | [string.append], [string.insert], [string.erase], [string.replace], [string.substr] ile uyumlu; iki derleyicide C++20 ve C++23 ile derlendi, çalıştırıldı. Yalnızca substr sonucu kullanılmadığı için uyarı var. | uygun |
 | 73114b51 | cümle | `substr` dışındakiler nesnenin kendisini değiştirir. | [string.append], [string.insert], [string.erase], [string.replace], [string.substr]. C++23'te substr'ın && biçimi R-Value yazıyı değiştirebilir (P2438R2; test: libc++ ile std::move(m).substr sonrası m boş), ama bloktaki s L-Value olduğundan const& biçimi seçilir; cümle C++23'te de doğru | doğru |
 | 23f1c3c5 | cümle | `insert` ve `erase`'in iteratör alan biçimleri ve `std::string`'in bir kap olarak kullanımı Kısım 23.24'te anlatılıyor. | 23.24 ikisini de anlatıyor; iteratör ve kap için ileri atıf verilmiş | uygun |
 | b4f17c99 | atıf | Cilt I, Kısım 23.24 |  | uygun |

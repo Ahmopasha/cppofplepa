@@ -3,12 +3,13 @@ cilt: "I — Temel"
 kisim: "20 — `std::string`"
 baslik: "20.3 Arama ve `npos`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 20.3 Arama ve `npos`
 
-`find` ailesi, aranan şeyin indisini döndürür. Bulamazsa `std::string::npos` döndürür.
+`find`, aranan yazının ya da karakterin ilk geçtiği yerin indisini döndürür. Bulamazsa
+`std::string::npos` döndürür.
 
 ```cpp
 auto i = s.find("abc");
@@ -18,8 +19,8 @@ if (i != std::string::npos) {
 }
 ```
 
-`npos`, `std::string::size_type` türünden temsil edilebilen en büyük değerdir.
-**İşaretsiz bir türdür**; `-1` ile karşılaştırmayın, `int` değişkene atamayın.
+`npos`, `std::string::size_type` türünden temsil edilebilen en büyük değerdir. Bu tür
+**işaretsizdir**; değeri `-1` ile karşılaştırmayın, `int` değişkene atamayın.
 
 <!-- kod: satir-satir -->
 <!-- kod-baglam
@@ -33,5 +34,12 @@ int i = s.find("abc");     // yanlış — npos int'e sığmaz
 auto i = s.find("abc");    // doğru
 ```
 
-Diğer arama fonksiyonları: `rfind`, `find_first_of`, `find_last_of`, `find_first_not_of`,
-`find_last_not_of`.
+Öteki arama fonksiyonları da bulamadıklarında `npos` döndürür:
+
+- `rfind`, aranan yazının ya da karakterin **son** geçtiği yeri bulur.
+- `find_first_of` ve `find_last_of`, sırasıyla, verilen karakterlerden **herhangi
+  birinin** ilk ve son geçtiği yeri bulur.
+- `find_first_not_of` ve `find_last_not_of`, sırasıyla, verilen karakterlerin **dışında**
+  kalan ilk ve son karakterin yerini bulur.
+
+`"xxbyyabc"` yazısında `find("abc")` bu yüzden 5, `find_first_of("abc")` ise 2 döndürür.
