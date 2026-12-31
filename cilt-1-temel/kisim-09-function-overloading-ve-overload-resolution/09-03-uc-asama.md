@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.3 Üç aşama"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 9.3 Üç aşama
@@ -11,8 +11,9 @@ son_kontrol: "2026-11 (C++20)"
 Bir fonksiyon çağrısı şu sırayla çözülür (Kısım 2.3):
 
 1. **İsim arama** — isim hangi kapsamda bulunursa, o kapsamda çağrı noktasında görünen
-   aynı isimli bütün fonksiyonlar listelenir; argümana bağlı arama listeye ek adaylar
-   getirebilir (Kısım 16.5). Parametrelerine ve geri dönüş türlerine bakılmaz.
+   aynı isimli bütün fonksiyonlar listelenir; **argümana bağlı isim arama**
+   *(argument-dependent name lookup, ADL)* listeye ek adaylar getirebilir (Kısım 16.5).
+   Parametrelerine ve geri dönüş türlerine bakılmaz.
 2. ***Overload resolution*** — listeden en iyi eşleşen fonksiyon seçilir (Kısım 9.4–9.7).
 3. **Erişim kontrolü** — seçilen fonksiyona erişim hakkı var mı bakılır.
 

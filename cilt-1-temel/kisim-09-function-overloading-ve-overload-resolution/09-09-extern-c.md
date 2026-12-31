@@ -11,7 +11,7 @@ son_kontrol: "2026-12 (C++20)"
 Standart, isimlerin bağlayıcıya nasıl aktarılacağını söylemez; bunun yerine dil
 bağlantısını (Kısım 1.10) tanımlar. Gerçeklemeler, *overload* edilmiş fonksiyonları
 bağlayıcıda ayırt edebilmek için C++ fonksiyon isimlerini genellikle imzayla birlikte
-kodlar; buna *name mangling* denir. C'de *function overloading* olmadığı için böyle bir
+kodlar; buna **name mangling** denir. C'de *function overloading* olmadığı için böyle bir
 kodlamaya gerek yoktur.
 
 C ile yazılmış bir kütüphanenin fonksiyonları C++ tarafında C dil bağlantısıyla

@@ -3,10 +3,13 @@ cilt: "I — Temel"
 kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.2 İmza neyi içerir"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 9.2 İmza neyi içerir
+
+Derleyicinin bir fonksiyonu ötekilerden ayırt ederken baktığı özelliklerin bütününe
+**imza** *(signature)* denir:
 
 | İmzanın parçası | İmzanın parçası değil |
 |---|---|
@@ -14,6 +17,7 @@ son_kontrol: "2026-11 (C++20)"
 | Parametre türleri ve sırası | Parametre isimleri |
 | Üye fonksiyonlarda `const`luk (Kısım 12.7) | Değer parametrelerdeki üst düzey `const` |
 | Üye fonksiyonlarda referans niteleyicisi (Cilt II, Kısım 16.2) | Varsayılan argümanlar |
+| Varsa sondaki `requires` cümlesi (Cilt II, Kısım 7.2) | |
 
 Geri dönüş türünün imzaya dahil olmaması önemlidir:
 

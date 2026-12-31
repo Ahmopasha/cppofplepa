@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.6 Standart dönüşümlerin içindeki sıra"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 9.6 Standart dönüşümlerin içindeki sıra
@@ -20,15 +20,15 @@ tam uyum sayılır.
 
 **Yükseltme** *(promotion)* — başlıcaları: `int`'ten küçük tamsayı türlerinin (`char`,
 `short`, `unsigned char` …) ve `bool`'un `int`'e (değerleri `int`'e sığmıyorsa
-`unsigned int`'e) dönüşmesi; kayan noktalı türlerde yalnızca `float` → `double`;
+`unsigned int`'e) dönüşmesi; gerçek sayı türlerinde yalnızca `float` → `double`;
 `wchar_t`, `char8_t`, `char16_t`, `char32_t` değerlerini temsil edebilen ilk tamsayı
 türüne (`int`, `unsigned int`, `long` …) yükseltilir; kapsamlandırılmamış
 numaralandırmalar (Kısım 5) da bir tamsayı türüne yükseltilir: temel türü belirtilmemişse
 aynı kuralla, belirtilmişse o türe (ve o türün yükseltildiği türe).
 
-**Sıradan dönüşüm** — tam uyum ya da yükseltme sayılmayan diğer standart dönüşümler: `int`
-→ `double`, `double` → `int`, `int` → `bool`, türetilmiş sınıf göstericisinden taban sınıf
-göstericisine dönüşüm (Kısım 17).
+**Sıradan dönüşüm** *(conversion)* — tam uyum ya da yükseltme sayılmayan diğer standart
+dönüşümler: `int` → `double`, `double` → `int`, `int` → `bool`, türemiş sınıf
+göstericisinden taban sınıf göstericisine dönüşüm (Kısım 17).
 
 Pratikte en sık karşılaşılan sürpriz, `0`'ın hem tamsayı hem gösterici bağlamına
 uyabilmesidir: `func(int)` ile `func(char*)` varken `func(0)` `int` *overload*'unu seçer
