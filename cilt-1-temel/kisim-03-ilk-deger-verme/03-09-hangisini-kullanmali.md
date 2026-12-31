@@ -8,8 +8,8 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 3.9 Hangisini kullanmalı
 
-> **Varsayılan tercihiniz küme parantezi olsun.** Daraltıcı dönüşümü engeller, most
-> vexing parse'tan korur, ve bütün türler için aynı biçimde çalışır.
+> **Varsayılan tercihiniz küme parantezi olsun.** Daraltıcı dönüşümü engeller, en can
+> sıkıcı ayrıştırmadan korur ve bütün türler için aynı biçimde çalışır.
 
 İki istisnası vardır.
 

@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-02-03)
 
@@ -34,12 +34,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ca0dfbbf | cümle | Aralarındaki farklar çoğu zaman önemsiz görünür ama bazı durumlarda davranış değişir. | 3.5, 3.7 ve 3.9'daki farklarla uyumlu. | uygun |
 | 2e720458 | kod | 5 satır, ilki: `int x;              // default-initialization` | Beş yazımın adları doğru: [dcl.init.general]/12, /14, /15; [dcl.init.list]/1, /3.11. Aynı adların yinelenmesi seçenek listesi olarak okunuyor; tek tek derlendi (C++20/23, iki derleyici). | uygun |
 | 7ce3266a | cümle | Eşittir ile küme parantezi birlikte de yazılabilir: `Myclass mx = {10};`. | [dcl.init.general]/1 sözdizimi (= braced-init-list); derlendi. | doğru |
-| d0da32f1 | cümle | Bu yazıma *copy-list-initialization* denir. | [dcl.init.list]/1. | doğru |
-| a196848c | cümle | Küme parantezinin kuralları (Kısım 3.7, 3.9) ona da uygulanır; seçilen kurucu işlev `explicit` ise sentaks hatasıdır (Kısım 3.5). | [dcl.init.list]/3, /7 (daraltma iki biçimde de) ve [over.match.list]/1: copy-list-initialization'da explicit kurucu işlev seçilirse ill-formed; n4861 aynı. CWG2856 (DR) bunu boş listede de doğruluyor. Olumsuz test hata verdi. | doğru |
+| a0a1e65d | cümle | Bu yazıma **copy-list-initialization** denir. | [dcl.init.list]/1: copy-initialization bağlamındaki liste ile ilk değer verme copy-list-initialization adını alır (n4861 ve n4950 aynı). | doğru |
+| 2b906f2e | cümle | Küme parantezinin kuralları (Kısım 3.7, 3.9) ona da uygulanır; seçilen **kurucu işlev** *(constructor)* (Kısım 12.8) `explicit` ise sentaks hatasıdır (Kısım 3.5). | [dcl.init.list]/3 iki yazıma da aynı kuralları uygular; [over.match.list]/1: copy-list-initialization explicit kurucu işlev seçerse sentaks hatasıdır. Test: iki derleyici, iki sürüm. | doğru |
 | 8c4fd8d1 | atıf | Cilt I, Kısım 3.7 | 3.7 daraltıcı dönüşümü anlatıyor. | uygun |
 | fbf51841 | atıf | Cilt I, Kısım 3.9 | 3.9 std::initializer_list önceliğini anlatıyor. | uygun |
+| 9519daae | atıf | Cilt I, Kısım 12.8 | 12.8 kurucu işlevi tanımlıyor ve İngilizcesini veriyor. | uygun |
 | 0843ddd5 | atıf | Cilt I, Kısım 3.5 | 3.5 explicit kurucu işlevi anlatıyor. | uygun |
-| 78daf873 | başlık | 3.1 Beş biçim | Hafif: default-, value-, direct-, copy-, direct-list- ve copy-list-initialization terimleri ilk kez bu dosyada geçiyor ve kitapta sonra da kullanılıyor (I 12.10, 15.2, 17.12, 23.8; II 11.7), ama terim_sozlugu.md'de hiçbiri yok (çevrilmeyen terim olarak da). BAKIM.md her yeni terimin sözlüğe eklenmesini istiyor. Ayrıca "kurucu işlev" tek başına ilk kez burada geçiyor; İngilizcesi ve 12.8'e atıf yok (atıf 3.2'de geliyor). | sorun |
+| 78daf873 | başlık | 3.1 Beş biçim | Altı ilk değer verme terimi ve kurucu işlev (Cilt I 3.1) sözlükte. Kurucu işlev burada İngilizcesiyle ve 12.8 atfıyla tanıtılıyor. | uygun |
 
 ## 3.2 Default-initialization
 
@@ -48,14 +49,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 0e9a00a7 | cümle | İlk değer verme ifadesi hiç yazılmaz. | [dcl.init.general]/12: ilk değer verme ifadesi yoksa default-initialize edilir (n4861 [dcl.init]/12 aynı). | doğru |
-| 3534be1e | cümle | Yerleşik türlerde sonuç ömür kategorisine bağlıdır. | Hafif: İddia doğru ([basic.indet]/1, [basic.start.static]/2), ama "ömür kategorisi" kitapta ilk kez burada geçiyor; ne açıklanıyor, ne İngilizcesi (storage duration) veriliyor, ne de tanımlandığı Kısım 15.1'e atıf var. | biçim |
-| 6c7f1eca | cümle | **Otomatik ömürlü** değişkenler çöp değer tutar; o değeri okumak tanımsız davranıştır. | [dcl.init.general]/7.3, [basic.indet]/1–2; n4861 aynı. /2'deki istisna yalnızca unsigned char ve std::byte değerinin yine o türlere aktarılması gibi birkaç kullanım içindir; değer kullanıldığı anda yine tanımsızdır, sadeleştirme yanıltmıyor. C++26'daki değişiklik kusur raporu değil, kapsam dışı. | doğru |
+| 031e3313 | cümle | Yerleşik türlerde sonuç, değişkenin **ömür kategorisine** *(storage duration)* bağlıdır (Kısım 15.1). | [dcl.init.general]/7.3 ve /12, [basic.indet]/1: ilk değer verilmez, otomatik ömürlüde değer belirsiz kalır; [basic.start.static]/2: statik ömürlü önce sıfırlanır. | doğru |
+| fec08c74 | cümle | **Otomatik ömürlü** değişkenler **belirsiz değer** *(indeterminate value)*, yaygın adıyla çöp değer tutar; o değeri okumak, `unsigned char`, `std::byte` ve işaretsiz olduğu gerçeklemelerde `char` için tanınan dar istisnalar dışında, tanımsız davranıştır. | [basic.indet]/1-2 istisnayı unsigned ordinary character type ve std::byte ile sınırlar; [basic.fundamental]/7: char işaretsiz seçilmişse bu kümededir. n4861 ve n4950 aynı. | doğru |
 | f43314f1 | cümle | **Statik ömürlü** değişkenler ise önce sıfırlanır. | [basic.start.static]/2: sabit ilk değer verme yapılmıyorsa statik ömürlü değişken sıfırla ilk değer alır; n4861 aynı. | doğru |
 | d41d5a18 | kod | 6 satır, ilki: `int g;              // global — 0` | [basic.start.static]/2, [basic.indet]/2; yorumlar doğru. | uygun |
-| e3a07982 | cümle | Sınıf türlerinde varsayılan kurucu işlev (Kısım 12.8) çağrılır. | Hafif: Cümle doğru ([dcl.init.general]/7.1), ama yerleşik türlerle karşıtlık kurulduğu için okur sınıf nesnesinin çöp değer taşımayacağını sanabilir. Kullanıcı kurucu işlev yazmamışsa örtülü varsayılan kurucu işlev yerleşik türden elemanlara değer vermez ([class.default.ctor]/4, [class.base.init]/9.3): 3.10'daki Nokta için otomatik ömürlü `Nokta n;` yazılırsa n.x ve n.y çöptür. Cilt I'de bu durum kurucu işlevsiz sınıf için söylenmiyor (12.10 yalnızca yazılmış kurucu işlevi anlatıyor; 23.10 ise std::array için 3.2'ye gönderiyor). Test: sabit ifadede n.x okunması iki derleyicide de hata. | eksik |
-| 9dd56315 | cümle | Sınıfın varsayılan kurucu işlevi yoksa sentaks hatası alırsınız. | [dcl.init.general]/7.1, [over.match.ctor]/1: uygun aday yoksa ill-formed; olumsuz test hata verdi. | doğru |
+| 9c858ece | cümle | Sınıf türlerinde **varsayılan kurucu işlev** *(default constructor)* (Kısım 12.8) çağrılır. | N4861 [dcl.init]/7.1, N4950 [dcl.init.general]/7.1: sınıf türünde varsayılan kurucu işlev seçilip çağrılır. | doğru |
+| 80ec4c8e | cümle | Bu, elemanların değer aldığı anlamına gelmez: siz kurucu işlev yazmadıysanız derleyicinin yazdığı varsayılan kurucu işlev, **sınıf içi ilk değeri** *(default member initializer)* (Kısım 12.11) olmayan yerleşik türden elemanlara değer vermez. | [class.default.ctor]/4 ve [class.base.init]/9.1, 9.3: ilk değeri olmayan yerleşik türden eleman default-initialize edilir, değer almaz. | doğru |
+| 5ecde299 | cümle | Bir fonksiyonun içinde `struct Nokta { int x; int y; };` türünden `Nokta n;` tanımlarsanız `n.x` ve `n.y` belirsiz değer tutar. | [class.base.init]/9.3 ve [basic.indet]/1. Test: sabit ifadede n.x okuması iki derleyicide de hata. | doğru |
+| c08eaddf | cümle | Sınıfın kullanılabilir bir varsayılan kurucu işlevi yoksa sentaks hatası alırsınız. | [dcl.init.general]/7.1 kurucu işlevi overload resolution ile seçer, [class.default.ctor]/5 erişilebilir olmasını ister. Test: kurucu işlev yokken ve private iken hata. | doğru |
+| bf5e64c2 | atıf | Cilt I, Kısım 15.1 | 15.1 ömür kategorilerini anlatıyor. | uygun |
 | a5fc6253 | atıf | Cilt I, Kısım 12.8 | 12.8 varsayılan kurucu işlevi anlatıyor. | uygun |
-| 9ac19b23 | başlık | 3.2 Default-initialization | Hafif: "çöp değer" kitapta ilk kez bu dosyada geçiyor; İngilizcesi (indeterminate value) verilmemiş, sözlükte yok (12.10 ve 13.11'de "belirsiz değer" de deniyor). Sözlük "ömür kategorisi"nin ilk geçtiği yeri de I 15.1 gösteriyor, oysa ilk kullanım burada. | sorun |
+| d6a073d0 | atıf | Cilt I, Kısım 12.11 | 12.11 sınıf içi ilk değer vermeyi anlatıyor. | uygun |
+| 9ac19b23 | başlık | 3.2 Default-initialization | Giderildi: varsayılan kurucu işlev ve sınıf içi ilk değer 3.2'de İngilizceleriyle tanıtılıyor; sözlük ikisi için de 3.2'yi gösteriyor. | uygun |
 
 ## 3.3 Value-initialization
 
@@ -118,15 +123,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 772d4444 | cümle | Küme parantezinin en önemli üstünlüğü budur. | Değerlendirme; 3.7'nin kendisi gerekçesi. | uygun |
 | b349016a | cümle | **Daraltıcı dönüşümlere** *(narrowing conversion)* **izin vermez.** | [dcl.init.list]/3 (3.4, 3.7, 3.8, 3.9), /5, /7; n4861 aynı. | doğru |
 | fb379682 | kod | 10 satır, ilki: `int a = 3.14;      // geçerli, a = 3 — bilgi sessizce kayboldu` | [conv.fpint]/1, [conv.integral]/3 (C++20'den beri modulo 2^N, tanımsız değil), [basic.fundamental]/7, [dcl.init.list]/7. Olumlu ve olumsuz satırlar C++20/23, iki derleyicide beklendiği gibi. | uygun |
-| 284ebc84 | cümle | Daraltıcı dönüşüm, standardın tek tek saydığı dönüşümlerden biridir; başlıcaları şunlardır: gerçek sayıdan tamsayıya; geniş bir gerçek sayı türünden dar olana (`long double`'dan `double`'a, `double`'dan `float`'a); tamsayıdan gerçek sayıya; hedef türün kaynak türün bütün değerlerini tutamadığı tamsayı dönüşümleri. | [dcl.init.list]/7.1–7.4; n4861 aynı, n4950 gerçek sayı türlerini rank ile söylüyor; CWG2864 (DR) taşan sabiti daraltıcı sayıyor, sonuç aynı. Kapsamsız enum ve gösterici "başlıcaları" ile dışarıda bırakılmış, gösterici aşağıda. | doğru |
+| fc4556a0 | cümle | Daraltıcı dönüşüm, standardın tek tek saydığı dönüşümlerden biridir; başlıcaları şunlardır: **gerçek sayı türünden** *(floating-point type)* tamsayıya; geniş bir gerçek sayı türünden dar olana (`long double`'dan `double`'a, `double`'dan `float`'a); tamsayıdan gerçek sayıya; hedef türün kaynak türün bütün değerlerini tutamadığı tamsayı dönüşümleri. | [dcl.init.list]/7.1-7.4; n4950 /7.2 kuralı dönüşüm derecesiyle yazar, verilen örnekler aynı kalır. Test: beş dönüşüm de iki derleyicide hata. | doğru |
 | f9267c09 | cümle | Gerçek sayıdan tamsayıya dönüşüm her zaman daraltıcıdır. | [dcl.init.list]/7.1: istisnası yok (n4861, n4950). | doğru |
-| 8f4bc81d | cümle | Listedeki diğer üç dönüşümde kaynak bir sabit ifadeyse (Kısım 6.5) dönüşüm, değere bağlı olarak daraltıcı sayılmayabilir: gerçek sayılar arasında değerin tam gösterilemese de hedef türün aralığında olması yeterlidir; tamsayılarda ve tamsayıdan gerçek sayıya dönüşümde değerin hedef türde tam gösterilmesi gerekir. | Hafif: Sabit ifade istisnaları doğru ([dcl.init.list]/7.2–7.4), ama tamsayı dönüşümlerinin ikinci istisnası yok: kaynak, genişliği türünden küçük bir bit alanıysa ve hedef tür o genişlikteki bütün değerleri tutabiliyorsa dönüşüm sabit ifade olmadan da daraltıcı değildir (n4950 /7.4.1; CWG2627, Kasım 2022'de kusur raporu olarak kabul, n4861'de yok ama C++20'ye de uygulanır). Okur, 12.11'deki `unsigned kip : 3` için `int k{a.kip};` satırını hata sanır; test: C++20/23'te iki derleyici de kabul ediyor. | eksik |
+| 8f4bc81d | cümle | Listedeki diğer üç dönüşümde kaynak bir sabit ifadeyse (Kısım 6.5) dönüşüm, değere bağlı olarak daraltıcı sayılmayabilir: gerçek sayılar arasında değerin tam gösterilemese de hedef türün aralığında olması yeterlidir; tamsayılarda ve tamsayıdan gerçek sayıya dönüşümde değerin hedef türde tam gösterilmesi gerekir. | [dcl.init.list]/7.2, /7.3, /7.4.2. Eksik olan bit alanı istisnası iki cümle sonra eklenmiş. | doğru |
 | 7c41aa4d | cümle | `char c3{65};` ve `float f{0.1};` geçerlidir. | [dcl.init.list]/7.2 ve /7.4: 65 her char'da gösterilir, 0.1 float aralığında; derlendi. | doğru |
-| 663e8145 | cümle | Küme parantezi bu hataları derleme zamanına taşır. | [dcl.init.list]/3: ill-formed; [intro.compliance.general]/2.3 gereği bildirilmesi zorunlu. | doğru |
+| 0d8da49c | cümle | Tamsayı dönüşümlerinin bir istisnası daha vardır: kaynak, bildirildiği türden daha az bit kaplayan bir **bit alanıysa** *(bit-field)* (Kısım 12.11) ve hedef tür bu bit alanının tutabileceği bütün değerleri tutabiliyorsa dönüşüm, sabit ifade olmasa da daraltıcı değildir. | N4950 [dcl.init.list]/7.4.1; CWG 2627 (kusur raporu olarak kabul, Kasım 2022), N4861 metninde yok. İki derleyici C++20 ve C++23'te kabul etti. | doğru |
+| fa66ab12 | cümle | Küme parantezi daraltıcı dönüşüm hatalarını derleme zamanına taşır. | [dcl.init.list]/3: gereken dönüşüm daraltıcıysa program sentaks hatalıdır. | doğru |
 | a8534c69 | cümle | Göstericiden `bool`'a dönüşüm de daraltıcıdır; kaynağın sabit ifade (Kısım 6.5) olması bunu değiştirmez: | [dcl.init.list]/7.5: sabit ifade istisnası yok; n4861'de de var (P1957R2, kusur raporu). | doğru |
 | eb60f614 | kod | 7 satır, ilki: `int x = 5;` | [conv.bool]/1, [dcl.init.list]/7.5; b2 ve b4 iki derleyicide C++20/23'te hata, b1 ve b3 geçerli. | uygun |
 | 04f7ba86 | atıf | Cilt I, Kısım 6.5 | 6.5 derleme zamanında bilinen değeri ve sabit ifade gerektiren yerleri anlatıyor. | uygun |
-| 35d158e5 | başlık | 3.7 Daraltıcı dönüşüm | Hafif: "gerçek sayı türü" için sözlük ilk geçtiği yer olarak 3.7'yi gösteriyor, ama burada İngilizcesi (floating-point type) verilmemiş; kitabın başka yerinde de yok. "sabit ifade" (constant expression) de İngilizcesiyle hiçbir yerde tanıtılmamış ve sözlükte yok. | sorun |
+| d8bcbf63 | atıf | Cilt I, Kısım 12.11 | 12.11 içinde Bit alanları alt başlığı var. | uygun |
+| 35d158e5 | başlık | 3.7 Daraltıcı dönüşüm | Giderildi: bit alanı 3.7'de bit-field karşılığıyla tanıtılıyor, sözlük de 3.7'yi gösteriyor. | uygun |
 
 ## 3.8 Most vexing parse
 
@@ -150,7 +157,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 4185df4b | cümle | **Varsayılan tercihiniz küme parantezi olsun.** Daraltıcı dönüşümü engeller, most vexing parse'tan korur, ve bütün türler için aynı biçimde çalışır. | Daraltma [dcl.init.list]/3, /7; ayrıştırma [dcl.ambig.res]/1 Not 1; yazım /3'te bileşik, sınıf, enum, skaler ve referans türlerinin hepsi için tanımlı. Farklı sonuç verdiği iki yer hemen altta söyleniyor. | doğru |
+| 6fa8fe3f | cümle | **Varsayılan tercihiniz küme parantezi olsun.** Daraltıcı dönüşümü engeller, en can sıkıcı ayrıştırmadan korur ve bütün türler için aynı biçimde çalışır. | [dcl.init.list]/3 her tür için tanımlı, daraltıcı dönüşüm hatadır; küme parantezi parametre bildirimi olarak okunamaz (test: K my{D()} nesne). std::initializer_list ve auto istisnaları hemen ardından veriliyor. | doğru |
 | e754831d | cümle | İki istisnası vardır. | Öneriye iki istisna; ikisi de altta anlatılıyor. | uygun |
 | 26c8864f | cümle | **`std::initializer_list` alan kaplar.** `std::initializer_list`, küme parantezi içindeki değerleri taşıyan standart kütüphane türüdür (Kısım 23.27); kaplar Kısım 23.4'te anlatılır. | [support.initlist]: <initializer_list>'te sınıf şablonu, listedeki değerlerin dizisine erişim sağlar. "Taşıyan" sadeleştirme; elemanların sahibi olmadığı 23.27'de. | doğru |
 | c578d7e8 | cümle | İlk parametresi `std::initializer_list` olan ve varsa öteki parametrelerinin hepsi varsayılan argümanlı (Kısım 7) bir kurucu işlev, küme parantezli ilk değer vermede öteki kurucu işlevlere tercih edilir; yeter ki değerler listenin eleman türüne dönüştürülebilsin (dönüşüm daraltıcı olsa bile; o zaman sentaks hatasıdır, Kısım 3.7). | [dcl.init.list]/2 (tanım, varsayılan argüman koşulu), [over.match.list]/1.1–1.2, [over.ics.list]/5 (örtülü dönüşüm), [dcl.init.list]/3.7 (daraltma seçimden sonra hata); n4861 aynı, CWG2137/2638 ile uyumlu. Test: (double) ve initializer_list<int> varken P{1.5} hata; int→std::string olmayınca öteki kurucu işlev seçiliyor. | doğru |
@@ -166,7 +173,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 222336e9 | atıf | Cilt I, Kısım 3.7 | 3.7 daraltıcı dönüşüm. | uygun |
 | 3e9e4135 | atıf | Cilt I, Kısım 12.8 | 12.8 varsayılan kurucu işlevi anlatıyor. | uygun |
 | dab1263f | atıf | Cilt I, Kısım 4.5 | 4.5 aynı kuralı anlatıyor. | uygun |
-| 1ec7f1cc | başlık | 3.9 Hangisini kullanmalı | Hafif: 3.8'de "en can sıkıcı ayrıştırma" (most vexing parse) diye tanıtılan terim burada İngilizcesiyle geçiyor ("most vexing parse'tan korur"); sözlük, ilk tanıtımdan sonra yalnızca Türkçe karşılığın kullanılmasını istiyor. | sorun |
+| 1ec7f1cc | başlık | 3.9 Hangisini kullanmalı | Cümle artık en can sıkıcı ayrıştırma diyor; İngilizce terim dosyada geçmiyor, 3.8'deki tanıtım ve sözlükle uyumlu. | uygun |
 
 ## 3.10 Bileşik nesnelere ilk değer verme
 
@@ -176,7 +183,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 4591508c | cümle | Kullanıcının bildirdiği kurucu işlevi olmayan, veri elemanları `public` (Kısım 12.3) olan sade yapılar **bileşik tür** *(aggregate)* sayılır ve küme parantezi içinde eleman eleman ilk değer alabilir. | [dcl.init.aggr]/1, /3–4; n4861 ve n4950 aynı (C++23 yalnızca yeniden düzenledi, CWG2610). "Sade yapılar" sınırı ve tam koşullara atıf (II 16.6) var. | doğru |
 | fb54f276 | kod | 3 satır, ilki: `struct Nokta { int x; int y; };` | [dcl.init.aggr]/5.2: n2.y == 0; test edildi. | uygun |
-| 33eba4bb | cümle | Yazılmayan elemanlar, **sınıf içi ilk değerleri** *(default member initializer)* (Kısım 12.11) varsa onu, yoksa (referans değillerse, Kısım 8) boş küme parantezinden ilk değer alır; yerleşik türlerde bu sıfırdır. | [dcl.init.aggr]/5.1–5.2, [dcl.init.list]/3.11; n4861 aynı; varsayılan eleman değeri ve boş std::string test edildi. | doğru |
+| 01b6a02c | cümle | Yazılmayan elemanlar, sınıf içi ilk değerleri (Kısım 12.11) varsa onu, yoksa (referans değillerse, Kısım 8) boş küme parantezinden ilk değer alır; yerleşik türlerde bu sıfırdır. | [dcl.init.aggr]/5: önce sınıf içi ilk değer, yoksa ve referans değilse boş küme parantezi. Test edildi; referans eleman yazılmazsa hata. | doğru |
 | 91ab852b | cümle | Sınıf içi ilk değeri olmayan bir referans elemanını yazmamak sentaks hatasıdır. | [dcl.init.aggr]/5.3; test: hata, sınıf içi ilk değerle geçerli. | doğru |
 | 0c737851 | cümle | Bileşik tür olmanın tam koşulları ve C++17/20 ile değişen kuralları için: **Cilt II, Kısım 16.6.** | 16.6 tam koşulları ve C++17/C++20 değişikliklerini anlatıyor. | uygun |
 | ab94a928 | atıf | Cilt I, Kısım 12.3 | 12.3 public'i anlatıyor. | uygun |
