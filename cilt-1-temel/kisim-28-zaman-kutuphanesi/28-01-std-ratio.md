@@ -36,7 +36,8 @@ constexpr auto e = std::ratio<5>::den;         // 1
 `std::ratio<8, 24>` ile `std::ratio<1, 3>` farklı türlerdir; ikisinin de `type`'ı ise
 `std::ratio<1, 3>`'tür.
 
-**Standart kütüphane SI öneklerine karşılık gelen tür eş isimleri (Kısım 16.1) tanımlar.**
+**Standart kütüphane SI ön eklerine karşılık gelen tür eş isimleri (Kısım 16.1)
+tanımlar.**
 
 | Eş isim | Tür | Eş isim | Tür |
 |---|---|---|---|
@@ -55,12 +56,14 @@ bulunmayabilir.
 
 **Kesirlerle aritmetik ve karşılaştırma da derleme zamanında yapılır.** `std::ratio_add`,
 `std::ratio_subtract`, `std::ratio_multiply` ve `std::ratio_divide`, iki `std::ratio`
-türünden işlemin sonucunu yine sadeleştirilmiş bir `std::ratio` türü olarak verir.
-Sonucun payı ya da paydası `std::intmax_t` ile gösterilemiyorsa sentaks hatasıdır;
-`std::ratio_divide`'da ikinci kesir 0 ise de sentaks hatasıdır.
-`std::ratio_equal`, `std::ratio_not_equal`, `std::ratio_less`, `std::ratio_less_equal`,
-`std::ratio_greater` ve `std::ratio_greater_equal` iki kesri karşılaştırır; sonuç,
-örneğin `std::ratio_less<A, B>` türünün `bool` türünden `static` `constexpr` `value` veri
+türünden işlemin sonucunu yine sadeleştirilmiş bir `std::ratio` türü olarak verir. Sonucun
+payı ya da paydası `std::intmax_t` ile gösterilemiyorsa sentaks hatasıdır. Sonuç
+gösterilebiliyor, ama hesaptaki sadeleştirilmemiş pay ya da payda gösterilemiyorsa
+gerçekleme doğru sonucu üretebilir; üretmezse yine sentaks hatasıdır.
+`std::ratio_divide`'da ikinci kesir 0 ise de sentaks hatasıdır. `std::ratio_equal`,
+`std::ratio_not_equal`, `std::ratio_less`, `std::ratio_less_equal`, `std::ratio_greater`
+ve `std::ratio_greater_equal` iki kesri karşılaştırır; sonuç, örneğin
+`std::ratio_less<A, B>` türünün `bool` türünden `static` `constexpr` `value` veri
 elemanıdır. Karşılaştırma sadeleştirilmiş değerlere göre yapılır:
 `std::ratio_equal<std::ratio<8, 24>, std::ratio<1, 3>>::value` `true`'dur.
 `std::ratio_less_v<A, B>` gibi `_v` ile biten adlar aynı değerin kısa yazımıdır.

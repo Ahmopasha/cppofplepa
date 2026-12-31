@@ -8,14 +8,14 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 28.3 Zaman Noktaları ve Saatler
 
-**Bir zaman noktası, bir başlangıç noktası *(epoch)* ile o an arasındaki süreyle temsil
-edilir.** `std::chrono::time_point<Clock, Duration>` sınıf şablonu zaman çizgisi
-üzerindeki bir anı gösterir. Bu anı, `Clock` saatinin başlangıç noktasından geçen ve
-`Duration` türünde tutulan bir süre olarak saklar. `Duration`'ın varsayılan şablon
-argümanı saatin kendi süre türüdür. Saklanan süreyi `time_since_epoch` üye fonksiyonu
-verir. Varsayılan kurucu işlev başlangıç noktasını, süre alan kurucu işlev başlangıç
-noktasından o süre sonrasını gösteren zaman noktasını kurar. Süre alan kurucu işlev
-`explicit`'tir:
+**Zaman noktası** *(time point)*, zaman çizgisi üzerindeki bir andır; bir **başlangıç
+noktası** *(epoch)* ile o an arasındaki süreyle temsil edilir.
+`std::chrono::time_point<Clock, Duration>` sınıf şablonu bir zaman noktasını, `Clock`
+saatinin başlangıç noktasından geçen ve `Duration` türünde tutulan bir süre olarak saklar.
+`Duration`'ın varsayılan şablon argümanı saatin kendi süre türüdür. Saklanan süreyi
+`time_since_epoch` üye fonksiyonu verir. Varsayılan kurucu işlev başlangıç noktasını, süre
+alan kurucu işlev başlangıç noktasından o süre sonrasını gösteren zaman noktasını kurar.
+Süre alan kurucu işlev `explicit`'tir:
 
 ```cpp
 using namespace std::chrono;
@@ -112,7 +112,7 @@ void olc()
 `std::chrono::steady_clock`'un tik türü ve tik uzunluğu belirtilmemiştir. Bu yüzden farkı
 `std::chrono::milliseconds` gibi tik türü tamsayı olan bir türe örtülü dönüştüren
 `std::chrono::milliseconds ms = bit - bas;` satırının derleneceği güvence altında
-değildir. Hedefin tik türü kayan noktalıysa (`std::chrono::duration<double>`) ya da
+değildir. Hedefin tik türü bir gerçek sayı türüyse (`std::chrono::duration<double>`) ya da
 dönüşüm `std::chrono::duration_cast` ile yapılırsa satır her gerçeklemede derlenir.
 
 **`std::chrono::system_clock`'un zaman noktaları C'nin `std::time_t` türüne
