@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.14 `static` üyeler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.14 `static` üyeler
@@ -22,9 +22,11 @@ int Myclass::sayac = 0;     // tanım — kaynak dosyada
 
 Sınıf tanımı içinde ilk değer veremezsiniz; istisnası `const` tamsayı ya da numaralandırma
 türünden olanlar (ilk değer sabit bir ifade olmalıdır) ile `constexpr` `static` veri
-elemanlarıdır. C++17'den itibaren `inline` yazarak sınıf içinde tanımlayabilir ve ilk
-değer verebilirsiniz; `constexpr` `static` veri elemanları da örtülü olarak `inline`'dır
-(Kısım 11.4).
+elemanlarıdır. İlk değeri sınıf içinde verilen, `inline` olmayan `const` tamsayı ya da
+numaralandırma türünden eleman yine yalnızca bildirilmiş olur: adresi alınıyor ya da bir
+referansa bağlanıyorsa kaynak dosyada, ilk değersiz bir tanımı da gerekir. C++17'den
+itibaren `inline` yazarak sınıf içinde tanımlayabilir ve ilk değer verebilirsiniz;
+`constexpr` `static` veri elemanları da örtülü olarak `inline`'dır (Kısım 11.4).
 
 **`static` üye fonksiyonların** `this` göstericisi yoktur (Kısım 12.6). Sonuçları:
 
@@ -35,5 +37,5 @@ değer verebilirsiniz; `constexpr` `static` veri elemanları da örtülü olarak
 
 Nesne üzerinden de çağrılabilirler, ama doğru yazım `Myclass::yardimci()` biçimidir.
 
-Aynı parametre yapısına sahip `static` ve `static` olmayan iki üye fonksiyon bir arada
-bildirilemez.
+Aynı isimli ve aynı parametre yapısına sahip `static` ve `static` olmayan iki üye
+fonksiyon bir arada bildirilemez.

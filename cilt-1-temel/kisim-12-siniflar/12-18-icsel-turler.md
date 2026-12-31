@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.18 İçsel türler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.18 İçsel türler
@@ -21,6 +21,28 @@ public:
 Liste::Dugum d;
 ```
 
-İçsel tür de erişim kontrolüne tabidir; `private` bölümde tanımlanırsa dışarıdan
-kullanılamaz. Standart kütüphane kaplarının `iterator`, `value_type`, `size_type` gibi
-isimleri bu mekanizmayla tanımlanmıştır.
+İçsel türün ismi de erişim kontrolüne tabidir; `private` bölümde tanımlanırsa bu ismi
+yalnızca sınıfın kendi üyeleri ve `friend` olarak bildirdikleri kullanabilir. Standart
+kütüphane kaplarının `iterator`, `value_type`, `size_type` gibi isimleri bu mekanizmayla
+tanımlanmıştır.
+
+İçsel sınıf, içinde tanımlandığı sınıfın bir üyesidir; bu yüzden o sınıfın `private`
+öğelerine erişebilir. Tersi doğru değildir: dıştaki sınıfın, içsel sınıfın `private`
+öğelerine erişme ayrıcalığı yoktur.
+
+```cpp
+class Dis {
+    int x{};
+
+    class Ic {
+        int gizli{};
+        void f(Dis& d) { d.x = 1; }     // geçerli
+    };
+
+    void g(Ic& i) { i.gizli = 1; }      // sentaks hatası
+};
+```
+
+Bu yalnızca bir erişim hakkıdır. `Ic` nesnesi kendiliğinden bir `Dis` nesnesinin içinde
+yer almaz ve ona bağlı değildir; `f`'nin hangi `Dis` nesnesine erişeceği bu yüzden
+parametreyle verilir.

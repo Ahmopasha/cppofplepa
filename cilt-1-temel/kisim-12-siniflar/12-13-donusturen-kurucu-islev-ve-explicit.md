@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.13 Dönüştüren kurucu işlev ve `explicit`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.13 Dönüştüren kurucu işlev ve `explicit`
@@ -41,9 +41,9 @@ Myclass m = 20;        // sentaks hatası
 Myclass m2{20};        // geçerli — açık çağrı
 ```
 
-> **Tek parametreli kurucu işlevlerinizi `explicit` yapın** (kopyalayan ve taşıyan
-> kurucu işlevler bunun dışındadır, Kısım 13). Örtülü dönüşümü bilinçli olarak isteyene
-> kadar varsayılan bu olmalıdır. `explicit` olmayan bir kurucu işlev, yanlışlıkla
+> **Tek argümanla çağrılabilen kurucu işlevlerinizi `explicit` yapın** (kopyalayan ve
+> taşıyan kurucu işlevler bunun dışındadır, Kısım 13). Örtülü dönüşümü bilinçli olarak
+> isteyene kadar varsayılan bu olmalıdır. `explicit` olmayan bir kurucu işlev, yanlışlıkla
 > yazılmış bir çağrının sessizce geçerli olmasına yol açar.
 
 Parametre türünün `int` olması şart değildir; `double`, `const char*` ve diğer türler de

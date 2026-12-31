@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.2 Sınıf bloğunun öğeleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.2 Sınıf bloğunun öğeleri
@@ -16,8 +16,8 @@ olan ve olmayan diye ikiye ayrılır.
 **Üye fonksiyonlar** *(member functions)* — sınıf bloğunda bildirilen fonksiyonlar. Yine
 `static` olan ve olmayan diye ikiye ayrılır.
 
-**Tür üyeleri** *(type members)* — sınıf bloğu içindeki tür eş isimleri, başka sınıf
-bildirimleri, `enum` türleri.
+**Tür üyeleri** *(type members)* — sınıf bloğu içindeki tür eş isimleri (Kısım 16.1),
+başka sınıf bildirimleri, `enum` türleri.
 
 ```cpp
 class Myclass {

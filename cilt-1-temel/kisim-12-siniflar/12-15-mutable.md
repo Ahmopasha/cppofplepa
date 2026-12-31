@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.15 `mutable`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.15 `mutable`
@@ -25,5 +25,5 @@ public:
 ```
 
 Meşru kullanımı, nesnenin **problem alanındaki değerine dahil olmayan** öğelerdir:
-önbellek, erişim sayacı, kilit. Veri elemanının kendisi için kullanmak, `const`luğun
-anlamını boşa çıkarır.
+önbellek, erişim sayacı, kilit. Nesnenin o değerini oluşturan bir veri elemanını `mutable`
+yapmak ise `const`luğun anlamını boşa çıkarır.

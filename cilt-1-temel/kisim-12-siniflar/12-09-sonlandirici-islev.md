@@ -3,13 +3,14 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.9 Sonlandırıcı işlev"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.9 Sonlandırıcı işlev
 
-Nesnenin hayatını bitiren üye fonksiyondur. İsmi `~` ile başlar, parametre almaz, geri
-dönüş türü yoktur, `static` olamaz ve bir sınıfta yalnızca bir tane bulunabilir.
+**Sonlandırıcı işlev** *(destructor)*, nesnenin hayatını bitiren üye fonksiyondur. İsmi
+`~` ile başlar, parametre almaz, geri dönüş türü yoktur, `static` olamaz ve bir sınıfta
+yalnızca bir tane bulunabilir.
 
 ```cpp
 class Myclass {

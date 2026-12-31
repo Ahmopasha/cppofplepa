@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.17 Geçici nesneler"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 12.17 Geçici nesneler
@@ -20,7 +20,7 @@ Myclass{12}.func();   // programcının oluşturduğu geçici nesne
 ```
 
 Geçici nesnelerin ömrü, **içinde bulundukları tam ifadenin sonunda** biter. Başlıca
-istisnası Kısım 8.3'teki *life extension*'dır.
+istisnası Kısım 8.3'teki ömrün uzatılmasıdır.
 
 `Myclass{12}` ya da referans döndürmeyen bir fonksiyonun çağrısı gibi ifadeler PR-Value
 (Kısım 2.4.3) kategorisindedir; PR-Value'lar `const` olmayan L-Value referanslarına
@@ -28,6 +28,7 @@ bağlanamaz. C++17'den beri bir PR-Value, ancak gerektiğinde bir geçici nesney
 (Cilt II, Kısım 1.1.5).
 
 Bir defaya mahsus kullanılacak bir nesne için isim uydurmak yerine geçici nesne kullanmak
-kodu kısaltır; C++17'den itibaren bir nesneye `=` ile aynı türden bir PR-Value'dan ilk
-değer verildiğinde (`Myclass m = Myclass{12};`) ne geçici nesne ne de kopya oluşur (Kısım
-13.12).
+kodu kısaltır; C++17'den itibaren `Myclass m = Myclass{12};` yazımında ne geçici nesne ne
+de kopya oluşur, `m` doğrudan `12` ile ilk değer alır. C++17 öncesiyle farkı Cilt II,
+Kısım 1.1.5'te; ilk değer veren PR-Value'nun bir fonksiyon çağrısı olduğu durum Kısım
+13.12'de.

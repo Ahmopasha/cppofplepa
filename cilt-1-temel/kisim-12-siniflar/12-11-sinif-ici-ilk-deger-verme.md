@@ -9,7 +9,7 @@ son_kontrol: "2026-12 (C++20)"
 ## 12.11 Sınıf içi ilk değer verme
 
 `static` olmayan bir veri elemanına, bildirildiği yerde varsayılan bir değer verilebilir
-(`static` veri elemanları için Kısım 12.14). Buna sınıf içi ilk değer denir (Kısım 3.10).
+(`static` veri elemanları için Kısım 12.14). Buna sınıf içi ilk değer denir (Kısım 3.2).
 
 ```cpp
 class Myclass {
@@ -29,9 +29,9 @@ Bu, birden fazla kurucu işlevi olan sınıflarda tekrarı ortadan kaldırır.
 ### Bit alanları
 
 Bir veri elemanının kaç bit tutacağı, isminin ardına iki nokta ve bir genişlik yazılarak
-belirtilebilir. Böyle bir elemana **bit alanı** *(bit-field)* denir; küçük değerleri bir
-arada, az yer kaplayacak biçimde tutmak için kullanılır. C++20'den itibaren bit alanlarına
-da sınıf içi ilk değer verilebilir:
+belirtilebilir. Böyle bir elemana bit alanı denir; küçük değerleri bir arada, az yer
+kaplayacak biçimde tutmak için kullanılır. C++20'den itibaren bit alanlarına da sınıf içi
+ilk değer verilebilir:
 
 ```cpp
 struct Ayarlar {
