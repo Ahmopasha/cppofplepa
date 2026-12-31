@@ -31,6 +31,9 @@
 - Kod denetimi: tam denetim listelerindeki altı sınama kodu GitHub'daki eski derleyici sürümlerinde
   takılıyordu. Beşi gerekçeli derleyici farkı olarak kaydedildi; altıncısı (aralıkların `std::format`
   ile biçimlenmesi, C++23) kütüphanede eksik parça olarak tanınıyor. Kitaptaki kodlar etkilenmedi.
+- Atıf denetimi: alıntı kutusunda satır sonunda bölünen "(Cilt I, / Kısım 18.1)" gibi atıfların
+  cildi artık doğru okunuyor. Bir yeni test.
+- GitHub'daki kod denetiminin raporu yükleyen eylemi güncel sürüme geçti (`upload-artifact` v7).
 
 ## Sürüm 1.3 — Aralık 2026
 

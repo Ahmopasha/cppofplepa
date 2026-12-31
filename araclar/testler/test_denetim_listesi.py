@@ -85,6 +85,13 @@ class TestMaddeler(unittest.TestCase):
         self.assertIn("`a` başlar.", c)
 
 
+class TestAtiflar(unittest.TestCase):
+    def test_reference_split_inside_a_box_keeps_its_volume(self):
+        metin = "> hata kodunu döndürür (Cilt I,\n> Kısım 18.1).\n\nBkz. Cilt I,\nKısım 2.1 ve 3.4.\n"
+        self.assertEqual(dl.atiflar(metin, "11.9", "II"),
+                         ["Cilt I, Kısım 18.1", "Cilt I, Kısım 2.1", "Cilt I, Kısım 3.4"])
+
+
 class TestListe(unittest.TestCase):
     def setUp(self):
         self.gecici = tempfile.mkdtemp(prefix="denetim-")

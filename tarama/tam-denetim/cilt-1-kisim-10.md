@@ -112,6 +112,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 4f170ec0 | cümle | **C tarzı dönüşüm kullanmayın.** Standart, C tarzı dönüşümün hangi biçimde yorumlanacağını şu sırayla belirler: `const_cast`; `static_cast`; `static_cast` ardından `const_cast`; `reinterpret_cast`; `reinterpret_cast` ardından `const_cast`. | [expr.cast]/4 (N4861, N4950): sıra aynen böyle, listede ilk gelen yorum kullanılır; CWG 2828 (DR) sırayı değiştirmiyor. İlk cümle öneri | doğru |
 | 59af48b0 | cümle | Hangisinin uygulandığı koddan okunmaz. | Değerlendirme; hangi yorumun seçildiği türlere bağlı ([expr.cast]/4) | uygun |
 | 43fd066d | cümle | Dört C++ tür dönüştürme operatöründen (Kısım 10.2–10.5) birini seçemiyorsanız, muhtemelen o dönüşümü hiç yapmamalısınız. | Öneri cümlesi; 10.2–10.5 atfı doğru başlıkları gösteriyor | uygun |
+| 136faf29 | atıf | Cilt I, Kısım 10.2 | 10.2–10.5 dört operatörü sırayla anlatıyor | uygun |
 | a97b4459 | başlık | 10.6 Hangisini ne zaman; tablo: İhtiyaç / Operatör | Tablo dört operatörün anlatımıyla uyuşuyor; başvuru tablolarında kayıtlı | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 

@@ -646,9 +646,9 @@ def atif_parcalari(govde, varsayilan_cilt):
     """Metni (parça, cilt) çiftlerine böler.
 
     Düz metin tek parça olarak birleştirilir, çünkü satır sonları bir atfı bölebilir
-    ("Cilt I" bir satırda, "Kısım 23.2" sonrakinde). Tablo hücreleri ise ayrı ayrı ele
-    alınır: sütun başlığında "Cilt I" ya da "Cilt II" geçiyorsa, o sütundaki atıflar
-    o cilde göre çözülür.
+    ("Cilt I" bir satırda, "Kısım 23.2" sonrakinde); alıntı kutularında satır başındaki `>`
+    bu yüzden atılır. Tablo hücreleri ise ayrı ayrı ele alınır: sütun başlığında "Cilt I" ya
+    da "Cilt II" geçiyorsa, o sütundaki atıflar o cilde göre çözülür.
     """
     def hucreler(satir):
         return [h.strip() for h in satir.strip().strip("|").split("|")]
@@ -657,7 +657,7 @@ def atif_parcalari(govde, varsayilan_cilt):
     duz, parcalar, i = [], [], 0
     while i < len(satirlar):
         if not satirlar[i].lstrip().startswith("|"):
-            duz.append(satirlar[i])
+            duz.append(re.sub(r"^\s*(?:>\s?)+", "", satirlar[i]))
             i += 1
             continue
         blok = []

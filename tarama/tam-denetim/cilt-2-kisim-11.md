@@ -290,7 +290,6 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 86ea9105 | atıf | Cilt II, Kısım 11.4 | 11.4 and_then, transform, or_else ve saniye_oku'yu içeriyor. | uygun |
 | c183e425 | atıf | Cilt I, Kısım 18.1 | 18.1 hata kodu ile hata göndermeyi karşılaştırıyor, kurucu işlevi de anıyor. | uygun |
 | bd033687 | atıf | Cilt I, Kısım 31.1 | 31.1 [[nodiscard]]'ı anlatıyor. | uygun |
-| 09018daa | atıf | Cilt II, Kısım 18.1 | Metindeki atıf "Cilt I, Kısım 18.1"dir; kutu içindeki satır kırılması ("(Cilt I," / "> Kısım 18.1)") yüzünden araç cildi yanlış çıkarmış. Cilt I 18.1 hata kodu ve çıkış parametresini anlatıyor; okur metni doğru okur. | uygun |
 | 4fedd971 | başlık | 11.9 `std::expected`; Adımları birleştirmek; Hangisini seçmeli? | Yeni terim yok; terimler sözlüğe uygun. | uygun |
 
 ## 11.10 `std::mdspan`
