@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-06-07)
 
@@ -30,12 +30,12 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 55f9f6c4 | cümle | Bir parametreye varsayılan değer verirseniz, çağıran kod o argümanı yazmayabilir. | [dcl.fct.default]/1-2 (N4861, N4950); yalnızca sondaki argümanların atlanabildiği 7.2'de söyleniyor | doğru |
+| 27f5e9b4 | cümle | Bir parametreye **varsayılan argüman** *(default argument)* verirseniz, çağıran kod o argümanı yazmayabilir. | [dcl.fct.default]/1: sondaki argümanlar yazılmadan yapılan çağrılarda varsayılan argüman kullanılır. | doğru |
 | bce792f9 | kod | 3 satır, ilki: `void yazdir(const std::string& s, char ayirici = '\n');` | Test: iki derleyici, C++20 ve C++23; çıktı yorumlarla uyuşuyor | uygun |
 | 20b2cba5 | cümle | Aynı işi, fonksiyonun iki *overload*'unu yazarak (Kısım 9.1) da yapabilirdiniz. | [over.load]/1-2 (N4861): parametre listesi farklı bildirimler bir arada bulunabilir; [over.match.viable]/2.1 | doğru |
 | c2dfc327 | cümle | Varsayılan argüman, tek bir tanımla aynı sonucu verir. | [dcl.fct.default]/1-2, /9: tek fonksiyon, eksik argüman çağrıda tamamlanır | doğru |
 | dc953a19 | atıf | Cilt I, Kısım 9.1 | 9.1 function overloading'i ve overload terimini tanıtıyor | uygun |
-| d20b0c58 | başlık | 7.1 Ne işe yarar | Hafif: 'varsayılan argüman' bölümün ana terimi, ama ne burada ne daha önce İngilizcesiyle (default argument) tanıtılmış; terim_sozlugu.md'de de yok ('varsayılan şablon argümanı' var). İlk cümle ayrıca 'varsayılan değer' diyor | biçim |
+| d20b0c58 | başlık | 7.1 Ne işe yarar | 3.9'da terim burada yalnızca anılıyor; atıf verilen başlıkta İngilizcesiyle tanıtılıyor, sözlük de orayı gösteriyor. | kapatıldı |
 
 ## 7.2 Üç kural
 
@@ -78,15 +78,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 14cf25a0 | cümle | Hangi varsayılan argümanın kullanılacağı **çalışma zamanında değil, derleme sırasında, çağrı yerinde görülen bildirime göre** belirlenir; değeri ise varsayılan argümanın kullanıldığı her çağrıda yeniden hesaplanır. | [dcl.fct.default]/4-5 (isimler ve koşullar bildirim yerinde bağlanır), /9: eksik argümanlı her çağrıda değerlendirilir; test: m() 1, m() 2 yazıyor. N4950'nin /5'teki immediate invocation istisnası sonucu değiştirmiyor | doğru |
 | 9b8ca5d7 | cümle | Sanal fonksiyonlarda hangi varsayılan argümanın kullanılacağını nesnenin değil, çağrıda kullanılan göstericinin ya da referansın türü belirler; bu bir tuzağa dönüşür; geçersiz kılan fonksiyonda farklı varsayılan argüman vermeyin (Kısım 17.10). | [dcl.fct.default]/10: nesneyi gösteren gösterici ya da referansın statik türü; test: B* üzerinden 'D10'. Terimler için 17.10'a ileri atıf var | doğru |
-| 955f79d8 | cümle | Varsayılan argüman imzanın parçası olmadığı için (Kısım 9.2) onu eklemek ya da çıkarmak fonksiyonun kendisini değiştirmez; çağrı yerinde uygulandığı için de yalnızca o bildirimi gören çeviri birimlerindeki çağrıları etkiler. | Hafif: imza kısmı doğru ([dcl.fct.default]/9, [defns.signature]), ama 'fonksiyonun kendisini değiştirmez ... yalnızca çağrıları etkiler' kurucu işlevlerde geçerli değil: varsayılan argüman eklemek kurucuyu varsayılan ([class.default.ctor]/1) ya da kopyalayan ([class.copy.ctor]/1) kurucu işlev yapabilir ve örtülü olanın bildirilmesini engeller. Test: K(const K&, int) ile örtülü kopyalayan kurucu, K2(const K2&, int = 0) ile programcınınki çalışıyor. Kitapta bu istisna yalnızca 3.9'da dolaylı geçiyor | eksik |
-| 4da78bb2 | cümle | Ancak standart, varsayılan argümanı da ODR açısından bir tanım sayar (Kısım 2.7): `inline` fonksiyon tanımları gibi birden çok çeviri biriminde bulunabilir, ama aynı kapsamda bulunduğu her birimde aynı olmalıdır. | [basic.def.odr]/1, /13.5, /13.8 (N4861); /1.6, /14 (N4950): aynı belirteç dizisi ve aynı varlıklar | doğru |
+| 27dc31e4 | cümle | Varsayılan argüman imzanın parçası olmadığı için (Kısım 9.2) onu eklemek ya da çıkarmak fonksiyonun imzasını değiştirmez; çağrı yerinde uygulandığı için de yalnızca o bildirimi gören çeviri birimlerindeki çağrıları etkiler. | [defns.signature] varsayılan argümanı saymaz; [dcl.fct.default]/1 ve [expr.call] (N4861 /7, N4950 /6): argüman çağrı yerinde, görünen bildirimden alınır. | doğru |
+| 9a4680ff | cümle | Kurucu işlevlerde bir sonucu daha vardır: bütün parametreleri varsayılan argümanlı bir kurucu işlev varsayılan kurucu işlev (Kısım 12.8), ilk parametresi kendi sınıfına L-Value referans olan ve sonraki parametreleri varsayılan argümanlı olan (ör. `Myclass(const Myclass&, int = 0)`) ise kopyalayan kurucu işlev (Kısım 13.3) sayılır. | terim burada yalnızca anılıyor; atıf verilen başlıkta İngilizcesiyle tanıtılıyor, sözlük de orayı gösteriyor. | kapatıldı |
+| 6eb5788f | cümle | Standart, varsayılan argümanı da ODR açısından bir tanım sayar (Kısım 2.7): `inline` fonksiyon tanımları gibi birden çok çeviri biriminde bulunabilir, ama aynı kapsamda bulunduğu her birimde aynı olmalıdır. | N4861 [basic.def.odr]/1, /13.5, /15; N4950 /1.6, /14: varsayılan argüman tanımlanabilir öğedir, farklı birimlerdeki tanımları aynı olmalıdır. | doğru |
 | 0c913db1 | cümle | Bu yüzden aynı fonksiyonun aynı parametresine farklı çeviri birimlerinde, aynı kapsamda (ör. ikisi de bütün fonksiyonların dışında) farklı varsayılan argüman vermek programı hatalı yapar ve standart, gerçeklemenin bunu her durumda bildirmesini istemez. | [basic.def.odr]/13, /15 (N4861), /14 (N4950): ill-formed; bildirim yalnızca adlandırılmış modüle bağlı ve önceki tanım erişilebilirse zorunlu, 'her durumda' bunu karşılıyor; [diff.cpp17.dcl.dcl]/2 | doğru |
 | 80e869d4 | cümle | `inline` bir fonksiyonda (Kısım 11) ayrıca fonksiyonun tanımlandığı her çeviri biriminde aynı parametrelere aynı varsayılan argümanlar verilmiş olmalıdır; birinde verilip ötekinde verilmemesi de programı hatalı yapar ve standart, gerçeklemenin bunu bildirmesini istemez. | [dcl.fct.default]/4: farklı çeviri birimlerinde tanımlanan inline fonksiyonun varsayılan argüman kümeleri aynı olmalı, bildirim zorunlu değil (N4861 ve N4950'de aynı) | doğru |
-| a192d0bd | not | Standart Notu — C++20 | Hafif: C++20 yarısı doğru (P1766R1 4. bölüm; N4861 [basic.def.odr]/1, /13.5, /15; Ek C [diff.cpp17]). Ama 'C++20 öncesi ... yalnızca inline fonksiyonlar içindi' dar: N4659 [dcl.fct.default]/4 özel kuralı yalnızca inline için koyar, buna karşılık N4659 [basic.def.odr]/6 birden çok birimde tanımlanan sınıfların ve fonksiyon şablonlarının aynı token dizisinden oluşmasını ister; sınıf içinde bildirilen inline olmayan üye fonksiyonun ve fonksiyon şablonu tanımının varsayılan argümanları C++17'de de aynı olmak zorundaydı. P1766R1 4.1 de kuralı şablon ve üye ayrımı yapmadan 'non-inline function declarations' için anlatır | eksik |
-| 54e500ac | cümle | **C++20 öncesi:** Farklı çeviri birimlerindeki varsayılan argümanların aynı olma koşulu yalnızca `inline` fonksiyonlar içindi. | 'Yalnızca inline fonksiyonlar içindi' fazla dar: C++17'de de sınıf tanımları ve şablonlar her çeviri biriminde aynı belirteç dizisinden oluşmak zorundaydı (N4659 [basic.def.odr]/6, /6.1), dolayısıyla sınıf içinde bildirilen üye fonksiyonların ve fonksiyon şablonlarının varsayılan argümanları da. P1766R1 4.1'in sözünü ettiği serbestlik, isim alanı kapsamındaki inline olmayan fonksiyon bildirimleri içindi | eksik |
-| d98ffbe3 | cümle | **C++20 ile:** Aynı fonksiyonun aynı parametresine farklı çeviri birimlerinde, aynı kapsamda farklı varsayılan argüman vermek `inline` olmayan fonksiyonlarda da programı hatalı yapar; standart, gerçeklemenin bunu her durumda bildirmesini istemez. | [basic.def.odr]/13, /15 (N4861), /14 (N4950); [diff.cpp17.dcl.dcl]/2; P1766R1 4.2 | doğru |
+| a192d0bd | not | Standart Notu — C++20 | Giderildi: 'C++20 öncesi' cümlesi artık isim alanında bildirilen, inline ve şablon olmayan fonksiyonlarla sınırlı. N4659 [basic.def.odr]/6 ve [dcl.fct.default]/4, P1766R1 4. bölüm ile uyumlu. | doğru |
+| e34efd57 | cümle | **C++20 öncesi:** Farklı çeviri birimlerindeki varsayılan argümanların aynı olma koşulu, bir isim alanında (global isim alanı dahil) bildirilen, `inline` olmayan ve şablon da olmayan fonksiyonlar için yoktu. | N4659 [dcl.fct.default]/4 kuralı yalnızca inline için, [basic.def.odr]/6 sınıf ve şablon tanımları için koyar; kalan fonksiyonlar için koşul yoktu (P1766R1, 4.1). | doğru |
+| 906e75e1 | cümle | **C++20 ile:** Aynı fonksiyonun aynı parametresine farklı çeviri birimlerinde, aynı kapsamda farklı varsayılan argüman vermek bu fonksiyonlarda da programı hatalı yapar; standart, gerçeklemenin bunu her durumda bildirmesini istemez. | N4861 [basic.def.odr]/1, /13.5, /15 ve [diff.cpp17.dcl.dcl]/2; tanı yalnızca önceki tanıma ulaşılabilen modül durumunda zorunlu. | doğru |
 | 62368814 | atıf | Cilt I, Kısım 17.10 | 17.10 geçersiz kılan fonksiyonda farklı varsayılan argümanı örnekle anlatıyor | uygun |
 | 4382dbe7 | atıf | Cilt I, Kısım 9.2 | 9.2 tablosunda varsayılan argümanlar imzanın parçası değil | uygun |
+| 19062843 | atıf | Cilt I, Kısım 12.8 | 12.8 varsayılan kurucu işlevi anlatıyor. | uygun |
+| c5b3b63a | atıf | Cilt I, Kısım 13.3 | 13.3 kopyalayan kurucu işlevi anlatıyor. | uygun |
 | 0a502643 | atıf | Cilt I, Kısım 2.7 | 2.7 ODR'yi ve tanımların aynı olma koşulunu anlatıyor | uygun |
 | c961f42f | atıf | Cilt I, Kısım 11 | Kısım 11 inline; 11.1 aynı tanım koşulu | uygun |
 | 2041f13f | başlık | 7.4 İmzanın parçası değildir | Terimler (ODR, çeviri birimi, gerçekleme) sözlükte; sanal fonksiyon ve geçersiz kılma için ileri atıf var | uygun |
@@ -103,8 +106,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 93218a45 | kod | 14 satır, ilki: `#include <iostream>` | Test: iki derleyici, C++20 ve C++23; satır numaraları çağrı satırları, ad main | uygun |
 | 6be3eaaa | cümle | Bu değerlerin ayrıntısı gerçeklemeye bağlıdır: `function_name()` yalnızca `main` de, `int main()` de döndürebilir; varsayılan argümanın çağıran kodun yerini göstermesi de standardın gerçeklemelere önerisidir. | [support.srcloc.cons]/1.1 'implementation-defined value'; tablo: __func__ gibi bir ad, [dcl.fct.def.general]/8 gerçeklemeye bağlı dizgi; /2 'should' | doğru |
 | df1a6c64 | cümle | `std::source_location` nesnesi sıradan bir değerdir: kopyalanır, bir kapta saklanır, varsayılan argümanın yerine açıkça verilir. | [support.srcloc.class]/1, /3: kopyalanabilir, atanabilir, kopya aynı değerleri taşır; varsayılan argüman yalnızca argüman eksikse kullanılır ([dcl.fct.default]/1). 'Kap' için 3.9 23.4'e atıf vermişti | doğru |
-| 91420691 | cümle | `current()` bir fonksiyonun içinde çağrılırsa o fonksiyonun içindeki yeri gösterir: | [support.srcloc.cons]/1.1 tablosu: bulunulan satır, dosya ve fonksiyon; /3 örneği (b bu satırı gösterir); test | doğru |
-| f0882745 | kod | 8 satır, ilki: `std::vector<std::source_location> izler;` | Hafif: kod doğru (test: saklanan yerler oku ve isle içini gösteriyor), ama kitapta aralık tabanlı for ilk kez burada kodda kullanılıyor; anlatımı 23.3'te ve burada ileri atıf yok (4.2'de yalnızca adı geçmişti) | sorun |
+| 2720085a | cümle | `current()` bir fonksiyonun içinde çağrılırsa o fonksiyonun içindeki yeri gösterir. | [support.srcloc.cons]/1-3; test: function_name() ve line() çağrının bulunduğu fonksiyonu gösterdi. | doğru |
+| 61ddf132 | cümle | Örneğin sonundaki döngü, `izler`'in elemanlarını sırayla dolaşır (aralık tabanlı `for`; Kısım 23.3): | Koddaki döngünün tanıtımı; 23.3 aralık tabanlı for'u anlatıyor. | uygun |
+| f0882745 | kod | 8 satır, ilki: `std::vector<std::source_location> izler;` | Giderildi: kodun önündeki cümle aralık tabanlı for için 23.3'e gönderiyor. Kod iki derleyicide C++20 ve C++23 ile derlendi. | uygun |
 | 41d7c384 | not | Standart Notu — C++20 | std::source_location C++20: N4861 [support.srcloc] var, N4659'da yok; 'Neden değişti' satırı yok | doğru |
 | f38be653 | cümle | **C++20 öncesi:** Dosya, satır ve fonksiyon bilgisi için `__FILE__` ve `__LINE__` makroları ile `__func__` değişkeni kullanılırdı. | [cpp.predefined]/1 __FILE__, __LINE__ makro; [dcl.fct.def.general]/8 __func__ önceden tanımlı yerel değişken (N4659'da da var) | doğru |
 | f172008a | cümle | Bunlar yazıldıkları yeri gösterir; bir fonksiyonun gövdesinde yazıldıklarında çağıran kodun yerini vermezler. | [cpp.predefined]/1 (geçerli kaynak satırı ve dosyası), [dcl.fct.def.general]/8 (içinde bulunulan fonksiyonun adı) | doğru |
@@ -112,6 +116,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | b197a381 | cümle | **C++20 ile:** `std::source_location::current()` varsayılan argüman olarak yazılır; makroya gerek kalmaz. | [support.srcloc.cons]/2; test | doğru |
 | 0b7cc9bc | cümle | Eski isimler hâlâ geçerlidir. | N4861 ve N4950 [cpp.predefined]/1, [dcl.fct.def.general]/8 | doğru |
 | f7f1a64b | atıf | Cilt I, Kısım 12.14 | 12.14 static üye fonksiyonları anlatıyor | uygun |
+| 786c3fc4 | atıf | Cilt I, Kısım 23.3 | 23.3 aralık tabanlı for'u anlatıyor. | uygun |
 | 53f0f8cb | başlık | 7.5 Çağrı yerinin bilgisi: `std::source_location` | Kütüphane adı std:: önekli; 'static üye fonksiyon' için atıf var | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 

@@ -43,7 +43,9 @@ standardın gerçeklemelere önerisidir.
 
 `std::source_location` nesnesi sıradan bir değerdir: kopyalanır, bir kapta saklanır,
 varsayılan argümanın yerine açıkça verilir. `current()` bir fonksiyonun içinde çağrılırsa
-o fonksiyonun içindeki yeri gösterir:
+o fonksiyonun içindeki yeri gösterir. Örneğin sonundaki döngü, `izler`'in elemanlarını
+sırayla dolaşır (aralık tabanlı `for`; Kısım 23.3):
+
 
 <!-- kod-baglam
 #include <iostream>
