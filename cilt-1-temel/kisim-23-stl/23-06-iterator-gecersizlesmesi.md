@@ -8,8 +8,9 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 23.6 İteratör geçersizleşmesi
 
-Kaba ekleme veya silme yapmak, elinizdeki iteratörleri **geçersiz kılabilir.** Geçersiz
-bir iteratörü kullanmak tanımsız davranıştır.
+Kaba ekleme veya silme yapmak, elinizdeki iteratörleri kullanılamaz hâle getirebilir. Buna
+**iteratör geçersizleşmesi** *(iterator invalidation)* denir. Geçersiz bir iteratörü
+kullanmak tanımsız davranıştır.
 
 ```cpp
 std::vector<int> v{1, 2, 3};

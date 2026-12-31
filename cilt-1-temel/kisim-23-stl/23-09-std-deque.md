@@ -69,8 +69,9 @@ r;                           // geçerli: r hâlâ 2 değerindeki elemanı göst
 *it;                         // tanımsız davranış: it geçersizleşti
 ```
 
-**`std::deque<bool>` gerçekten `bool` nesneleri tutar.** Standart, `std::vector<bool>`
-için yer kazandırmak amacıyla ayrı bir özelleştirme tanımlar (Kısım 23.3);
-`std::deque<bool>` için böyle bir özelleştirme yoktur. `const` olmayan bir
-`std::deque<bool>`'un `[]` operatörü `bool&` döndürür ve elemanlarının adresi `bool*`
-türünden bir göstericiye atanabilir.
+**`std::deque<bool>` gerçekten `bool` nesneleri tutar.** Standart, `std::vector`
+şablonunun `bool` için ayrı yazılmış bir tanımını, yani bir özelleştirmesini (Cilt II,
+Kısım 4.4) verir; amacı yer kazandırmaktır ve `const` olmayan bir `std::vector<bool>`'un
+elemanlarına vekil nesneyle erişilir (Kısım 23.3). `std::deque` için böyle bir
+özelleştirme yoktur. `const` olmayan bir `std::deque<bool>`'un `[]` operatörü `bool&`
+döndürür ve elemanlarının adresi `bool*` türünden bir göstericiye atanabilir.

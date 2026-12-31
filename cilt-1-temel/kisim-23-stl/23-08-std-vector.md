@@ -17,11 +17,10 @@ parametrenin varsayılan argümanı `std::allocator<T>` olduğu için genellikle
 Cilt I'de de değiştirilmez (Cilt II, Kısım 17.7). Sondan tek eleman silmek sabit zamanda
 yapılır; sona tek eleman eklemek de, aşağıda anlatılan yeniden yer ayırma gerekmedikçe
 sabit zamandadır. Yeniden yer ayırmalar seyrek olduğundan boş bir vektöre art arda yapılan
-bu eklemelerin toplam süresi ekleme sayısıyla orantılıdır (Cilt II, Kısım 8.2). Sonun
-dışındaki bir konuma tek eleman ekleme ve oradan tek eleman silme, sonraki elemanların
-kaydırılmasını gerektirir ve kaydırılan eleman sayısıyla orantılı zaman alır; eklemede
-yeniden yer ayırma gerekirse bütün elemanlar yeni alana geçer. `std::vector`'de
-`push_front` ve `pop_front` yoktur.
+bu eklemelerin toplam süresi ekleme sayısıyla orantılıdır. Sonun dışındaki bir konuma tek
+eleman ekleme ve oradan tek eleman silme, sonraki elemanların kaydırılmasını gerektirir ve
+kaydırılan eleman sayısıyla orantılı zaman alır; eklemede yeniden yer ayırma gerekirse
+bütün elemanlar yeni alana geçer. `std::vector`'de `push_front` ve `pop_front` yoktur.
 
 **Kurucu işlevler.** Bir vektör boş olarak, belirli sayıda elemanla, bir küme parantezi
 listesinden, bir aralıktaki elemanlardan ya da başka bir vektörden oluşturulabilir:
@@ -65,9 +64,9 @@ sabit zamanda çalışır.
 
 **`size()` eleman sayısını, `capacity()` yeniden yer ayırmadan tutulabilecek eleman
 sayısını verir.** Vektörün elemanları için başka bir (daha büyük ya da daha küçük) bellek
-alanı ayırıp elemanlarını oraya geçirmesine yeniden yer ayırma denir; eleman sayısı
-kapasiteyi aşacaksa yeniden yer ayrılır. Yeniden yer ayırma, bütün iteratörleri,
-göstericileri ve referansları geçersiz kılar (Kısım 23.6):
+alanı ayırıp elemanlarını oraya geçirmesine **yeniden yer ayırma** *(reallocation)* denir;
+eleman sayısı kapasiteyi aşacaksa yeniden yer ayrılır. Yeniden yer ayırma, bütün
+iteratörleri, göstericileri ve referansları geçersiz kılar (Kısım 23.6):
 
 ```cpp
 std::vector<int> v{10, 20, 30, 40};

@@ -18,7 +18,8 @@ fonksiyonlar da doğrudan ona uygulanır.**
 İşaretli tamsayı türlerinde değerler **ikiye tümleyen gösterimiyle** *(two's complement)*
 tutulur: 8 bitlik bir türde negatif bir `x` değerinin bitleri, işaretsiz `256 + x`
 değerinin bitleriyle aynıdır (`N` bitlik türde 256'nın yerini 2'nin `N`. kuvveti alır). Bu
-yüzden negatif sayıların en yüksek anlamlı biti 1'dir; `-1`'in ise bütün bitleri 1'dir.
+yüzden negatif sayıların **en yüksek anlamlı biti** *(most significant bit)* 1'dir;
+`-1`'in ise bütün bitleri 1'dir.
 
 - `a << n` bitleri sola kaydırır, sağdan 0 ekler; sonuç türünün genişliğini aşan bitler
   atılır. `a`'nın 2'nin `n`. kuvvetiyle çarpımı sonuç türüne sığıyorsa sonuç bu

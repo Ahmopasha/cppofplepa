@@ -30,7 +30,7 @@ int bos = std::accumulate(v.begin(), v.begin(), 100);    // 100, aralık boş
 atanır; toplayıcının türü değişmez. Bu yüzden `double` elemanları `0` ilk değeriyle
 toplamak her adımda kesirli kısmı keser; ilk değer `0.0` verilmelidir. Aynı nedenle
 `std::string` elemanları birleştirirken ilk değer bir `std::string` olmalıdır: `"ad: "`
-gibi bir dizgi sabiti verilirse toplayıcının türü `const char*` olur ve `const char*` ile
+gibi bir yazı sabiti verilirse toplayıcının türü `const char*` olur ve `const char*` ile
 `std::string`'in toplamı olan `std::string` bu toplayıcıya atanamaz:
 
 ```cpp
@@ -71,12 +71,12 @@ auto harf = std::accumulate(s.begin(), s.end(), std::size_t{0},
 > kopyalanmasını önlemek için (P0616R0).
 
 **`std::iota` aralığın elemanlarına, verilen değerden başlayarak ardışık değerler atar.**
-Aralığın her elemanına sırayla değerin o anki hâli atanır ve değere önek `++` operatörü
+Aralığın her elemanına sırayla değerin o anki hâli atanır ve değere ön ek `++` operatörü
 uygulanır (`int`, `double` gibi sayısal türlerde bu, 1 eklemektir); aralık kaç elemanlıysa
-o kadar atama ve artırma yapılır. İleri iteratör ister. Değerin türü için önek `++`
+o kadar atama ve artırma yapılır. İleri iteratör ister. Değerin türü için ön ek `++`
 geçerli olmalı ve bu tür elemanın türüne dönüşebilmelidir; değilse çağrı sentaks
-hatasıdır. Önek `++` operatörünü *overload* eden bir sınıf türü de kullanılabilir (Kısım
-14.6). `int` ve `double` ile:
+hatasıdır. Ön ek `++` operatörünü *overload* eden bir sınıf türü de kullanılabilir
+(Kısım 14.6). `int` ve `double` ile:
 
 ```cpp
 std::vector<int> n(5);

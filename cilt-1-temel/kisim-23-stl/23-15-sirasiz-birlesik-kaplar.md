@@ -44,9 +44,9 @@ kendisine eşdeğerdir, `x` `y`'ye eşdeğerse `y` de `x`'e eşdeğerdir, `x` `y
 fonksiyonu, kaptaki iki anahtar için de eşitlik karşılaştırıcısı her çağrıda aynı sonucu
 vermelidir.
 
-`std::hash`'in tamsayı, kayan noktalı sayı, numaralandırma ve gösterici türleri ile
-`std::string` gibi bazı standart kütüphane türleri için özelleştirmeleri standart
-kütüphanede hazırdır, ama her kütüphane türü için değil; örneğin `std::pair` için yoktur.
+`std::hash`'in tamsayı, gerçek sayı, numaralandırma ve gösterici türleri ile `std::string`
+gibi bazı standart kütüphane türleri için özelleştirmeleri standart kütüphanede hazırdır,
+ama her kütüphane türü için değil; örneğin `std::pair` için yoktur.
 `std::hash<std::string>{}("ali")` geçici bir karma nesnesi oluşturup çağırır ve bir
 `std::size_t` döndürür; hangi değeri döndürdüğü standartta belirtilmemiştir. Kendi sınıf
 türleriniz için hazır bir özelleştirme yoktur; böyle bir türü anahtar yapmanın yolları
@@ -98,8 +98,9 @@ kılabilir; referanslar ve göstericiler geçerli kalır. Ekleme sonrasındaki e
 iteratörler de geçerli kalır. `erase` yalnızca silinen elemanların iteratörlerini,
 referanslarını ve göstericilerini geçersiz kılar. `rehash` ve `reserve` çağrısı kovaları
 yeniden düzenleyerek o ana kadar alınmış iteratörleri geçersiz kılabilir; `reserve(n)`'den
-sonra alınan iteratörler ise araya bir `rehash`, `reserve` ya da `max_load_factor(z)`
-çağrısı girmedikçe ve eleman sayısı `n`'yi aşmadıkça eklemelerde geçerli kalır:
+sonra alınan iteratörler ise araya bir `rehash`, `reserve`, `max_load_factor(z)` ya da bu
+kaba yapılan bir `merge` çağrısı, kaba yapılan bir atama, `swap` ya da kabın başka
+bir kaba taşınması girmedikçe ve eleman sayısı `n`'yi aşmadıkça eklemelerde geçerli kalır:
 
 ```cpp
 std::unordered_set<int> u;
@@ -114,14 +115,16 @@ for (int i = 2; i <= 1000; ++i)
 `equal_range` Kısım 23.13'teki gibi, `std::unordered_map`'in `[]`, `at` ve `try_emplace`
 üye fonksiyonları Kısım 23.14'teki gibi çalışır; eşdeğerlik ve geçersizleşme kuralları
 yukarıdaki gibidir, ama Kısım 23.14'teki `std::multimap`'ten farklı olarak adında `multi`
-geçenlerde eklenen elemanın eşdeğer elemanlar arasındaki yeri belirtilmemiştir. `merge`,
-hedef kaba ait bütün iteratörleri ve aktarılan elemanların iteratörlerini geçersiz kılar.
-`extract` yalnızca çıkarılan elemanın iteratörlerini geçersiz kılar; o elemana referans ve
-göstericiler geçerli kalır, ama eleman düğüm tutamacındayken bunlar üzerinden erişmek
-tanımsız davranıştır. Eşdeğer eleman yoksa `equal_range`'in döndürdüğü iki iteratör de
-`end()`'dir. `lower_bound` ve `upper_bound` yoktur; `key_comp` yerine `hash_function()`
-karma fonksiyonunu, `key_eq()` eşitlik karşılaştırıcısını döndürür. İteratörler en az
-ileri iteratör kategorisindedir; `rbegin` ve `rend` yoktur. Adında `multi` geçenlerde
-eşdeğer anahtarlı elemanlar dolaşmada yan yana gelir. İki kap yalnızca `==` ve `!=` ile
-karşılaştırılır; `==` elemanların sırasına bakmaz, aynı elemanları aynı sayıda içeren iki
-kap eşittir.
+geçenlerde eklenen elemanın eşdeğer elemanlar arasındaki yeri ve `extract(k)`'nin eşdeğer
+elemanlardan hangisini çıkardığı belirtilmemiştir. `merge`, hedef kaba ait bütün
+iteratörleri ve aktarılan elemanların iteratörlerini geçersiz kılar. `extract` yalnızca
+çıkarılan elemanın iteratörlerini geçersiz kılar; o elemana referans ve göstericiler
+geçerli kalır, ama eleman düğüm tutamacındayken bunlar üzerinden erişmek tanımsız
+davranıştır. Eleman düğüm tutamacındayken alınan referans ve göstericiler ise eleman bir
+kaba eklenince geçersizleşir. Eşdeğer eleman yoksa `equal_range`'in döndürdüğü iki
+iteratör de `end()`'dir. `lower_bound` ve `upper_bound` yoktur; `key_comp` yerine
+`hash_function()` karma fonksiyonunu, `key_eq()` eşitlik karşılaştırıcısını döndürür.
+İteratörler en az ileri iteratör kategorisindedir; `rbegin` ve `rend` yoktur. Adında
+`multi` geçenlerde eşdeğer anahtarlı elemanlar dolaşmada yan yana gelir. İki kap yalnızca
+`==` ve `!=` ile karşılaştırılır; `==` elemanların sırasına bakmaz, aynı elemanları aynı
+sayıda içeren iki kap eşittir.

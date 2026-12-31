@@ -10,7 +10,8 @@ son_kontrol: "2026-12 (C++20)"
 
 **`std::bitset<N>`, sayısı derleme zamanında belli olan `N` biti tutan bir sınıf
 şablonudur** (`<bitset>`). Bir kap değildir: iteratörü yoktur, bitlere konumlarıyla
-erişilir. Konumlar en düşük anlamlı bitten başlar; 0. bit, yazdırıldığında en sağdaki
+erişilir. Konumlar **en düşük anlamlı bitten** *(least significant bit)*, yani basamak
+değeri 1 (2'nin 0. kuvveti) olan bitten başlar; 0. bit, yazdırıldığında en sağdaki
 karakterdir:
 
 ```cpp
@@ -116,9 +117,9 @@ if (yetkiler.test(Yaz))       // false: Yaz biti 0
     std::cout << "yazabilir\n";
 ```
 
-Burada numaralar 1, 2, 4 değil, konumlardır: 0, 1, 2. Bu yüzden sabitler `|` ile
-birleştirilmez, her bit için ayrı `set` çağrılır; `set(Oku | Yaz)` derlenir, ama
-yalnızca `Yaz` bitini 1 yapar. Son sabit de bit sayısını verir. Örnek,
-kapsamlandırılmamış `enum` sabitlerinin tamsayıya örtülü dönüşmesine dayanır;
-`enum class` kullanılırsa sabitler `static_cast` ile açıkça dönüştürülmelidir (Kısım
-5.3).
+Burada numaralar 1, 2, 4 değil, konumlardır: 0, 1, 2. Bu yüzden numaralandırıcılar `|` ile
+birleştirilmez, her bit için ayrı `set` çağrılır; `set(Oku | Yaz)` derlenir, ama yalnızca
+`Yaz` bitini 1 yapar. Son numaralandırıcı da bit sayısını verir. Örnek,
+kapsamlandırılmamış `enum` numaralandırıcılarının tamsayıya örtülü dönüşmesine dayanır;
+`enum class` kullanılırsa numaralandırıcılar `static_cast` ile açıkça dönüştürülmelidir
+(Kısım 5.3).

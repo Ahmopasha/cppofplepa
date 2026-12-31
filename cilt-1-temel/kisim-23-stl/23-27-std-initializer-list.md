@@ -80,6 +80,16 @@ void g()
 }
 ```
 
+**Kopyalar dizinin ömrünü uzatmaz.** Dizinin ömrü, referansa bağlanan bir geçici
+nesneninki gibidir (Kısım 8.3): küme parantezli bir listeyle ilk değer verilen yerel bir
+`std::initializer_list` değişkeninin dizisi o değişken kadar, bir çağrıya argüman olarak
+yazılan `{1, 2, 3, 4}` listesinin dizisi ise çağrının bulunduğu ifadenin sonuna kadar
+yaşar. Değişkene sonradan atanan küme parantezli bir listenin (`a = {5, 6};`) dizisi,
+atamanın bulunduğu ifadenin sonunda yok olur. Bu yüzden bir fonksiyondan
+`std::initializer_list` döndürmeyin, parametre olarak aldığınızı da bir sınıfta
+saklamayın; dizi yok olduktan sonra elemanlara erişmek tanımsız davranıştır. Elemanlar
+gerekiyorsa onları `std::vector` gibi bir kaba kopyalayın.
+
 **Bir sınıfa `std::initializer_list` parametreli bir kurucu işlev yazılabilir.**
 `std::vector` gibi kapların küme parantezli bir listeyle kurulabilmesi bu sayededir. Küme
 parantezli ilk değer vermede küme parantezi boş değilse aşağıdaki (3) gibi tek

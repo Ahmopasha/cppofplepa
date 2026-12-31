@@ -16,8 +16,8 @@ parametresi bir parametre paketidir (Kısım 22.3): `std::tuple<int, double, std
 `std::tuple`'ın `first` ve `second` gibi adı olan veri elemanları yoktur; öğelere
 `std::get` ile erişilir.
 
-**Varsayılan kurucu işlev her öğeye değerle ilk değer verir (Kısım 3.3); öğe sayısı
-kadar değer alan kurucu işlev her öğeyi karşılık gelen değerle kurar.** Şablon
+**Varsayılan kurucu işlev her öğeyi value-initialization ile (Kısım 3.3) oluşturur; öğe
+sayısı kadar değer alan kurucu işlev her öğeyi karşılık gelen değerle kurar.** Şablon
 argümanları yazılmazsa CTAD (Kısım 22.4) öğe türlerini argümanların türlerinden çıkarır;
 `"ali"` yazı sabitinden, Kısım 23.25'teki gibi, `const char*` elde edilir:
 

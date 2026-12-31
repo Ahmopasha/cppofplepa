@@ -68,7 +68,7 @@ t.shrink_to_fit();      // kapasiteyi 5'e indirme isteği
 > önerilmiyor; kapasitenin `size()`'a indirilmesi için hâlâ bağlayıcı olmayan bir
 > istektir. Küçültmek için `shrink_to_fit` kullanılır.
 > **Neden değişti:** İsteğe bağlı küçültme beklenmedik yeniden yer ayırmalara yol açıyor,
-> gerçeklemeden gerçeklemeye farklı davranıyor ve `std::vector`'in `reserve`'iyle
+> gerçeklemeden gerçeklemeye farklı davranıyor ve `std::vector`'ün `reserve`'iyle
 > tutarsızdı (P0966R1).
 
 **İteratör geçersizleşmesi kuralları `std::string`'de `std::vector`'dekinden (Kısım 23.6)

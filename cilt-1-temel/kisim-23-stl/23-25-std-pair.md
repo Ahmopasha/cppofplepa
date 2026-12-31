@@ -12,11 +12,11 @@ son_kontrol: "2026-12 (C++20)"
 şablonudur.** `<utility>` başlık dosyasındadır. `std::pair<T1, T2>`'nin `T1` türünden
 `first` ve `T2` türünden `second` adlı iki `public` veri elemanı vardır; bu iki tür
 `first_type` ve `second_type` tür eş isimleriyle de kullanılabilir (örneğin
-`std::pair<int, double>::first_type`, `int`'tir). Kısım 23.13'te `insert`'ün dönüş
-değeri, Kısım 23.14'te `std::map`'in elemanları olarak geçti.
+`std::pair<int, double>::first_type`, `int`'tir). Kısım 23.13'te `insert`'ün dönüş değeri,
+Kısım 23.14'te `std::map`'in elemanları olarak geçti.
 
-**Varsayılan kurucu işlev iki elemana da değerle ilk değer verir (Kısım 3.3); iki değer
-alan kurucu işlev elemanları sırayla bu değerlerle kurar:**
+**Varsayılan kurucu işlev iki elemanı da value-initialization ile (Kısım 3.3) oluşturur;
+iki değer alan kurucu işlev elemanları sırayla bu değerlerle kurar:**
 
 ```cpp
 std::pair<int, double> p1;                   // p1.first: 0, p1.second: 0.0
@@ -47,9 +47,12 @@ auto p6 = std::make_pair(std::make_pair('A', 12), 4.5);
 **Elemanları karşılaştırılabildiği sürece aynı türden iki çift `==`, `!=` ve sıralama
 operatörleriyle karşılaştırılabilir.** Karşılıklı elemanları `==` ile eşit olan iki çift
 eşittir. Sıralama sözlük sırasıyladır (Kısım 23.18): `first`'ü küçük olan çift küçüktür;
-`first`'ler eşdeğerse (buradaki anlamı ve kuralın tam biçimi: Cilt II Kısım 16.4)
-`second`'lar karşılaştırılır. Sıralama için elemanların `<` ile karşılaştırılabilmesi
-yeterlidir. Bu yüzden aşağıdaki `v` gibi bir aralık ölçüt verilmeden `std::sort` ile
+`first`'ler eşdeğerse, yani hiçbiri ötekinden küçük değilse, `second`'lar karşılaştırılır.
+(Karşılaştırma iki `first`'ü birbirine göre sıralanamaz buluyorsa, örneğin gerçek
+sayılardan biri NaN ise, C++20'den itibaren `second`'lara bakılmaz, çiftler de birbirine
+göre sıralanamaz; Cilt II, Kısım 16.4.) Sıralama operatörlerinin kullanılabilmesi için
+elemanların `<` ile karşılaştırılabilmesi yeterlidir. Bu yüzden aşağıdaki `v` gibi,
+birbirine göre sıralanamayan çiftler içermeyen bir aralık ölçüt verilmeden `std::sort` ile
 sıralanabilir (Kısım 23.20):
 
 ```cpp
@@ -63,14 +66,17 @@ da `std::swap(p, q)` ile karşılıklı takas edilir.** `first`'ü `const int` o
 
 **Elemanları karşılık gelen elemanların `const` hâllerinden kurulabildiği sürece bir çift,
 başka türlerden bir çiftten kurulabilir; karşılık gelen elemanların `const` hâlleri kendi
-elemanlarına atanabildiği sürece ona başka türlerden bir çift atanabilir.** Bunu sağlayan
-kurucu işlev ve atama fonksiyonu üye şablonlardır (Kısım 22.4). `const` olmayan kaynak
-çift geçici bir nesneyse (Kısım 12.17) ya da `std::move` ile verilmişse (Kısım 2.4.7)
-elemanları mümkünse taşınarak (Kısım 13.7), değilse kopyalanarak kullanılır; bu yüzden bu
-durumda *move-only* türden (Kısım 23.13) elemanlar da kullanılabilir. `std::pair<long,
-std::string>` nesnesine `std::pair<int, const char*>` nesnesi atanabilir, çünkü `long`'a
-`int`, `std::string`'e `const char*` atanabilir. Aşağıdaki son atama ise sentaks
-hatasıdır:
+elemanlarına atanabildiği sürece ona başka türlerden bir çift atanabilir.** Elemanın türü
+bir referanssa kurma için bu yetmez; o referansın, eleman dönüştürülürken oluşan geçici
+bir nesneye bağlanması gerekiyorsa sentaks hatası olur. Kaynak çiftin kendisi geçiciyse
+referans onun elemanına bağlanabilir; bu derlenir, ama kaynak çift yok olunca referans
+geçersiz kalır. Başka türlerden bir çiftle kurmayı ve atamayı sağlayan kurucu işlev ve
+atama fonksiyonu üye şablonlardır (Kısım 22.4). `const` olmayan kaynak çift geçici bir
+nesneyse (Kısım 12.17) ya da `std::move` ile verilmişse (Kısım 2.4.7) elemanları mümkünse
+taşınarak (Kısım 13.7), değilse kopyalanarak kullanılır; bu yüzden bu durumda *move-only*
+türden (Kısım 23.13) elemanlar da kullanılabilir. `std::pair<long, std::string>` nesnesine
+`std::pair<int, const char*>` nesnesi atanabilir, çünkü `long`'a `int`, `std::string`'e
+`const char*` atanabilir. Aşağıdaki son atama ise sentaks hatasıdır:
 
 ```cpp
 class Veri { };

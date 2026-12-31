@@ -8,8 +8,9 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 23.7 Algoritmalar
 
-`<algorithm>` başlığındaki fonksiyonlar, iteratör çiftiyle belirtilen bir aralık üzerinde
-çalışır.
+`<algorithm>` başlığındaki fonksiyonların çoğu, iteratör çiftiyle belirtilen bir
+**aralık** *(range)* üzerinde çalışır: ilk iteratör aralığın ilk elemanını, ikincisi son
+elemandan sonraki konumu gösterir; iki iteratör eşitse aralık boştur.
 
 ```cpp
 std::sort(v.begin(), v.end());
@@ -21,8 +22,8 @@ auto n  = std::count(v.begin(), v.end(), 42);
 bool hepsi = std::all_of(v.begin(), v.end(), [](int x) { return x > 0; });
 ```
 
-Çoğu algoritma, karşılaştırma veya koşul için bir **çağrılabilir** nesne alabilir; bu,
-lambda ifadelerinin en sık kullanıldığı yerdir (bkz. Kısım 24).
+Çoğu algoritma, karşılaştırma veya koşul için bir **çağrılabilir** *(callable)* nesne
+alabilir; bu, lambda ifadelerinin en sık kullanıldığı yerdir (bkz. Kısım 24).
 
 ```cpp
 std::sort(v.begin(), v.end(), [](int a, int b) { return a > b; });
@@ -47,11 +48,11 @@ güvenilmez (gerekçesi: Cilt II, Kısım 2.5). Gerçek silmeyi kabın `erase` f
 v.erase(std::remove(v.begin(), v.end(), 42), v.end());
 ```
 
-Buna *remove-erase* deyimi denir. C++20 bunu tek çağrıya indirdi:
+Buna **remove-erase** deyimi denir. C++20 bunu tek çağrıya indirdi:
 
 ```cpp
 std::erase(v, 42);     // C++20
 ```
 
-`begin()` ve `end()` yazma zorunluluğunu tamamen ortadan kaldıran ranges kütüphanesi:
-**Cilt II, Kısım 8.**
+Algoritmaların çoğunda `begin()` ve `end()` yazma zorunluluğunu ortadan kaldıran ranges
+kütüphanesi: **Cilt II, Kısım 8.**

@@ -24,8 +24,9 @@ dizmez.
 | `std::forward_list` | Tek yönlü bağlı liste | Bellek kısıtlı durumlar |
 | `std::array` | Sabit boyutlu dizi | Boyutu derleme zamanında bilinen veriler |
 
-> **Varsayılan tercihiniz `std::vector` olsun.** Bellekte bitişik durduğu için önbellek
-> davranışı diğerlerinden çok daha iyidir. `std::list`'in "ortadan ekleme hızlıdır"
+> **Varsayılan tercihiniz `std::vector` olsun.** Elemanları bellekte bitişik durur; bu
+> yerleşimde dolaşırken işlemci önbelleğinden iyi yararlanılır. (`std::array` de
+> bitişiktir, ama eleman sayısı değişmez.) `std::list`'in "ortadan ekleme hızlıdır"
 > avantajı, pratikte o konuma ulaşmak için gereken dolaşma yüzünden çoğu zaman kaybolur.
 
 ### Birleşik kaplar
@@ -64,9 +65,10 @@ anahtarlarınız karma fonksiyonu olan türlerdense bunları tercih edin.
 
 ### Kap uyumlandırıcıları
 
-**Kap uyumlandırıcıları** *(container adaptors)*, mevcut kapların arayüzünü kısıtlayarak
-farklı bir soyutlama sunar: `std::stack`, `std::queue`, `std::priority_queue`. Kendi
-başlarına kap değildirler; içeride bir kap kullanırlar.
+**Kap uyumlandırıcıları** *(container adaptors)*, mevcut kapların üzerine kurulur ve
+farklı bir arayüz sunar. C++20'de üç tanedir: `std::stack`, `std::queue`,
+`std::priority_queue`. Bu üçü kendi başlarına kap değildir; içeride bir kap kullanır ve
+onun arayüzünü kısıtlarlar. C++23'ün ekledikleri Cilt II, Kısım 19'dadır.
 
 ### Hangi kabı seçmeli
 

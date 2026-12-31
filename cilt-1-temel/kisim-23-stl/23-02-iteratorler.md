@@ -45,7 +45,7 @@ C++17'de geldi; C++20'den itibaren ayrı bir kategori olarak sayılır.
 `std::sort` rastgele erişimli iteratör ister; bu yüzden `std::list` ile kullanılamaz,
 `std::list` kendi `sort` üye fonksiyonunu sunar.
 
-İteratör kategorilerinin şablon kodunda nasıl sorgulandığı (`iterator_traits`):
+İteratör kategorilerinin şablon kodunda nasıl sorgulandığı (`std::iterator_traits`):
 **Cilt II, Kısım 4.11.**
 
 **Kapların `begin` ve `end` üye fonksiyonlarının global karşılıkları `std::begin` ve

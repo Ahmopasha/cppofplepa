@@ -112,7 +112,7 @@ u.erase(std::unique(u.begin(), u.end()), u.end());     // u: 1 2 1 3
 sürümü de vardır; bu sürümün adı `_copy` ile biter.** `std::remove_copy` belirli bir
 değere eşit olmayan elemanları kopyalar; `std::replace_copy` bütün elemanları kopyalar,
 eski değere eşit olanların yerine yeni değeri yazar. Değer yerine tek parametreli bir
-yüklem alan biçimlerde `_if` soneki `_copy`'nin arkasına gelir: `std::remove_copy_if`
+yüklem alan biçimlerde `_if` son eki `_copy`'nin arkasına gelir: `std::remove_copy_if`
 yüklemi sağlamayan elemanları kopyalar.
 
 ```cpp

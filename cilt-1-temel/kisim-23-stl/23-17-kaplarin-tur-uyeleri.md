@@ -18,8 +18,8 @@ birleşik kapların hepsinde bulunan tür üyeleri şunlardır:
 | Tür üyesi | Anlamı |
 |---|---|
 | `value_type` | Elemanların türü |
-| `reference` | Elemana referans türü; `std::vector<int>`'te `int&` |
-| `const_reference` | Elemana `const` referans türü; `std::vector<int>`'te `const int&` |
+| `reference` | Elemana referans türü; `std::vector<int>`'te `int&`; `std::vector<bool>`'da bir vekil nesne türü (Kısım 23.3) |
+| `const_reference` | Elemana `const` referans türü; `std::vector<int>`'te `const int&`; `std::vector<bool>`'da `bool` |
 | `pointer`, `const_pointer` | Elemana gösterici türleri |
 | `iterator`, `const_iterator` | Kabın iteratör türleri (Kısım 23.2) |
 | `difference_type` | İki iteratörün farkının türü; işaretli bir tamsayı türü |
@@ -27,7 +27,7 @@ birleşik kapların hepsinde bulunan tür üyeleri şunlardır:
 
 `size_type`, `size` üye fonksiyonu olan kaplarda `size`'ın geri dönüş türüdür;
 `std::vector`, `std::deque` ve `std::array`'de `operator[]` ile `at` üye fonksiyonlarının
-indeks parametresi de bu türdendir. Hangi tamsayı türü olduğu kaba ve gerçeklemeye
+indis parametresi de bu türdendir. Hangi tamsayı türü olduğu kaba ve gerçeklemeye
 bağlıdır; standart, işaretsiz bir tamsayı türü olmasını ve `difference_type`'ın negatif
 olmayan her değerini gösterebilmesini ister. `difference_type`, kabın iteratörlerinin fark
 türüyle aynıdır.
@@ -45,9 +45,9 @@ std::vector<int>::const_iterator it = v.begin();
 `const` olmayan bir kapta `begin`'in döndürdüğü `iterator`, `const_iterator`'a dönüşür;
 `cbegin` ve `cend` doğrudan `const_iterator` döndürür (Kısım 23.2).
 
-> Bir kabın eleman sayısını ya da indeksini tutan değişkenin türü açıkça yazılacaksa,
-> `int` ya da `unsigned` gibi tahmin edilen bir tür yerine kabın tür üyesi
-> (ör. `std::vector<int>::size_type`) kullanılır.
+> Bir kabın eleman sayısını ya da indisini tutan değişkenin türü açıkça yazılacaksa, `int`
+> ya da `unsigned` gibi tahmin edilen bir tür yerine kabın tür üyesi (ör.
+> `std::vector<int>::size_type`) kullanılır.
 
 `auto` ile bildirilen değişkenin türü ilk değer veren ifadeden çıkarılır:
 `auto m = v.size();` bildiriminde `m`'nin türü, `size`'ın geri dönüş türü olan
@@ -93,8 +93,8 @@ Kap uyumlandırıcılarından `std::stack`, `std::queue` ve `std::priority_queue
 kullanılan kabın türü olan `container_type` vardır; iteratör türleri yoktur.
 `std::priority_queue`'da ölçütün türü `value_compare`'dir.
 
-`std::string` de bir kaptır ve tablodaki tür üyelerine sahiptir;
-`std::string::size_type`, yazının uzunluğunun ve karakter indekslerinin türüdür.
+`std::string` de bir kaptır ve tablodaki tür üyelerine sahiptir; `std::string::size_type`,
+yazının uzunluğunun ve karakter indislerinin türüdür.
 
 **Aşağıdaki örnekteki gibi, fonksiyon bloğunda türü bir şablon parametresinin tür üyesi
 olan bir değişken bildirilirken tür üyesinin isminin (ör. `C::value_type`) başına

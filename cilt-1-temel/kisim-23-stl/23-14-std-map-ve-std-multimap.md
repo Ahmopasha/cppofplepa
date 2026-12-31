@@ -49,9 +49,9 @@ eklenen elemanı gösteren bir iteratör. `std::map`'te anahtar zaten varsa kap 
 
 **`std::map`'in `[]` operatörü, anahtar yoksa önce o anahtarla bir eleman ekler.** `m[k]`,
 `k`'ye eşdeğer anahtarlı elemanın değerine bir referans döndürür. Böyle bir eleman yoksa
-anahtarı `k` olan ve değeri değerle ilk değer almış (Kısım 3.3) bir eleman eklenir;
-referans bu elemanın değerine bağlanır. Bu yüzden `[]` hem değer atamak hem de değeri
-artırmak için kullanılabilir:
+anahtarı `k` olan ve değeri value-initialization ile (Kısım 3.3) oluşturulan bir eleman
+eklenir; referans bu elemanın değerine bağlanır. Bu yüzden `[]` hem değer atamak hem de
+değeri artırmak için kullanılabilir:
 
 ```cpp
 std::vector<std::string> adlar{"ali", "can", "ali", "ece", "ali"};
@@ -65,12 +65,13 @@ for (const auto& ad : adlar)
 
 Aynı kural `[]`'yi salt okuma için uygun olmaktan çıkarır: `sayi["veli"]` ifadesi `veli`
 yoksa onu ekler ve kabın boyutu bir artar. `const` bir kap için `[]` çağırmak sentaks
-hatasıdır; `[]` ayrıca, anahtar kapta olsa bile, değer türünün değerle ilk değer
-alabilmesini ister; varsayılan kurucu işlevi olmayan bir sınıf türünde `[]` kullanılmaz.
-**Okumak için `find` ya da `at` kullanın.** `at(k)` de değere bir referans döndürür, ama
-`k`'ye eşdeğer anahtar yoksa eleman eklemez, `std::out_of_range` gönderir (Kısım 18.4);
-`const` kap için de çağrılabilir. `const` olmayan kapta `sayi.at("can") = 7;` var olan
-değeri değiştirir ve eleman eklemez; `const` kapta `at` `const` bir referans döndürür.
+hatasıdır; `[]` ayrıca, anahtar kapta olsa bile, değer türünde value-initialization
+yapılabilmesini ister; varsayılan kurucu işlevi olmayan bir sınıf türünde `[]`
+kullanılmaz. **Okumak için `find` ya da `at` kullanın.** `at(k)` de değere bir referans
+döndürür, ama `k`'ye eşdeğer anahtar yoksa eleman eklemez, `std::out_of_range` gönderir
+(Kısım 18.4); `const` kap için de çağrılabilir. `const` olmayan kapta
+`sayi.at("can") = 7;` var olan değeri değiştirir ve eleman eklemez; `const` kapta `at`
+`const` bir referans döndürür.
 
 **`try_emplace(k, args...)` (C++17) anahtar zaten varsa hiçbir şey yapmaz.** Anahtar yoksa
 değeri `args...` argümanlarından kabın içinde oluşturur. Her iki durumda da `insert` gibi
@@ -95,14 +96,15 @@ for (auto it = ilk; it != son; ++it)
     std::cout << it->second << '\n';   // 111, 333
 ```
 
-Kap her zaman anahtara göre sıralıdır. Elemanlarını yan yana tutan sıralı birleşik kaplar
-Cilt II, Kısım 19'dadır. Elemanlar değere göre sıralı istenirse örneğin `sayi`'nin
-elemanları, `sayi.begin()`–`sayi.end()` aralığından kurulan bir
+Kap her zaman anahtara göre sıralıdır. Benzer bir arayüz sunan, ama anahtarları ve
+değerleri iki ayrı kapta (varsayılan olarak `std::vector`'de) tutan uyumlandırıcılar
+(C++23) Cilt II, Kısım 19'dadır. Elemanlar değere göre sıralı istenirse
+örneğin `sayi`'nin elemanları, `sayi.begin()`–`sayi.end()` aralığından kurulan bir
 `std::vector<std::pair<std::string, int>>`'e kopyalanır ve `std::sort` çiftlerin `second`
-veri elemanlarını karşılaştıran bir ölçütle (örneğin büyükten küçüğe) çağrılır (Kısım
-23.7; lambda ifadeleri Kısım 24). Vektörün eleman türü `std::pair<const std::string, int>`
-olursa `std::sort` kullanılamaz: `std::sort` elemanların taşınarak atanabilmesini ister,
-bu çift ise taşınarak atanamaz.
+veri elemanlarını karşılaştıran bir ölçütle (örneğin büyükten küçüğe) çağrılır
+(Kısım 23.7; lambda ifadeleri Kısım 24). Vektörün eleman türü
+`std::pair<const std::string, int>` olursa `std::sort` kullanılamaz: `std::sort`
+elemanların taşınarak atanabilmesini ister, bu çift ise taşınarak atanamaz.
 
 Düğüm tutamacının (Kısım 23.13) bu kaplarda `value()` üye fonksiyonu yoktur; yerine
 `key()` anahtara, `mapped()` değere değiştirilebilir bir referans verir; tutamaç boşken
