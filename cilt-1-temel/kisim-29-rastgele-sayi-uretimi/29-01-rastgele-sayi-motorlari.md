@@ -67,17 +67,18 @@ Saat tohumlu satır, `std::chrono::steady_clock`'un tik türünün (Kısım 28.3
 belirtilmemiştir) bir tamsayı türü olduğunu varsayar; tamsayıdan işaretsiz bir türe
 dönüşüm her değer için tanımlıdır.
 
-`std::random_device` belirlenimci olmayan *(nondeterministic)* rastgele sayılar üretmek
-için tasarlanmış bir sınıftır; her çağrısı `unsigned int` türünden bir değer verir. Ancak
-standart, değerlerin belirlenimci olmayan biçimde üretileceğine güvence vermez; değerlerin
-nasıl üretildiği gerçeklemeye bağlıdır: gerçeklemenin olanakları yetmiyorsa
-`std::random_device` de bir motorla gerçeklenebilir ve o zaman her çalışmada aynı
-değerleri verebilir. `std::random_device` de bir motor gibi işaretsiz tamsayılar verir,
-ama bir motor değildir: tohum almaz, `discard` gibi motor üye fonksiyonları yoktur; bu
-bölümde motorlara tohum vermek için kullanılır. `std::random_device` kopyalanamaz;
-örnekteki `std::random_device{}()` geçici bir nesne kurar ve onun çağrı operatörünü
-çağırır. `std::random_device` kurulamazsa ya da bir sayı alamazsa `std::exception`'dan
-türemiş, gerçeklemeye bağlı türde bir hata gönderir (Kısım 18.4).
+`std::random_device`, **belirlenimci olmayan** *(nondeterministic)*, yani başlangıç
+durumundan hesaplanamayan rastgele sayılar üretmek için tasarlanmış bir sınıftır; her
+çağrısı `unsigned int` türünden bir değer verir. Ancak standart, değerlerin belirlenimci
+olmayan biçimde üretileceğine güvence vermez; değerlerin nasıl üretildiği gerçeklemeye
+bağlıdır: gerçeklemenin olanakları yetmiyorsa `std::random_device` de bir motorla
+gerçeklenebilir ve o zaman her çalışmada aynı değerleri verebilir. `std::random_device` de
+bir motor gibi işaretsiz tamsayılar verir, ama bir motor değildir: tohum almaz, `discard`
+gibi motor üye fonksiyonları yoktur; bu bölümde motorlara tohum vermek için kullanılır.
+`std::random_device` kopyalanamaz; örnekteki `std::random_device{}()` geçici bir nesne
+kurar ve onun çağrı operatörünü çağırır. `std::random_device` kurulamazsa ya da bir sayı
+alamazsa `std::exception`'dan türemiş, gerçeklemeye bağlı türde bir hata gönderir
+(Kısım 18.4).
 
 **Aynı türden iki motor, gelecekte üretecekleri sayılar aynıysa eşittir.** `==` bunu
 karşılaştırır. Motorun durumu `<<` ile bir akıma yazılıp `>>` ile geri okunabilir; okunan

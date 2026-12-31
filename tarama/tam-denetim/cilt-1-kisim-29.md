@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-28-29)
 
@@ -52,7 +52,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 93393324 | cümle | Her çalışmada başka bir dizi isteniyorsa tohum değişen bir kaynaktan alınır: | yol gösterici cümle | uygun |
 | 93f52ff7 | kod | 5 satır, ilki: `std::mt19937 e1{76324u};             // sabit tohum: her çalışmada aynı dizi` | iki derleyicide C++20/23 derlendi; seed(s): e == E(s) sınandı | uygun |
 | d7b13603 | cümle | Saat tohumlu satır, `std::chrono::steady_clock`'un tik türünün (Kısım 28.3'e göre belirtilmemiştir) bir tamsayı türü olduğunu varsayar; tamsayıdan işaretsiz bir türe dönüşüm her değer için tanımlıdır. | [time.clock.steady] (rep = unspecified), [time.clock.req] (aritmetik tür ya da ona öykünen sınıf), [conv.integral]/3 | doğru |
-| 9ca2e720 | cümle | `std::random_device` belirlenimci olmayan *(nondeterministic)* rastgele sayılar üretmek için tasarlanmış bir sınıftır; her çağrısı `unsigned int` türünden bir değer verir. | [rand.device]/1 ve özet (result_type = unsigned int), /6 | doğru |
+| 81418c06 | cümle | `std::random_device`, **belirlenimci olmayan** *(nondeterministic)*, yani başlangıç durumundan hesaplanamayan rastgele sayılar üretmek için tasarlanmış bir sınıftır; her çağrısı `unsigned int` türünden bir değer verir. | [rand.device]/1 ve /6, result_type unsigned int. Güvence verilmediği (/2) hemen sonraki cümlede söyleniyor. | doğru |
 | abab5d8c | cümle | Ancak standart, değerlerin belirlenimci olmayan biçimde üretileceğine güvence vermez; değerlerin nasıl üretildiği gerçeklemeye bağlıdır: gerçeklemenin olanakları yetmiyorsa `std::random_device` de bir motorla gerçeklenebilir ve o zaman her çalışmada aynı değerleri verebilir. | [rand.device]/2 (motor kullanılabilir), /6 (nasıl üretildiği implementation-defined) | doğru |
 | 180b3455 | cümle | `std::random_device` de bir motor gibi işaretsiz tamsayılar verir, ama bir motor değildir: tohum almaz, `discard` gibi motor üye fonksiyonları yoktur; bu bölümde motorlara tohum vermek için kullanılır. | [rand.device] özeti: seed, discard, == yok; kurucu işlevin token parametresi tohum değil (/3-4) | doğru |
 | d211df82 | cümle | `std::random_device` kopyalanamaz; örnekteki `std::random_device{}()` geçici bir nesne kurar ve onun çağrı operatörünü çağırır. | [rand.device] özeti: kopyalayan kurucu işlev = delete; [expr.type.conv]; static_assert ile sınandı | doğru |
@@ -74,7 +74,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 74baeb50 | atıf | Cilt I, Kısım 23.19 | 23.19 std::generate ve std::generate_n'i anlatıyor | uygun |
 | 2d647c59 | atıf | Cilt I, Kısım 24.3 | 24.3 referansla yakalamayı anlatıyor | uygun |
 | 7fe44325 | atıf | Cilt I, Kısım 8.6 | 8.6 static ömürlü nesneye referans döndürmenin geçerli olduğunu söylüyor | uygun |
-| 418abcbf | başlık | 29.1 Rastgele Sayı Motorları | Hafif: 29.1 "belirlenimci olmayan *(nondeterministic)*" karşılığını tanıtıyor ama terim terim_sozlugu.md'de yok (kitapta başka yerde de geçmiyor); BAKIM.md, "Terimler" yeni terimin kalın yazılıp sözlüğe eklenmesini istiyor. Öteki terimler (motor, dağılım, durum, tohum) sözlükte var | biçim |
+| 418abcbf | başlık | 29.1 Rastgele Sayı Motorları | Giderildi: belirlenimci olmayan kalın ve İngilizcesiyle tanıtılmış, sözlükte Cilt I 29.1 satırı var. | uygun |
 
 ## 29.2 Dağılımlar
 
