@@ -47,8 +47,8 @@ Bu bayraklar `std::regex_constants` isim alanında tanımlıdır; `std::regex::i
 `std::regex_constants::icase` aynı sabittir.
 
 **`std::regex_match` yazının bütününü, `std::regex_search` bir parçasını kalıpla eşler.**
-İki fonksiyon da bir yazı (C dizgesi ya da `std::string`) ve bir `std::regex` alır,
-eşleşme varsa `true` döndürür. `std::regex_match` yalnızca yazının tamamını kapsayan
+İki fonksiyon da bir yazı (C yazısı, Kısım 20.2, ya da `std::string`) ve bir `std::regex`
+alır, eşleşme varsa `true` döndürür. `std::regex_match` yalnızca yazının tamamını kapsayan
 eşleşmeleri kabul eder; `std::regex_search` yazının içinde soldan başlayarak kalıba uyan
 ilk parçayı arar. Bir kelime listesini kalıba göre süzmek için `std::regex_match`
 kullanılır:
@@ -65,7 +65,7 @@ for (const auto& k : kelimeler)
 fonksiyonun, ikinci argüman olarak bir `std::match_results` nesnesi alan biçimleri de
 vardır. `std::smatch`, `std::match_results<std::string::const_iterator>`; `std::cmatch`
 ise `std::match_results<const char*>` türünün tür eş ismidir; `std::string` için
-`std::smatch`, C dizgesi için `std::cmatch` kullanılır. Eşleşme bulunursa nesnenin 0
+`std::smatch`, C yazısı için `std::cmatch` kullanılır. Eşleşme bulunursa nesnenin 0
 indisli öğesi kalıbın tamamının eşleştiği parçayı, `n` indisli öğesi `n`. alt ifadenin
 eşleştiği parçayı tutar; `size` alt ifade sayısının bir fazlasını verir. Her öğe bir **alt
 eşleşme** *(sub-match)* nesnesidir (`std::ssub_match` ya da `std::csub_match`): `str`
@@ -123,6 +123,6 @@ std::regex harf_a{"a"};
 bool b = std::regex_search(std::string{"abc"}, m2, harf_a);  // sentaks hatası
 ```
 
-Aynı durum `std::cmatch` için de geçerlidir: öğeleri aranan C dizgesinin karakterlerini
-gösterir, ancak C dizgesi alan biçimler silinmemiştir; dizinin `std::cmatch` kullanıldığı
+Aynı durum `std::cmatch` için de geçerlidir: öğeleri aranan C yazısının karakterlerini
+gösterir, ancak C yazısı alan biçimler silinmemiştir; dizinin `std::cmatch` kullanıldığı
 sürece yaşamasını programcı sağlamalıdır.

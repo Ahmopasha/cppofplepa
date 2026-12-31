@@ -27,8 +27,8 @@ for (std::sregex_iterator it{liste.cbegin(), liste.cend(), saat}, son; it != son
     std::cout << it->str(1) << '@' << it->position() << ' ';  // 10@0 11@7 13@16
 ```
 
-İteratör olduğu için standart algoritmalara da verilebilir; örneğin `std::distance`
-eşleşmelerin sayısını verir:
+İteratör olduğu için iteratör alan standart kütüphane fonksiyonlarına da verilebilir;
+örneğin `std::distance` (Kısım 23.2) eşleşmelerin sayısını verir:
 
 ```cpp
 auto adet = std::distance(std::sregex_iterator{liste.cbegin(), liste.cend(), saat},
@@ -109,7 +109,7 @@ auto r4 = std::regex_replace(kisa, on_ek, "$1-$2", ilk);  // "pro-je ve program"
 Yazının satır sonlarını boşluğa çevirmek ya da art arda iki kez yazılmış bir kelimeyi
 tekine indirmek gibi işler tek çağrıyla yapılır. İkinci örnekteki `\1` bir geri başvurudur
 (Kısım 30.1); sondaki `\b` olmasaydı `"ve vergi"` de yinelenen bir kelime sayılır,
-`"vergi"`ye dönerdi:
+`"vergi"`'ye dönerdi:
 
 ```cpp
 std::string satirlar{"bir\r\niki\nüç"};

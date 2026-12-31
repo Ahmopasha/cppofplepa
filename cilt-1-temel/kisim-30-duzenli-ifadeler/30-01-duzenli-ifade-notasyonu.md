@@ -27,17 +27,18 @@ bool b2 = std::regex_match("20a24", sayi);          // false: 'a' rakam değil
 bool b3 = std::regex_search("Ocak 2024", sayi);     // true: "2024" parçası uyar
 ```
 
-Bundan sonraki örneklerde bir yazının kalıba “uyması”, yazının bütününün uyması
-(`std::regex_match`'in `true` döndürmesi) demektir; yazının bir parçasının uyması “parça
-bulur” diye anılır.
+Bundan sonraki örneklerde bir yazının kalıba "uyması", yazının bütününün uyması
+(`std::regex_match`'in `true` döndürmesi) demektir; yazının bir parçasının uyması "parça
+bulur" diye anılır.
 
 **Kalıplar en rahat ham yazı sabitiyle yazılır.** Notasyon ters bölüyü çok kullanır;
 C++'ın sıradan yazı sabitlerinde de ters bölü kaçış dizisi başlatır. Kalıptaki her `\`
 sıradan bir yazı sabitinde `\\` diye yazılmalıdır: `\d+` kalıbı `"\\d+"` olur. Sıradan
-yazı sabitindeki `"\."` koşullu olarak desteklenen bir kaçış dizisidir; anlamı
-gerçeklemeye bağlıdır. `"\b"` gibi C++'ta anlamı olan bir kaçış dizisi ise kalıba ters
-bölüyü değil, o karakteri (burada geri silme karakterini) verir. Ham yazı sabitinde (Kısım
-2.8) ters bölü olduğu gibi kalır: `R"(\d+)"` ile `"\\d+"` aynı yazıdır.
+yazı sabitindeki `"\."` ise anlamını standardın belirlemediği bir kaçış dizisidir:
+gerçekleme bunu hiç desteklemeyebilir, destekliyorsa anlamı gerçeklemeye bağlıdır. `"\b"`
+gibi C++'ta anlamı olan bir kaçış dizisi ise kalıba ters bölüyü değil, o karakteri (burada
+geri silme karakterini) verir. Ham yazı sabitinde (Kısım 2.8) ters bölü olduğu gibi kalır:
+`R"(\d+)"` ile `"\\d+"` aynı yazıdır.
 
 **Notasyonun bazı karakterleri kendi anlamlarının dışında bir anlam taşır.** Varsayılan
 olarak `std::regex` ECMAScript'in düzenli ifade **dilbilgisini** *(grammar)* kullanır
@@ -64,6 +65,13 @@ kurulumda seçilebilir. Sık kullanılan öğeler şunlardır:
 | `\1`, `\2`, ... | 1., 2., ... `(...)` öğesinin eşleştiği parçanın aynısı |
 | `\b`, `\B` | **Kelime sınırı** *(word boundary)*, kelime sınırı olmayan yer |
 | `^`, `$` | Yazının başı, yazının sonu |
+
+Hangi karakterlerin harf sayılacağını **yerel ayar** *(locale)*, yani dile ve bölgeye
+bağlı ayarları taşıyan `std::locale` nesnesi belirler. Program bu ayarı değiştirmedikçe
+yalnızca `a`–`z` ve `A`–`Z` harf sayılır; `ş`, `ğ`, `ı` gibi harfler `\w`'ye uymaz.
+`std::regex` yazıyı tek tek `char` elemanları olarak eşler; bu harfler birden çok `char`
+tutuyorsa (örneğin UTF-8'de) yerel ayar değiştirilse de tek bir `\w` harfin tamamına
+uymaz; `\w+` kalıbının uyacağı da güvence altında değildir.
 
 Özel bir karakteri kendi anlamıyla kullanmak için önüne `\` konur: `.zge` kalıbı `izge`,
 `ezge` gibi yazılara uyar; yalnızca `.zge` yazısına uyan kalıp `\.zge`'dir.
@@ -123,7 +131,7 @@ içinde parça bulur, `apron` ve `alpro` içinde bulmaz; `pr[aoei]\b` yalnızca 
 bulur. `^` yazının başına, `$` yazının sonuna uyar. C++17'den itibaren
 `std::regex::multiline` **bayrağıyla** *(flag)* (`std::regex_constants::multiline` ile
 aynı sabit) kurulan bir `std::regex`'te `^` ve `$` her satırın başına ve sonuna da uyar.
-Bayraklar C++'ın `|` işleciyle birleştirilir; `std::regex::ECMAScript` varsayılan
+Bayraklar C++'ın `|` operatörüyle birleştirilir; `std::regex::ECMAScript` varsayılan
 dilbilgisini seçer ve `multiline` yalnızca bu dilbilgisinde etkilidir:
 
 ```cpp
