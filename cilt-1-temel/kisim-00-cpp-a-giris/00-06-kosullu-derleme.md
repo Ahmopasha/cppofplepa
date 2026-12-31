@@ -24,6 +24,9 @@ int sinir() { return 10; }
 #endif
 ```
 
+İlk satırdaki `#define`, `SURUM` adında bir **makro** *(macro)* tanımlar: önişlemci,
+örneğin yukarıdaki `#if` koşulunda, bu adın yerine `2` koyar.
+
 Koşullar sırayla sınanır; yalnızca ilk doğru koşulun altındaki satırlar işlenir, ötekiler
 atlanır. Doğru koşul yoksa varsa `#else`'in altındakiler işlenir. Atlanan bildirimler
 çeviri birimine girmez: yukarıda üç tanım yazılıdır, ama programda tek bir `sinir`

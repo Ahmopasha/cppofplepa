@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** sürüyor
 
 ## Kısım 0 — C++'a Giriş
 
@@ -42,16 +42,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | fcd4b095 | cümle | C++ bir şirketin ürünü değil, ISO tarafından standartlaştırılan bir dildir. | ISO/IEC 14882; isocpp.org/std/the-standard, cppreference History of C++. | doğru |
 | 1535b767 | cümle | Standart 2011'den beri üç yılda bir yenilenir. | Sürümler 2011, 2014, 2017, 2020, 2023: __cplusplus 201103L (n3337), 201402L (n4140), 201703L (n4659), 202002L (n4861), 202302L (n4950) [cpp.predefined]/1. (C++23'ün ISO yayını 2024; teknik tamamlanma 2023.) | doğru |
-| f63233a9 | tablo | Standart: C++98 / C++03; Öne çıkanlar: İlk standart; STL, şablonlar, exception | İlk standart ISO/IEC 14882:1998, 2003 düzeltme sürümü; şablon, exception, STL C++98'de (cppreference History of C++). | doğru |
-| d264b696 | tablo | Standart: **C++11**; Öne çıkanlar: `auto`, lambda, taşıma semantiği, akıllı göstericiler, `nullptr`, `enum class` | n3337: [dcl.spec.auto], [expr.prim.lambda], [class.copy] (move), [unique.ptr], [lex.nullptr], [dcl.enum] (enum class). | doğru |
-| 42573002 | tablo | Standart: C++14; Öne çıkanlar: Küçük düzeltmeler, `decltype(auto)`, genelleştirilmiş lambda | n4140: [dcl.spec.auto] decltype(auto), [expr.prim.lambda] generic lambda; n3337'de generic lambda yok. | doğru |
-| 57010dc7 | tablo | Standart: **C++17**; Öne çıkanlar: Zorunlu kopyalama eliminasyonu, `optional`, `variant`, `string_view`, yapısal bağlama | İçerik doğru (n4659 [dcl.init]/17.6.1, [optional], [variant], [string.view], [dcl.struct.bind]; n4140'ta bu bölümler yok). Hafif: kütüphane adları `optional`, `variant`, `string_view` std:: önekisiz; BAKIM.md 'Kütüphane adları' tablo hücrelerinde de öneki ister, bir alt satırda `std::format` önekli. | biçim |
-| 78edf809 | tablo | Standart: C++20; Öne çıkanlar: Concepts, ranges, coroutines, modüller, `std::format` | n4861: [temp.concept], [ranges], [dcl.fct.def.coroutine], [module], [format] var; n4659'da hiçbiri yok. | doğru |
+| d1aee150 | tablo | Standart: C++98 / C++03; Öne çıkanlar: İlk standart; STL *(Standard Template Library)*, şablonlar *(templates)*, exception | ISO/IEC 14882:1998 ilk standarttır, 2003 düzeltme sürümüdür (cppreference, History of C++). Açılım ve İngilizce terim sözlükle uyumlu. | doğru |
+| bc6d3257 | tablo | Standart: **C++11**; Öne çıkanlar: `auto`, lambda, taşıma semantiği *(move semantics)*, akıllı göstericiler *(smart pointers)*, `nullptr`, `enum class` | N3337 (C++11) metninde hepsi var: [expr.prim.lambda], [basic.lval] xvalue, [unique.ptr], [dcl.enum] scoped enumeration, nullptr. | doğru |
+| 50a45a37 | tablo | Standart: C++14; Öne çıkanlar: Küçük düzeltmeler, `decltype(auto)`, genelleştirilmiş lambda *(generic lambda)* | decltype(auto) ve generic lambda N4140 [dcl.spec.auto] ile [expr.prim.lambda]'da var, N3337'de yok. | doğru |
+| a12125e0 | tablo | Standart: **C++17**; Öne çıkanlar: Zorunlu kopyalama eliminasyonu *(copy elision)*, `std::optional`, `std::variant`, `std::string_view`, yapısal bağlama *(structured binding)* | N4659'da [optional], [variant], [string.view], [dcl.struct.bind] ve [dcl.init]/17.6.1 (PR-Value doğrudan ilk değer verir) var; N4140'ta hiçbiri yok. | doğru |
+| 381b5c34 | tablo | Standart: C++20; Öne çıkanlar: Concepts, ranges, coroutines, modüller *(modules)*, `std::format` | N4861'de [temp.concept], [ranges], [dcl.fct.def.coroutine], [module], [format] var; N4659'da bu bölümler yok. | doğru |
 | 442cd209 | tablo | Standart: C++23; Öne çıkanlar: Küçük eklemeler, kütüphane genişlemeleri | Ad vermeyen genel niteleme; C++23'ün eklerinin çoğu kütüphanede ([diff.cpp20], [expected] gibi yeni bölümler). | uygun |
+| b5652a96 | cümle | Tablo özellikleri yalnızca adlarıyla anıyor; kitapta yer alanlar kendi bölümlerinde anlatılıyor. | Tablodaki modüller kitapta anlatılmıyor (Kısım 2.7 bunu söylüyor); 'kitapta yer alanlar' kaydı bunu karşılıyor. | uygun |
 | a50f2521 | cümle | C++11 ve C++17 kalın yazıldı, çünkü dilin yazılma biçimini en çok değiştiren ikisi onlardır. | Yazarın değerlendirmesi, normatif değil. 'En çok değiştiren ikisi' bir kaynağa dayanmıyor, tartışılabilir; kalın yazımın gerekçesi olarak yanıltmıyor. | uygun |
 | 3f3a1608 | cümle | "Modern C++" ifadesi genellikle C++11 ve sonrasını kasteder. | Yerleşik kullanım, 'genellikle' ile sınırlı; C++ Core Guidelines da ifadeyi C++11'e kadar uzatıyor. | uygun |
-| 3a514909 | cümle | Bu kitapta, davranışın bir standartla değiştiği ya da eski yöntemin hâlâ yaygın olduğu yerler ile C++23 ile gelen özelliklerin ilk geçtiği yerler **Standart Notu** kutusuyla belirtilir. | Kitabın kendi kuralı; BAKIM.md 'Standart Notu kutusu' ile aynı ölçütler, kitapta C++11–C++23 kutuları var. | uygun |
-| eb3e757c | başlık | 0.2 Standartlar; tablo: Standart / Öne çıkanlar | Hafif: tablo özellikleri kitapta ilk kez anıyor; 'taşıma semantiği', 'akıllı göstericiler', 'genelleştirilmiş lambda', 'kopyalama eliminasyonu', 'yapısal bağlama' ne İngilizcesiyle ne de anlatıldığı yere atıfla veriliyor (C++20 satırı ise İngilizce adları kullanıyor). İlk ikisi ile 'modül' sözlükte de yok. | biçim |
+| 05fb4167 | cümle | Bu kitapta, davranışın bir standartla değiştiği ya da eski yöntemin hâlâ yaygın olduğu yerler ile C++23 ile gelen özelliklerin asıl anlatıldığı yerler **Standart Notu** kutusuyla belirtilir. | Hafif, giderilmedi: C++23'ün aralık tabanlı for'daki geçici nesne ömrü kuralı hâlâ yalnızca 8.3'te anlatılıyor ve orada (23.3'te ve Cilt II 17.6'da da) Standart Notu kutusu yok; auto x{1} için kutu 4.5'te var. | eksik |
+| eb3e757c | başlık | 0.2 Standartlar; tablo: Standart / Öne çıkanlar | Modül ve şablon İngilizcesiyle veriliyor ve sözlükte; copy elision, structured binding ve generic lambda satırlarının ilk yeri artık Cilt I 0.2. | uygun |
 
 ## 0.3 Derleme süreci
 
@@ -61,19 +62,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 6e90787b | cümle | Standart, derleme sürecini dokuz **çeviri aşaması** *(phases of translation)* olarak tanımlar ve gerçeklemelerin bunları birleştirmesine izin verir. | [lex.phases]/1: n4861 ve n4950'de 1–9; birleştirme izni aynı bölümün dipnotunda ('different phases can be folded together'). CWG 2937, 3094 aşama sayısını değiştirmiyor. | doğru |
 | 928a86a0 | cümle | Uygulamada bir C++ programı üç adımdan geçer. | 'Uygulamada' diye sınırlı pratik anlatım; [lex.phases]/1'deki 4., 7. ve 9. aşamalara karşılık geliyor. | uygun |
-| a442cbd1 | cümle | **Önişlemci** *(preprocessor)* `#include`, `#define` gibi yönergeleri işler. | [lex.phases]/1 aşama 4, [cpp.pre]/6 (n4861, n4950). | doğru |
+| 4ed5b3da | cümle | **Önişlemci** *(preprocessor)* `#include`, `#define` gibi **yönergeleri** *(directive)* işler. | [cpp.include]/2-3 ve [cpp.replace]/10 bunları preprocessing directive olarak tanımlar. 'yönerge' sözlükte, ilk geçtiği yer 0.3. | doğru |
 | c955d193 | cümle | `#include`, adı geçen dosyanın içeriğini o satıra kopyalar. | [cpp.include]/2-3: yönerge, başlığın/dosyanın bütün içeriğiyle değiştirilir. Not: C++20'den beri [cpp.include]/7, içe aktarılabilir başlıkta gerçeklemenin bunun yerine import kullanmasına izin verir; kitap modülleri anlatmadığı için sadeleştirme sayıldı. | doğru |
 | 783a7207 | cümle | Sonuç, tek bir uzun metin gibi düşünülebilir. | Benzetme, 'düşünülebilir' ile sınırlı; [lex.phases]/1 aşama 4 sonrası. | uygun |
 | 25e4da6f | cümle | **Derleyici** *(compiler)* bu metni işler ve nesne dosyası *(object file)* üretir. | 'Uygulamada' çerçevesindeki pratik anlatım; standart nesne dosyasından söz etmez ([lex.phases]/1 aşama 7 'translated'). | uygun |
-| d6ebd372 | cümle | Bir kaynak dosya, `#include` ile dahil ettiği her şeyle birlikte (`#ifndef` gibi yönergelerle atlanan satırlar hariç; bkz. Kısım 0.4) bir **çeviri birimi** *(translation unit)* oluşturur; bu terim kitapta sık geçer. | [lex.separate]/1: kaynak dosya + #include edilenler − koşullu yönergelerle atlanan satırlar. C++23'te bu metin 'preprocessing translation unit', ondan çıkan belirteçler 'translation unit' ([lex.phases]/1 aşama 7); ayrım okuru yanıltmıyor. | doğru |
+| cdb763b3 | cümle | Bir **kaynak dosya** *(source file)*, `#include` ile dahil ettiği her şeyle birlikte (`#ifndef` gibi yönergelerle atlanan satırlar hariç; bkz. Kısım 0.6) bir **çeviri birimi** *(translation unit)* oluşturur; bu terim kitapta sık geçer. | N4861 [lex.separate]/1: #include edilenler dahil, koşullu atlanan satırlar hariç. N4950 bunu preprocessing translation unit diye adlandırır, 7. aşamada ondan çeviri birimi oluşur ([lex.phases]/1). | doğru |
 | 7e2e78b1 | cümle | **Bağlayıcı** *(linker)* nesne dosyalarını ve kütüphaneleri birleştirip çalıştırılabilir dosyayı üretir. | [lex.phases]/1 aşama 8–9 (program image), [lex.separate]/2 not: 'linked to produce an executable program'. | doğru |
-| 1141aaad | cümle | Programın tamamına ilişkin **One Definition Rule** *(ODR)* ihlallerinin (Kısım 2.7) bir kısmını, örneğin eksik ya da çift tanımı, bu adım bildirebilir; ama standart, gerçeklemenin bunları bildirmesini istemez ve program yine de hatalıdır. | Hafif: genel kural doğru (n4861 [basic.def.odr]/10; n4950 /11: no diagnostic required), ama n4950 [basic.def.odr]/14 çift tanım için istisna getirir: tanım adlandırılmış bir modüle bağlıysa ve önceki tanım sonrakinin yerinden erişilebilirse bildirim zorunludur. Cümle bu istisnayı anmadan 'standart ... istemez' diyor (kitap 2.7, 11.3 ve 12.5'te modül istisnasını parantezle söylüyor). | eksik |
+| 26b504a8 | cümle | Programın tamamına ilişkin **One Definition Rule** *(ODR)* ihlallerinin (Kısım 2.7) bir kısmını, örneğin eksik ya da çift tanımı, bu adım bildirebilir; ama standart, C++20'nin modüllerine ilişkin bir istisna dışında, gerçeklemenin bunları bildirmesini istemez ve program yine de hatalıdır. | N4861 [basic.def.odr]/10 ve /15, N4950 /11 ve /14: bildirim gerekmez; tek istisna adlandırılmış modüle bağlı ve önceki tanımı erişilebilir öğe. | doğru |
 | 9f9bcf66 | cümle | Bu üç adımın ayrı olması, hata mesajlarını okumanın anahtarıdır. | Pratik öğüt; iddia yok. | uygun |
 | 57ce98dc | cümle | Kullanılan bir fonksiyonun bildirimi olup tanımı yoksa, bağlayıcı genellikle "tanımlanmamış başvuru" *(undefined reference)* benzeri bir hata verir. | Tanımsız odr-kullanım n4950 [basic.def.odr]/11'e aykırı, NDR; 'genellikle' ve 'benzeri' ile sınırlı. test/eksik.cpp: iki derleyicide bağlama hatası ('Undefined symbols'). | doğru |
 | 53a15ee9 | cümle | Sentaks hatalarını ise çoğunlukla derleyici bildirir. | 'Çoğunlukla' ile sınırlı pratik bilgi; teşhis edilebilir kurallar [intro.compliance.general]/1-2, çoğu [lex.phases] aşama 7'de. | uygun |
-| 46114374 | atıf | Cilt I, Kısım 0.4 | Hafif: atıf `#ifndef` ile satırların atlanmasını gösteriyor, ama 0.4 yalnızca korumayı yazıyor ve yönergeler için 0.6'ya gönderiyor; satır atlama 0.6'da ('Koşullu derleme') anlatılıyor. | sorun |
+| ec26300b | atıf | Cilt I, Kısım 0.6 | Kısım 0.6 koşullu derlemeyi ve atlanan satırların çeviri birimine girmediğini anlatıyor. | uygun |
 | 0f62d08f | atıf | Cilt I, Kısım 2.7 | 2.7 ODR'yi, eksik/çift tanımı ve bildirim zorunluluğu olmadığını anlatıyor. | uygun |
-| bd3e5687 | başlık | 0.3 Derleme süreci | Hafif: önişlemci yönergesi anlamındaki 'yönerge' ilk kez burada geçiyor, İngilizcesi (directive) verilmemiş, sözlükte yok (sözlükte `using` directive için 'direktif' var). Öteki terimler İngilizcesiyle tanıtılmış ve sözlükte. | biçim |
+| bd3e5687 | başlık | 0.3 Derleme süreci | Giderildi: 'yönerge' 0.3'te (directive) ile tanıtılıyor ve sözlükte (preprocessing directive, Cilt I 0.3). | uygun |
 
 ## 0.4 Başlık ve kaynak dosya ayrımı
 
@@ -82,17 +83,23 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 8bf52e2d | cümle | Kısım 2.1'deki bildirim/tanım ayrımının pratik karşılığı budur. | 2.1 aynı ayrımı ve aynı sonucu anlatıp buraya atıf yapıyor. | uygun |
-| e322cf53 | cümle | **Başlık dosyasına** konanlar: bildirimler, sınıf tanımları, `inline` fonksiyonlar, şablonlar, `constexpr` fonksiyonlar. | Sayılanların hepsi birden çok çeviri biriminde bulunabilir: n4950 [basic.def.odr]/14, [dcl.inline]; constexpr fonksiyon örtük inline [dcl.constexpr]/1. Liste örnek niteliğinde (enum, inline değişken anılmıyor), yanlış sonuca götürmüyor. | doğru |
-| 08d714ec | cümle | **Kaynak dosyaya** konanlar: `inline` olmayan fonksiyon tanımları, `inline` olmayan `static` veri elemanlarının tanımları (Kısım 12.14), yalnızca o dosyaya ait yardımcılar (bkz. Kısım 16.4). | Hafif: kural sayılan iki tanım için doğru ([class.static.data]/3, [basic.def.odr]/11, 14), ama değişkenlerden yalnızca `static` veri elemanları anılıyor. Aynı kural inline olmayan, dış bağlantılı bütün değişken tanımları için geçerli (ör. isim alanındaki `int sayac = 0;`); listeye bakan okur bunların başlığa konabileceğini sanabilir (2.1 ve 2.7 kuralı söylüyor). | eksik |
-| 6b5371f2 | cümle | Başlık dosyalarının birden fazla kez dahil edilmesini engellemek için koruma kullanılır (yönergeler Kısım 0.6'da anlatılıyor): | Hafif: koruma bir dosyanın yalnızca aynı çeviri biriminde ikinci kez işlenmesini önler; makro tanımı çeviri birimiyle sınırlıdır ([lex.separate]/1, [cpp.cond]/13-14, [cpp.scope]). 'Birden fazla kez dahil edilmesini engellemek' bu kapsamı söylemiyor: iki kaynak dosyadan dahil edilen korumalı başlıktaki inline olmayan fonksiyon yine çift tanım olur (test/k1.cpp + k2.cpp: iki derleyicide 'duplicate symbol'). | eksik |
+| 2d938ba0 | cümle | **Başlık dosyasına** *(header file)* konanlar: bildirimler, sınıf tanımları, `inline` fonksiyonlar, şablonlar (sınıf şablonlarının üye tanımları da), `constexpr` fonksiyonlar. | [basic.def.odr]/13 (N4861), /14 (N4950): sınıf, inline fonksiyon ve şablon tanımları birden çok çeviri biriminde bulunabilir. constexpr fonksiyon örtülü inline'dır ([dcl.constexpr]/1). | doğru |
+| 7f942ee9 | cümle | **Kaynak dosyaya** konanlar: `inline` olmayan fonksiyon tanımları, ne `inline` ne de `const` olan global değişkenlerin tanımları (ör. `int sayac = 0;`; `const` olanlar için bkz. Kısım 6.5), `inline` olmayan `static` veri elemanlarının tanımları (Kısım 12.14), yalnızca o dosyaya ait yardımcılar (bkz. Kısım 16.4). | N4861 [basic.def.odr]/10, N4950 /14.1: inline olmayan fonksiyon ve değişken tek tanımlı olmalı. const global değişken iç bağlantılı olduğu için ayrı tutulmuş ([basic.link]/3.2). | doğru |
+| 4720f09e | cümle | İlk üçü başlığa konsaydı ve başlık birden fazla kaynak dosyaya dahil edilseydi, her birinde birer tanım oluşurdu; program böyle hatalı olur (Kısım 2.7). | N4861 [basic.def.odr]/10, N4950 /14.1: birden fazla çeviri biriminde tanım programı hatalı kılar. | doğru |
+| 238fffa1 | cümle | Bir başlık dosyası, aynı kaynak dosyaya farklı yollardan birden çok kez dahil edilebilir. | [cpp.include]/6 iç içe #include'a izin verir; yanıltmıyor. | uygun |
+| 9d373b8d | cümle | İçeriğinin aynı çeviri biriminde ikinci kez işlenmesini **başlık koruması** *(include guard)* engeller (yönergeler Kısım 0.6'da anlatılıyor): | [cpp.cond]: #ifndef koşulu ikinci dahilde sağlanmaz, grup atlanır. Atıf verilen Kısım 0.6 bu yönergeleri anlatıyor. | doğru |
 | dedd94ee | kod | 4 satır, ilki: `#ifndef MYCLASS_H` | Yerleşik #ifndef/#define/#endif koruması; test/koruma.h iki derleyicide, C++20 ve C++23'te çalışıyor. | uygun |
+| 1d7ab8d7 | cümle | Koruma çeviri birimleri arasında etkili değildir: başlığı dahil eden her kaynak dosya onun içeriğini yeniden alır. | [lex.separate]/1: her kaynak dosya kendi çeviri birimini oluşturur; makro tanımı çeviri biriminin sonunda biter ([cpp.scope]). | doğru |
+| 11ce3bbe | cümle | Bu yüzden koruma, `inline` olmayan bir fonksiyonu başlıkta tanımlamayı doğru kılmaz. | N4861 [basic.def.odr]/10, N4950 /14.1: koruma çeviri birimleri arasındaki yinelenen tanımı önlemez. | doğru |
 | 96cdf9cf | cümle | Standartta tanımlı olmasa da yaygın olarak desteklenen kısa yazım (`#pragma`'nın etkisi gerçeklemeye bağlıdır): | [cpp.pragma]/1: etkisi implementation-defined, tanınmayan pragma yok sayılır; `once` standartta geçmez. n4861 ile n4950 aynı. | doğru |
 | 14a123ee | kod | 1 satır, ilki: `#pragma once` | Söylenen yazım; iki derleyici kabul ediyor. | uygun |
 | e1f86fbb | atıf | Cilt I, Kısım 2.1 | 2.1 bildirim/tanım ayrımını anlatıyor. | uygun |
+| a10c4411 | atıf | Cilt I, Kısım 6.5 | Kısım 6.5 const global değişkenin iç bağlantılı olduğunu ve başlıkta tanımlanabildiğini anlatıyor. | uygun |
 | db0c07df | atıf | Cilt I, Kısım 12.14 | 12.14 inline olmayan static veri elemanının tanımını kaynak dosyada gösteriyor. | uygun |
 | 2cdf48cf | atıf | Cilt I, Kısım 16.4 | 16.4 kaynak dosyaya ait yardımcıları (isimsiz isim alanı) anlatıyor. | uygun |
+| f4323c53 | atıf | Cilt I, Kısım 2.7 | Kısım 2.7 çift tanımın programı hatalı kıldığını anlatıyor. | uygun |
 | 0d9f8879 | atıf | Cilt I, Kısım 0.6 | 0.6 #ifndef ve #endif'i anlatıyor ve başlık korumasına bağlıyor. (#define'ın ne yaptığı orada da söylenmiyor; bkz. f2ff1526.) | uygun |
-| fb3cf8da | başlık | 0.4 Başlık ve kaynak dosya ayrımı | Hafif: 'koruma' (include guard), 'başlık dosyası' (header) ve 'kaynak dosya' (source file) İngilizcesi verilmeden kullanılıyor, sözlükte yok; aynı şey 0.6'da 'başlık koruması' adıyla geçiyor. | biçim |
+| fb3cf8da | başlık | 0.4 Başlık ve kaynak dosya ayrımı | Giderildi: 'başlık dosyası' ve 'başlık koruması' 0.4'te, 'kaynak dosya' 0.3'te İngilizcesiyle tanıtılıyor; üçü de sözlükte. | uygun |
 
 ## 0.5 İlk program
 
@@ -120,6 +127,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 7f2196de | cümle | Buna **koşullu derleme** *(conditional compilation)* denir; Kısım 0.4'teki başlık koruması da bir koşullu derlemedir. | Adlandırma; standardın bölüm adı 'conditional inclusion' ([cpp.cond]), 'conditional compilation' yaygın ad ve sözlükte. 0.4'teki koruma #ifndef ile koşullu. | uygun |
 | aa356a6b | cümle | Koşul `#if`, `#elif` ve `#else` ile yazılır, `#endif` ile biter: | [cpp.pre] sözdizimi: if-group, elif-groups, else-group, endif-line; #ifdef/#ifndef aynı bölümde ayrıca anlatılıyor. C++23 #elifdef/#elifndef ekler, cümleyi yanlış kılmaz. | doğru |
 | 029bd654 | kod | 8 satır, ilki: `#define SURUM 2` | test/kosul.cpp: sinir() 1000 döndürüyor, iki derleyici ve iki standartta. | uygun |
+| 7c29e397 | cümle | İlk satırdaki `#define`, `SURUM` adında bir **makro** *(macro)* tanımlar: önişlemci, örneğin yukarıdaki `#if` koşulunda, bu adın yerine `2` koyar. | [cpp.replace]/10: #define nesne benzeri makro tanımlar; [cpp.cond]/10: koşuldaki makrolar değerlendirmeden önce yerine konur. | doğru |
 | 6a1978db | cümle | Koşullar sırayla sınanır; yalnızca ilk doğru koşulun altındaki satırlar işlenir, ötekiler atlanır. | [cpp.cond]/14: koşullar sırayla denetlenir, yalnızca ilk doğru grup işlenir (n4861, n4950). | doğru |
 | f50dfd0e | cümle | Doğru koşul yoksa varsa `#else`'in altındakiler işlenir. | [cpp.cond]/14: hiçbiri doğru değilse #else grubu, #else yoksa hiçbiri. | doğru |
 | 54b98b60 | cümle | Atlanan bildirimler çeviri birimine girmez: yukarıda üç tanım yazılıdır, ama programda tek bir `sinir` fonksiyonu vardır. | [lex.separate]/1 ve [cpp.cond]/14: atlanan satırlar çeviri birimine girmez; test/kosul.cpp tek tanımla derleniyor. | doğru |
@@ -136,7 +144,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 24f1ab26 | atıf | Cilt I, Kısım 0.3 | 0.3 önişlemciyi tanıtıyor. | uygun |
 | 2fed7164 | atıf | Cilt I, Kısım 0.4 | 0.4 başlık korumasını gösteriyor. | uygun |
 | 1f964468 | atıf | Cilt I, Kısım 9.9 | 9.9'da #ifdef __cplusplus ile extern "C" örneği var. | uygun |
-| f2ff1526 | başlık | 0.6 Koşullu derleme | 'makro' kitapta ilk kez burada geçiyor; İngilizcesiyle (macro) tanıtılmamış, sözlükte yok. `#define`'ın bir makro tanımladığı ve adın yerine değerini koyduğu da Kısım 0'ın hiçbir yerinde söylenmiyor (0.3 yalnızca adını anıyor); oysa bölümün bütün anlatımı (#ifdef, 'makronun değeri', '0 sayılır') buna dayanıyor. 'koşullu derleme' doğru tanıtılmış. | biçim |
+| f2ff1526 | başlık | 0.6 Koşullu derleme | Giderildi: 'makro' (macro) 0.6'da ilk örneğin ardından tanıtılıyor, yerine değer konduğu söyleniyor; sözlükte Cilt I 0.6. | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 
 ## Test kodları
