@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-17-18)
 
@@ -22,7 +22,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 9e1c9ee3 | atıf | Cilt I, Kısım 18 | Kısım 18'in kendisi | uygun |
-| 93e37683 | başlık | Kısım 18 — Exception Handling | Hafif: "exception handling" ne metinde Türkçesiyle tanıtılıyor ne sözlükte var; metin aynı kavrama "hata yönetimi" diyor (18.6, 18.99; Cilt II Kısım 13). Çevrilmeden bırakılan öteki başlık terimleri (concurrency, function overloading) sözlükte kayıtlı. | biçim |
+| 93e37683 | başlık | Kısım 18 — Exception Handling | Giderildi: 18.1de hata yönetimi (exception handling) tanıtılıyor, sözlükte kısım başlığında çevrilmediği notuyla kayıtlı. | uygun |
 
 ## 18.1 İki yaklaşım
 
@@ -35,11 +35,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | be08d606 | cümle | **Hata kodu döndürmek.** Fonksiyon geri dönüş değeriyle veya bir çıkış parametresiyle durumu bildirir. | yaklaşımın tarifi | uygun |
 | 3b7c94d8 | cümle | Çağıran kod her çağrıdan sonra denetim yapar. | iddia içermiyor | uygun |
 | 5ad94b7b | cümle | **Hata göndermek.** Fonksiyon, sorunu tarif eden bir nesne gönderir ve programın akışı o nesneyi karşılamaya hazır olan yere sıçrar. | [except.pre]/1, [except.throw]/1-2 | doğru |
-| 083a247f | cümle | Bu kitap bu nesneye **hata** *(exception)*, nesneyi göndermeye **hata göndermek** *(throw)*, karşılamaya da **yakalamak** *(catch)* der. | terimler sözlükle aynı (exception, throw, catch: Cilt I 18.1) | uygun |
+| a939a079 | cümle | Bu kitap bu nesneye **hata** *(exception)*, nesneyi göndermeye **hata göndermek** *(throw)*, karşılamaya da **yakalamak** *(catch)* der; hatanın gönderilip ele alınmasının bütünü **hata yönetimidir** *(exception handling)*. | Dört terim İngilizcesiyle tanıtılmış ve sözlükte Cilt I 18.1 olarak kayıtlı; tanımlar [except.throw]/1 ile uyumlu. | uygun |
 | f534a18d | cümle | «Hata kodu», «sentaks hatası» gibi ifadelerde ise sözcük genel anlamıyla kalır. | sözlükle uyumlu | uygun |
 | 185c42c3 | cümle | İkincisinin üstünlüğü, hatanın **oluştuğu yer** ile **ele alınacağı yerin** birbirinden uzak olabilmesidir. | [except.throw]/2, [except.handle]/6 ile uyumlu değerlendirme | uygun |
 | ecca4b36 | cümle | Hata kodu yaklaşımında aradaki her katman kodu taşımak zorundadır; hata gönderme yaklaşımında aradaki katmanlar hiçbir şey yapmaz. | karşılaştırma; aradaki katmanların kaynak temizliği 18.5-18.6'da anlatılıyor | uygun |
-| e170bd18 | cümle | Ayrıca bazı yerlerde hata kodu döndürmek mümkün değildir: kurucu işlevlerin geri dönüş değeri yoktur, operatör fonksiyonlarının geri dönüş değeri başka bir iş için ayrılmıştır. | Hafif: Bölüm hata kodu yaklaşımını "geri dönüş değeriyle veya bir çıkış parametresiyle" diye tanımlıyor; burada ise yalnızca geri dönüş değeri olmadığı için kurucu işlevde "mümkün değildir" deniyor. Kurucu işlev çıkış parametresi alabilir; standart kütüphanede örneği var: directory_iterator(const path&, error_code&), [fs.dir.itr.members]/2. Geri dönüş değeri bölümü doğru ([class.ctor]). test a.cpp (clang++ ve g++-16, C++20/23) | eksik |
+| e541e0ce | cümle | Ayrıca bazı yerlerde hata kodunu geri dönüş değeriyle bildirmek mümkün ya da uygun değildir: kurucu işlevlerin geri dönüş değeri yoktur, çoğu operatör fonksiyonunun geri dönüş değeri ise işlemin sonucu için ayrılmıştır. | [class.ctor] (iki sürüm): kurucu işlevdeki return deyimi değer veremez. Operatörlerle ilgili kısım kullanım gerekçesi ve çoğu diye sınırlanmış. | doğru |
 | 08c00070 | başlık | 18.1 İki yaklaşım | iddia içermiyor | uygun |
 
 ## 18.2 `try`, `catch`, `throw`
@@ -68,7 +68,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 3a3feefb | cümle | Bu bölümün en çok tekrarlanması gereken kuralı: | iddia içermiyor | uygun |
 | 9cbce58e | cümle | **`throw by value, catch by reference`.** | öğüt; gerekçeleri aşağıda veriliyor | uygun |
 | 702d12c0 | cümle | **Gönderirken geçici nesne kullanın.** `throw`'un gönderdiği, `catch` bloğunun yakaladığı nesneye **hata nesnesi** *(exception object)* denir; Kısım 18.1'de «hata» dediğimiz nesne budur. | [except.throw]/3, [expr.throw]/2; CWG2711 ve CWG2854 (hata nesnesinin depolaması) tanımı değiştirmiyor | doğru |
-| 881b769c | cümle | İsimlendirilmiş bir nesne gönderirseniz `throw` ondan ayrı bir hata nesnesi oluşturur; bu da geçerlidir, ama geçici nesne yazmak hem kısa hem açıktır: | Hafif: "throw ondan ayrı bir hata nesnesi oluşturur" her zaman doğru değil. İşlenen, en içteki try bloğunun dışına taşmayan, volatile olmayan otomatik ömürlü bir nesnenin adıysa (parametre değilse) kopyalama/taşıma atlanıp nesne doğrudan hata nesnesinin yerinde kurulabilir: [class.copy.elision]/1.2 (n4861 ve n4950). Ayrı nesne garanti değil, olağan durum. | eksik |
+| 0029bedd | cümle | İsimlendirilmiş bir nesne gönderirseniz hata nesnesine ondan ilk değer verilir; bu da geçerlidir, ama geçici nesne yazmak hem kısa hem açıktır: | [except.throw]/3 (iki sürüm): hata nesnesi throw işleneninden copy-initialization ile ilk değer alan ayrı bir nesnedir. İsimlendirilmiş nesneyle deneme iki derleyicide geçerli, adres farklı. | doğru |
 | 6c6a895c | kod | 1 satır, ilki: `throw std::runtime_error{"mesaj"};      // doğru` | iddia içermiyor | uygun |
 | ecdfee97 | cümle | **Yakalarken `const` referans kullanın**, sınıf türünün kendisini değil: | öğüt; gerekçe sonraki cümlelerde | uygun |
 | 314f75d8 | kod | 2 satır, ilki: `catch (const std::exception& ex)        // doğru` | "yanlış" sentaks hatası değil, kaçınılacak yazım anlamında; açıklaması altında. test a.cpp (clang++ ve g++-16, C++20/23) | uygun |
@@ -92,14 +92,15 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 0e3af7cf | kod | 19 satır, ilki: `std::exception` | taban ilişkileri [std.exceptions], [futures.future.error], [syserr.syserr.overview]/2, [ios.failure], [bad.alloc], [bad.cast], [bad.typeid], [func.wrap.badcall], [util.smartptr.weak.bad], [bad.exception]; açıklamalar [std.exceptions]/2-3; test a.cpp (clang++ ve g++-16, C++20/23) | uygun |
 | 156cd846 | cümle | Ağaçtaki bazı sınıflar dilin ya da kütüphanenin belirli bir olanağına bağlıdır. | iddia içermiyor | uygun |
 | 8f504640 | cümle | `std::bad_alloc`, örneğin bir `new` ifadesi bellek ayıramadığında gönderilir (`new (std::nothrow)` ise `nullptr` döndürür; Kısım 15.4). | [bad.alloc]/1, [expr.new] (ayırma fonksiyonu null döndürürse new ifadesi null), [new.delete.single]/7-9 | doğru |
-| 2c7af257 | cümle | `std::bad_cast`, referans türüne yapılan bir `dynamic_cast` başarısız olduğunda (Kısım 19.2); `std::bad_typeid`, `typeid` işleneni çok biçimli bir sınıf türünü (Kısım 17.6) gösteren null bir göstericiye `*` uygulanarak elde edildiğinde (Kısım 19.3) gönderilir. | [expr.dynamic.cast]/9, [expr.typeid]/3 (n4861'de /2); test a.cpp (clang++ ve g++-16, C++20/23) | doğru |
+| d846a3bd | cümle | `std::bad_cast`, referans türüne yapılan bir `dynamic_cast` başarısız olduğunda (Kısım 19.2); `std::bad_typeid`, `typeid` operandı çok biçimli bir sınıf türünü (Kısım 17.6) gösteren boş bir göstericiye `*` uygulanarak elde edildiğinde (Kısım 19.3) gönderilir. | [expr.dynamic.cast]/9, [expr.typeid]/2 (N4950 /3), [bad.cast]/1, [bad.typeid]/1; iki hata da testte yakalandı. | doğru |
 | fa07e454 | cümle | `std::system_error`, bir hata koduyla ilişkili hata durumlarını bildirir. | [syserr.syserr.overview]/1 | doğru |
 | 2eec1886 | cümle | Giriş çıkış akımları, işlemlerde saptadıkları hataları varsayılan olarak hata göndererek bildirmez; bu biçimde ayarlandıklarında gönderdikleri hataların tabanı `std::ios_base::failure`'dır ve bu sınıf `std::system_error`'dan türer. | [iostate.flags]/4 , [basic.ios.cons] init() sonrası exceptions() == goodbit, [ios.failure]/1 ve sınıf bildirimi (system_error'dan türer); test a.cpp (clang++ ve g++-16, C++20/23). Akım tamponunun gönderdiği yabancı hata badbit maskesiyle olduğu gibi yeniden gönderilir ([istream.formatted.reqmts]/1); cümle akımın saptadığı hatalarla sınırlı olduğundan standardın ifadesiyle uyuşuyor | doğru |
 | 0bacb9ba | cümle | `std::bad_weak_ptr`, süresi dolmuş bir `std::weak_ptr` (Kısım 25.4) `std::shared_ptr`'ın kurucu işlevine verildiğinde gönderilir; `std::weak_ptr`'ın `lock()` fonksiyonu ise hata göndermez. | [util.smartptr.weak.bad]/1, [util.smartptr.shared.const] (Throws: r.expired() ise bad_weak_ptr), [util.smartptr.weak.obs]/3 (lock noexcept); test a.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 5e58b8fe | cümle | `std::bad_function_call`, hedefi olmayan bir `std::function` nesnesi çağrıldığında gönderilir (Kısım 32.2). | [func.wrap.badcall]/1, [func.wrap.func.inv]/2; test a.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 2658947c | cümle | `std::future_error` ve `std::bad_exception` Cilt II'deki olanaklara bağlıdır: `std::future_error`, `std::future` ve `std::promise` ile ilgili hataları bildirir (Cilt II, Kısım 15.5); `std::bad_exception`, `std::current_exception` işlenen hata nesnesini kopyalarken hata çıkar ve bu hata da döndürülemezse kullanılır (Cilt II, Kısım 13.4). | [futures.future.error], [bad.exception]/1, [propagation]/8 | doğru |
-| 4064647e | cümle | `std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklayan bir yazı döndürür. | Hafif: [exception]/5'e göre std::exception::what() gerçeklemeye bağlı bir yazı döndürür; bad_alloc, bad_cast, bad_typeid ve bad_function_call için de böyledir. Cümle içeriğin hatayı açıkladığını koşulsuz söylüyor, gerçeklemeye bağlı olduğu bölümde hiç geçmiyor (Kısım 30.2'deki kod yorumunda ve 19.3'te name() için söyleniyor). Metni programcının verdiği sınıflarda (runtime_error, logic_error) sorun yok. | eksik |
-| d8e54e96 | cümle | Sanal bir fonksiyondur; kendi hata sınıflarınızda geçersiz kılabilirsiniz. | Hafif: what() noexcept bir sanal fonksiyondur; geçersiz kılan bildirim de noexcept olmak zorundadır, değilse sentaks hatası ([exception], [except.spec]/4). 17.6'daki tanım (aynı isim, parametre listesi, niteleyiciler) ile yazan okurun `const char* what() const override` bildirimi derlenmez (test w.cpp, iki derleyici, C++20/23); koşul ne burada ne Cilt I'in başka yerinde söyleniyor (Cilt II 13.3). | eksik |
+| 151b4b85 | cümle | `std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklamak için bir yazı döndürür. | [exception] (iki sürüm): what() ntbs döndürür; sınıfın amacı saptanan hataları bildirmektir (/1). | doğru |
+| 669999e8 | cümle | `std::runtime_error{"sıfıra bölme"}` nesnesinde bu, verdiğiniz yazıdır; `std::bad_alloc` gibi sınıflarda ise yazının içeriği gerçeklemeye bağlıdır. | [runtime.error]/3: strcmp(what(), what_arg) == 0; [bad.alloc]/2: gerçeklemeye bağlı ntbs (iki sürüm). Yazı iki derleyicide aynen geri alındı. | doğru |
+| 50c72bea | cümle | `what()`, `noexcept` (Kısım 18.8) olarak bildirilmiş sanal bir fonksiyondur; kendi hata sınıflarınızda geçersiz kılabilirsiniz, ama sizinki de `noexcept` olmak zorundadır: `const char* what() const noexcept override`. | [exception] özeti: virtual const char* what() const noexcept; [except.spec]/4 geçersiz kılanın da hata göndermeyen belirtimli olmasını ister. noexcept yazılmayınca iki derleyici sentaks hatası verdi. | doğru |
 | 26c487c4 | cümle | Kendi hata sınıfınızı yazarken bu hiyerarşiden türetin: | öğüt | uygun |
 | 3c11deb7 | kod | 4 satır, ilki: `class VeritabaniHatasi : public std::runtime_error {` | [class.inhctor.init], [namespace.udecl]; test a.cpp (clang++ ve g++-16, C++20/23) | uygun |
 | bbc1209c | cümle | `using` bildirimi taban sınıfın kurucu işlevlerini kullanılabilir yapar (Kısım 17.12). | [namespace.udecl], [class.inhctor.init]/1; 17.12 anlatıyor | doğru |
@@ -113,6 +114,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 72785a74 | atıf | Cilt I, Kısım 32.2 | 32.2 boş std::function'ı ve bad_function_call'ı anlatıyor | uygun |
 | 3b23ceac | atıf | Cilt II, Kısım 15.5 | 15.5 std::future ve std::promise'i anlatıyor | uygun |
 | 93d726a6 | atıf | Cilt II, Kısım 13.4 | 13.4 std::current_exception'ı anlatıyor | uygun |
+| 06f1e58d | atıf | Cilt I, Kısım 18.8 | Kısım 18.8 noexcept anahtar sözcüğünün anlamını açıklıyor. | uygun |
 | b1380333 | atıf | Cilt I, Kısım 17.12 | 17.12 kalıtımla alınan kurucu işlevler | uygun |
 | 26189bb4 | başlık | 18.4 Standart hata sınıfları | iddia içermiyor | uygun |
 
@@ -174,10 +176,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 564aa064 | cümle | Yığın geri sarılırken bir sonlandırıcı işlev hata gönderirse, ortada aynı anda iki hata olur ve program `std::terminate` çağrısıyla sonlanır. | Hafif: Koşul iki hatanın aynı anda bulunması değil, geri sarmanın çağırdığı sonlandırıcıdan hatayla çıkılmasıdır ([except.throw]/7 ve Not 5, [except.terminate]/1.4). Sonlandırıcının içinde gönderilip yine içinde yakalanan hatada iki yakalanmamış hata bir arada bulunur ve program sürer ([except.uncaught]/1; test: uncaught_exceptions() 2 verdi, std::terminate çağrılmadı). Cümledeki gerekçe bunu da kapsıyor; 18.10 aynı durumu "dışına hata çıkması" diye doğru söylüyor. | eksik |
+| 66b7aecf | cümle | Yığın geri sarılırken çağrılan bir sonlandırıcı işlevin dışına hata çıkarsa program `std::terminate` çağrısıyla sonlanır. | [except.terminate]/1.4 ve /2 (iki sürüm): yığın geri sarılırken bir nesnenin yok edilmesi hata ile sonlanırsa std::terminate çağrılır. noexcept(false) sonlandırıcıyla iki derleyicide sınandı. | doğru |
 | d5253371 | cümle | Bu yüzden sonlandırıcı işlevler C++11'den itibaren **örtülü olarak `noexcept`**'tir; `noexcept(false)` yazılırsa (fonksiyonun hata gönderebileceğini açıkça bildirir; Cilt II, Kısım 13) ya da bir veri elemanının veya taban sınıfın sonlandırıcısı hata gönderebilirse bu geçerli olmaz. | [except.spec]/8 (n4861 ve n4950 aynı); C++11: n3337 [class.dtor]/3, [except.spec]/14, N3204; gerekçe (geri sarılırken sonlanma) N3166; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 5759e145 | cümle | `noexcept` bir fonksiyondan hata dışarı çıkarsa `std::terminate` çağrılır. | [except.spec]/5, [except.terminate]/1.3; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 4acb5785 | cümle | Gövdede hata gönderebilecek bir iş yapıyorsanız, onu sonlandırıcı işlevin içinde yakalayıp yutmanız gerekir. | [except.spec]/5, [except.terminate]/1.4; noexcept(false) seçeneği bir önceki cümlede | doğru |
+| abfab810 | cümle | Sonlandırıcı işlevin dışına çıkmadan içeride yakalanan hata `std::terminate`'e yol açmaz. | [except.terminate]/1.4 ve [except.spec]/5 yalnızca hata sonlandırıcının dışına çıkarsa ya da en dış bloğuna ulaşırsa uygulanır. İçeride yakalanan hata geri sarma sırasında iki derleyicide terminate çağırmadı. | doğru |
 | 302b4571 | not | Standart Notu — C++11 | Sürüm doğru: n3337 [class.dtor]/3, [diff.cpp03.special] ([class.dtor] maddesi), N3204, CWG1147. Kutuda önerge numarası ve "Neden değişti" satırı yok | doğru |
 | 66440924 | cümle | **C++11 öncesi:** Hata gönderebileceği belirtilmemiş bir sonlandırıcı da hata gönderebilirdi; gönderdiği hata (yığın geri sarılırken değilse) çağırana yayılırdı. | n3337 [diff.cpp03.special], CWG1147 (önceden noexcept(false) sayılırdı), N3166 (yalnızca geri sarılırken sonlanma) | doğru |
 | 2d0927ac | cümle | **C++11 ile:** Böyle bir sonlandırıcı, yukarıdaki koşullar dışında örtülü olarak `noexcept`'tir; hata dışarı çıkarsa `std::terminate` çağrılır. | n3337 [class.dtor]/3 ve [except.spec]/14; n4950 [except.spec]/5 ve /8 | doğru |
@@ -212,7 +215,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ae0dcd96 | cümle | Bazı durumlarda dil `std::terminate`'i çağırır. | [except.terminate]/1-2 | doğru |
 | bf334f56 | cümle | Bunların bir kısmını önceki bölümlerde gördünüz: gönderilen hata için uygun bir `catch` bloğu bulunamaması (Kısım 18.5), hata nesnesini değerle yakalayan bir `catch` parametresine kopyalayan fonksiyonun dışına hata çıkması (Kısım 18.3), işlenmekte olan bir hata yokken `throw;` ifadesinin çalıştırılması (Kısım 18.7), yığın geri sarılırken yok edilen bir nesnenin sonlandırıcı işlevinin dışına hata çıkması (Kısım 18.8), `noexcept` bir fonksiyonun dışına hata çıkması (Kısım 18.8). | [except.terminate]/1.1, 1.2, 1.3, 1.4, 1.8; atıf yapılan bölümlerin hepsinde ilgili durum yazılı; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 1df401f9 | cümle | `std::terminate` geri dönmez. | [terminate]: [[noreturn]] void terminate() noexcept | doğru |
-| 86ae7654 | cümle | Yaptığı iş, olağan durumda o anda geçerli olan *terminate handler* fonksiyonunu çağırmaktır. | [terminate]/1 (n4861'de /2) | doğru |
+| 14fdd708 | cümle | Yaptığı iş, olağan durumda o anda geçerli olan **terminate handler** fonksiyonunu çağırmaktır. | [terminate] (iki sürüm): geçerli terminate_handler çağrılır; hata etkinken set_terminate çağrılmışsa hangisi olduğu belirtilmemiştir, olağan durumda sözü ve bölümün sonraki paragrafı bunu karşılıyor. | doğru |
 | 17c84a27 | cümle | Varsayılan *terminate handler*, sonlandırıcı işlevleri çalıştırmadan programı sonlandıran `std::abort`'u çağırır. | [terminate.handler]/3, [support.start.term]/5 | doğru |
 | 9d35e729 | cümle | `<exception>` başlığındaki `std::set_terminate`, parametresiz ve `void` döndüren bir fonksiyonun adresini alır (Kısım 4.3), onu *terminate handler* yapar ve öncekini döndürür: | [terminate.handler], [set.terminate]/1-2 (n4861'de /1, /3), [support.exception] | doğru |
 | 4ad560da | kod | 14 satır, ilki: `#include <cstdlib>` | derlendi ve çalıştırıldı: son_islem çağrıldı, program abort ile sonlandı (iki derleyici, C++20/23) | uygun |
@@ -220,14 +223,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 3bff29b9 | cümle | `std::set_terminate` bir hata gönderilmiş ve henüz işi bitmemişken çağrıldıysa `std::terminate`'in hangi *terminate handler*'ı çağıracağını standart belirtmez. | [terminate]/1 (n4861'de /2): "unspecified ... if an exception is active during a call to set_terminate" | doğru |
 | 96573541 | cümle | Kendi *terminate handler*'ınız programı sonlandırmalıdır; geri dönerse davranış tanımsızdır. | [terminate.handler]/2 (Required behavior), [res.on.functions]/2.2 | doğru |
 | f6ba39c9 | cümle | **Uygun bir `catch` bloğu bulunamazsa yığının geri sarılıp sarılmayacağı gerçeklemeye bağlıdır (Kısım 18.5); sarılmazsa yerel RAII nesnelerinin sonlandırıcı işlevleri çalışmaz ve tuttukları kaynaklar bırakılmayabilir.** | [except.handle]/9, [except.terminate]/2 | doğru |
-| 6a7e982f | cümle | Kaynakların bırakılmasını güvenceye almak için hatayı yakalayın (örneğin `main` içinde; Kısım 18.7); yakalanan hatada yığın `catch` bloğuna kadar geri sarılır (Kısım 18.6). | Hafif: iddia doğru ([except.handle]/7 notu ve /9, [except.ctor]/1-2), ama "yığın catch bloğuna kadar geri sarılır" için gösterilen 18.6 RAII bölümüdür ve bunu anlatmaz, yalnızca sonucuna değinir; anlatım 18.5'te (Yığının geri sarılması). Aynı bölümdeki önceki paragraf bu konu için 18.5'i gösteriyor. | biçim |
+| f83d019d | cümle | Kaynakların bırakılmasını güvenceye almak için hatayı yakalayın (örneğin `main` içinde; Kısım 18.7); yakalanan hatada yığın `catch` bloğuna kadar geri sarılır (Kısım 18.5). | [except.ctor]/1-2 ve [except.terminate]/2 (iki sürüm): işleyici bulununca try bloğuna girildikten sonra kurulan otomatik ömürlü nesneler yok edilir; bulunmazsa geri sarma gerçeklemeye bağlıdır. 18.7 ve 18.5 atıfları yerinde. | doğru |
 | 8c4e1282 | atıf | Cilt I, Kısım 18.5 | 18.5 eşleşme bulunamaması ve gerçeklemeye bağlı geri sarılmayı anlatıyor | uygun |
 | a309ce1b | atıf | Cilt I, Kısım 18.3 | 18.3 değerle yakalamada kopyalama hatasını anlatıyor | uygun |
 | 8d208b1c | atıf | Cilt I, Kısım 18.7 | 18.7 throw; kuralını ve nerede yakalanacağını anlatıyor (main örneği orada geçmiyor) | uygun |
 | 0bee09bd | atıf | Cilt I, Kısım 18.8 | 18.8 iki durumu da anlatıyor | uygun |
 | c5a47915 | atıf | Cilt I, Kısım 4.3 | 4.3 fonksiyon isminin fonksiyon göstericisine dönüşmesini anlatıyor | uygun |
-| d22825d7 | atıf | Cilt I, Kısım 18.6 | Hafif: "yakalanan hatada yığın catch bloğuna kadar geri sarılır (Kısım 18.6)" deniyor; bu kural 18.5'te (Yığının geri sarılması) anlatılıyor. 18.6 RAII'yi anlatıyor, geri sarılmaya yalnızca değiniyor. | sorun |
-| 1160a56a | başlık | 18.10 `std::terminate` ve `std::set_terminate` | Hafif: bölümün tanıttığı ve baştan sona kullandığı *terminate handler* terimi sözlükte yok; çevrilmeden bırakılan öteki terimler "çevrilmedi" diye kayıtlı (BAKIM.md, Terimler). | biçim |
+| 1160a56a | başlık | 18.10 `std::terminate` ve `std::set_terminate` | Giderildi: terminate handler sözlükte çevrilmedi diye kayıtlı (Cilt I 18.10); metinde ilk yerde kalın, sonrakilerde italik. | uygun |
 
 ## 18.11 `assert`
 

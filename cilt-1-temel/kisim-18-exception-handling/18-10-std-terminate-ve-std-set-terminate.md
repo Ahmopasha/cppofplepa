@@ -15,8 +15,8 @@ nesnesini değerle yakalayan bir `catch` parametresine kopyalayan fonksiyonun d�
 (Kısım 18.7), yığın geri sarılırken yok edilen bir nesnenin sonlandırıcı işlevinin dışına
 hata çıkması (Kısım 18.8), `noexcept` bir fonksiyonun dışına hata çıkması (Kısım 18.8).
 
-`std::terminate` geri dönmez. Yaptığı iş, olağan durumda o anda geçerli olan *terminate
-handler* fonksiyonunu çağırmaktır. Varsayılan *terminate handler*, sonlandırıcı işlevleri
+`std::terminate` geri dönmez. Yaptığı iş, olağan durumda o anda geçerli olan **terminate
+handler** fonksiyonunu çağırmaktır. Varsayılan *terminate handler*, sonlandırıcı işlevleri
 çalıştırmadan programı sonlandıran `std::abort`'u çağırır.
 
 `<exception>` başlığındaki `std::set_terminate`, parametresiz ve `void` döndüren bir
@@ -53,4 +53,4 @@ gerçeklemeye bağlıdır (Kısım 18.5); sarılmazsa yerel RAII nesnelerinin so
 işlevleri çalışmaz ve tuttukları kaynaklar bırakılmayabilir.**
 
 > Kaynakların bırakılmasını güvenceye almak için hatayı yakalayın (örneğin `main` içinde;
-> Kısım 18.7); yakalanan hatada yığın `catch` bloğuna kadar geri sarılır (Kısım 18.6).
+> Kısım 18.7); yakalanan hatada yığın `catch` bloğuna kadar geri sarılır (Kısım 18.5).

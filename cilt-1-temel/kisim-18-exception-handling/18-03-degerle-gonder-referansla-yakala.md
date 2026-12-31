@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "18 — Exception Handling"
 baslik: "18.3 Değerle gönder, referansla yakala"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 18.3 Değerle gönder, referansla yakala
@@ -14,8 +14,8 @@ Bu bölümün en çok tekrarlanması gereken kuralı:
 
 **Gönderirken geçici nesne kullanın.** `throw`'un gönderdiği, `catch` bloğunun yakaladığı
 nesneye **hata nesnesi** *(exception object)* denir; Kısım 18.1'de «hata» dediğimiz nesne
-budur. İsimlendirilmiş bir nesne gönderirseniz `throw` ondan ayrı bir hata nesnesi
-oluşturur; bu da geçerlidir, ama geçici nesne yazmak hem kısa hem açıktır:
+budur. İsimlendirilmiş bir nesne gönderirseniz hata nesnesine ondan ilk değer verilir; bu
+da geçerlidir, ama geçici nesne yazmak hem kısa hem açıktır:
 
 ```cpp
 throw std::runtime_error{"mesaj"};      // doğru

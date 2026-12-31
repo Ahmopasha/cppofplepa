@@ -41,7 +41,7 @@ Ağaçtaki bazı sınıflar dilin ya da kütüphanenin belirli bir olanağına b
 `std::bad_alloc`, örneğin bir `new` ifadesi bellek ayıramadığında gönderilir
 (`new (std::nothrow)` ise `nullptr` döndürür; Kısım 15.4). `std::bad_cast`, referans
 türüne yapılan bir `dynamic_cast` başarısız olduğunda (Kısım 19.2); `std::bad_typeid`,
-`typeid` işleneni çok biçimli bir sınıf türünü (Kısım 17.6) gösteren null bir göstericiye
+`typeid` operandı çok biçimli bir sınıf türünü (Kısım 17.6) gösteren boş bir göstericiye
 `*` uygulanarak elde edildiğinde (Kısım 19.3) gönderilir. `std::system_error`, bir hata
 koduyla ilişkili hata durumlarını bildirir. Giriş çıkış akımları, işlemlerde saptadıkları
 hataları varsayılan olarak hata göndererek bildirmez; bu biçimde ayarlandıklarında
@@ -51,12 +51,17 @@ gönderdikleri hataların tabanı `std::ios_base::failure`'dır ve bu sınıf
 `std::weak_ptr`'ın `lock()` fonksiyonu ise hata göndermez. `std::bad_function_call`,
 hedefi olmayan bir `std::function` nesnesi çağrıldığında gönderilir (Kısım 32.2).
 `std::future_error` ve `std::bad_exception` Cilt II'deki olanaklara bağlıdır:
-`std::future_error`, `std::future` ve `std::promise` ile ilgili hataları bildirir (Cilt
-II, Kısım 15.5); `std::bad_exception`, `std::current_exception` işlenen hata nesnesini
-kopyalarken hata çıkar ve bu hata da döndürülemezse kullanılır (Cilt II, Kısım 13.4).
+`std::future_error`, `std::future` ve `std::promise` ile ilgili hataları bildirir
+(Cilt II, Kısım 15.5); `std::bad_exception`, `std::current_exception` işlenen hata
+nesnesini kopyalarken hata çıkar ve bu hata da döndürülemezse kullanılır (Cilt II,
+Kısım 13.4).
 
-`std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklayan bir yazı döndürür.
-Sanal bir fonksiyondur; kendi hata sınıflarınızda geçersiz kılabilirsiniz.
+`std::exception` sınıfının `what()` üye fonksiyonu, hatayı açıklamak için bir yazı
+döndürür. `std::runtime_error{"sıfıra bölme"}` nesnesinde bu, verdiğiniz yazıdır;
+`std::bad_alloc` gibi sınıflarda ise yazının içeriği gerçeklemeye bağlıdır. `what()`,
+`noexcept` (Kısım 18.8) olarak bildirilmiş sanal bir fonksiyondur; kendi hata
+sınıflarınızda geçersiz kılabilirsiniz, ama sizinki de `noexcept` olmak zorundadır:
+`const char* what() const noexcept override`.
 
 Kendi hata sınıfınızı yazarken bu hiyerarşiden türetin:
 
