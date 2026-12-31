@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-05-06)
 
@@ -11,8 +11,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| b5805e6e | cümle | `enum` sabitleri, isimlendirilmiş ve değiştirilemeyen değerlerdi. | [dcl.enum]/1-2: adlandırılmış sabitler | doğru |
-| 1412ded1 | cümle | Bu bölüm aynı fikri her türden nesneye genişletiyor: `const` bir nesneyi değiştirilemez kılar, `constexpr` ise değerinin derleme zamanında bilinmesini sağlar. | Hafif: 'her türden nesneye genişletiyor' const için doğru, constexpr için değil: [dcl.constexpr]/10 (n4950 /6) constexpr nesnenin literal türden olmasını şart koşar; Cilt II 18.2 de öyle diyor. Test: literal olmayan sınıfla iki derleyicide hata. | eksik |
+| c5ba9bf9 | cümle | Numaralandırıcılar, isimlendirilmiş ve değiştirilemeyen değerlerdi. | [dcl.enum]/1-2: numaralandırıcılar adlandırılmış sabitlerdir. | doğru |
+| 6db77c62 | cümle | Bu bölüm aynı fikri nesnelere genişletiyor: `const` her türden nesneyi değiştirilemez kılar; `constexpr` ise, kullanılabildiği türlerde, nesnenin değerinin derleme zamanında bilinmesini sağlar. | [dcl.type.cv]/4 ve [dcl.constexpr]: constexpr nesne literal türden olmalı, ilk değeri sabit ifade olmalıdır. mutable eleman istisnası geçiş paragrafında kabul edilebilir bir sadeleştirme (12.15). | doğru |
 
 ## Kısım 6 — Sabitler
 
@@ -54,11 +54,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 5f910a92 | kod | 2 satır, ilki: `const int* cp = &x;` | Test: ikinci satır iki derleyicide hata | uygun |
 | 5164351b | cümle | Aynı şekilde `const T&` türünden `T&` türüne de örtülü dönüşüm yoktur. | [dcl.init.ref]/4-5: reference-compatible değil; [class.conv.fct]/1 dönüşüm fonksiyonunu da dışlar | doğru |
 | 9c44f051 | cümle | Bu yüzden `const` bir nesneyi `const` olmayan bir referansa bağlayamazsınız (bkz. Kısım 8.4). | [dcl.init.ref]/4-5; test e03 | doğru |
-| 4372cb11 | cümle | **Yazı sabitlerinin türü `const char[N]`'dir.** Bu yüzden C++'ta yazı sabitini doğrudan değiştirmeye çalışmak sentaks hatasıdır. | Hafif: yalnızca ön eksiz (ve ham) yazı sabitleri için doğru. [lex.string]/1 tablosu (n4861 /5-10): u8 ön ekli const char8_t[N] (C++20'den beri), u, U ve L ön ekli const char16_t/char32_t/wchar_t[N]. İkinci cümle doğru ([expr.ass]/1, test e04). | eksik |
+| c4072a06 | cümle | **`"merhaba"` gibi ön eksiz yazı sabitlerinin türü `const char[N]`'dir** (Kısım 1.2). | n4861 [lex.string]/5, n4950 [lex.string]/1 tablosu. Test: decltype const char(&)[8]. | doğru |
+| 03645b46 | cümle | Bu yüzden C++'ta yazı sabitini doğrudan değiştirmeye çalışmak sentaks hatasıdır. | [expr.ass]/1 değiştirilebilir L-Value ister. Test: atama iki derleyicide de hata. | doğru |
 | ff3ed4ff | cümle | `const_cast` ile (bkz. Kısım 10.3) denenirse sentaks hatası oluşmaz, ama davranış tanımsızdır. | [lex.string]/9 notu (n4861 /14), [expr.const.cast]/3-4 | doğru |
 | 11f7a002 | cümle | C dilinde türü `char[N]`'dir, ama orada da değiştirme girişimi tanımsızdır. | C 6.4.5p6-7 (N1570, N2310): eleman türü char, değiştirme tanımsız | doğru |
 | f419881f | kod | 3 satır, ilki: `"merhaba"[0] = 'M';         // C++'ta sentaks hatası` | [expr.ass]/1, [conv.qual], [diff.lex] 'char* p = "abc"; // invalid in C++'; test: ilk iki satır iki derleyicide hata | uygun |
 | 965816ee | atıf | Cilt I, Kısım 8.4 | 8.4 const nesne - const olmayan referans örneğini veriyor | uygun |
+| 45cbfd9b | atıf | Cilt I, Kısım 1.2 | 1.2 yazı sabitlerinin türünü veriyor. | uygun |
 | a65fd67d | atıf | Cilt I, Kısım 10.3 | 10.3 const_cast ve tanımsız davranış | uygun |
 | 262bc800 | başlık | 6.2 `const`luğu koruyan iki kural |  | uygun |
 
@@ -69,7 +71,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 90571f7a | cümle | `const` anahtar sözcüğünün gösterici bildirimlerindeki yeri anlamı değiştirir. | [dcl.ptr]/1-2; const int* ile int const* aynı tür (test), bunu bir sonraki okuma kuralı karşılıyor | doğru |
-| f8c0cd20 | kod | 3 satır, ilki: `const int* p1;        // gösterilen nesne const — p1 başkasını gösterebilir` | Hafif: ilk ve üçüncü yorum gösterilen nesnenin const olduğunu söylüyor, [dcl.type.cv]/3'e göre olması gerekmez; yalnızca o gösterici üzerinden değiştirilemez. Aynı blokta p2 = &x derlendiği ve '*p2 değiştirilebilir' dendiği için x const değil, ama p3'ün gösterdiği aynı x 'const' diye anlatılıyor. Bildirimler geçerli. | sorun |
+| 5132261f | kod | 4 satır, ilki: `int x = 5;` | Üç bildirimin yorumları doğru, derleniyor ([dcl.type.cv]/3). | uygun |
+| 3353045d | cümle | `const int*` yazmak, gösterilen nesneyi `const` yapmaz; yalnızca nesnenin **o gösterici üzerinden** değiştirilmesini engeller. | [dcl.type.cv]/3: const erişim yolu nesneyi const yapmaz, yalnızca o yoldan değiştirmeyi engeller. | doğru |
+| 81a88a11 | cümle | Örnekteki `x` `const` değildir ve `x = 1;` geçerlidir. | [dcl.type.cv]/3. Test: x = 1; derleniyor. | doğru |
 | 90fc3354 | cümle | Okuma kuralı: `const`, kendisinden hemen soldaki şeyi niteler; solunda bir şey yoksa sağındakini niteler. | [dcl.ptr]/1 (* sonrası niteleyici göstericiye), [dcl.type.cv]/1; test: int const* ile const int* aynı | doğru |
 | 73372c38 | cümle | Kendisi `const` olan göstericiye ilk değer vermek zorunludur ve sonradan başka bir nesneye yönlendirilemez; bu yönüyle referansa benzer. | [dcl.init]/7 (n4950 [dcl.init.general]/8), [dcl.ptr]/2 'cannot be changed after initialization', referans [dcl.init.ref]/1-2; test e12 | doğru |
 | b8ee124d | başlık | 6.3 Göstericilerde `const`un iki yeri |  | uygun |
@@ -80,14 +84,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 1adeba82 | cümle | **Okuma amaçlı kullanılan referans ve göstericiler `const` olmalı, yazma amaçlı kullanılanlar olmamalıdır.** | Hafif: 'göstericiler const olmalı' 6.3'te yeni kurulan ayrıma göre göstericinin kendisini (int* const) anlatır, o da yazmayı engellemez ([dcl.ptr]/2: 'object pointed to by cp' değiştirilebilir). Kastedilen gösterilen türün const olması (const T*, const T&); bölümde bunu gösteren kod da yok. | eksik |
-| 97d6b307 | cümle | Bu kural Kısım 8.5'te fonksiyon parametreleri bağlamında verilmişti. | 'Verilmişti' yanlış zaman: 8.5 bu bölümden sonra geliyor, okur kuralı henüz görmedi. İleri atıf olarak yazılmamış. | biçim |
-| 8eb93e62 | cümle | Kapsamı daha geniştir: bir nesneye dokunmayacak her bağlantı `const` olmalıdır. | Hafif: 'bağlantı' burada referans/gösterici anlamında; bir sonraki bölümde (6.5, 'iç bağlantılı') ve sözlükte ('dil bağlantısı') linkage karşılığı. | biçim |
+| a0ee63d4 | cümle | **Yalnızca okumak için kullandığınız referans `const T&`, gösterici `const T*` olmalıdır; yazmak için kullandıklarınız `T&` ve `T*`.** | Öneri; 8.5'teki kuralla uyumlu. | uygun |
+| 72e992ae | cümle | Göstericinin kendisinin `const` olması (`T* const`, Kısım 6.3) yazmayı engellemez; burada söz konusu olan, gösterilen türün `const`luğudur. | [dcl.ptr]/1: T* const göstericinin kendisini niteler. Test: *p2 = 3; derleniyor. | doğru |
+| 17725c96 | cümle | Kuralın en sık uygulandığı yer fonksiyon parametreleridir (Kısım 8.5), ama kapsamı daha geniştir: bir nesneyi değiştirmeyecek her referans ve gösterici ona uymalıdır. | Kullanım önerisi; 8.5 aynı kuralı parametreler için veriyor. | uygun |
 | 638a9256 | cümle | Kazancı iki yönlüdür. | İki kazanç ardından sayılıyor | uygun |
 | f108dee3 | cümle | Derleyici, yanlışlıkla yazma girişimlerini yakalar. | [dcl.type.cv]/3, [expr.ass]/1 (modifiable lvalue) | doğru |
 | 9f9cf48f | cümle | Ve kodu okuyan kişi, bildirime bakarak niyeti anlar. | Yorum cümlesi | uygun |
-| 636290ef | cümle | `const` eklemek sonradan yapılabilecek bir iş değildir; bir fonksiyonu `const` yapmadığınızda onu çağıran bütün kod `const` olmayan nesnelerle çalışmak zorunda kalır ve zincir büyür. | 'Bir fonksiyonu const yapmak' yalnızca static olmayan üye fonksiyonlarda vardır ([dcl.fct]/6, n4950 /10; test e14: serbest fonksiyonda hata). Cümle her fonksiyon içinmiş gibi yazılmış; const üye fonksiyon ancak 12.7'de anlatılıyor, ileri atıf yok. 'Sonradan yapılabilecek bir iş değildir' de abartılı: 12.7 yalnızca kodun gözden geçirilmesi gerektiğini söylüyor. | eksik |
+| 2017adab | cümle | `const`'u baştan yazın; sonradan eklemek zordur. | Öneri; gerekçesi sonraki cümlede. | uygun |
+| 32d8d475 | cümle | Nesneyi değiştirmediği hâlde `T&` alan bir fonksiyona `const` nesne, `T*` alan bir fonksiyona da `const` nesnenin adresi geçirilemez; onu çağıran kod da `const` olmayan nesnelerle çalışmak zorunda kalır ve zincir büyür. | [dcl.init.ref]/5 ve [conv.qual]/3: const nesne T& parametreye bağlanamaz, const T* örtülü olarak T* olmaz. Test: ikisi de hata. | doğru |
+| 4ca12ef1 | cümle | Üye fonksiyonlardaki karşılığı Kısım 12.7'de. | 12.7 const üye fonksiyonları ve aynı zincir etkisini anlatıyor. | uygun |
+| e6b1f8c0 | atıf | Cilt I, Kısım 6.3 | 6.3 T* const biçimini anlatıyor. | uygun |
 | 2a23ce10 | atıf | Cilt I, Kısım 8.5 | 8.5 aynı kuralı içeriyor; zaman kipi sorunu 97d6b307'de | uygun |
+| f271ee2f | atıf | Cilt I, Kısım 12.7 | 12.7 const üye fonksiyonları anlatıyor. | uygun |
 | 1ff58f78 | başlık | 6.4 Okuma / yazma ayrımı |  | uygun |
 
 ## 6.5 `constexpr` değişkenler
@@ -100,16 +108,20 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 9a96ba52 | cümle | `constexpr` ise değerin **derleme zamanında biliniyor olduğunu** söyler. | [dcl.constexpr]/10 (n4950 /6): ilk değer tam ifadesi sabit ifade olmalı | doğru |
 | d34daaf2 | cümle | İkisi aynı şey değildir. | Bir sonraki kod gösteriyor; [dcl.constexpr]/10'a göre constexpr nesne ayrıca const'tur | uygun |
 | b4f821ce | kod | 5 satır, ilki: `int oku();` | Test: d satırı iki derleyicide hata, ötekiler geçerli | uygun |
-| ed3962bc | cümle | Derleme zamanında bilinen değer gerektiren yerler vardır: dizi boyutları, `case` etiketleri, şablon argümanları, `static_assert` koşulları. | [dcl.array]/1, [stmt.switch]/2, [temp.arg.nontype]/2, [dcl.pre] static_assert; şablon argümanında tür olmayan parametreler için. new'ün ilk boyutu bildirimdeki dizi boyutu değil | doğru |
+| 52d9de92 | cümle | Dilin bazı yerleri **sabit ifade** *(constant expression)*, yani standardın koşullarına uyan ve derleme zamanında değerlendirilebilen bir ifade ister: dizi bildirimlerindeki boyutlar, `case` etiketleri, tür olmayan şablon parametrelerine (Kısım 22.3) verilen argümanlar, `static_assert` koşulları. | [expr.const]/1, [dcl.array]/1, [stmt.switch]/2, [temp.arg.nontype]/2, [dcl.pre] (static_assert). | doğru |
 | 3ffe2c4f | cümle | `constexpr` bu yerlerde kullanılabilecek bir değer tanımladığınızı garantiler. | [expr.const]/4.1 ve [dcl.constexpr]/10 (n4950 /6); test: dizi, case, şablon argümanı, static_assert | doğru |
 | d7d0702c | cümle | C dilinde `const int` bir değişken, sabit ifade gerektiren noktalarda kullanılamaz. | C 6.6p6 (N1570, N2310): tamsayı sabit ifadesinin işlenenleri arasında const değişken yok. 6.6p10 gerçeklemeye başka biçimleri kabul etme izni verir, taşınabilir kodda güvenilemez | doğru |
 | 5a964d42 | cümle | C++'ta, sabit ifadeyle ilk değer verilmişse kullanılabilir. | [expr.const]/3-4: const nitelikli tamsayı, constant-initialized; n4950 volatile olmayanla sınırlıyor (cümle 'const int' diyor) | doğru |
 | 8ddbc6ac | cümle | `constexpr` bu imkânı niyetinizi açıkça yazarak sağlar. | [dcl.constexpr]/10 (n4950 /6): sabit ifade değilse hata, const'ta sessizce çalışma zamanına düşer (test b ile d) | doğru |
-| 7029bb17 | cümle | Namespace kapsamındaki `const` değişkenler C++'ta örtülü olarak iç bağlantılıdır; bu sayede başlık dosyasında tanımlanabilirler. | Kural doğru ([basic.link]/3.2, [diff.basic]) ama 'Namespace kapsamı' yazılmış; kitapta ve sözlükte karşılığı 'isim alanı' (2.2 'İsim alanı kapsamı'). 'İç bağlantı' da Cilt I'de yalnızca burada geçiyor ve ne demek olduğu açıklanmıyor. | biçim |
+| e81eaf59 | cümle | İsim alanı kapsamındaki (Kısım 2.2) `const` değişkenler C++'ta örtülü olarak iç bağlantılıdır (Kısım 1.3): her çeviri biriminin kendi değişkeni olur. | [basic.link]/3.2; istisnaları aynı paragrafın son cümlesi sayıyor. | doğru |
+| 2f82dcad | cümle | Bu sayede başlık dosyasında tanımlanabilirler. | [basic.link]/3.2: iç bağlantılı ad her çeviri biriminde ayrı varlıktır, bu yüzden [basic.def.odr] çok tanım yasağına girmez. | doğru |
 | 24fd6872 | cümle | `volatile` ya da `inline` (bkz. Kısım 11.4) olanlar, açıkça `extern` bildirilenler, daha önce iç bağlantılı olmayan bir bildirimi bulunanlar, değişken şablonları (bkz. Cilt II, Kısım 4.10) ve modüllerde bildirilen bazı değişkenler örtülü iç bağlantı kuralının dışındadır. | [basic.link]/3.2: n4861 'inline or exported', n4950 modül arayüzü/bölümü purview'ü; ikisi de 'modüllerde bildirilen bazı değişkenler'e giriyor. volatile, inline, extern, önceki bildirim, değişken şablonu (CWG2387) tamam | doğru |
+| 7bd4372e | atıf | Cilt I, Kısım 22.3 | 22.3 tür olmayan şablon parametrelerini anlatıyor. | uygun |
+| 6f0f4ace | atıf | Cilt I, Kısım 2.2 | 2.2 isim alanı kapsamını tanımlıyor. | uygun |
+| 148c8d5b | atıf | Cilt I, Kısım 1.3 | 1.3 iç bağlantıyı İngilizcesiyle tanıtıyor. | uygun |
 | a958e1cd | atıf | Cilt I, Kısım 11.4 | 11.4 inline değişkenler | uygun |
 | e6f4a405 | atıf | Cilt II, Kısım 4.10 | 4.10 değişken şablonunu tanıtıyor | uygun |
-| bddbeb5c | başlık | 6.5 `constexpr` değişkenler | İki terim tanıtılmamış: 'iç bağlantı' (internal linkage) ilk ve tek kez burada geçiyor, İngilizcesi yok, sözlükte yok. 'Sabit ifade' (constant expression) için 1.3, 3.7 ve Cilt II 11.7 bu bölüme gönderiyor ama burada ne tanımı ne İngilizcesi var; sözlükte de yok. | sorun |
+| bddbeb5c | başlık | 6.5 `constexpr` değişkenler | İç bağlantı 1.3'te, sabit ifade 1.3'te ve burada İngilizcesiyle tanıtılıyor; ikisi de sözlükte. | uygun |
 
 ## 6.6 `constexpr` fonksiyonlar
 
@@ -117,17 +129,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 58671a30 | cümle | Bir fonksiyon `constexpr` olarak nitelenirse, **argümanları derleme zamanında biliniyorsa sonucu da derleme zamanında hesaplanabilir** demektir. | Hafif: koşulsuz 'hesaplanabilir' fazla geniş. [dcl.constexpr]/6'ya göre C++20'de yalnızca en az bir argüman takımı için mümkün olması istenir; C++23'te (n4950 [dcl.constexpr]/4, Not 5) hiçbir çağrısı sabit ifade olamayan constexpr fonksiyon da geçerli. Aynı bölümün son kısmı sınırları anlatıyor ama bu cümle tanım gibi, kalın yazılmış. | eksik |
+| fe5d65a4 | cümle | `constexpr` olarak nitelenen bir fonksiyon **sabit ifadelerde (Kısım 6.5) de çağrılabilir**: çağrı, argümanlarıyla birlikte sabit ifadenin koşullarına uyuyorsa (başlıcaları aşağıda) sonucu da derleme zamanında hesaplanabilir. | [expr.const]/5: constexpr olmayan fonksiyon çağrısı sabit ifadeyi bozar, constexpr çağrı öteki koşullara bağlıdır. | doğru |
 | d62bb31c | kod | 4 satır, ilki: `constexpr int kare(int x) { return x * x; }` | Test: iki derleyici, C++20 ve C++23 | uygun |
 | df412ae6 | cümle | Aynı fonksiyon her iki şekilde de kullanılabilir. | [dcl.constexpr]/8 (n4950 /4) | doğru |
 | 178ab95e | cümle | `constexpr`, "her zaman derleme zamanında çalış" demek değil, "gerekirse çalışabil" demektir. | [dcl.constexpr]/8 (n4950 /4): sabit ifadede yer alabilir, sonuç aynı | doğru |
 | 380b0df8 | cümle | `constexpr` fonksiyonlar örtülü olarak `inline`'dır (bkz. Kısım 11.3). | [dcl.constexpr]/1: 'implicitly an inline function' (n4950 aynı) | doğru |
 | cdd1d505 | cümle | **Sabit ifadede neler yapılamaz?** Sabit ifadenin değerlendirilmesi sırasında `constexpr` ya da `consteval` olmayan bir fonksiyon çağrılamaz. | [expr.const]/5.2 (n4950 /5.3); consteval fonksiyon da constexpr fonksiyondur, [dcl.constexpr]/2; örtülü constexpr olanlar da bu sayıma girer | doğru |
+| 11a8db84 | cümle | Değeri çalışma zamanında belli olan bir değişken de okunamaz; yukarıdaki `kare(n)` bu yüzden sabit ifade değildir. | n4861 [expr.const]/5.8, n4950 /5.9. Test: constexpr int b = kare(n); hata. | doğru |
 | 333798b9 | cümle | `constexpr` bir fonksiyon sabit ifade içinde çağrıldığında ise o çağrıda yürütülen kodun yapabilecekleri de sınırlıdır. | [expr.const]/5 listesi | doğru |
 | 7d4ca8cf | cümle | Giriş-çıkış gibi çalışma zamanına ait işler yapılamaz. | [expr.const]/5.2 (n4950 /5.3) ve [constexpr.functions]/1: kütüphane fonksiyonu yalnızca açıkça belirtildiğinde constexpr'dır | doğru |
 | 24d75592 | cümle | C++20'den itibaren dinamik bellek de ayrılabilir, ama aynı sabit ifadenin değerlendirilmesi bitmeden geri verilmelidir. | [expr.const]/5.17-5.20 (n4950 /5.18-5.21); C++17'de new-expression'a izin yok. Test: delete[] atlanınca iki derleyicide hata | doğru |
-| 487669fe | cümle | Tanımsız davranış (Kısım 2.5) içeren bir çağrı da sabit ifade olamaz (Cilt II, Kısım 18.5). | Yalnızca çekirdek dilin tanımsız davranışı kesin olarak dışarıda bırakılır ([expr.const]/5.7, n4950 /5.8). Kütüphanenin tanımsız bıraktığı işlemde ifadenin sabit ifade olup olmadığı belirtilmemiştir ([expr.const]/5 sonu, n4950 /5.31); gösterilen Cilt II 18.5 de bu sınırı söylüyor, cümle ise 'olamaz' diye genelliyor. | eksik |
+| 5881d859 | cümle | Dilin tanımsız davranış saydığı bir işlemin (Kısım 2.5), örneğin işaretli tamsayı taşmasının yapıldığı bir çağrı da sabit ifade olamaz; standart kütüphanenin tanımsız bıraktığı işlemler için böyle bir güvence yoktur (Cilt II, Kısım 18.5). | [[assume]] C++23'e ait ve kitapta hiç geçmiyor; cümle kitabın anlattığı bütün işlemler için iki standartta da doğru. | kapatıldı |
 | 0490f5ff | cümle | Bu sınırların C++11'den C++23'e kadar nasıl gevşediği ve `consteval` ile `constinit` anahtar sözcükleri: **Cilt II, Kısım 18.** | Cilt II 18.1 C++11'den C++23'e gevşemeyi, 18.3 consteval'i, 18.4 constinit'i anlatıyor | doğru |
+| 515daa23 | atıf | Cilt I, Kısım 6.5 | 6.5 sabit ifadeyi tanımlıyor. | uygun |
 | d1e936c4 | atıf | Cilt I, Kısım 11.3 | 11.3 constexpr fonksiyonları sayıyor | uygun |
 | c5a87a8b | atıf | Cilt I, Kısım 2.5 | 2.5 tanımsız davranış | uygun |
 | 5997f4a8 | atıf | Cilt II, Kısım 18.5 | 18.5 'Sabit ifadede tanımsız davranış' | uygun |
