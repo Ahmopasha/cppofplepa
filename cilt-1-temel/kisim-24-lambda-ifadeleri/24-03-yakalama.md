@@ -3,14 +3,16 @@ cilt: "I — Temel"
 kisim: "24 — Lambda İfadeleri"
 baslik: "24.3 Yakalama"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 kutular: ["Standart Notu — C++20"]
 ---
 
 ## 24.3 Yakalama
 
-Köşeli parantez, lambdanın gövdesinde kullanacağı dış değişkenleri belirler. Buna
-**yakalama** *(capture)* denir.
+Köşeli parantez, lambdanın çevresindeki yerel değişkenlerden hangilerinin gövdede nasıl
+kullanılacağını belirler. Buna **yakalama** *(capture)* denir. Global ve `static`
+değişkenler yakalanmaz: gövdede doğrudan kullanılırlar; böyle bir `s` değişkenini `[s]` ya
+da `[&s]` biçiminde yakalamak sentaks hatasıdır.
 
 <!-- kod: satir-satir -->
 <!-- kod-baglam
@@ -29,21 +31,23 @@ int a = 10, b = 20;
 [a]       { }              // a kopyalanarak yakalanır
 [&a]      { }              // a referansla yakalanır
 [a, &b]   { }              // a kopya, b referans
-[=]       { }              // kullanılan her şey kopyalanarak
-[&]       { }              // kullanılan her şey referansla
-[=, &b]   { }              // b hariç hepsi kopya
-[&, a]    { }              // a hariç hepsi referans
+[=]       { }              // kullanılan yerel değişkenler kopyalanarak
+[&]       { }              // kullanılan yerel değişkenler referansla
+[=, &b]   { }              // b referansla, kullanılan ötekiler kopyalanarak
+[&, a]    { }              // a kopyalanarak, kullanılan ötekiler referansla
 ```
 
 Yakalama listesinin başında tek başına duran `=` ya da `&` simgesine (`[=]`, `[&]`,
 `[&, x]` gibi) **varsayılan yakalama** *(capture default)* denir. Varsayılan yakalamada
-yalnızca gövdede gerçekten kullanılan değişkenler örtülü olarak yakalanır.
+yerel değişkenlerden yalnızca gövdede gerçekten kullanılanlar örtülü olarak yakalanır.
+`[=]` da `static` bir değişkeni kopyalamaz; lambda çağrıldığında değişkenin o andaki
+değerini görür.
 
 Seçim kuralı şudur:
 
-> **Lambda, yakaladığı referansların hayatından daha uzun yaşayacaksa referansla
-> yakalamayın.** Referansla yakalanan yerel bir değişken, lambda çalıştığında çoktan yok
-> olmuş olabilir; sonuç bir *dangling reference*'tır.
+> **Lambda, referansla yakaladığı nesneden daha uzun yaşayacaksa referansla yakalamayın.**
+> Referansla yakalanan yerel bir değişken, lambda çalıştığında çoktan yok olmuş olabilir;
+> sonuç bir *dangling reference*'tır.
 
 ```cpp
 auto olustur()
@@ -54,8 +58,8 @@ auto olustur()
 ```
 
 Lambda, tanımlandığı ifadenin içinde hemen kullanılıyorsa referansla yakalamak güvenlidir
-ve kopyalamadan ucuzdur. Saklanacak, döndürülecek veya başka bir iş parçacığına
-geçirilecekse kopyalayarak yakalayın.
+ve büyük nesnelerin kopyalanmasını önler. Saklanacak, döndürülecek veya başka bir iş
+parçacığına geçirilecekse kopyalayarak yakalayın.
 
 Sınıf üye fonksiyonunun içinde `[=]` yazmak, veri elemanlarını **kopyalamaz**: gövdede
 `static` olmayan bir üye (veri elemanı ya da üye fonksiyon) kullanılınca nesnenin kendisi

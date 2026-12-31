@@ -3,14 +3,14 @@ cilt: "I — Temel"
 kisim: "24 — Lambda İfadeleri"
 baslik: "24.1 Ne olduğu"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 24.1 Ne olduğu
 
 Lambda ifadesi, derleyiciye **isimsiz bir sınıf yazdırır** ve ondan bir nesne üretir;
 bunlara **kapanış türü** *(closure type)* ve **kapanış nesnesi** *(closure object)* denir.
-Kapanış türünün çağrı operatörünün (`operator()`, Kısım 14.2) gövdesi, lambdanın
+Kapanış türünün çağrı operatörünün (`operator()`, Kısım 14.5) gövdesi, lambdanın
 gövdesidir.
 
 ```cpp

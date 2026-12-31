@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-23-24)
 
@@ -31,14 +31,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | ab059aef | cümle | Lambda ifadesi, derleyiciye **isimsiz bir sınıf yazdırır** ve ondan bir nesne üretir; bunlara **kapanış türü** *(closure type)* ve **kapanış nesnesi** *(closure object)* denir. | [expr.prim.lambda.closure]/1 (adsız, kendine özgü, union olmayan sınıf türü), [expr.prim.lambda.general]/2 (closure object); n4861 aynı | doğru |
-| 59138ed7 | cümle | Kapanış türünün çağrı operatörünün (`operator()`, Kısım 14.2) gövdesi, lambdanın gövdesidir. | n4950 [expr.prim.lambda.closure]/13 (n4861 /12): compound-statement, çağrı operatörünün function-body'sidir | doğru |
+| c6d3558d | cümle | Kapanış türünün çağrı operatörünün (`operator()`, Kısım 14.5) gövdesi, lambdanın gövdesidir. | [expr.prim.lambda.closure]/12 (n4950 /13): lambdanın bileşik deyimi çağrı operatörünün gövdesidir. Çağrı operatörü 14.5'te tanıtılıyor. | doğru |
 | 3f2dba14 | kod | 2 satır, ilki: `auto f = [](int x) { return x * 2; };` | Derlenip çalıştırıldı (Clang, GCC; C++20 ve C++23): f(5) == 10 | uygun |
 | 18b4b688 | cümle | Her lambda ifadesinin kapanış türü kendine özgü ve adsızdır; adıyla yazılamaz, bu yüzden `auto` kullanılır (Kısım 4.4). | [expr.prim.lambda.closure]/1 "unique, unnamed non-union class type"; Kısım 4.4 aynı şeyi söylüyor | doğru |
 | 3a7b244a | cümle | Asıl kullanım yeri, algoritmalara koşul ve karşılaştırma geçirmektir: | Kullanım yargısı; standardın örneği de (abssort) algoritmaya geçirilen lambda; yanıltmıyor | uygun |
 | 45f1d72f | kod | 2 satır, ilki: `std::sort(v.begin(), v.end(), [](int a, int b) { return a > b; });` | Derlenip çalıştırıldı | uygun |
-| d1545d4e | atıf | Cilt I, Kısım 14.2 | Kısım 14.2 çağrı operatörünü anlatmıyor: yalnızca `()` operatörünün üye olması gerektiğini ve C++23'te `static` olabildiğini söylüyor. Bir nesnenin fonksiyon gibi çağrılmasının `operator()` demek olduğu Cilt I'de Kısım 24'ten önce hiçbir yerde anlatılmıyor (14.5'te de yok; ilk örnek 32.1'de), okur atfı izleyince açıklamayı bulamıyor. | sorun |
+| ebe0ce2e | atıf | Cilt I, Kısım 14.5 | 14.5 çağrı operatörünü İngilizcesiyle tanıtıyor ve örnekle anlatıyor. | uygun |
 | 2423bd19 | atıf | Cilt I, Kısım 4.4 | 4.4: "Adıyla yazılamayan türler (lambda ifadelerinin türü, Kısım 24)" | uygun |
-| 1b0df3ff | başlık | 24.1 Ne olduğu | Hafif: Sözlük "function call operator — çağrı operatörü" teriminin ilk geçtiği yeri 24.1 olarak veriyor, ama terim burada kalın yazım ve İngilizcesiyle tanıtılmıyor. | biçim |
+| 1b0df3ff | başlık | 24.1 Ne olduğu | Giderildi: sözlük satırı artık Cilt I 14.5'i gösteriyor, terim orada kalın ve İngilizcesiyle tanıtılmış. Kapanış türü ve kapanış nesnesi 24.1'de tanıtılıyor. | uygun |
 
 ## 24.2 Sözdizimi
 
@@ -63,15 +63,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 82f7cff3 | cümle | Köşeli parantez, lambdanın gövdesinde kullanacağı dış değişkenleri belirler. | Yalnızca otomatik ömürlü yerel değişkenler, yapısal bağlamalar ve `*this` yakalanır ([basic.pre]/7 local entity, [expr.prim.lambda.capture]/1, /4). Global ve `static` değişkenler yakalanmadan kullanılır; listeye yazılmaları sentaks hatasıdır, `[=]` de onları kopyalamaz (test: `[=] { ++s; }` dışarıdaki `static` değişkeni değiştiriyor). Kısımda bu hiç söylenmiyor; bu cümle ve örnekteki "kullanılan her şey kopyalanarak" yorumu okuru tersine götürüyor. | eksik |
+| 868450f7 | cümle | Köşeli parantez, lambdanın çevresindeki yerel değişkenlerden hangilerinin gövdede nasıl kullanılacağını belirler. | [expr.prim.lambda.capture]/1: gövde, çevredeki otomatik ömürlü değişkenleri yakalayarak kullanır; biçimi yakalama listesi belirler (/2, /10, /12). | doğru |
 | 3ec3d440 | cümle | Buna **yakalama** *(capture)* denir. | Terim tanıtımı; sözlükte capture — yakalama, Cilt I 24.3 | uygun |
-| fb85b8de | kod | 9 satır, ilki: `int a = 10, b = 20;` | Sekiz yazım da iki standartla derlendi; buradaki yerel değişkenler için yorumlar doğru ([expr.prim.lambda.capture]/2, /10, /12). Global ve `static` değişkenlerdeki eksik 82f7cff3'e yazıldı | uygun |
+| 9011bbc4 | cümle | Global ve `static` değişkenler yakalanmaz: gövdede doğrudan kullanılırlar; böyle bir `s` değişkenini `[s]` ya da `[&s]` biçiminde yakalamak sentaks hatasıdır. | [basic.pre]/7 ve [expr.prim.lambda.capture]/4: basit yakalamadaki ad yerel varlık (otomatik ömürlü) olmalıdır. Test: global ve static değişkende [s] ile [&s] iki derleyicide de hata. | doğru |
+| b2d801d4 | kod | 9 satır, ilki: `int a = 10, b = 20;` | Sekiz biçim de iki derleyicide C++20 ve C++23 ile derlendi; yorumlar [expr.prim.lambda.capture]/2, /7, /10 ve /12 ile uyumlu. | uygun |
 | 05778591 | cümle | Yakalama listesinin başında tek başına duran `=` ya da `&` simgesine (`[=]`, `[&]`, `[&, x]` gibi) **varsayılan yakalama** *(capture default)* denir. | [expr.prim.lambda.capture] dilbilgisi: capture-default `&` ya da `=`, varsa listenin başında | doğru |
-| d9aa474c | cümle | Varsayılan yakalamada yalnızca gövdede gerçekten kullanılan değişkenler örtülü olarak yakalanır. | Hafif: Örtülü yakalama yalnızca yerel varlıklar içindir: [expr.prim.lambda.capture]/7, "local entity" = otomatik ömürlü değişken, böyle bir değişkenin yapısal bağlaması ya da *this ([basic.pre]/7, N4861 ve N4950). Cümle koşulu "gövdede kullanılan değişkenler" diye veriyor; hemen üstündeki tablo da `[=]` için "kullanılan her şey kopyalanarak" diyor. Kullanılan static yerel ve global değişkenler yakalanmaz, `[=]` onları kopyalamaz; Cilt I'de bu hiç söylenmiyor (yalnızca Cilt II 4.14'te, yapısal bağlama için geçiyor). Okur `[=]` ile static değişkenin değerinin saklandığını sanır. Test (iki derleyici, c++20/23): static ve global sonradan 2 yapılınca `[=]` lambdası 2'yi, yerel değişken için eski değer 1'i verir; `[g]` (global) sentaks hatası. | eksik |
+| f17012a9 | cümle | Varsayılan yakalamada yerel değişkenlerden yalnızca gövdede gerçekten kullanılanlar örtülü olarak yakalanır. | [expr.prim.lambda.capture]/7: yalnızca gövdedeki ifadelerin başvurduğu varlıklar örtülü yakalanır. Test: iki yerelden yalnızca kullanılan yakalandı. | doğru |
+| 00fd9232 | cümle | `[=]` da `static` bir değişkeni kopyalamaz; lambda çağrıldığında değişkenin o andaki değerini görür. | [expr.prim.lambda.capture]/1, /7 ve /10: statik ömürlü değişken yakalanmaz, gövdedeki ad asıl değişkeni gösterir. Test: çağrı güncel değeri verdi. | doğru |
 | 671ac1b4 | cümle | Seçim kuralı şudur: | Geçiş cümlesi | uygun |
-| 681c6a0e | cümle | **Lambda, yakaladığı referansların hayatından daha uzun yaşayacaksa referansla yakalamayın.** Referansla yakalanan yerel bir değişken, lambda çalıştığında çoktan yok olmuş olabilir; sonuç bir *dangling reference*'tır. | Hafif: Ölçüt, yakalanan referansın değil gösterilen nesnenin ömrüdür: [expr.prim.lambda.capture]/13 ve notu, `[&]` ile yakalanan bir referansın ömrü bitse de bağlı olduğu nesne yaşadıkça lambdanın geçerli kaldığını söyler ("not by the lifetime of the reference itself"). Kalın kural "referansların hayatından" diyor; Kısım 8.2'deki dangling reference tanımıyla ve Cilt II 12.1'deki "belirleyici olan o nesnenin ömrüdür" cümlesiyle de çelişiyor. | düzeltilmeli |
+| 42d2d16b | cümle | **Lambda, referansla yakaladığı nesneden daha uzun yaşayacaksa referansla yakalamayın.** Referansla yakalanan yerel bir değişken, lambda çalıştığında çoktan yok olmuş olabilir; sonuç bir *dangling reference*'tır. | [expr.prim.lambda.capture]/16 (not): referansla yakalanan nesnenin ömrü bittikten sonra lambdayı çağırmak büyük olasılıkla tanımsız davranıştır. | doğru |
 | e011d23f | kod | 5 satır, ilki: `auto olustur()` | [expr.prim.lambda.capture]/16, [basic.life]/7: ömrü bitmiş `x`'e erişmek tanımsız davranış; bildirim geçerli | uygun |
-| c8cf6e80 | cümle | Lambda, tanımlandığı ifadenin içinde hemen kullanılıyorsa referansla yakalamak güvenlidir ve kopyalamadan ucuzdur. | Hafif: "kopyalamadan ucuzdur" standardın söylediği bir şey değil ve genel olarak doğru da değil: referansla yakalama için veri elemanı bildirilip bildirilmediği bile belirtilmemiştir ([expr.prim.lambda.capture]/12); `int` gibi küçük türlerde kopya daha pahalı değildir (testte `[&a]` nesnesi 8, `[a]` nesnesi 4 bayt). Güvenlik kısmı doğru. | gerçekleme |
+| a4da0eda | cümle | Lambda, tanımlandığı ifadenin içinde hemen kullanılıyorsa referansla yakalamak güvenlidir ve büyük nesnelerin kopyalanmasını önler. | [expr.prim.lambda.capture]/12 ve /16: referansla yakalamada kopya eleman gerekmez; nesne yaşarken yapılan çağrıda sorun yoktur. | doğru |
 | 40586302 | cümle | Saklanacak, döndürülecek veya başka bir iş parçacığına geçirilecekse kopyalayarak yakalayın. | Tavsiye; referansla yakalamanın ömür riskiyle tutarlı | uygun |
 | 3bcb7fa4 | cümle | Sınıf üye fonksiyonunun içinde `[=]` yazmak, veri elemanlarını **kopyalamaz**: gövdede `static` olmayan bir üye (veri elemanı ya da üye fonksiyon) kullanılınca nesnenin kendisi (`*this`) referansla yakalanır ve bu üyeye o nesne üzerinden erişilir. | [expr.prim.lambda.capture]/7.1 (statik olmayan üye adı `*this`'i anar), /10.1 ve /12 (`[=]` ile `*this` referansla yakalanır); test: `[=] { x = 7; }` asıl nesneyi değiştiriyor | doğru |
 | 17693f1e | cümle | Veri elemanı lambdanın kopyası değil asıl nesnenin elemanı olduğu için Kısım 24.4'teki kopya kısıtı ona uygulanmaz. | [expr.prim.lambda.capture]/11 yalnızca kopyalanarak yakalananı dönüştürür; [expr.prim.id.unqual]/3; `[=] { x = 7; }` testi derleniyor | doğru |
