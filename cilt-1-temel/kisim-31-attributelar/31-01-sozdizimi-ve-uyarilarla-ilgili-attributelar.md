@@ -36,14 +36,15 @@ bir yere yazılması sentaks hatasıdır:
 ```
 
 Standardın tanımlamadığı *attribute*'ların davranışı gerçeklemeye bağlıdır (Kısım 2.5).
-C++17'den itibaren gerçeklemenin tanımadığı bir *attribute* yok sayılır.
+C++17'den itibaren, bunlardan gerçeklemenin tanımadığı yok sayılır; standart bir
+*attribute*'un ise yeri ve yazılışı her zaman denetlenir.
 
 C++20'nin standart *attribute*'ları şunlardır:
 
 | *Attribute* | Sürüm | Ne söyler |
 |---|---|---|
 | `noreturn` | C++11 | Fonksiyon çağırana geri dönmez |
-| `carries_dependency` | C++11 | *Concurrent* programlamada parametre ya da geri dönüş değeri bir bağımlılık zinciri taşır |
+| `carries_dependency` | C++11 | *Concurrent* programlamada `std::memory_order::consume` sıralamasının dayandığı veri bağımlılığı, parametre ya da geri dönüş değeri üzerinden fonksiyona girer ya da fonksiyondan çıkar (Kısım 31.2) |
 | `deprecated` | C++14 | Adın kullanılması artık önerilmiyor |
 | `fallthrough` | C++17 | `case`/`default` bilerek sonrakine geçiyor |
 | `maybe_unused` | C++17 | Ad bilerek kullanılmamış olabilir |
@@ -63,13 +64,14 @@ fonksiyon bildirimine, bir sınıf ya da `enum` bildirimine yazılabilir. Böyle
 fonksiyonun, ya da geri dönüş türü böyle bir sınıf veya `enum` olan bir fonksiyonun
 çağrısı, değeri kullanılmadan atılırsa (örneğin tek başına bir deyim olarak yazılırsa)
 derleyicinin uyarması önerilir. Değer bilerek atılıyorsa çağrının sonucu `static_cast` ile
-`void`'e dönüştürülür (Kısım 10.2); bu durumda uyarı önerilmez. C++20'den itibaren
-parantez içinde bir gerekçe yazılabilir; gerekçenin uyarı iletisinde geçmesi önerilir.
-`[[nodiscard]]` bir sınıfa ya da `enum`'a yazıldığında, o türe referans ya da gösterici
-döndüren fonksiyon için, geri dönüş türü `[[nodiscard]]` yazılmış türün kendisi
-olmadığından uyarı önerilmez; uyarı isteniyorsa fonksiyonun kendisine de `[[nodiscard]]`
-yazılır. Ayrıca `[[nodiscard]]` yazılmış bir türden ya da `[[nodiscard]]` yazılmış bir
-kurucu işlevle açıkça kurulup hemen atılan nesne için de uyarı önerilir:
+`void`'e dönüştürülür (Kısım 10.2; `void`'e dönüştürme değeri yalnızca atar); bu durumda
+uyarı önerilmez. C++20'den itibaren parantez içinde bir gerekçe yazılabilir; gerekçenin
+uyarı iletisinde geçmesi önerilir. `[[nodiscard]]` bir sınıfa ya da `enum`'a yazıldığında,
+o türe referans ya da gösterici döndüren fonksiyon için, geri dönüş türü `[[nodiscard]]`
+yazılmış türün kendisi olmadığından uyarı önerilmez; uyarı isteniyorsa fonksiyonun
+kendisine de `[[nodiscard]]` yazılır. Ayrıca `[[nodiscard]]` yazılmış bir türden ya da
+`[[nodiscard]]` yazılmış bir kurucu işlevle açıkça kurulup hemen atılan nesne için de
+uyarı önerilir:
 
 ```cpp
 [[nodiscard]] bool kaydet(int deger);
@@ -95,8 +97,9 @@ void dene()
 
 **`[[maybe_unused]]`, bir adın bilerek kullanılmamış olabileceğini söyler.** Bir sınıfa,
 tür eş ismine, değişkene, yapısal bağlamaya (Kısım 4.7), veri elemanına, fonksiyona,
-`enum`'a ya da numaralandırıcıya yazılabilir. Derleyicinin o adın kullanılıp
-kullanılmadığına ilişkin bir uyarı vermemesi önerilir:
+`enum`'a, numaralandırıcıya ya da `goto` ile atlanabilen adlı bir etikete (`case` ve
+`default` değil) yazılabilir. Derleyicinin o adın kullanılıp kullanılmadığına ilişkin bir
+uyarı vermemesi önerilir:
 
 ```cpp
 struct Kisi { const char* ad; int yas; };
@@ -114,11 +117,12 @@ kullanıldıysa uyarı verilmemesi önerilir.
 **`[[deprecated]]`, bir adın kullanılmasının artık önerilmediğini söyler.** Kısım 5.2'deki
 "artık önerilmiyor" standardın kendi olanakları içindi; bu *attribute* ile programcı kendi
 adlarını işaretler. Bir sınıfa, tür eş ismine, değişkene, veri elemanına, fonksiyona, isim
-alanına (C++17'den itibaren), `enum`'a, numaralandırıcıya (C++17'den itibaren) ya da bir
-şablon özelleştirmesine (Cilt II, Kısım 4.3–4.4) yazılabilir. Ad, `[[deprecated]]`
-yazılmış bildiriminden sonra, yeniden bildirilmek ya da tanımlanmak dışında bir amaçla
-kullanıldığında derleyicinin bir ileti (örneğin bir uyarı) vermesi, parantez içinde bir
-gerekçe varsa onu iletiye katması önerilir:
+alanına (C++17'den itibaren), `enum`'a, numaralandırıcıya (C++17'den itibaren), bir şablon
+özelleştirmesine (Cilt II, Kısım 4.3–4.4) ya da bir *concept*'e (C++20'den itibaren;
+Cilt II, Kısım 7) yazılabilir. Ad, `[[deprecated]]` yazılmış bildiriminden sonra, yeniden
+bildirilmek ya da tanımlanmak dışında bir amaçla kullanıldığında derleyicinin bir ileti
+(örneğin bir uyarı) vermesi, parantez içinde bir gerekçe varsa onu iletiye katması
+önerilir:
 
 ```cpp
 [[deprecated("yerine yeni_topla kullanılmalı")]] int topla(int a, int b);
@@ -155,4 +159,7 @@ void calistir(int seviye)
 
 `[[fallthrough]];` yalnızca bir `switch` içinde yazılabilir ve ardından çalışacak deyim
 aynı `switch`'in bir `case` ya da `default` etiketini taşıyan bir deyim olmalıdır; değilse
-sentaks hatasıdır. Örneğin `switch`'in son deyimi olarak yazılamaz.
+sentaks hatasıdır. Örneğin `switch`'in son deyimi olarak yazılamaz. `[[fallthrough]];`
+`switch`'in içindeki bir döngünün gövdesindeyse ardından çalışacak deyim de aynı gövdenin
+içinde olmalı ve ona gövdenin aynı yürütülüşünde gelinmelidir; bu kurala uyulmaması da
+sentaks hatasıdır.

@@ -59,8 +59,9 @@ void kapat();
 ```
 
 Fonksiyon bir çeviri biriminde `[[noreturn]]` ile, bir başkasında onsuz bildirilirse bu,
-derleyicinin bildirmek zorunda olmadığı bir hatadır: program geçersizdir, ama derleyici
-bunu bildirmeyebilir.
+**derleyicinin bildirmek zorunda olmadığı bir hatadır**
+*(ill-formed, no diagnostic required)*: program geçersizdir, ama derleyici bunu
+bildirmeyebilir.
 
 **`[[likely]]` ve `[[unlikely]]`, programın akışının bir yoldan geçmesinin öteki yollara
 göre daha olası ya da daha az olası olduğunu söyler (C++20'den itibaren).** Bildirim
@@ -108,11 +109,11 @@ sentaks hatasıdır.
 > yavaşlatabileceğini söyler.
 
 **`[[no_unique_address]]`, bir veri elemanının kendine ait bir adrese gereksinimi
-olmadığını söyler (C++20'den itibaren).** Statik olmayan bir veri elemanına yazılır. Boş
-bir sınıf türünden (örneğin statik olmayan veri elemanı, sanal fonksiyonu ve taban sınıfı
-olmayan bir sınıftan) veri elemanı da olağan durumda en az bir bayt yer kaplar; çünkü
-sınıfın öteki elemanlarından ayrı bir adresi olmalıdır. `[[no_unique_address]]` bu
-zorunluluğu kaldırır:
+olmadığını söyler (C++20'den itibaren).** Bit alanı (Kısım 12.11) dışındaki statik olmayan
+bir veri elemanına yazılır. Boş bir sınıf türünden (örneğin statik olmayan veri elemanı,
+sanal fonksiyonu ve taban sınıfı olmayan bir sınıftan) veri elemanı da olağan durumda en
+az bir bayt yer kaplar; çünkü sınıfın öteki elemanlarından ayrı bir adresi olmalıdır.
+`[[no_unique_address]]` bu zorunluluğu kaldırır:
 
 ```cpp
 struct Bos { };
