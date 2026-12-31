@@ -9,7 +9,8 @@ son_kontrol: "2026-12 (C++20)"
 
 ## 14.5 Sık *overload* edilen operatörler
 
-**Aritmetik operatörler.** Global yazın, `const` referans alın, değer döndürün.
+**Aritmetik operatörler.** Üye olmayan fonksiyon olarak, sınıfın bulunduğu isim alanında
+(Kısım 16.2) yazın; `const` referans alın, değer döndürün.
 
 ```cpp
 Kesir operator+(const Kesir&, const Kesir&);
@@ -58,12 +59,89 @@ a[(1, 2)] = 31;        // a[2]: C++20'de de C++23'te de geçerli
 > **Neden değişti:** Köşeli parantezdeki virgül operatörü kafa karıştırıyor ve hataya yol
 > açıyordu; bu yazım çok boyutlu erişim için daha yararlıydı (P1161R3, P2128R6).
 
-**Akım operatörleri.** Global olmak zorundadır. Akımı referansla alır ve referansla
-döndürür; zincirleme kullanım bu sayede çalışır.
+**Akım operatörleri.** Sınıfın üyesi olamazlar (Kısım 14.3). Sınıfın bulunduğu isim
+alanında yazın; argümana bağlı isim arama onları orada bulur (Kısım 16.5). Akımı
+referansla alır ve referansla döndürürler; zincirleme kullanım bu sayede çalışır.
+`private` bölüme erişmeleri gerekiyorsa Kısım 14.4'teki gibi `friend` yapılırlar:
 
 ```cpp
-std::ostream& operator<<(std::ostream& os, const Kesir& k)
+class Kesir {
+    int pay{}, payda{1};
+public:
+    friend std::ostream& operator<<(std::ostream& os, const Kesir& k)
+    {
+        return os << k.pay << '/' << k.payda;
+    }
+
+    friend std::istream& operator>>(std::istream& is, Kesir& k)
+    {
+        int p{}, q{};
+        char ayirici{};
+
+        if (is >> p >> ayirici >> q) {
+            if (ayirici == '/' && q != 0) {
+                k.pay = p;
+                k.payda = q;
+            }
+            else {
+                is.setstate(std::ios::failbit);     // geçersiz giriş: okuma başarısız
+            }
+        }
+        return is;
+    }
+};
+```
+
+`operator>>` okuduğu değeri nesneye yazacağı için onu `const` olmayan referansla alır.
+Okuma başarısız olursa nesneyi değiştirmez; çağıran kod başarısızlığı akımın durumundan
+(Kısım 26.3) anlar: `if (std::cin >> k)`.
+
+**Çağrı operatörü** *(function call operator)*. Üye fonksiyon olmak zorundadır;
+Kısım 14.2'deki operand sayısı kuralı ona uygulanmaz, parametre sayısını siz seçersiniz.
+`operator()` tanımlayan bir sınıfın nesnesi fonksiyon gibi çağrılabilir. Böyle
+çağrılabilen nesnelere **fonksiyon nesnesi** *(function object)* denir:
+
+```cpp
+class Buyuktur {
+    int esik;
+public:
+    explicit Buyuktur(int e) : esik{e} { }
+    bool operator()(int x) const { return x > esik; }
+};
+
+int main()
 {
-    return os << k.pay << '/' << k.payda;
+    Buyuktur b{10};
+    bool sonuc = b(15);         // b.operator()(15): true
 }
 ```
+
+Fonksiyondan farkı, veri elemanlarında bilgi taşıyabilmesidir; buradaki `esik` böyledir.
+Lambda ifadeleri (Kısım 24) böyle bir sınıfı sizin yerinize yazdırmanın kısa yoludur.
+
+**`*` ve `->` operatörleri.** Gösterici gibi kullanılan sınıflarda, örneğin akıllı
+göstericilerde (Kısım 25) ve iteratörlerde (Kısım 23.2) çoğunlukla birlikte *overload*
+edilir. `operator->` üye fonksiyon olmak zorundadır ve bir gösterici ya da kendisi de `->`
+ile kullanılabilen bir nesne döndürür: `p->f()` ifadesi `(p.operator->())->f()` demektir.
+
+```cpp
+class YaziGosterici {
+    std::string* p;
+public:
+    explicit YaziGosterici(std::string* ptr) : p{ptr} { }
+    std::string& operator*() const { return *p; }
+    std::string* operator->() const { return p; }
+};
+
+int main()
+{
+    std::string s{"merhaba"};
+    YaziGosterici yp{&s};
+
+    *yp = "selam";              // s artık "selam"
+    auto n = yp->size();        // s.size()
+}
+```
+
+İkisi de `const` üye fonksiyondur, çünkü `YaziGosterici` nesnesinin kendisini
+değiştirmezler; gösterilen nesnenin değiştirilebilmesi bundan etkilenmez.

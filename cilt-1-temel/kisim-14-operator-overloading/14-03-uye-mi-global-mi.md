@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "14 — Operator Overloading"
 baslik: "14.3 Üye mi, global mi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 kutular: ["Standart Notu — C++20"]
 ---
 
@@ -45,8 +45,9 @@ k + 5;      // geçerli
 > **C++20 öncesi:** `==` ve `!=` için de aynı kısıt vardı; üye `operator==` ile `5 == k`
 > yazılamazdı.
 > **C++20 ile:** `==` ve `!=` ifadelerinde `operator==`'nin operandları yer değiştirmiş
-> biçimi de denenir; üye `bool operator==` ile `5 == k` ve `5 != k` de geçerlidir (Kısım
-> 14.5; Cilt II, Kısım 16.4). C++23'ten itibaren, üye `operator==` ile aynı sınıfta ona
-> karşılık gelen bir `operator!=` de bildirilmişse yer değiştirmiş biçim denenmez;
-> `5 == k` ve `5 != k` sentaks hatasıdır. Üye `operator<` gibi sıralama operatörlerinde
-> kısıt sürer (`<=>` için: Kısım 14.5; Cilt II, Kısım 16.4).
+> biçimi de denenir; üye `bool operator==` ile `5 == k` ve `5 != k` de geçerlidir
+> (Kısım 14.5; Cilt II, Kısım 16.4). Ancak üye `operator==` ile aynı sınıfta ona karşılık
+> gelen bir `operator!=` de bildirilmişse yer değiştirmiş biçim denenmez; `5 == k` ve
+> `5 != k` sentaks hatasıdır (sonradan yapılan ve C++20'ye de uygulanan bir düzeltme,
+> P2468R2). Üye `operator<` gibi sıralama operatörlerinde kısıt sürer (`<=>` için:
+> Kısım 14.5; Cilt II, Kısım 16.4).
