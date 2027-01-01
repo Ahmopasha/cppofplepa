@@ -17,7 +17,7 @@ ve C++23'te aralıklarla demetlerin kendi yapıları vardır):
 ```
 
 | Alan | Değerler | Anlamı |
-|---|---|---|
+|------------------|----------------------|----------------------------------------------|
 | Dolgu ve hizalama | `<` `>` `^` | Sola, sağa, ortaya; dolgu karakteri isteğe bağlıdır ve yalnızca hizalamadan önce, onunla birlikte yazılabilir |
 | İşaret | `+` `-` (boşluk) | `+`: negatif olmayan sayılarda da işaret; `-`: yalnızca negatifte (varsayılan); boşluk: negatif olmayan sayıların önüne boşluk |
 | `#` | — | Alternatif biçim (ör. `0x`, `0b` ön ekleri) |

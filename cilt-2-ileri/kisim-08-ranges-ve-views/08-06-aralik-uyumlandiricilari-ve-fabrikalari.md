@@ -41,7 +41,7 @@ Fabrikalar:
 C++23 yeni uyumlandırıcılar ve bir fabrika daha ekledi; başlıcaları:
 
 | Uyumlandırıcı / fabrika | Ne yapar |
-|---|---|
+|----------------------------|-----------------------------------------------------------|
 | `std::views::stride` | İlk elemandan başlar, `n`'er eleman ilerleyerek dolaşır |
 | `std::views::chunk` | `n` elemanlı parçalara böler; son parça kısa kalabilir |
 | `std::views::slide` | Birer eleman kayan, `n` elemanlı pencereler verir |

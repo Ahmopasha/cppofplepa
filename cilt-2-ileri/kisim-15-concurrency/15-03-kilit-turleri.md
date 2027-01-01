@@ -33,7 +33,7 @@ void yaz()  { std::unique_lock kilit{m};       /* tek yazıcı */ }
 Kilit sarmalayıcıları da dörde ayrılır:
 
 | Sarmalayıcı | Özelliği |
-|---|---|
+|------------------------|---------------------------------------------------------------|
 | `std::lock_guard` | En basit; taşınamaz, ertelenemez |
 | `std::unique_lock` | Taşınabilir, ertelenebilir, `std::condition_variable` ile çalışır |
 | `std::scoped_lock` | **Birden fazla** kilidi *deadlock*'a yol açmadan alır (C++17) |

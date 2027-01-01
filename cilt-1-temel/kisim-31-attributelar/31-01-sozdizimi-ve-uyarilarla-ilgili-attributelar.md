@@ -42,7 +42,7 @@ C++17'den itibaren, bunlardan gerçeklemenin tanımadığı yok sayılır; stand
 C++20'nin standart *attribute*'ları şunlardır:
 
 | *Attribute* | Sürüm | Ne söyler |
-|---|---|---|
+|------------------------|---------|-----------------------------------------------------|
 | `noreturn` | C++11 | Fonksiyon çağırana geri dönmez |
 | `carries_dependency` | C++11 | *Concurrent* programlamada, `std::memory_order::consume` ile okunan bir değere bağımlılık parametre ya da geri dönüş değeri üzerinden fonksiyona girer ya da fonksiyondan çıkar (Kısım 31.2) |
 | `deprecated` | C++14 | Adın kullanılması artık önerilmiyor |

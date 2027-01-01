@@ -40,7 +40,7 @@ constexpr auto e = std::ratio<5>::den;         // 1
 tanımlar.**
 
 | Eş isim | Tür | Eş isim | Tür |
-|---|---|---|---|
+|-------------|----------------------------|-------------|-------------------------------|
 | `std::nano` | `std::ratio<1, 1'000'000'000>` | `std::deca` | `std::ratio<10, 1>` |
 | `std::micro` | `std::ratio<1, 1'000'000>` | `std::hecto` | `std::ratio<100, 1>` |
 | `std::milli` | `std::ratio<1, 1'000>` | `std::kilo` | `std::ratio<1'000, 1>` |

@@ -13,7 +13,7 @@ belleğin ne zaman ayrılıp ne zaman geri verileceğini bu belirler. Otomatik v
 ömürlü değişkenleri Kısım 3.2'de görmüştük. Dört kategori vardır.
 
 | Kategori | Ne zaman hayata gelir | Ne zaman biter |
-|---|---|---|
+|------------------------|------------------------------------------|--------------------|
 | Otomatik | Akış bildirime her geldiğinde | Kapsam bittiğinde |
 | Statik | `main`'in ilk deyiminden önce (ertelenmesi gerçeklemeye bağlı); blok içindeyse akış bildirime ilk geldiğinde | Program sonunda |
 | Dinamik | Programcı istediğinde | Programcı istediğinde |

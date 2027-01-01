@@ -11,7 +11,7 @@ son_kontrol: "2026-12 (C++23)"
 `<concepts>` başlığı, sık ihtiyaç duyulan kısıtları hazır sunar.
 
 | Grup | Örnekler |
-|---|---|
+|----------------------|-----------------------------------------------------------------|
 | Tür ilişkileri | `std::same_as`, `std::derived_from`, `std::convertible_to`, `std::common_with` |
 | Aritmetik | `std::integral`, `std::signed_integral`, `std::floating_point` |
 | Karşılaştırma | `std::equality_comparable`, `std::totally_ordered` |

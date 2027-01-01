@@ -11,8 +11,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| e7ae26ad | cümle | **Necati Ergin'in ders notlarından, izniyle derlenmiştir.** |  |  |
-| a1df3fd5 | cümle | Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.3 · Aralık 2026 |  |  |
+| e7ae26ad | cümle | **Necati Ergin'in ders notlarından, izniyle derlenmiştir.** | Kaynak bilgisi, dil iddiası yok; iki cildin ön metninde aynı. | uygun |
+| 3787ef69 | cümle | Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.4 · Ocak 2027 | `DEGISIKLIKLER.md`'deki en üst sürüm başlığı da 'Sürüm 1.4 — Ocak 2027'; iki ciltte aynı. | uygun |
 | 36b0298b | cümle | Bu cilt, C++ ile doğru kod yazmak için gereken bilgiyi verir. |  | uygun |
 | 97630485 | cümle | Her bölüm, o konuyu kullanabilmeniz için yeterli olanı anlatır (yalnızca *concurrency* burada bir girişle sınırlıdır, Kısım 27); araçların iç yapısı, tasarım gerekçeleri ve kütüphane yazarken gereken teknikler **Cilt II**'nin konusudur. | Kısım 27 kendini girişle sınırlı ilan ediyor. Geçiş kutuları iç yapı ve gerekçeleri Cilt II'ye bırakıyor. | uygun |
 | 8b629823 | cümle | İki cilt kümülatif okunmak üzere yazıldı: Cilt I'in söylediği hiçbir şey Cilt II'de geri alınmaz. | Çelişki Cilt I 12.6 ve 12.7'de giderildi: C++23'ün açık nesne parametreli fonksiyonları istisna olarak yazıldı, Cilt II 16.3'e atıf verildi (n4950 [expr.prim.this]/3, [dcl.fct]/7). Hedefli taramada başka çelişki çıkmadı; iki cilt cümle cümle karşılaştırılmadı. | doğru |
@@ -48,7 +48,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | e7ae26ad | cümle | **Necati Ergin'in ders notlarından, izniyle derlenmiştir.** | Kaynak bilgisi, dil iddiası yok; iki cildin ön metninde aynı. | uygun |
-| a1df3fd5 | cümle | Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.3 · Aralık 2026 | DEGISIKLIKLER.md'deki son yayımlanan sürüm de 'Sürüm 1.3 — Aralık 2026'; iki ciltte aynı. | uygun |
+| 3787ef69 | cümle | Derleyen: Ahmet Kandemir Pehlivanlı · Sürüm 1.4 · Ocak 2027 | `DEGISIKLIKLER.md`'deki en üst sürüm başlığı da 'Sürüm 1.4 — Ocak 2027'; iki ciltte aynı. | uygun |
 | 54b62f49 | cümle | Bu cilt **Cilt I**'in devamıdır. |  | uygun |
 | 93f14745 | cümle | Orada araçların nasıl kullanılacağı anlatılmıştı; burada nasıl çalıştıkları, neden öyle tasarlandıkları ve kütüphane yazarken gereken teknikler ele alınıyor. |  | uygun |
 | aa2b8c15 | cümle | Cilt I C++20 ve önceki standartlara göre yazıldı; bu cilt C++23'ten seçilmiş özellikleri de kapsar. | Kod denetimi Cilt I'i C++20, Cilt II'yi C++23 ile derliyor (BAKIM.md); Cilt II'de 19 "Standart Notu — C++23" kutusu var (ör. 8.6, 11.9, 11.10, 18.6, 19.1). | doğru |

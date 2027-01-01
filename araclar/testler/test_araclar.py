@@ -208,6 +208,17 @@ class TestStandartNotuKutusu(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("pandoc") and shutil.which("xelatex"), "pandoc ya da xelatex yok")
+class TestTabloKodu(unittest.TestCase):
+    """Tablodaki kodun dikey çizgisi PDF'e ters bölüsüz geçer; öteki satırlara dokunulmaz."""
+
+    def test_tablo_hucresi(self):
+        self.assertEqual(derle.tablo_kodunu_duzelt(r"| `x\|y` | `x` ya da `y` |"), "| `x|y` | `x` ya da `y` |")
+
+    def test_dokunulmayanlar(self):
+        for metin in (r"| a \| b | c |", r"Metinde `x\|y` kalıbı.", "```\n| `x\\|y` |\n```"):
+            self.assertEqual(derle.tablo_kodunu_duzelt(metin), metin)
+
+
 class TestPdfBicimi(unittest.TestCase):
     def test_code_block_longer_than_a_page(self):
         klasor = tempfile.mkdtemp(prefix="pdf-")
@@ -228,6 +239,12 @@ class TestPdfBicimi(unittest.TestCase):
         self.assertIn(r"{\texttt{std::chrono::system\_clock}}", metin)
         self.assertIn(r"\texttt{std::}\penalty300{}\texttt{chrono::}\penalty300{}\texttt{system\_}"
                       r"\penalty300{}\texttt{clock} ve \texttt{std::move}", metin)
+
+    def test_horizontal_rule_uses_own_command(self):
+        r = subprocess.run(derle.pandoc_komutu("-", "-") + ["-t", "latex"], input="Metin.\n\n---\n\nMetin.",
+                           cwd=KOK, capture_output=True, text=True, check=True)
+        self.assertIn(r"\ayiricicizgi", r.stdout)
+        self.assertNotIn(r"\rule{0.5\linewidth}", r.stdout)
 
     def test_diagram_becomes_tikz(self):
         klasor = tempfile.mkdtemp(prefix="pdf-")

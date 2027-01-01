@@ -16,7 +16,7 @@ aynı isimle anılır. Kısım 23.4'teki sıralı kapların, birleşik kapların
 birleşik kapların hepsinde bulunan tür üyeleri şunlardır:
 
 | Tür üyesi | Anlamı |
-|---|---|
+|------------------------------|---------------------------------------------------------|
 | `value_type` | Elemanların türü |
 | `reference` | Elemana referans türü; `std::vector<int>`'te `int&`; `std::vector<bool>`'da bir vekil nesne türü (Kısım 23.3) |
 | `const_reference` | Elemana `const` referans türü; `std::vector<int>`'te `const int&`; `std::vector<bool>`'da `bool` |

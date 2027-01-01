@@ -12,7 +12,7 @@ Bir fonksiyonu *coroutine* yapan şey, bildiriminde değil **gövdesindedir**. G
 anahtar sözcükten biri geçiyorsa, derleyici o fonksiyonu *coroutine* olarak ele alır.
 
 | Anahtar sözcük | Ne yapar |
-|---|---|
+|--------------------|-------------------------------------------------------------------|
 | `co_await` | Bir sonucu bekler; sonuç hazır değilse akışı askıya alır |
 | `co_yield` | Bir değer üretir; genellikle akışı da askıya alır |
 | `co_return` | Gövdeyi bitirir; ardından `final_suspend` (Kısım 9.3) çalışır |

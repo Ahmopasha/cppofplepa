@@ -348,6 +348,19 @@ def kutu_bolumlerini_ayir(metin):
     return STANDART_NOTU.sub(lambda m: re.sub(r"\n(?=> \*\*[^*\n]+:\*\*)", "\n>\n", m.group(0)), metin)
 
 
+def tablo_kodunu_duzelt(metin):
+    """Tablo hücresindeki `x\\|y` kodunu `x|y` yapar (yalnızca PDF kaynağında).
+
+    GitHub, tablodaki kodun içinde dikey çizginin ters bölüyle yazılmasını ister; pandoc ise kod
+    parçasını olduğu gibi alır ve ters bölüyü de basar.
+    """
+    satirlar = metin.split("\n")
+    for no, satir in kod_disi_satirlar(metin):
+        if satir.startswith("|"):
+            satirlar[no - 1] = re.sub(r"`[^`]+`", lambda m: m.group(0).replace("\\|", "|"), satir)
+    return "\n".join(satirlar)
+
+
 def birlesik_kitap(ciltler, govdeler, cilt_gecisleri, gecisli, bilgi, terimler, tablolar):
     meta = f"""---
 title: "{KITAP_BASLIGI}"
@@ -386,7 +399,7 @@ numbersections: false
         parcalar.append(f"# {ad}\n\n*{alt}*\n\n{kapak}\n\n{basliklari_indir(govde, kod)}")
     parcalar.append(tablolar_bolumu(tablolar))
     parcalar.append(terimler_bolumu(terimler))
-    return meta + kutu_bolumlerini_ayir("\n\n\\newpage\n\n".join(parcalar))
+    return meta + tablo_kodunu_duzelt(kutu_bolumlerini_ayir("\n\n\\newpage\n\n".join(parcalar)))
 
 
 def satir_ici_html(metin):
@@ -771,6 +784,7 @@ def pandoc_komutu(kaynak, hedef, baslik=os.path.join(KOK, "araclar", "pdf", "bas
     return ["pandoc", kaynak, "-o", hedef, "--pdf-engine=xelatex", "--include-in-header=" + baslik,
             "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "kod_bolme.lua"),
             "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "diyagram.lua"),
+            "--lua-filter=" + os.path.join(KOK, "araclar", "pdf", "cizgi.lua"),
             "--top-level-division=part", "--highlight-style=tango", "-V", "linestretch=1.08"]
 
 

@@ -89,7 +89,7 @@ edilmeden önce `join` eder; bu hata oluşmaz.
 ilgilidir (süreler ve zaman noktaları: Cilt I, Kısım 28):
 
 | Fonksiyon | Ne yapar |
-|---|---|
+|------------------------|---------------------------------------------------------------|
 | `get_id()` | İş parçacığının kimliğini döndürür |
 | `sleep_for(süre)` | İş parçacığını en az bu süre kadar bekletir |
 | `sleep_until(an)` | İş parçacığını bu zaman noktasına kadar bekletir |

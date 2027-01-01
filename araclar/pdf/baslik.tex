@@ -27,6 +27,12 @@
 % sekil, onu tanitan cumleden ayri sayfaya dusmesin
 \makeatletter
 \newenvironment{diyagram}{\@beginparpenalty=10000\begin{center}}{\end{center}}
+
+% Ayırıcı çizgi (---). Dikey boşluk içinde çizilir: sayfa tam bu noktada dolarsa boşlukla
+% birlikte atılır, yeni sayfada tek başına kalmaz.
+\newcommand{\ayiricicizgi}{\par\vskip 12pt
+  \cleaders\vbox{\hbox to \hsize{\hfil\vrule height .5pt width .5\hsize\hfil}}\vskip .6pt
+  \vskip 12pt\relax}
 \makeatother
 % baslik araliklari
 \usepackage{titlesec}

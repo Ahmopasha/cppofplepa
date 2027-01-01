@@ -1,6 +1,6 @@
 # Değişiklik kaydı
 
-## Yayımlanmamış
+## Sürüm 1.4 — Ocak 2027
 
 ### Bakım
 
@@ -82,6 +82,10 @@
 - "Başvuru Tabloları" listesine on iki tablo eklendi. "Terimler" bölümünün son sütunu artık "ilk geçtiği"
   değil "tanıtıldığı" yeri gösteriyor; sözlük kitabın metnine göre güncellendi.
 - `kapsam.md`: 60 satırın yeri, durumu ya da notu kitaba göre düzeltildi.
+- PDF: Cilt I 30.1'deki tabloda `x|y` kalıbı araya ters bölü girmiş hâliyle (`x\|y`) basılıyordu;
+  düzeltildi.
+- PDF: on dört tablonun sütun genişlikleri hücrelerinin uzunluğuna göre ayarlandı; kısım sonundaki
+  çizgi artık yeni bir sayfada tek başına kalmıyor.
 
 ### Araçlar
 
@@ -96,6 +100,8 @@
 - Atıf denetimi: alıntı kutusunda satır sonunda bölünen "(Cilt I, / Kısım 18.1)" gibi atıfların
   cildi artık doğru okunuyor. Bir yeni test.
 - GitHub'daki kod denetiminin raporu yükleyen eylemi güncel sürüme geçti (`upload-artifact` v7).
+- PDF kaynağı üretilirken tablodaki kodun `\|` yazımı `|` olarak geçiyor; ayırıcı çizgiyi
+  `araclar/pdf/cizgi.lua` basıyor. Üç yeni test.
 
 ## Sürüm 1.3 — Aralık 2026
 

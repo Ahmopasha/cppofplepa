@@ -47,7 +47,7 @@ baskısındaki dilbilgisini, bazı ekleme ve değişikliklerle kullanır); başk
 kurulumda seçilebilir. Sık kullanılan öğeler şunlardır:
 
 | Öğe | Anlamı |
-|---|---|
+|----------------------|-----------------------------------------------------------------|
 | `.` | Satır sonu karakterleri (`\n`, `\r` gibi) dışında herhangi bir karakter |
 | `[aei]` | Köşeli parantez içindeki karakterlerden biri |
 | `[^aei]` | Köşeli parantez içindekilerin dışında bir karakter |

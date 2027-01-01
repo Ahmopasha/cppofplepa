@@ -12,7 +12,7 @@ C++ bir şirketin ürünü değil, ISO tarafından standartlaştırılan bir dil
 2011'den beri üç yılda bir yenilenir.
 
 | Standart | Öne çıkanlar |
-|---|---|
+|------------------|---------------------------------------------------------------------|
 | C++98 / C++03 | İlk standart; STL *(Standard Template Library)*, şablonlar *(templates)*, exception |
 | **C++11** | `auto`, lambda, taşıma semantiği *(move semantics)*, akıllı göstericiler *(smart pointers)*, `nullptr`, `enum class` |
 | C++14 | Küçük düzeltmeler, `decltype(auto)`, genelleştirilmiş lambda *(generic lambda)* |

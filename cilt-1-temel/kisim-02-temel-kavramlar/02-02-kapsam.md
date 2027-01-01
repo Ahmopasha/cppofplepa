@@ -16,7 +16,7 @@ sınıflar, isim alanları, numaralandırmalar ve şablonlarla birlikte bunu gen
 Başlıca kapsamlar:
 
 | Kapsam | Nerede |
-|---|---|
+|----------------------------|-----------------------------------------------------------|
 | İsim alanı kapsamı | `namespace` bloğu içinde ve bütün blokların dışında, yani **global isim alanında** *(global namespace)* (Kısım 16) |
 | Sınıf kapsamı | Sınıf bloğu içinde ve sınıf dışında yazılan üye tanımlarının, üyenin adından (`Myclass::f`) sonraki bölümünde (Kısım 12) |
 | Numaralandırma kapsamı | `enum` bloğu içinde; `enum class` olmayan bir `enum`'un numaralandırıcıları dıştaki kapsamda da görünür (Kısım 5) |
