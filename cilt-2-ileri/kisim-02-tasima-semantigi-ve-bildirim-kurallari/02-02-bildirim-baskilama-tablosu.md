@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "2.2 Bildirim baskılama tablosu"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 2.2 Bildirim baskılama tablosu
@@ -31,7 +31,7 @@ sonlandırıcı işlev yazdığınızda, taşıyan fonksiyonlar örtülü bildir
 kopyalanabiliyorsa taşınması beklenen yerlerde kopyalanmaya başlar, kopyalanamıyorsa
 (ör. `std::unique_ptr` üyesi varsa) `std::move` ile kurulması sentaks hatası olur
 (Kısım 2.1). Kopyalamaya düşen kod geçerlidir; standart, gerçeklemenin bunu bildirmesini
-istemez; performans kaybı sessizce oluşabilir. Bu, Big-Five kuralının asıl teknik
+istemez; performans kaybı sessizce oluşabilir. Bu, *Big-Five* kuralının asıl teknik
 gerekçesidir.
 
 **Taşıma fonksiyonu yazmak kopyalamayı siler.** Yalnızca taşıyan kurucu yazarsanız sınıf

@@ -1,12 +1,12 @@
 ---
 cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
-baslik: "2.7 Taşımanın sessizce devre dışı kaldığı iki senaryo"
+baslik: "2.7 Ucuz yolun sessizce kapandığı iki senaryo"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
-## 2.7 Taşımanın sessizce devre dışı kaldığı iki senaryo
+## 2.7 Ucuz yolun sessizce kapandığı iki senaryo
 
 Cilt I, Kısım 13.12'deki iki kuralın sebebi burada. İkisinde de daha ucuz bir yol kapanır:
 ilkinde *overload resolution* taşıyan fonksiyonu **seçemez** ve kopyalayan fonksiyona
@@ -38,9 +38,9 @@ Myclass bar(int x)
 }
 ```
 
-İngilizcede *pessimistic move* denir. `std::move` olmasaydı derleyici kopyalamayı
-tamamen eleyebilirdi; `std::move` yazdığınız için eleme yapılamaz ve taşıyan kurucu
-işlev çağrılır. Taşıma kopyalamadan ucuzdur, ama **hiç işlem yapmamak** ikisinden de
+Buna **pessimizing move** denir. `std::move` olmasaydı derleyici kopyalamayı tamamen
+eleyebilirdi; `std::move` yazdığınız için eleme yapılamaz ve taşıyan kurucu işlev
+çağrılır. Taşıma çoğu zaman kopyalamadan ucuzdur, ama **hiç işlem yapmamak** ikisinden de
 ucuzdur.
 
 Eliminasyonun neden mümkün olduğu ve hangi durumlarda garanti edildiği Kısım 3'te.

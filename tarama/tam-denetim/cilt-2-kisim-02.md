@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-01-02)
 
@@ -34,17 +34,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | f93cb6b3 | cümle | Altı özel üye fonksiyonun her biri, her sınıf için üç statüden **tam olarak birindedir.** | [special]/1: altı özel üye fonksiyon, bildirilmeyenler bazı sınıflar için örtülü bildirilir; [class.default.ctor]/1, [class.copy.ctor]/6, /8, [class.copy.assign]/2, /4, [class.dtor]/2: ya kullanıcı bildirir, ya örtülü bildirilir, ya hiç bildirilmez | doğru |
 | 4ef81520 | cümle | **Not Declared.** Fonksiyon yoktur ve *overload resolution*'a hiç katılmaz. | [class.copy.ctor]/8 ve Note 3: bildirilmeyen taşıyan kurucu aday değildir; başka bir kurucu seçilebilir | doğru |
-| 2e18aa3d | cümle | Çağrının sonucunu kalan *overload*'lar belirler: uygun *overload* yoksa, belirsizlik varsa ya da seçilen *overload* silinmiş veya erişilemezse çağrı sentaks hatasıdır. | [over.match.general]/3: başarısız çözümleme ya da erişilemeyen aday ill-formed; [dcl.fct.def.delete]/2: silinmiş fonksiyona başvuru ill-formed | doğru |
+| a73f6414 | cümle | Çağrının sonucunu kalan *overload*'lar belirler: uygun *overload* yoksa, çift anlamlılık varsa ya da seçilen *overload* silinmiş veya erişilemezse çağrı sentaks hatasıdır. | [over.match.general]/3: en iyi uygun aday yoksa ya da tek değilse çağrı, erişilemiyorsa program hatalı biçimlidir; silinmiş fonksiyon için [dcl.fct.def.delete]/2. | doğru |
 | e39dc97c | cümle | Örneğin taşıyan kurucu bildirilmemişse X-Value (ör. `std::move(x)`) bir argüman, daha iyi eşleşen başka bir *overload* yoksa, onu kabul eden, silinmemiş ve erişilebilir bir kopyalayan kurucuya gider. | [class.copy.ctor]/8 Note 3; [over.match.general]/3; test: bildirilmemiş taşıyan kurucuda std::move kopyalıyor | doğru |
 | 31847ee6 | cümle | **Implicitly Declared.** Kullanıcı bildirmemiştir, derleyici durumdan vazife çıkarıp bildirmiştir. | [special]/1 ve Note 1 | doğru |
 | 258be9e7 | cümle | İki alt hâli vardır: *implicitly defaulted* (derleyici gövdesini de yazar) ve *implicitly deleted* (bildirir ama silinmiş olarak; örneğin bir veri elemanı kopyalanamıyorsa). | [class.copy.ctor]/6, /10.1; [dcl.fct.def.default]/5 (tanım odr-use edilince üretilir; metindeki sadeleştirme yanıltmıyor) | doğru |
 | cf2b8743 | cümle | **User Declared.** Kullanıcı bizzat bildirmiştir. | [dcl.fct.def.default]/5 'user-declared' kullanımı; CWG3148 tanımı da aynı | doğru |
-| 75886ff7 | cümle | Üç alt hâli vardır: *user provided* (gövdeyi de kullanıcı yazmıştır), *defaulted* (`= default`), *deleted* (`= delete`). | Hafif: 'user provided' için 'gövdeyi de kullanıcı yazmıştır', 'defaulted' için yalnızca '= default' deniyor. [dcl.fct.def.default]/5'e göre ölçüt gövdeyi kimin yazdığı değil, fonksiyonun ilk bildiriminde default ya da delete edilmemiş olmasıdır; ilk bildirimden sonra yazılan '= default' da user-provided'dır. 2.4 bunu söylüyor ama buradaki tanım onunla çelişiyor ve 2.4'e atıf yok. | eksik |
+| 025e3c20 | cümle | Üç alt hâli vardır: **kullanıcının sağladığı** *(user-provided)* (ilk bildiriminde `= default` ya da `= delete` yazılmamıştır), ilk bildiriminde *defaulted* (`= default`), ilk bildiriminde *deleted* (`= delete`). | [dcl.fct.def.default]/5: kullanıcının bildirdiği ve ilk bildiriminde default ya da delete yapılmamış fonksiyon user-provided sayılır; öteki iki hâl bunun tümleyenidir. | doğru |
+| d77de35f | cümle | İlkinin gövdesini çoğu zaman kullanıcı yazar; istisnası Kısım 2.4'te. | [dcl.fct.def.default]/5: ilk bildiriminden sonra default yapılan fonksiyon da user-provided sayılır, gövdesini gerçekleme üretir; istisna 2.4'te anlatılıyor. | doğru |
 | f3df3368 | cümle | Bu ayrım önemlidir çünkü **Not Declared ile Deleted aynı şey değildir.** | [class.copy.ctor]/8 Note 3 ile [dcl.fct.def.delete]/2 karşılaştırması | doğru |
 | 612cb89d | cümle | Silinmiş fonksiyon *overload resolution*'a katılır ve seçilirse hata verir; bildirilmemiş fonksiyon ona hiç girmez, başka bir *overload* seçilebilir. | [dcl.fct.def.delete]/2 ve Note 1: silinmiş fonksiyon seçilirse ill-formed; bildirilmeyen fonksiyon aday değildir. Test: açıkça silinmiş taşıyan kurucu hata veriyor | doğru |
 | 3c92088d | cümle | Bir istisna vardır: örtülü bildirilen ya da ilk bildiriminde `= default` yapılan bir taşıyan kurucu ya da taşıyan atama silinmiş olarak tanımlanırsa *overload resolution*'da yok sayılır. | [over.match.funcs.general]/9; [class.copy.ctor]/10 Note 4; [class.copy.assign]/7 Note 6; ilk bildirimden sonra default edilip silinmiş olan ill-formed ([dcl.fct.def.default]/5). Test: iki derleyicide de geçti | doğru |
 | f1cfbddc | cümle | Böylece X-Value (ör. `std::move(x)`) argüman, bildirilmemiş durumdaki gibi, aynı koşulla kopyalayan fonksiyona gider. | [over.match.funcs.general]/9 Example 3; [class.copy.ctor]/10 Note 4 | doğru |
-| 789ccd5b | başlık | 2.1 Üç statü | Hafif: sözlükte user-provided karşılığı 'kullanıcının sağladığı' (ilk geçtiği yer Cilt II 16.6) olarak kayıtlı; kavram ise ilk burada, sözlükten farklı ve tiresiz 'user provided' adıyla tanıtılıyor (2.4'te de öyle). Aynı kavram kitapta iki adla geçiyor. | biçim |
+| a99d981b | atıf | Cilt II, Kısım 2.4 | 2.4, sınıf dışında default yapılan fonksiyonun kullanıcının sağladığı sayıldığını anlatıyor. | uygun |
+| 789ccd5b | başlık | 2.1 Üç statü | Giderildi: 2.1'de "kullanıcının sağladığı (user-provided)" diye tanıtılıyor, 2.4 ve 16.6 aynı karşılığı kullanıyor, sözlükte ilk geçtiği yer Cilt II 2.1. | uygun |
 
 ## 2.2 Bildirim baskılama tablosu
 
@@ -66,7 +68,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 245f5b5e | cümle | Tablodan çıkan üç sonuç: | Üç sonuç sayılıyor | uygun |
 | b3aaf32b | cümle | **Sonlandırıcı işlev yazmak taşımayı öldürür.** Sırf günlükleme eklemek için boş bir sonlandırıcı işlev yazdığınızda, taşıyan fonksiyonlar örtülü bildirilmez: sınıfınız kopyalanabiliyorsa taşınması beklenen yerlerde kopyalanmaya başlar, kopyalanamıyorsa (ör. `std::unique_ptr` üyesi varsa) `std::move` ile kurulması sentaks hatası olur (Kısım 2.1). | [class.copy.ctor]/8.4, [class.copy.assign]/4.4; Note 3; unique_ptr üyesinde kopyalayan kurucu /10.1 ile silinir. Test: sonlandırıcılı sınıf kopyalandı, unique_ptr'li olanda is_move_constructible yanlış | doğru |
 | 8b7a48b2 | cümle | Kopyalamaya düşen kod geçerlidir; standart, gerçeklemenin bunu bildirmesini istemez; performans kaybı sessizce oluşabilir. | [intro.compliance.general]/1, /2.3: bildirim zorunluluğu yalnızca kural ihlalindedir; kod geçerli | doğru |
-| 9ecd8d12 | cümle | Bu, Big-Five kuralının asıl teknik gerekçesidir. | Yazar yorumu; Cilt I 13.8'deki 'teknik sebep' ile uyumlu, standarda mal edilmiyor | uygun |
+| 84a1aae2 | cümle | Bu, *Big-Five* kuralının asıl teknik gerekçesidir. | Yazar yorumu; Cilt I 13.8'deki 'teknik sebep' ile uyumlu, standarda mal edilmiyor | uygun |
 | df3ac5d3 | cümle | **Taşıma fonksiyonu yazmak kopyalamayı siler.** Yalnızca taşıyan kurucu yazarsanız sınıf kopyalanamaz hâle gelir. | [class.copy.ctor]/6; [class.copy.assign]/2; test edildi | doğru |
 | 93571b30 | cümle | Bunu isteyerek yapıyorsanız sorun yok; istemeden yaptıysanız sürpriz olur. | Öğüt | uygun |
 | c1196bc9 | cümle | **Herhangi bir kurucu işlev yazmak varsayılan kurucu işlevi kaldırır.** Tek parametreli bir dönüştüren kurucu işlev yazmak bile yeterlidir. | [class.default.ctor]/1; test: D6(int) varsayılan kurulamıyor | doğru |
@@ -106,14 +108,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 0ee83dfb | cümle | `= default`'u sınıf tanımı içinde, fonksiyonun **ilk bildiriminde** yazarsanız fonksiyon *user declared, defaulted* olur ve triviallik korunur. | [dcl.fct.def.default]/5; [class.default.ctor]/3, [class.copy.ctor]/11: user-provided değilse triviallik öteki koşullara kalır | doğru |
-| 356a3470 | cümle | Sınıf dışında yazarsanız fonksiyon *user provided* sayılır ve trivialliğini kaybeder. | [dcl.fct.def.default]/5-6 (nontrivial1 örneği); [class.default.ctor]/3 | doğru |
+| 8d4551af | cümle | Özel üye fonksiyonların bazıları **trivial**'dır. | [class.default.ctor]/3, [class.copy.ctor]/11, [class.copy.assign]/9 ve [class.dtor]/8 trivial olma koşullarını ayrı ayrı tanımlar. | doğru |
+| 54347992 | cümle | Bir fonksiyonun *trivial* olabilmesi için kendisi kullanıcının sağladığı bir fonksiyon olmamalı, taban sınıflar ve sınıf türünden (ya da böyle bir türün dizisi olan) statik olmayan veri elemanları için seçilen fonksiyonlar da *trivial* olmalıdır. | [class.default.ctor]/3, [class.copy.ctor]/11, [class.copy.assign]/9, [class.dtor]/8: user-provided olmama, taban sınıf ve sınıf türünden (ya da dizisi) eleman koşulları aynen var. Dizi elemanlı örnek iki derleyicide static_assert ile sınandı. | doğru |
+| d7447340 | cümle | Başka koşullar da vardır; örneğin sanal fonksiyonu olan bir sınıfın kurucuları *trivial* olamaz. | [class.default.ctor]/3.1 ve [class.copy.ctor]/11.1: sınıfın sanal fonksiyonu olmamalıdır; iki derleyicide static_assert ile sınandı. | doğru |
+| 5e4cf25e | cümle | `= default`'u sınıf tanımı içinde, fonksiyonun **ilk bildiriminde** yazarsanız fonksiyon kullanıcının sağladığı sayılmaz; öteki koşullar da sağlanıyorsa *trivial* olur. | [dcl.fct.def.default]/5 (ilk bildirimde default yapılan user-provided değildir) ve [class.default.ctor]/3, [class.copy.ctor]/11. | doğru |
+| b5d2cdc6 | cümle | Sınıf dışında yazarsanız kullanıcının sağladığı sayılır ve *trivial* olamaz. | [dcl.fct.def.default]/5: ilk bildiriminden sonra default yapılan fonksiyon user-provided'dır; user-provided fonksiyon trivial olamaz. B örneği iki derleyicide sınandı. | doğru |
 | db673721 | kod | 3 satır, ilki: `class A { public: A() = default; };        // trivial kalır` | static_assert ile iki derleyicide sınandı | uygun |
 | 1078a0ca | cümle | Fark, özellik sorgularına ve dolayısıyla kütüphanelerin seçtiği kod yollarına yansır. | Genel gözlem | uygun |
 | 149e5d13 | cümle | Örnekteki fark varsayılan kurucudadır: `std::is_trivially_default_constructible_v<A>` doğru, `std::is_trivially_default_constructible_v<B>` yanlıştır. | [meta.unary.prop], [class.default.ctor]/3; static_assert ile sınandı | doğru |
 | 3c641ab2 | cümle | `std::is_trivially_copyable` ise varsayılan kurucuya bakmaz; kopyalayan ya da taşıyan fonksiyonlardan biri veya sonlandırıcı sınıf dışında `= default` yapıldığında yanlış olur. | [class.prop]/1; [class.copy.ctor]/11, [class.copy.assign]/9, [class.dtor]/8; static_assert ile sınandı | doğru |
 | 0d0f95d5 | cümle | Görünürde aynı olan iki yazımın farklı sonuç vermesi, şablon kodu yazarken karşınıza çıkar. | Yorum | uygun |
-| 6d44284b | başlık | 2.4 `= default`'un yeri önemlidir | 'trivial', 'triviallik' burada ilk kez geçiyor ama ne açıklanıyor ne ileri atıf veriliyor; Cilt I'de ve Kısım 1'de hiç geçmiyor, kitabın sonraki bölümlerinde de tanımı yok, sözlükte yalnızca 'trivially copyable' var (Cilt II 11.8). Bölümün bütün konusu bu kavrama dayanıyor; 3.3'teki istisna da onu kullanıyor. | biçim |
+| 6d44284b | başlık | 2.4 `= default`'un yeri önemlidir | Giderildi: trivial 2.4'ün ilk paragrafında koşullarıyla tanıtılıyor ve sözlükte var (Cilt II 2.4). Daha önce geçtiği 1.1.5'te 3.3'e ileri atıf var. | uygun |
 
 ## 2.5 Kaynağı devralınmış nesnenin durumu
 
@@ -169,7 +174,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f52ddc90 | atıf | Cilt II, Kısım 13.1 | 13.1 güçlü garantiyi tanımlıyor ve bu vector örneğine geri dönüyor | uygun |
 | 1a75047a | başlık | 2.6 `noexcept` ve taşıma | Başlık içerikle uyuşuyor | uygun |
 
-## 2.7 Taşımanın sessizce devre dışı kaldığı iki senaryo
+## 2.7 Ucuz yolun sessizce kapandığı iki senaryo
 
 `cilt-2-ileri/kisim-02-tasima-semantigi-ve-bildirim-kurallari/02-07-tasimanin-sessizce-devre-disi-kaldigi-iki-senaryo.md`
 
@@ -186,14 +191,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 0d6d6ad8 | cümle | Sınıf türünden geri dönüş değerlerini `const` yapmayın. | Öğüt | uygun |
 | 7f29f595 | cümle | **`return` ifadesinde `std::move` çağırmak.** | Ara başlık | uygun |
 | 21bd2018 | kod | 5 satır, ilki: `Myclass bar(int x)` | Derlendi; 'yapmayın' diye işaretli | uygun |
-| 766cedcf | cümle | İngilizcede *pessimistic move* denir. | Hafif: İngilizcede yerleşik ad 'pessimizing move'dur (GCC ve Clang belgelerinde -Wpessimizing-move; P2991R0 'pessimization' diyor). Aramada 'pessimistic move' kullanan kaynak çıkmadı. Cümle bunu İngilizce terim diye veriyor; sözlük kaydı da (satır 271, 473) aynı. | biçim |
+| bab63ac2 | cümle | Buna **pessimizing move** denir. | Kalıbın adı; sözlükle uyumlu (çevrilmedi, Cilt II 2.7), ilk geçtiği yerde kalın. | uygun |
 | 0ad8f0cd | cümle | `std::move` olmasaydı derleyici kopyalamayı tamamen eleyebilirdi; `std::move` yazdığınız için eleme yapılamaz ve taşıyan kurucu işlev çağrılır. | [class.copy.elision]/1.1; [dcl.init.general]/16.6.2; test (eleme açık, iki derleyici): return x'te 0 taşıma, return std::move(x)'te 1 taşıma | doğru |
-| 74533051 | cümle | Taşıma kopyalamadan ucuzdur, ama **hiç işlem yapmamak** ikisinden de ucuzdur. | Hafif: 'Taşıma kopyalamadan ucuzdur' koşulsuz yazılmış; devralınacak kaynağı olmayan türlerde (ör. yalnızca aritmetik üyeli sınıf, std::array<int, N>) ikisi aynıdır. Cilt I 13.12 aynı cümlede 'çoğu zaman' diyor, bu bölümün 2.9'u da göstericiler ve aritmetik türler için taşımanın kopyalama olduğunu söylüyor. | eksik |
+| 9f447db4 | cümle | Taşıma çoğu zaman kopyalamadan ucuzdur, ama **hiç işlem yapmamak** ikisinden de ucuzdur. | Genel maliyet yorumu, "çoğu zaman" ile sınırlı; standarda mal edilmiyor, Cilt I 13.12 ile tutarlı. | uygun |
 | 1337eab0 | cümle | Eliminasyonun neden mümkün olduğu ve hangi durumlarda garanti edildiği Kısım 3'te. | Kısım 3 (3.2-3.5) bunları anlatıyor | uygun |
 | 927611f5 | atıf | Cilt I, Kısım 13.12 | Cilt I 13.12'de iki kural da anlatılıyor | uygun |
 | 4e153407 | atıf | Cilt II, Kısım 2.1 | 2.1 kopyalayana düşme koşullarını anlatıyor | uygun |
 | 7d414b72 | atıf | Cilt II, Kısım 3 | Kısım 3 eliminasyonu anlatıyor | uygun |
-| 638bf209 | başlık | 2.7 Taşımanın sessizce devre dışı kaldığı iki senaryo | Hafif: başlık iki senaryoda da taşımanın devre dışı kaldığını söylüyor; ikincisinde (return std::move(mx)) taşıma çalışır, devre dışı kalan eliminasyondur. Bölümün giriş paragrafı da bunu söylüyor, yani başlık metinle çelişiyor. | sorun |
+| 5b83ccee | başlık | 2.7 Ucuz yolun sessizce kapandığı iki senaryo | Başlık iki senaryoyu da kapsıyor (const dönüşte taşıma, return std::move ile eliminasyon kapanır); terimler sözlükle uyumlu, eski başlığa kalan atıf yok. | uygun |
 
 ## 2.8 Copy-and-Swap deyimi
 
@@ -201,7 +206,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 0b5751bf | cümle | Kopyalayan atama fonksiyonunun iki zor tarafı vardır: *self-assignment* denetimi, ve işlem ortasında hata oluşursa nesnenin tutarsız kalması. | Tasarım gözlemi | uygun |
+| fa3326ea | cümle | Kopyalayan atama fonksiyonunun iki zor tarafı vardır: *self-assignment* denetimi ve işlem ortasında hata oluşursa nesnenin tutarsız kalması. | Tasarım gözlemi | uygun |
 | 0634234f | cümle | Deyim ikisini birden çözer. | Giriş | uygun |
 | 57211594 | cümle | Atama fonksiyonu parametresini **değerle** alır, böylece kopya zaten oluşmuştur; sonra `swap` ile içerikler değiştirilir. | [expr.call]/6: parametre çağrıda argümandan ilk değer alır; [class.copy.assign]/1 (X türünden parametre de olur) | doğru |
 | 310cd507 | kod | 13 satır, ilki: `class Yazi {` | İki derleyiciyle derlendi; benzeri çalıştırıldı, kendine atama ve taşıma doğru | uygun |

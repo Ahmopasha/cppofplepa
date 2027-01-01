@@ -3,14 +3,20 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "2.4 `= default`'un yeri önemlidir"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 2.4 `= default`'un yeri önemlidir
 
+Özel üye fonksiyonların bazıları **trivial**'dır. Bir fonksiyonun *trivial* olabilmesi için
+kendisi kullanıcının sağladığı bir fonksiyon olmamalı, taban sınıflar ve sınıf türünden
+(ya da böyle bir türün dizisi olan) statik olmayan veri elemanları için seçilen
+fonksiyonlar da *trivial* olmalıdır. Başka koşullar da vardır; örneğin sanal fonksiyonu olan
+bir sınıfın kurucuları *trivial* olamaz.
+
 `= default`'u sınıf tanımı içinde, fonksiyonun **ilk bildiriminde** yazarsanız fonksiyon
-*user declared, defaulted* olur ve triviallik korunur. Sınıf dışında yazarsanız fonksiyon
-*user provided* sayılır ve trivialliğini kaybeder.
+kullanıcının sağladığı sayılmaz; öteki koşullar da sağlanıyorsa *trivial* olur. Sınıf
+dışında yazarsanız kullanıcının sağladığı sayılır ve *trivial* olamaz.
 
 ```cpp
 class A { public: A() = default; };        // trivial kalır

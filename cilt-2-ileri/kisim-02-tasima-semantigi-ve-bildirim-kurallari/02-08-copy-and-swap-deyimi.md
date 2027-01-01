@@ -3,12 +3,12 @@ cilt: "II — İleri"
 kisim: "2 — Taşıma Semantiği ve Bildirim Kuralları"
 baslik: "2.8 Copy-and-Swap deyimi"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 2.8 Copy-and-Swap deyimi
 
-Kopyalayan atama fonksiyonunun iki zor tarafı vardır: *self-assignment* denetimi, ve işlem
+Kopyalayan atama fonksiyonunun iki zor tarafı vardır: *self-assignment* denetimi ve işlem
 ortasında hata oluşursa nesnenin tutarsız kalması.
 
 Deyim ikisini birden çözer. Atama fonksiyonu parametresini **değerle** alır, böylece kopya
