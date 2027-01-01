@@ -4,7 +4,7 @@ kisim: "8 — Ranges ve Views"
 baslik: "8.6 Aralık uyumlandırıcıları ve fabrikaları"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.6 Aralık uyumlandırıcıları ve fabrikaları
@@ -27,7 +27,7 @@ Sık kullanılan uyumlandırıcılar:
 | `std::views::join` | İç içe aralıkları düzleştirir |
 | `std::views::split` | Ayırıcıya göre böler |
 | `std::views::keys` / `std::views::values` | Çiftlerin ilk veya ikinci öğesi |
-| `std::views::elements<N>` | Demetlerin `N`. öğesi |
+| `std::views::elements<N>` | Demetlerin `N` numaralı öğesi; numara 0'dan başlar |
 
 Fabrikalar:
 

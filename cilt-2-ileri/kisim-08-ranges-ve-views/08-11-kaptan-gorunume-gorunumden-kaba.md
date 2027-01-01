@@ -4,12 +4,14 @@ kisim: "8 — Ranges ve Views"
 baslik: "8.11 Kaptan görünüme, görünümden kaba"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20", "Standart Notu — C++23"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.11 Kaptan görünüme, görünümden kaba
 
-Zincirin sonunda gerçek bir kap istiyorsanız C++20'de elle kopyalamanız gerekir:
+Zincirin sonunda gerçek bir kap istiyorsanız C++20'de bunun için genel amaçlı, hazır bir
+dönüştürme aracı yoktur; görünümün iteratör ve *sentinel* türleri farklı olsa da çalışan
+bir yol, elemanları kopyalamaktır:
 
 <!-- kod-baglam
 std::vector<int> v{1, 2, 3};
@@ -37,9 +39,9 @@ auto sonuc = g | std::ranges::to<std::vector>();
 
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Algoritmalar iteratör çiftiyle çağrılırdı; kabın tamamı üzerinde
-> çalışmak için her seferinde `begin()` ve `end()` yazılırdı. Birbirine bağlı işlemler ara
-> kap gerektirir, her adımda bellek ayrılırdı. Farklı kaplardan iteratör geçirmek derleme
-> zamanında yakalanamazdı.
+> çalışmak için her seferinde `begin()` ve `end()` yazılırdı. Kaynağı değiştirmeden
+> uygulanan ve birbirinin ürettiği elemanları kullanan işlemler çoğu zaman ara kap
+> gerektirirdi. Farklı kaplardan iteratör geçirmek derleme zamanında yakalanamazdı.
 > **C++20 ile:** `std::ranges` altındaki algoritmaların çoğu aralığın kendisini de alır.
 > Görünümler tembel çalışır ve zincirlenebilir; ara kap oluşmaz. Aralığın kendisi
 > geçirildiğinde farklı kaplardan iteratör geçirme hatası yapılamaz.

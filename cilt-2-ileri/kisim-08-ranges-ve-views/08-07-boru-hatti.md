@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.7 Boru hattı"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.7 Boru hattı
 
-Uyumlandırıcılar `|` operatörüyle zincirlenir. Bir uyumlandırıcının ürettiği görünüm,
-bir sonrakinin girdisi olur.
+Uyumlandırıcılar `|` operatörüyle zincirlenir; bu zincire **boru hattı** *(pipeline)*
+denir. Bir uyumlandırıcının ürettiği görünüm, bir sonrakinin girdisi olur.
 
 ```cpp
 auto sonuc = v
@@ -21,8 +21,8 @@ for (int x : sonuc)
     std::cout << x << ' ';
 ```
 
-Okuma sırası soldan sağadır ve işlem sırasıyla aynıdır. Aynı işi eski STL ile yazmak
-iki ara kap ve üç algoritma çağrısı gerektirirdi.
+Okuma sırası soldan sağadır ve işlem sırasıyla aynıdır. Aynı işi, `v`'yi değiştirmeden
+eski algoritmaları art arda çağırarak yazmak ara kap gerektirirdi.
 
 **Zincirin tamamı tek geçişte çalışır.** Ara kap oluşmaz; elemanlar zincirden teker teker
 geçer, `std::views::filter`'ın elediği eleman sonraki adımlara ulaşmaz.

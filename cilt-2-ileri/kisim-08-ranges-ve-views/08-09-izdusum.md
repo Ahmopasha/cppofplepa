@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.9 İzdüşüm"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.9 İzdüşüm
 
-Ranges algoritmalarının eski STL'de bulunmayan bir parametresi vardır: **izdüşüm**
-*(projection)*. Elemanın hangi parçasına bakılacağını belirler.
+Ranges algoritmalarının çoğunun, eski STL'de bulunmayan bir parametresi vardır:
+**izdüşüm** *(projection)*. Elemanın hangi parçasına bakılacağını belirler.
 
 ```cpp
 struct Kisi { std::string ad; int yas; };

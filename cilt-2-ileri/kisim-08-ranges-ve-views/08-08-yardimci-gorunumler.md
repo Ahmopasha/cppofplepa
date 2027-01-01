@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "8 — Ranges ve Views"
 baslik: "8.8 Yardımcı görünümler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.8 Yardımcı görünümler
@@ -15,10 +15,10 @@ uygulanır.
 `(gösterici, uzunluk)` ikilisini ranges dünyasına taşır.
 
 **`std::ranges::subrange`**, bir aralığın içindeki başka bir aralıktır. Bir iteratörü ve
-bir sentineli tek nesnede paketler; eski STL arayüzlerinden ranges'e köprü kurar.
+bir *sentinel*'i tek nesnede paketler; eski STL arayüzlerinden ranges'e köprü kurar.
 
 **`std::views::common`**, `begin()` ve `end()` türleri farklı olan bir aralığı, ikisi aynı
-olan bir aralığa çevirir. Sentinel kullanan bir görünümü eski STL algoritmalarına
+olan bir aralığa çevirir. *Sentinel* kullanan bir görünümü eski STL algoritmalarına
 geçirmek için gerekir:
 
 ```cpp

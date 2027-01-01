@@ -4,12 +4,12 @@ kisim: "8 — Ranges ve Views"
 baslik: "8.1 STL'in ikinci sürümü"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 8.1 STL'in ikinci sürümü
 
-Cilt I Kısım 23.7'de bütün algoritmaların iteratör çiftiyle çağrıldığını görmüştük:
+Cilt I Kısım 23.7'de algoritmaların iteratör çiftiyle çağrıldığını görmüştük:
 
 ```cpp
 std::sort(v.begin(), v.end());
@@ -27,8 +27,10 @@ davranıştır.
 std::sort(v1.begin(), v2.end());     // derlenir; tanımsız davranış
 ```
 
-**Birleştirilememe.** İki algoritmayı ardışık uygulamak için ara kap gerekir; her adımda
-kopyalama ve bellek ayırma olur.
+**Birleştirilememe.** Eski algoritmaların çoğu sonucu bir aralık olarak döndürmez; bu
+yüzden bir çağrının sonucu çoğunlukla tek başına ötekinin girdisi olamaz. Kaynak
+değiştirilmeden, bir algoritmanın ürettiği elemanlar ötekine girdi olacaksa çoğu zaman ara
+kap gerekir; bu da genellikle kopyalama ve bellek ayırma demektir.
 
 C++20'nin **ranges** kütüphanesi üçünü de ele alır. Standart kütüphanenin eski
 algoritmaları yerinde durur; çoğunun ranges sürümü `std::ranges` isim alanında bulunur.
