@@ -3,12 +3,12 @@ cilt: "I — Temel"
 kisim: "21 — Composition"
 baslik: "21.2 Hayata gelme sırası"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 21.2 Hayata gelme sırası
 
-Composition ile kurulmuş bir nesne hayata gelirken sıra şudur:
+*Composition* ile kurulmuş bir nesne hayata gelirken sıra şudur:
 
 1. Varsa taban sınıfın kurucu işlevi
 2. Veri elemanları, **sınıf tanımındaki bildirim sırasına göre**

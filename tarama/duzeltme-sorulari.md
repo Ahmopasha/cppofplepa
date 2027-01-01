@@ -176,3 +176,5 @@ kitap metninden ve ders notlarından (iki dosya birlikte) alındı; "—", notla
 ## 6. Sürüm
 
 Cilt I'in düzeltmeleri bitince ara sürüm yayımlansın mı? (2026-12-25 kararı gereği o zaman sorulur.)
+
+**Karar (2027-01-01):** Yayımlanmaz. Cilt II'nin düzeltmelerine geçilir; sürüm kapanışta sorulur.

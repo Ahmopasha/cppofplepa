@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "17 — Kalıtım"
 baslik: "17.12 Kalıtımla alınan kurucu işlevler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 17.12 Kalıtımla alınan kurucu işlevler
@@ -42,7 +42,7 @@ alınan kurucu işlev** *(inherited constructor)* denir.
 
 **Taban sınıf kısmını bu kurucu işlev, nesnenin geri kalanını derleyici kurar.** Türemiş
 sınıfın veri elemanları, varsayılan kurucu işlevi derleyici yazmış gibi hayata gelir:
-sınıf içi ilk değeri (Kısım 12.11) olan onu alır, olmayana default-initialization
+sınıf içi ilk değeri (Kısım 12.11) olan onu alır, olmayana *default-initialization*
 uygulanır. `onayli_`'ya ilk değer verilmeseydi, otomatik ya da dinamik ömürlü bir `Rapor`
 nesnesinde değeri belirsiz kalırdı. Bu yüzden `using` ile kurucu işlev alan sınıfın veri
 elemanlarına sınıf içinde ilk değer verin.

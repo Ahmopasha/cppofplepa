@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "0 — C++'a Giriş"
 baslik: "0.1 Dil hakkında"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 0.1 Dil hakkında

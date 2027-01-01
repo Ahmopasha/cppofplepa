@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.10 Kurucu işlev ilk değer verme listesi"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 12.10 Kurucu işlev ilk değer verme listesi
@@ -27,7 +27,7 @@ yazım sırası bu sırayı değiştirmez.
 
 **Listede yer almayan bir veri elemanı, sınıf içi ilk değeri (Kısım 12.11) varsa onunla,
 yoksa default-initialization ile (Kısım 3.2) ilk değer alır.** Yerleşik türlerde
-default-initialization değer vermez; örneğin otomatik ömürlü bir nesnede eleman belirsiz
+*default-initialization* değer vermez; örneğin otomatik ömürlü bir nesnede eleman belirsiz
 değer (Kısım 3.2) tutabilir; gövdede yapılan atama ilk değer verme sayılmaz.
 
 **Referans veri elemanları gövdede bağlanamaz, `const` veri elemanlarına gövdede değer atanamaz;**

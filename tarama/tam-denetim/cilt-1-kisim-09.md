@@ -77,8 +77,9 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 2f16fb7f | cümle | Bir fonksiyon çağrısı şu sırayla çözülür (Kısım 2.3): | N4861 [basic.lookup]/1, N4950 [basic.lookup.general]/1: önce isim arama, sonra overload resolution, en son erişim. | doğru |
-| d29dccfa | cümle | **İsim arama** — isim hangi kapsamda bulunursa, o kapsamda çağrı noktasında görünen aynı isimli bütün fonksiyonlar listelenir; **argümana bağlı isim arama** *(argument-dependent name lookup, ADL)* listeye ek adaylar getirebilir (Kısım 16.5). | [basic.lookup.unqual]: arama ismin bulunduğu ilk kapsamda biter; [basic.lookup.argdep]/1-3: ilişkili isim alanları aday ekler. | doğru |
-| 33dc2f44 | cümle | Parametrelerine ve geri dönüş türlerine bakılmaz. | [basic.lookup]/1: arama ismi bildirim kümesiyle eşler; türler [over.match]'te devreye girer. ADL parametreye değil argüman türlerine bakar ([basic.lookup.argdep]/2). | doğru |
+| 4c0d424d | cümle | **İsim arama** — isim hangi kapsamda bulunursa, o kapsamda çağrı noktasında görünen aynı isimli bütün fonksiyonlar listelenir; listedeki her fonksiyona **aday** *(candidate)* denir. | [basic.lookup.unqual] (n4861 /1, n4950 /2): arama, bildirimin bulunduğu ilk kapsamda durur. [over.call.func]/2-3: bulunan fonksiyon bildirimleri aday kümesini oluşturur. | doğru |
+| 525c9ee5 | cümle | **Argümana bağlı isim arama** *(argument-dependent name lookup, ADL)* listeye ek adaylar getirebilir (Kısım 16.5). | [basic.lookup.argdep] (n4861 /1 ve /3, n4950 /1): nitelenmemiş çağrıda ADL'nin buldukları kümeye eklenir. Kısım 16.5 konuyu anlatıyor; iki derleyiciyle, C++20 ve C++23'te sınandı. | doğru |
+| fb3f09ee | cümle | Bu aşamada parametrelere ve geri dönüş türlerine bakılmaz. | [over.call.func]/3: adaylar isim aramayla bulunur; parametre uyumuna ancak [over.match.viable]'da bakılır. ADL argüman türlerine bakar, adayların parametrelerine değil. | doğru |
 | 07a1cec9 | cümle | ***Overload resolution*** — listeden en iyi eşleşen fonksiyon seçilir (Kısım 9.4–9.7). | [over.match]/2-3 (N4950 [over.match.general]). | doğru |
 | d04334f2 | cümle | **Erişim kontrolü** — seçilen fonksiyona erişim hakkı var mı bakılır. | N4861 [class.access]/4, N4950 [class.access.general]: erişim denetimi yalnızca overload resolution'ın seçtiği fonksiyona uygulanır. | doğru |
 | e81dd15a | cümle | Üçüncü aşamanın en sonda olması şu sonucu doğurur: seçilen *overload*'a çağrının yapıldığı yerden erişilemiyorsa (ör. sınıf dışından `private` (Kısım 12.3) bir üyeye) başka bir *overload* denenmez; çağrı sentaks hatasıdır. | [over.match]/3: en iyi uygun aday erişilebilir değilse program hatalıdır. Test: `private f(int)`, `public f(double)`, `a.f(1)` iki derleyicide de hata. | doğru |
@@ -94,7 +95,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 643c3caa | cümle | İkinci aşamanın ilk adımı, listedeki her fonksiyon için şu sorunun sorulmasıdır: **"Argüman sayısı bu fonksiyona uyuyor mu, ve her argüman karşılık gelen parametreye örtülü olarak dönüştürülebiliyor mu?"** | [over.match.viable]/2 (sayı) ve /4 (her argüman için örtülü dönüşüm dizisi). Üçüncü koşul olan kısıtlar (/3) yalnızca şablonlu fonksiyonları ilgilendirir; kısım sonundaki kutu oraya gönderiyor. | doğru |
+| 4f47ec48 | cümle | İkinci aşamanın ilk adımı, listedeki her fonksiyon için şu sorunun sorulmasıdır: **"Argüman sayısı bu fonksiyona uyuyor mu ve her argüman karşılık gelen parametreye örtülü olarak dönüştürülebiliyor mu?"** | [over.match.viable]/2 (sayı) ve /4 (her argüman için örtülü dönüşüm dizisi). Üçüncü koşul olan kısıtlar (/3) yalnızca şablonlu fonksiyonları ilgilendirir; kısım sonundaki kutu oraya gönderiyor. | doğru |
 | 4a663e66 | cümle | Erişim hakkı bu adımda sorulmaz. | [over.best.ics]/2 (N4950 [over.best.ics.general]/2) notu; [over.match]/1 notu. | doğru |
 | 4fd10edf | cümle | Cevabı hayır olanlar listeden düşer. | [over.match.viable]/1-4. | doğru |
 | 100778b9 | cümle | Kalanlara **uygun aday** *(viable function)* denir. | [over.match.viable]/1 (viable functions); sözlükteki karşılık kullanılmış. | doğru |
@@ -152,7 +153,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 72e4b93e | cümle | Karşılaştırma çağrıdaki her argüman için ayrı ayrı yapılır. | Giderildi: sonraki cümle nesnenin de argüman gibi karşılaştırıldığını ve const seçimini söylüyor ([over.match.funcs]/2-4). | doğru |
 | dbe74f50 | cümle | Üye fonksiyon çağrısında, fonksiyonun üzerinde çağrıldığı nesne de bir argüman gibi karşılaştırılır; `const` ve `const` olmayan iki sürümden (Kısım 12.7) hangisinin seçileceğini bu belirler. | [over.match.funcs]/2-4 (N4950 [over.match.funcs.general]): nesne, örtülü nesne parametresiyle karşılaştırılır. Test: const nesne const sürümü seçti. | doğru |
 | 78442a15 | cümle | Bir fonksiyonun kazanması için diğer uygun adayların her birine karşı: | Kural maddelerin giriş cümlesi. | uygun |
-| 608ceb60 | cümle | **Hiçbir argümanda o adaydan kötü olmaması**, ve | [over.match.best]/2: bütün i'ler için ICSi(F1), ICSi(F2)'den kötü olmamalı. | doğru |
+| 6581964f | cümle | **Hiçbir argümanda o adaydan kötü olmaması** ve | [over.match.best]/2: bütün i'ler için ICSi(F1), ICSi(F2)'den kötü olmamalı. | doğru |
 | 7698da07 | cümle | **En az bir argümanda o adaydan iyi olması** ya da bütün argümanlarda eşitlerse ek ölçütlerle öne geçmesi | [over.match.best]/2 (N4950 [over.match.best.general]/2): bir argümanda daha iyi, değilse ek ölçütler. | doğru |
 | 4539fc4b | cümle | gerekir. | Cümlenin sonu; eksik 2c911e27'de yazıldı. | uygun |
 | 29bb5ed1 | cümle | Ek ölçütlerin başlıcası, şablon olmayan fonksiyonun fonksiyon şablonuna yeğlenmesidir (Kısım 22.2). | [over.match.best]/2 (N4950 [over.match.best.general]/2): şablon olmayan fonksiyon şablon özelleşmesine yeğlenir; test edildi. | doğru |

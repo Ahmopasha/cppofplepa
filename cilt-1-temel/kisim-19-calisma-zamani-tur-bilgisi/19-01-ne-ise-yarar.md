@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "19 — Çalışma Zamanı Tür Bilgisi"
 baslik: "19.1 Ne işe yarar"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 19.1 Ne işe yarar

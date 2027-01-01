@@ -3,12 +3,12 @@ cilt: "I — Temel"
 kisim: "21 — Composition"
 baslik: "21.4 Arayüz devretme"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 21.4 Arayüz devretme
 
-Composition'da, içerdiğiniz nesnenin arayüzü dışarıya **otomatik olarak açılmaz.**
+*Composition*'da, içerdiğiniz nesnenin arayüzü dışarıya **otomatik olarak açılmaz.**
 Açılmasını istediğiniz kısmı kendiniz yazarsınız. Örnekteki `std::map`, anahtarları
 değerlerle eşleyen bir kaptır (Kısım 23.14); `veri[k] = d`, `k` anahtarına `d` değerini
 verir, anahtar yoksa ekler.
@@ -25,7 +25,7 @@ public:
 
 Bu bir kısıtlama değil, **üstünlüktür.** `public` kalıtımda taban sınıfın `public` üyeleri
 türemiş sınıfın da `public` üyeleri olur; istemediğiniz fonksiyonlar da dışarıya açılır.
-Composition'da ne açacağınıza siz karar verirsiniz.
+*Composition*'da ne açacağınıza siz karar verirsiniz.
 
 `private` kalıtımın *composition* ile karşılaştırması ve hangi üç durumda tercih edilmesi
 gerektiği: **Cilt II, Kısım 6.7.**

@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "10 — Tür Dönüştürme Operatörleri"
 baslik: "10.1 Neden dört ayrı operatör"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 10.1 Neden dört ayrı operatör
@@ -22,7 +22,7 @@ Bu yazım her şeyi yapar: `const`luk kaldırır, ilgisiz gösterici türlerini 
 
 C++ bunu dört ayrı **tür dönüştürme operatörüne** *(cast operator)* böldü. Her biri
 yalnızca belirli bir dönüşüm sınıfını yapar. Kazancı üç yönlüdür: niyetiniz koddan okunur,
-operatörün yapmadığı bir dönüşümü istemek sentaks hatasıdır, ve kod tabanında dönüşümleri
+operatörün yapmadığı bir dönüşümü istemek sentaks hatasıdır ve kod tabanında dönüşümleri
 arayabilirsiniz.
 
 Bu operatörler, bir sınıfın kendi nesnelerinin başka bir türe nasıl dönüşeceğini

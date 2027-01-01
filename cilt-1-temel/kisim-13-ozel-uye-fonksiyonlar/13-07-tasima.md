@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.7 Taşıma"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 13.7 Taşıma
@@ -28,7 +28,7 @@ Cilt II, Kısım 2.6'dadır.
 
 Taşıyan fonksiyonun iki görevi vardır ve ikisi de zorunludur (taşıyan atama fonksiyonu
 ayrıca hedef nesnenin eski kaynağını sızdırmaz: ya serbest bırakır ya da kaynağı
-devralınmış nesneye verir): kaynağı almak, ve kaynağı devralınmış nesneyi geçerli bir
+devralınmış nesneye verir): kaynağı almak ve kaynağı devralınmış nesneyi geçerli bir
 durumda, en azından **sonlandırıcı işlevi güvenle çalışabilecek** ve yeniden atanabilecek
 biçimde bırakmak (Kısım 2.4.7). İkincisini ihmal ederseniz aynı belleği iki kez serbest
 bırakırsınız; bu tanımsız davranıştır. İki adımı tek ifadede birleştiren `std::exchange`

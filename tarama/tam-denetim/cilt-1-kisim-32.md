@@ -129,11 +129,11 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ad9546a2 | cümle | C++17'de gelen `std::not_fn`, çağrılabilirin sonucunun mantıksal tersini veren bir çağrılabilir döndürür: | [func.not.fn]/4; n4659'da var, n4140'ta yok | doğru |
 | 89330dbf | kod | 4 satır, ilki: `bool cift_mi(int n) { return n % 2 == 0; }` | 2 ve 3 doğrulandı | uygun |
 | 3d5143b7 | cümle | Bir çağrılabilirin argümanlarından bazılarını ya da hepsini önceden bağlar. | [func.bind.bind]/4, /7 | doğru |
-| bd069e35 | cümle | Çağrı sırasında verilecek argümanların yerine `std::placeholders` isim alanındaki **yer tutucular** *(placeholder)* yazılır: `_1` çağrının birinci, `_2` ikinci argümanıdır. | [func.bind.place], [func.bind.bind]/7.3; terim sözlükte | doğru |
+| cb4eab85 | cümle | Çağrı sırasında verilecek argümanların yerine `std::placeholders` isim alanındaki **placeholder**'lar yazılır: `_1` çağrının birinci, `_2` ikinci argümanıdır. | [func.bind.bind]/7.3 ve [func.bind.place] (n4861 ile n4950'de aynı): _j yerine çağrının j. argümanı geçer, adlar std::placeholders'tadır. Test iki derleyicide, C++20 ve C++23'te 2 11 1 verdi. | doğru |
 | 35a37e35 | kod | 12 satır, ilki: `void yaz(int a, int b, int c)` | 10 11 12 ve 2 11 1 doğrulandı | uygun |
 | 3db682de | cümle | **Bağlanan argümanlar değerle saklanır:** bir değişken verilirse kopyası tutulur. | [func.bind.bind]/1.5, 1.7: decay_t türünden bound argument entity | doğru |
 | 86bbecfd | cümle | Nesnenin kendisi bağlanacaksa `std::ref` kullanılır; `std::cout` kopyalanamadığı ve taşınamadığı için yalnızca `std::ref` ile bağlanabilir. | [func.bind.bind]/2-3, /7.1; [ostream] (kopya kurucu deleted, taşıma protected); test: std::cout ve std::move(std::cout) reddedildi, std::ref(std::cout) derlendi | doğru |
-| 27566b26 | cümle | Yer tutucuyla verilen argüman ise kopyalanmadan iletilir: | [func.bind.bind]/7.3: std::forward<Uj>(uj) | doğru |
+| 9e26e5ae | cümle | *Placeholder* ile verilen argüman ise kopyalanmadan iletilir: | [func.bind.bind]/7.3: placeholder'ın karşılığı std::forward<Uj>(uj), türü Uj&&'dir; kopya yapılmaz (n4861 ile n4950 aynı). Testte kopyalayan ve taşıyan kurucu hiç çağrılmadı, x 11 oldu. | doğru |
 | 2a4f5743 | kod | 4 satır, ilki: `void artir(int& a, int& b) { ++a; ++b; }` | 10 21 ve 11 22 doğrulandı | uygun |
 | c6986dbe | cümle | Üye fonksiyon da bağlanabilir; nesne ilk argümandır: `std::bind(&Tarih::yil, t)`. | [func.bind.bind]/4, [func.require]/1.1; test: 1993 | doğru |
 | a970312c | cümle | **Yeni kodda lambda tercih edin.** Neyin kopyalandığı, neyin referansla alındığı ve argümanların nereye gittiği lambdada açıkça görünür: | Öneri ve gerekçesi; [func.bind.bind]/7'deki örtülü kurallarla uyuşuyor | uygun |

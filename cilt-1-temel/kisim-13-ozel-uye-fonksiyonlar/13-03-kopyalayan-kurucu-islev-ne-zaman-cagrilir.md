@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "13 — Özel Üye Fonksiyonlar"
 baslik: "13.3 Kopyalayan kurucu işlev ne zaman çağrılır"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 13.3 Kopyalayan kurucu işlev ne zaman çağrılır

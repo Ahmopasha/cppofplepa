@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "18 — Exception Handling"
 baslik: "18.6 Asıl cevap: RAII"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 18.6 Asıl cevap: RAII
@@ -23,7 +23,7 @@ void f()
 }
 ```
 
-Bu, Kısım 13.9'daki Rule of Zero ile aynı fikrin başka bir yüzüdür. `std::string`,
+Bu, Kısım 13.9'daki *Rule of Zero* ile aynı fikrin başka bir yüzüdür. `std::string`,
 `std::vector` ve akıllı göstericiler zaten RAII uygular; siz de kaynak yönetirken aynısını
 yapmalısınız.
 

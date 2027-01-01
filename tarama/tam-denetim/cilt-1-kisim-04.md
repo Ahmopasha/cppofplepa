@@ -55,7 +55,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 137842d6 | cümle | Sonuç her zaman bir L-Value referanstır ve `const`luk **korunur**. | [temp.deduct.call]/3: P=U& için U, A'nın türüdür (const dahil); test y1-y3. | doğru |
 | ea4a8097 | kod | 4 satır, ilki: `auto& y1 = a;      // int&` | y1-y3 türleri doğrulandı, y4 iki derleyicide hata; 2.4.5'e giden yorum atfı bağlama tablosunu gösteriyor. | uygun |
 | 0be07293 | cümle | `const auto&` yazımı ise `const` bir L-Value referans üretir, R-Value'ya da bağlanır ve okuma amaçlı en yaygın kullanımdır. | [dcl.type.auto.deduct]/3'teki const auto& örneği; R-Value'ya bağlanma [dcl.init.ref]/5; test c1-c4. 'En yaygın' yazarın gözlemi. | doğru |
-| 1da282bd | cümle | Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding reference'tır (Kısım 8.9). | [dcl.type.auto.deduct]/3 ile P=U&&, [temp.deduct.call]/3 forwarding reference tanımı; test f1-f4. | doğru |
+| f4ccfe81 | cümle | Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir *forwarding reference*'tır (Kısım 8.9). | [dcl.type.auto.deduct]/3 ile P=U&&, [temp.deduct.call]/3 forwarding reference tanımı; test f1-f4. | doğru |
 | cb5f5be3 | cümle | Cilt I için bilmeniz gereken, bunun aralık tabanlı `for` döngülerinde güvenli tercih olduğudur (Kısım 23.3). | auto&& L-Value'ya ve geçici vekil nesneye bağlanır ([temp.deduct.call]/3); 23.3'le tutarlı. | doğru |
 | 4dc7516d | cümle | Ayrıntısı: **Cilt II, Kısım 1.2.** | Yönlendirme cümlesi; Cilt II 1.2 (özellikle 1.2.7) auto&&'i anlatıyor. | uygun |
 | 6e7fccd9 | cümle | Tablo, `x`'in türünü şu bildirimlere göre gösterir: `int a = 10;`, `const int ca = 20;`, `int d[5];`. | Tablonun kurulumu; bildirimler satırlarla uyuşuyor. | uygun |
@@ -253,7 +253,7 @@ void dene(std::vector<bool> v)
 | 0be07293 | `const auto&` yazımı ise `const` bir L-Value referans üretir, R-Value'ya da bağlanır ve okuma amaçlı en yaygın kullanımdır. |  doğru |
 | 137842d6 | Sonuç her zaman bir L-Value referanstır ve `const`luk **korunur**. |  doğru |
 | c35b62a7 | `int& r = a;` bildirilirse `r` için sonuçlar `a` satırıyla aynıdır; `auto x` kalıbında referanslık düşer. |  doğru |
-| 1da282bd | Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding reference'tır (Kısım 8.9). |  doğru |
+| f4ccfe81 | Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding reference'tır (Kısım 8.9). |  doğru |
 | 92f799f4 | **C++17 ile:** Eşittirsiz yazılan tek elemanlı küme parantezi türü tek elemandan, `auto x = eleman;` yazımındaki gibi çıkarır (`auto a2{10};` → `int`); çok elemanlı olan sentaks hatasıdır. |  doğru |
 
 ## Eski tabloyla karşılaştırma

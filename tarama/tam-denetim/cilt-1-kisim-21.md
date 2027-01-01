@@ -44,7 +44,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| ed69ad1c | cümle | Composition ile kurulmuş bir nesne hayata gelirken sıra şudur: |  | uygun |
+| 3085ebcd | cümle | *Composition* ile kurulmuş bir nesne hayata gelirken sıra şudur: |  | uygun |
 | d7e8b07a | cümle | Varsa taban sınıfın kurucu işlevi | [class.base.init]/13.1-13.2: veri elemanlarından önce taban sınıflar; birden çok ve sanal taban Cilt II'nin konusu. n4861 ile n4950 aynı | doğru |
 | 2f8f2a9d | cümle | Veri elemanları, **sınıf tanımındaki bildirim sırasına göre** | [class.base.init]/13.3; test: bildirim sırası m1, m2 | doğru |
 | fcdabde4 | cümle | Sınıfın kendi kurucu işlevinin gövdesi | [class.base.init]/13.4 | doğru |
@@ -63,14 +63,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 0cc55dc8 | cümle | Composition'ın en büyük pratik kazancı burada ortaya çıkar. |  | uygun |
+| 262daf73 | cümle | *Composition*'ın en büyük pratik kazancı burada ortaya çıkar. |  | uygun |
 | 49a281f0 | cümle | Veri elemanlarınızın hepsi kendi kaynaklarını doğru yönetiyorsa, **sizin kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmanıza gerek kalmaz** (türemiş sınıf nesneleri taban sınıf göstericisiyle siliniyorsa sanal sonlandırıcı işlev gerekir, Kısım 17.7; onu bildirirseniz derleyici taşıma fonksiyonlarını kendiliğinden bildirmez). | [expr.delete]/3 (sanal sonlandırıcı işlev), [class.copy.ctor]/8 ve [class.copy.assign]/4 (bildirilmiş sonlandırıcı işlev varsa taşıma fonksiyonları örtülü bildirilmez); N4861 ve N4950 aynı. Testte böyle bir sınıf taşınırken kopyalandı. | doğru |
 | 1ddb4294 | cümle | Derleyicinin yazdığı fonksiyonlar, sınıf türünden her veri elemanı için o elemanın kendi fonksiyonunu çağırır; kopyalama ve taşıma fonksiyonları yerleşik türden (ör. `int`, gösterici) elemanları doğrudan kopyalar (Kısım 13.2). | [class.copy.ctor]/14, [class.copy.assign]/12, [class.default.ctor] ve [class.base.init]/9, [class.dtor]: sınıf türünden elemanın kendi fonksiyonu, skaler elemanda doğrudan kopyalama | doğru |
 | 33cbbcc0 | cümle | Bir elemanın kopyalayan kurucu işlevi ya da kopyalayan atama fonksiyonu silinmiş ya da erişilemez ise, derleyicinin bildirdiği karşılık gelen fonksiyon silinmiş (Kısım 13.10) sayılır. | [class.copy.ctor]/10.1, [class.copy.assign]/7.4: overload resolution silinmiş ya da erişilemez fonksiyon bulursa silinmiş tanımlanır. Cümle öteki nedenleri dışlamıyor; n4861 ile n4950 aynı | doğru |
 | 976c7ae1 | kod | 8 satır, ilki: `class Kayit {` | Yorumlar test edildi: b'nin tanımı iki derleyicide sentaks hatası, c geçerli | uygun |
 | 95d21b95 | cümle | `std::unique_ptr` (Kısım 25) kopyalanamadığı için `Kayit`'in kopyalayan kurucu işlevi de kopyalayan atama fonksiyonu da silinmiş sayılır; `Kayit` kopyalanamaz, `b`'nin tanımı bu yüzden sentaks hatasıdır. | [unique.ptr.single] (n4950 [unique.ptr.single.general]): kopyalama fonksiyonları = delete; [class.copy.ctor]/10.1, [class.copy.assign]/7.4; static_assert ile sınandı | doğru |
 | 62343e57 | cümle | Taşıma fonksiyonları ve sonlandırıcı işlev ise doğru çalışır; tek satır yazmadınız. | [class.copy.ctor]/8: kopyalama, taşıma ataması ve sonlandırıcı bildirilmediği için taşıma örtülü bildirilir; static_assert ile sınandı | doğru |
-| fb2a5c88 | cümle | Kısım 13.9'daki Rule of Zero tam olarak budur ve composition onun uygulama aracıdır. | 13.9'daki kuralla uyuşuyor (kapsam farkı için 17c4b4f2) | uygun |
+| b2f8cb5b | cümle | Kısım 13.9'daki *Rule of Zero* tam olarak budur ve *composition* onun uygulama aracıdır. | 13.9'daki kuralla uyuşuyor (kapsam farkı için 17c4b4f2) | uygun |
 | 47061ec2 | atıf | Cilt I, Kısım 17.7 | 17.7 taban sınıf göstericisiyle silmede sanal sonlandırıcı işlev gereğini anlatıyor. | uygun |
 | 544691a4 | atıf | Cilt I, Kısım 13.2 | 13.2 üye üye kopyalamayı anlatıyor | uygun |
 | 6ff92529 | atıf | Cilt I, Kısım 13.10 | 13.10 silinmiş fonksiyonu anlatıyor | uygun |
@@ -84,13 +84,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| f147fd86 | cümle | Composition'da, içerdiğiniz nesnenin arayüzü dışarıya **otomatik olarak açılmaz.** | Eleman private ise arayüzüne dışarıdan ulaşılamaz ([class.access.general]/1) | uygun |
+| a7d29bb0 | cümle | *Composition*'da, içerdiğiniz nesnenin arayüzü dışarıya **otomatik olarak açılmaz.** | Eleman private ise arayüzüne dışarıdan ulaşılamaz ([class.access.general]/1) | uygun |
 | 5fbe44bc | cümle | Açılmasını istediğiniz kısmı kendiniz yazarsınız. |  | uygun |
 | bc05ca32 | cümle | Örnekteki `std::map`, anahtarları değerlerle eşleyen bir kaptır (Kısım 23.14); `veri[k] = d`, `k` anahtarına `d` değerini verir, anahtar yoksa ekler. | [map.access]/1: operator[] try_emplace(x).first->second döndürür; anahtar yoksa eleman eklenir, sonra d atanır. Testte ikinci ekleme değeri değiştirdi, boyut artmadı. | doğru |
 | 2569b2a1 | kod | 7 satır, ilki: `class Sozluk {` | Giderilmiş: kod öncesindeki cümle std::map'i ve veri[k] = d'yi açıklıyor, Kısım 23.14'e atıf veriyor. Kod iki derleyicide C++20 ve C++23 ile derlendi. | uygun |
 | a26849fa | cümle | Bu bir kısıtlama değil, **üstünlüktür.** | Yazarın değerlendirmesi | uygun |
 | 2f21aa29 | cümle | `public` kalıtımda taban sınıfın `public` üyeleri türemiş sınıfın da `public` üyeleri olur; istemediğiniz fonksiyonlar da dışarıya açılır. | [class.access.base]/1; n4861 ile n4950 aynı | doğru |
-| 00a3968b | cümle | Composition'da ne açacağınıza siz karar verirsiniz. |  | uygun |
+| 8c19d097 | cümle | *Composition*'da ne açacağınıza siz karar verirsiniz. |  | uygun |
 | 0ba03aed | cümle | `private` kalıtımın *composition* ile karşılaştırması ve hangi üç durumda tercih edilmesi gerektiği: **Cilt II, Kısım 6.7.** | 6.7 iki durumu sayıyor, üçüncüsü için 6.8'e gönderiyor (Sonradan yalnızca italik değişti.) | uygun |
 | abbfe589 | atıf | Cilt I, Kısım 23.14 | 23.14 std::map'i ve [] operatörünün anahtar yoksa eklemesini anlatıyor. | uygun |
 | a249f629 | atıf | Cilt II, Kısım 6.7 | 6.7 composition karşılaştırmasını içeriyor; üçüncü durum oradan 6.8'e atıfla veriliyor | uygun |

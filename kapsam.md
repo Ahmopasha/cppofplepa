@@ -64,13 +64,14 @@ ve `yok` kararı bağlamıyla verildi.
 
 | Program | Madde | anlatılıyor | kısmen | yok | bilinçli olarak dışarıda |
 |---|---|---|---|---|---|
-| C++ | 389 | 384 | 4 | 1 | 0 |
-| İleri C++ | 253 | 239 | 6 | 7 | 1 |
+| C++ | 389 | 383 | 5 | 1 | 0 |
+| İleri C++ | 253 | 245 | 6 | 1 | 1 |
 
 `kısmen` ve `yok` satırları, kaynağı açısından üç gruba ayrılır:
 
 **A. Notlarda var, kitapta yok ya da eksik.** Aşama 3'ün ana işi (kaynak: ders notları);
-2026-12'de tamamlandı. Konu konu:
+2026-12'de tamamlandı; notlarda olup hâlâ `kısmen` olan üç satır `std::system_error`, *slide
+algorithm* ve *range access*'tir. Konu konu:
 
 - **Kütüphane:** tamamlandı. `std::pair`, `std::tuple` ve `std::initializer_list`
   I 23.25–23.27'de, `std::bitset` I 23.28'de, `std::ratio` I 28.1'de, `std::chrono`
@@ -118,7 +119,8 @@ eklendi), `std::flat_map`/`std::flat_set` (II Kısım 19'da eklendi), çok boyut
 Ayrıca İleri C++ programındaki deyimlerden *container idioms*, *gather*, *named
 parameter*, *proxy* ve *virtual friend* (II 14.12–14.16'da eklendi), *guarded suspension*
 (II 15.4), livelock (II 15.3), *coroutine* tabanlı *task* türü ve *cooperative
-multitasking* (II 9.8); `std::sub_match` ve `std::regex_error` I 30.2'de eklendi.
+multitasking* (II 9.8); `std::sub_match` (`std::ssub_match` ve
+`std::csub_match` adlarıyla) ve `std::regex_error` I 30.2'de eklendi.
 *Construction tracker* ile *lambda call once* notlarda başka adla var (II 14.6, II 15.11).
 *Implementation class* kullanıcı kararıyla dışarıda.
 
@@ -131,7 +133,7 @@ belirtimi ve `std::unexpected` Cilt II 13.2'ye Standart Notu olarak girdi (2026-
 
 ## 1. C++ kursu
 
-**Özet (389 madde):** 384 anlatılıyor · 4 kısmen · 1 yok.
+**Özet (389 madde):** 383 anlatılıyor · 5 kısmen · 1 yok.
 
 ### Doğrulanan adaylar
 
@@ -214,7 +216,7 @@ doğrulandı:
 | constinit anahtar sözcüğü - C++20 | İleri 16592 (d. 16) | II 18.4 | anlatılıyor |  |
 | **Referans Semantiği (Reference Semantics)** | | | | |
 | sol taraf referansları (L value references) | C++ 475 (d. 2); İleri 301 (d. 1) | I 8.1–8.4 | anlatılıyor |  |
-| sağ taraf referansları (R value references) | C++ 549 (d. 2); İleri 309 (d. 1) | I 8.9; II 1.1 | anlatılıyor |  |
+| sağ taraf referansları (R value references) | C++ 549 (d. 2); İleri 309 (d. 1) | I 2.4.5, I 13.7; II 1.1 | anlatılıyor |  |
 | referanslar ve const semantiği (references & const semantics) | C++ 561 (d. 2); İleri 301 (d. 1) | I 8.3 | anlatılıyor |  |
 | referanslar ile göstericilerin (pointer) karşılaştırılması | C++ 613 (d. 3) | I 8.7 | anlatılıyor |  |
 | parametresi referans olan işlevler | C++ 475 (d. 2) | I 8.5 | anlatılıyor |  |
@@ -241,7 +243,7 @@ doğrulandı:
 | erişim kontrolü (access control) ve veri gizleme (data hiding) | C++ 2448 (d. 5) | I 12.3 | anlatılıyor |  |
 | ↳ public öğeler (public members) | C++ 5672 (d. 10); İleri 10484 (d. 10) | I 12.3 | anlatılıyor |  |
 | ↳ private öğeler (private members) | C++ 2448 (d. 5); İleri 25334 (d. 25) | I 12.3 | anlatılıyor |  |
-| ↳ protected öğeler (protected members) | C++ 2448 (d. 5); İleri 25334 (d. 25) | I 12.3; II 6.7 | anlatılıyor |  |
+| ↳ protected öğeler (protected members) | C++ 2448 (d. 5); İleri 25334 (d. 25) | I 12.3; II 6.9 | anlatılıyor |  |
 | sınıfların öğeleri (class members) | C++ 2417 (d. 5) | I 12.2 | anlatılıyor |  |
 | ↳ sınıfların veri öğeleri (data members) | C++ 2417 (d. 5); İleri 5746 (d. 6) | I 12.2, I 12.11, I 12.14 | anlatılıyor |  |
 | ↳ sınıfların üye işlevleri | C++ 2431 (d. 5); İleri 822 (d. 2) | I 12.5, I 12.7, I 12.14 | anlatılıyor |  |
@@ -252,7 +254,7 @@ doğrulandı:
 | ↳ delege eden kurucu işlevler (delegating constructors) | İleri 44217 (d. 44) (metin) | I 12.12 | anlatılıyor |  |
 | ↳ explicit kurucu işlevler (explicit constructors) | C++ 4920 (d. 9); İleri 27132 (d. 25) | I 12.13 | anlatılıyor |  |
 | sınıfların sonlandırıcı işlevleri (destructors) | C++ 3076 (d. 6); İleri 2674 (d. 4) | I 12.9 | anlatılıyor |  |
-| üye işlevlerin çağrılması | C++ 2996 (d. 6) (metin) | I 12.5 | anlatılıyor |  |
+| üye işlevlerin çağrılması | C++ 2996 (d. 6) (metin) | I 12.4, I 12.6, I 12.7, I 12.14 | anlatılıyor |  |
 | sınıflar ve const doğruluğu (classes & const correctness) | C++ 2815 (d. 6) | I 12.7 | anlatılıyor |  |
 | ↳ const sınıf nesneleri (const objects) | C++ 2815 (d. 6) | I 12.7 | anlatılıyor |  |
 | ↳ const üye fonksiyonlar (const member fuctions) | C++ 2815 (d. 6) | I 12.7 | anlatılıyor |  |
@@ -280,8 +282,8 @@ doğrulandı:
 | rule of five | C++ 4327 (d. 8) | I 13.8 | anlatılıyor |  |
 | kopyala takas et idiyomu (copy & swap idiom) | C++ 4181 (d. 8) | II 2.8 | anlatılıyor |  |
 | kopyalamanın eliminasyonu (copy elision) | C++ 6091 (d. 10); İleri 767 (d. 2) | II 3 | anlatılıyor |  |
-| ↳ geçici nesneler yoluyla kopyalama eliminasyonu (copy elision by temporaries) | C++ 4912 (d. 9) (metin) | II 3.2, II 3.3 | anlatılıyor |  |
-| ↳ RVO (return value optimization) | İleri 766 (d. 2) | II 3.2 | anlatılıyor |  |
+| ↳ geçici nesneler yoluyla kopyalama eliminasyonu (copy elision by temporaries) | C++ 4912 (d. 9) (metin) | II 3.3 | anlatılıyor |  |
+| ↳ RVO (return value optimization) | İleri 766 (d. 2) | II 3.3 | anlatılıyor |  |
 | ↳ NRVO (names return value optimization) | İleri 1643 (d. 3) (metin) | II 3.4 | anlatılıyor |  |
 | ↳ zorunlu kopyalama eliminasyonu (mandatory copy elision) | C++ 204 (d. 2) | II 3.3 | anlatılıyor |  |
 | **Operatör Yüklemesi (Operator Overloading)** | | | | |
@@ -321,12 +323,12 @@ doğrulandı:
 | içsel isim alanları (nested namespaces) | C++ 10380 (d. 15) | I 16.2 | anlatılıyor |  |
 | inline isim alanları (inline namespaces) | C++ 10925 (d. 15) | I 16.6 | anlatılıyor |  |
 | isim alanı eş ismi (namespace alias) | C++ 10971 (d. 15); İleri 20937 (d. 20) | I 16.2 | anlatılıyor |  |
-| işlev yüklemesi ve isim alanları (function overloading & namespaces) | — | I 16.5 | kısmen | Yalnızca ADL'nin aday listesini genişletmesi olarak |
+| işlev yüklemesi ve isim alanları (function overloading & namespaces) | — | I 16.5; II 14.4; I 9.2 (geçiyor) | kısmen | ADL'nin aday listesini genişletmesi ve `using std::swap` ile nitelenmemiş çağrı; ayrı bir başlık yok |
 | **Sınıflar ve Kalıtım (Classes & Inheritance)** | | | | |
 | nesne yönelimli programlama ve kalıtım (OOP & inheritance) | C++ 2323 (d. 5); İleri 5052 (d. 6) | I 17.1 | anlatılıyor |  |
 | public kalıtımı (public inheritance) | C++ 17601 (d. 19) (metin) | I 17.2 | anlatılıyor |  |
 | çalışma zamanı çok biçimliliği (runtime polymorphism) | C++ 2323 (d. 5) | I 17.6 | anlatılıyor |  |
-| ↳ dinamik ve statik tür bilgisi (static & dynamic type) | C++ 17086 (d. 18) | I 17.6; I 19.1 | anlatılıyor |  |
+| ↳ dinamik ve statik tür bilgisi (static & dynamic type) | C++ 17086 (d. 18) | I 19.1; II 6.3 | anlatılıyor |  |
 | ↳ sanal işlevler (virtual function) | C++ 14344 (d. 17); İleri 25334 (d. 25) | I 17.6 | anlatılıyor |  |
 | ↳ saf sanal işlevler (pure virtual function) | C++ 14267 (d. 17) (metin) | I 17.8 | anlatılıyor |  |
 | ↳ sanal sonlandırıcı işlev (virtual destructor) | C++ 15862 (d. 18) | I 17.7 | anlatılıyor |  |
@@ -344,7 +346,7 @@ doğrulandı:
 | ↳ elmas formasyonu (diamond formation) | C++ 18128 (d. 19); İleri 27136 (d. 25) | II 6.11 | anlatılıyor |  |
 | ↳ sanal kalıtım (virtual inheritance) | C++ 18235 (d. 19) | II 6.11 | anlatılıyor |  |
 | ↳ çoklu kalıtım ve kalıtımla alınan kurucu işlevler | C++ 17433 (d. 19) | II 6.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| ↳ çoklu kalıtımda kopyalama ve taşıma işlemleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | I 17.11; II 6.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| ↳ çoklu kalıtımda kopyalama ve taşıma işlemleri | C++ 17865 (d. 19); İleri 9382 (d. 9) | II 6.10; I 17.11 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | private kalıtımı (private inheritance) | C++ 13157 (d. 16) | II 6.7 | anlatılıyor |  |
 | ↳ implementaion inheritance | — | II 6.7 | kısmen | Terim geçmiyor |
 | ↳ empty base optimization | C++ 1130 (d. 3) | II 6.8 | anlatılıyor |  |
@@ -377,14 +379,14 @@ doğrulandı:
 | ↳ std::exception sınıfı ve what sanal fonksiyonu | C++ 11925 (d. 16) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::logic_error | C++ 19141 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::runtime_error | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
-| ↳ std::system_error | C++ 20099 (d. 21) (metin) | I 18.4 | anlatılıyor | Ağaçta ve tek cümleyle; hata kodu mekanizması anlatılmıyor |
+| ↳ std::system_error | C++ 20099 (d. 21) (metin) | I 18.4 | kısmen | Ağaçta ve tek cümleyle; hata kodu mekanizması anlatılmıyor |
 | ↳ std::regex_error | — | I 30.2 | anlatılıyor |  |
 | ↳ std::bad_alloc | C++ 7147 (d. 12) (metin) | I 15.4 | anlatılıyor |  |
 | ↳ std::bad_typeid | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::bad_cast | C++ 20097 (d. 21) (metin) | I 19.2 | anlatılıyor |  |
 | ↳ std::bad_exception | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
 | ↳ std::bad_weak_ptr | C++ 20097 (d. 21) (metin) | II 17.9 | anlatılıyor |  |
-| ↳ std::bad_function_call | C++ 20097 (d. 21) (metin) | I 18.4 | anlatılıyor |  |
+| ↳ std::bad_function_call | C++ 20097 (d. 21) (metin) | I 32.2; I 18.4 | anlatılıyor |  |
 | kendi hata sınıflarımızı oluşturmak (custom exception classes) | C++ 19500 (d. 20) (metin) | I 18.4 | anlatılıyor |  |
 | exception garantileri (eception guarantees) | C++ 20791 (d. 21); İleri 2360 (d. 3) | II 13.1 | anlatılıyor |  |
 | ↳ basic exception guarantee | C++ 20791 (d. 21); İleri 2360 (d. 3) | II 13.1 | anlatılıyor |  |
@@ -411,17 +413,17 @@ doğrulandı:
 | bir STL kabı olaral string sınıfı (string class as STL container) | — | I 23.24 | anlatılıyor |  |
 | **Bileşik Nesneler (Composition)** | | | | |
 | öğe olan nesneler ve özel işlevler, kopyalama kontrolü. | C++ 3673 (d. 7); İleri 5042 (d. 6) | I 21.3 | anlatılıyor |  |
-| öğe olan nesneler ve erişim kontrolü | C++ 8910 (d. 13); İleri 5042 (d. 6) | I 21.1, I 21.4 | anlatılıyor |  |
+| öğe olan nesneler ve erişim kontrolü | C++ 8910 (d. 13); İleri 5042 (d. 6) | I 21.4 | anlatılıyor |  |
 | bileşik nesnelerin kullanıldığı temalar | C++ 8910 (d. 13); İleri 5042 (d. 6) | I 21.4 | anlatılıyor |  |
 | **İçsel türler (Type Members)** | | | | |
-| sınıf içinde yapılan eş isim bildirimleri | C++ 24811 (d. 24) (metin) | I 21.5; I 12.18 | anlatılıyor |  |
-| içsel sınıflar (nested classes) | C++ 9742 (d. 14) (metin) | I 21.5; I 12.18 | anlatılıyor |  |
+| sınıf içinde yapılan eş isim bildirimleri | C++ 24811 (d. 24) (metin) | I 12.18 | anlatılıyor |  |
+| içsel sınıflar (nested classes) | C++ 9742 (d. 14) (metin) | I 12.18; I 21.5 | anlatılıyor |  |
 | ↳ erişim kontrolü (access control) | C++ 9742 (d. 14) (metin) | I 21.5 | anlatılıyor |  |
 | ↳ pimpl idiyomu (pimpl idiom) | C++ 10023 (d. 14); İleri 34927 (d. 32) | II 14.2 | anlatılıyor |  |
 | **Şablonlar (Templates)** | | | | |
 | şablon tür parametreleri (template type parameters) | C++ 1049 (d. 3) (metin) | I 22.2, I 22.3 | anlatılıyor |  |
 | şablon sabit parametreleri (template non-type parameters) | C++ 22091 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
-| şablon şablon parametreleri (template template parameters) | İleri 26402 (d. 25) | I 22.3; II 4.1 | anlatılıyor |  |
+| şablon şablon parametreleri (template template parameters) | İleri 26402 (d. 25) | II 4.1; I 22.3 (geçiyor) | anlatılıyor |  |
 | şablon argümanları (template arguments) | C++ 22106 (d. 22); İleri 10922 (d. 10) | I 22.2, I 22.5 | anlatılıyor |  |
 | ↳ belirtilmiş template argümanları (explicit template arguments) | C++ 22106 (d. 22) | I 22.2 | anlatılıyor |  |
 | ↳ varsayılan template argümanları (default template arguments) | C++ 24614 (d. 24) | I 22.3 | anlatılıyor |  |
@@ -443,7 +445,7 @@ doğrulandı:
 | değişken şablonları (variable templates) | İleri 26730 (d. 25) | II 4.10 | anlatılıyor |  |
 | eş isim şablonları (alias templates) | C++ 25330 (d. 24); İleri 19775 (d. 19) | II 4.10 | anlatılıyor |  |
 | **İteratörler (Iterators)** | | | | |
-| aralık kavramı (ranges) | C++ 11468 (d. 15); İleri 20312 (d. 20) | I 23.1; II 8 | anlatılıyor |  |
+| aralık kavramı (ranges) | C++ 11468 (d. 15); İleri 20312 (d. 20) | II 8 (kavram: II 8.2); I 23.7 | anlatılıyor |  |
 | iteratörlerin kategorileri (iterator categories) | C++ 25666 (d. 25) | I 23.2; II 4.11 | anlatılıyor |  |
 | ↳ input iterator | C++ 25638 (d. 25); İleri 21301 (d. 20) | I 23.2 | anlatılıyor |  |
 | ↳ output iterator | C++ 25633 (d. 25) | I 23.2 | anlatılıyor |  |
@@ -503,7 +505,7 @@ doğrulandı:
 | lambda ifadeleri ve tür çıkarımı (lambda expressions and type deduction) | C++ 27126 (d. 26) (metin) | I 24.2 | anlatılıyor |  |
 | lambda yakalama ifadeleri (lambda captures) | C++ 27186 (d. 26); İleri 11844 (d. 11) | I 24.3 | anlatılıyor |  |
 | lambda init capture | C++ 27299 (d. 26) (metin) | II 12.3 | anlatılıyor |  |
-| capture this | İleri 41599 (d. 44) (metin) | I 24.3 | anlatılıyor |  |
+| capture this | İleri 41599 (d. 44) (metin) | I 24.3 | anlatılıyor | `[=]`, `[=, this]` ve `[*this]` anlatılıyor; tek başına `[this]` açıklanmıyor |
 | capture *this | İleri 12667 (d. 12) | I 24.3; II 12.3 | anlatılıyor |  |
 | mutable lambdalar | C++ 27364 (d. 26) (metin) | I 24.4; II 12.2 | anlatılıyor |  |
 | trailing return type | C++ 27382 (d. 26) (metin) | I 24.2 | anlatılıyor |  |
@@ -524,22 +526,22 @@ doğrulandı:
 | giriş çıkış akımlarına ilişkin standart sınıflar (standard stream classes) | C++ 39465 (d. 35) | I 26.1 | anlatılıyor |  |
 | global akım nesneleri (global stream objects) | C++ 682 (d. 3) (metin) | I 26.1 | anlatılıyor |  |
 | formatlı giriş çıkış işlemleri (formatted input output) | C++ 42010 (d. 36); İleri 14179 (d. 14) | I 26.2 | anlatılıyor |  |
-| << ve >> operatörlerinin yüklenmesi (inserter & extractors) | C++ 6977 (d. 12) (metin) | I 26.7 | anlatılıyor |  |
+| << ve >> operatörlerinin yüklenmesi (inserter & extractors) | C++ 6977 (d. 12) (metin) | I 14.5, I 26.7 | anlatılıyor |  |
 | formatlama ve formatlama işlemleri (formatting) | C++ 40453 (d. 35) | I 26.4 | anlatılıyor |  |
 | manipülatörler (manipulators) | İleri 6227 (d. 7) | I 26.4 | anlatılıyor |  |
 | akımın durumu (condition states) | C++ 40456 (d. 35) (metin) | I 26.3 | anlatılıyor |  |
 | string akımları (string streams) | C++ 39459 (d. 35) (metin) | I 26.6 | anlatılıyor |  |
 | dosya işlemleri (file operations) | C++ 41774 (d. 36) | I 26.5 | anlatılıyor |  |
-| formatsız giriş ve çıkış işlemleri (unformatted input output) | C++ 11863 (d. 16) (metin) | I 26.2, I 26.9 | anlatılıyor |  |
+| formatsız giriş ve çıkış işlemleri (unformatted input output) | C++ 11863 (d. 16) (metin) | I 26.9, I 26.2 | anlatılıyor |  |
 | bellek üstünde yapılan giriş çıkış işlemleri (in-memory input output operations) | C++ 39459 (d. 35) (metin) | I 26.6 | anlatılıyor |  |
 | **Bazı önemli STL Öğelerinin Tanıtımı** | | | | |
 | std::pair | C++ 24459 (d. 24) | I 23.25 | anlatılıyor |  |
 | std::tuple | C++ 34052 (d. 31) | I 23.26, II 4.13 | anlatılıyor |  |
-| std::initializer_list | C++ 11614 (d. 15) | I 3.9, I 4.5, I 23.27 | anlatılıyor |  |
+| std::initializer_list | C++ 11614 (d. 15) | I 23.27, I 3.9, I 4.5 | anlatılıyor |  |
 | std::bitset | C++ 34376 (d. 31) | I 23.28 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::regex | C++ 47082 (d. 39); İleri 36293 (d. 34) | I 30.1–30.3 | anlatılıyor | Notasyon I 30.1'de, eşleme ve arama I 30.2'de, iteratörler ve değiştirme I 30.3'te |
 | type_traits kütüphanesi | C++ 24807 (d. 24); İleri 19681 (d. 19) | II 5.3 | anlatılıyor |  |
-| std::allocator | C++ 11122 (d. 15) (metin) | II 17.7 | anlatılıyor |  |
+| std::allocator | C++ 11122 (d. 15) (metin) | II 17.7; I 23.8 (geçiyor) | anlatılıyor | Özel bellek ayırıcı yazmak anlatılıyor |
 | std::ratio | C++ 45401 (d. 38) | I 28.1 | anlatılıyor |  |
 | std::chrono | C++ 45569 (d. 38); İleri 34473 (d. 32) | I 28.2–28.3, II 16.5 (geçiyor) | anlatılıyor | Süreler I 28.2'de, zaman noktaları ve saatler I 28.3'te |
 | standart random kütüphanesi | C++ 46224 (d. 38); C++ 46445 (d. 39) | I 29.1–29.2 | anlatılıyor | Motorlar I 29.1'de, dağılımlar I 29.2'de |
@@ -554,15 +556,15 @@ doğrulandı:
 | aralık tabanlı for döngüleri (range based for loops) | C++ 26591 (d. 25) | I 23.3 | anlatılıyor |  |
 | ilk değer vermeli if ve switch deyimleri (if/switch with initializers) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | static_assert | C++ 18600 (d. 20) (metin) | II 5.6 | anlatılıyor |  |
-| decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12); satır 35 ile aynı konu |
+| decltype(auto) tür çıkarımı | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12); "decltype auto tür çıkarımı" maddesiyle aynı konu |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
 | veri elemanı göstericileri (data member pointers) | C++ 36275 (d. 32); İleri 20446 (d. 20) | I 32.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | üye fonksiyon göstericileri (member function pointers) | C++ 36339 (d. 32) | I 32.3 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | ham string sabitleri (raw string literals) | İleri 6182 (d. 7) | I 2.8 | anlatılıyor |  |
 | ikilik sayı sisteminde yazılan sabitler (binary literals) | C++ 7975 (d. 12) (metin) | I 2.8 | anlatılıyor |  |
 | basamak ayırıcısı (digit seperator) | C++ 30227 (d. 28) | I 2.8 | anlatılıyor |  |
-| ilk değer vermeli if deyimi (C++17) (if with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu |
-| ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | Satır 376 ile aynı konu; notlardaki örnekte `switch` de var |
+| ilk değer vermeli if deyimi (C++17) (if with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | "İlk değer vermeli if ve switch deyimleri" maddesiyle aynı konu |
+| ilk değer vermeli switch  deyimi (C++17) (switch with initializer) | C++ 12945 (d. 16) | I 2.2 | anlatılıyor | "İlk değer vermeli if ve switch deyimleri" maddesiyle aynı konu; notlardaki örnekte `switch` de var |
 | alignas belirteci (alignas specifier) | — | II 17.8 | anlatılıyor |  |
 | alignof operatörü (alignof operator) | İleri 37395 (d. 34) (metin) | II 17.8 | anlatılıyor |  |
 | yapısal bağlama (C++17)(structural binding) | C++ 31858 (d. 30); İleri 10484 (d. 10) | I 4.7; II 4.14 | anlatılıyor | Temel kullanım I 4.7'de, arayüz (`std::tuple_size`, `std::tuple_element`, `get`) II 4.14'te; aşama 3'te eklendi (2026-12) |
@@ -572,13 +574,13 @@ doğrulandı:
 | thread’ler ve thread yönetimi | C++ 51713 (d. 42); İleri 39046 (d. 44) | I 27.1; II 15.2 | anlatılıyor |  |
 | std::this_thread isim alanı | C++ 52364 (d. 46) (metin) | II 15.2 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | data race kavramı ve data_race’den kaçınma | — | I 27.2 | anlatılıyor | Notlarda "data race" terimi geçmiyor |
-| standart mutex sınıfları ve mutex işlemleri | İleri 39092 (d. 44) | I 27.3; II 15.3 | anlatılıyor |  |
+| standart mutex sınıfları ve mutex işlemleri | İleri 39092 (d. 44) | II 15.3; I 27.3 | anlatılıyor |  |
 | lock_guard ve unique_lock sınıfları | İleri 39214 (d. 44) | I 27.3; II 15.3 | anlatılıyor |  |
 | std::condition_variable sınıfı | İleri 41324 (d. 44) (metin) | II 15.4 | anlatılıyor |  |
 | std::future ve std::promise sınıfları | İleri 40223 (d. 44) | II 15.5 | anlatılıyor |  |
 | std::async işlevi | İleri 40684 (d. 44) | II 15.6 | anlatılıyor |  |
 | atomik türler (atomic types) | İleri 41841 (d. 44) | II 15.8 | anlatılıyor |  |
-| görev tabanlı (task based) programlama | — | II 15.6, II 15.7 | kısmen | Terim geçmiyor; araçlar anlatılıyor |
+| görev tabanlı (task based) programlama | — | II 15.6, II 15.7, II 15.14 | kısmen | Terim geçmiyor; araçlar anlatılıyor |
 | std::packaged_task sınıfı | İleri 41024 (d. 44) | II 15.7 | anlatılıyor |  |
 | paralel STL algoritmaları | İleri 43058 (d. 44) (metin) | II 15.9 | anlatılıyor |  |
 
@@ -592,10 +594,9 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | `std::bind` | C++ 35820 (d. 32) | I 32.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `std::reference_wrapper`, `std::ref` | C++ 33827 (d. 31) | I 32.1 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `std::mem_fn`, `std::not_fn` | C++ 36096 (d. 32) | I 32.4 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| `std::invoke` | C++ 14978 (d. 17) | II 4.13 | anlatılıyor | İleri C++ programında da var |
 | `std::generate`, `std::iota` | C++ 36045 (d. 32) | I 23.19 (`std::generate`), I 23.23 (`std::iota`) | anlatılıyor |  |
 | `std::min_element`, `std::max_element`, `std::minmax_element` | C++ 36214 (d. 32) | I 23.18 | anlatılıyor |  |
-| *Heap* algoritmaları | C++ 30435 (d. 28) | I 23.7, I 23.22 | anlatılıyor |  |
+| *Heap* algoritmaları | C++ 30435 (d. 28) | I 23.22, I 23.7 (geçiyor) | anlatılıyor |  |
 | *remove-erase* deyimi | C++ 27902 (d. 27) | I 23.7 | anlatılıyor |  |
 | *equality* ve *equivalence* | C++ 31850 (d. 29) | I 23.13 | anlatılıyor | İlişkisel kaplarda karşılaştırma ölçütü |
 | Statik ömürlü nesnelerin hayata gelme sırası | C++ 3180 (d. 7) | II 17.5 | anlatılıyor |  |
@@ -603,12 +604,12 @@ C++ notlarındaki konu başlıklarından, kurs programında karşılığı olmay
 | *Singleton* | C++ 5984 (d. 10) | II 14.9; II 17.5 (Meyers singleton) | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | *Named constructor* deyimi | C++ 6042 (d. 10) | II 14.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | Kısıtlı çok biçimlilik | C++ 17821 (d. 19) | II 6.9 | anlatılıyor |  |
-| CRTP | C++ 18570 (d. 19) | II 6.13 | anlatılıyor | İleri C++ programında da var |
+| CRTP | C++ 18570 (d. 19) | II 6.13 | anlatılıyor |  |
 | *Exception Dispatcher* deyimi | C++ 20718 (d. 21) | II 14.6 | anlatılıyor |  |
-| Dinamik hata belirtimi (*exception specification*) | C++ 20957 (d. 21) | II 13.2 (Standart Notu) | anlatılıyor | C++17'de kaldırıldı; program maddesi 200 ile aynı konu; Aşama 3'te eklendi (2026-12) |
+| Dinamik hata belirtimi (*exception specification*) | C++ 20957 (d. 21) | II 13.2 (Standart Notu) | anlatılıyor | C++17'de kaldırıldı; programdaki "beklenmeyen hata nesnesi" maddesiyle aynı konu; Aşama 3'te eklendi (2026-12) |
 | `assert` (çalışma zamanı doğrulaması) | C++ 18585 (d. 20) | I 18.11 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | SOLID ilkeleri | C++ 10162 (d. 14) | II 14.11 | anlatılıyor | Aşama 3'te eklendi (2026-12); notlarda yalnızca S açıklanıyor, ötekiler özgün makalelerden |
-| Koşullu derleme (`#if`, `#ifdef`) | C++ 6824 (d. 11) | I 0.4, I 0.6, I 9.9, I 16.6 | anlatılıyor | Aşama 3'te eklendi (2026-12). Notlarda ayrı ders yok; yalnızca örneklerde: başlık koruması, `__cplusplus` (C++ 2262), sürüm seçimi (C++ 10901), hata ayıklama kipi (C++ 51903) |
+| Koşullu derleme (`#if`, `#ifdef`) | C++ 6824 (d. 11) | I 0.6, I 0.4, I 9.9, I 16.6 | anlatılıyor | Aşama 3'te eklendi (2026-12). Notlarda ayrı ders yok; yalnızca örneklerde: başlık koruması, `__cplusplus` (C++ 2262), sürüm seçimi (C++ 10901), hata ayıklama kipi (C++ 51903) |
 
 ### Programda olup notlarda olmayan konular
 
@@ -622,9 +623,8 @@ Kitaptaki durumları yukarıdaki tabloda.
 
 ## 2. İleri C++ kursu
 
-**Özet (253 madde):** 239 anlatılıyor · 6 kısmen · 7 yok · 1 bilinçli olarak
-dışarıda. `yok` satırlarının hiçbirinde
-notlarda karşılık bulunamadı.
+**Özet (253 madde):** 245 anlatılıyor · 6 kısmen · 1 yok · 1 bilinçli olarak
+dışarıda. `yok` satırının notlarda da karşılığı bulunamadı.
 
 ### Doğrulanan adaylar
 
@@ -641,8 +641,8 @@ notlarda karşılık bulunamadı.
 | Kurs programı | Ders notları | Kitapta | Durum | Not |
 |---|---|---|---|---|
 | **move semantics** | | | | |
-| basic features of move semantics | İleri 1914 (d. 3); C++ 549 (d. 2) | I 13.7; II 2.1 | anlatılıyor |  |
-| std::move | İleri 393 (d. 1); C++ 4421 (d. 8) | I 13.7; II 1.1 | anlatılıyor |  |
+| basic features of move semantics | İleri 1914 (d. 3); C++ 549 (d. 2) | I 13.7, I 2.4.7 | anlatılıyor |  |
+| std::move | İleri 393 (d. 1); C++ 4421 (d. 8) | I 2.4.7; I 13.7; II 1.1 | anlatılıyor |  |
 | move semantics & special member functions | İleri 822 (d. 2); C++ 3080 (d. 6) | II 2.1, II 2.2 | anlatılıyor |  |
 | how to use move semantics | İleri 1914 (d. 3); C++ 549 (d. 2) | II 2.3; I 13.7 | anlatılıyor |  |
 | reference qualifiers & move semantics | İleri 4664 (d. 6) | II 16.2 | anlatılıyor |  |
@@ -654,28 +654,28 @@ notlarda karşılık bulunamadı.
 | ↳ mandatory copy elision | — | II 3.3 | anlatılıyor |  |
 | ↳ prvalue to xvalue conversion | — | II 1.1.5 | anlatılıyor |  |
 | ↳ unmaterialized object passing | İleri 1129 (d. 3) | II 3.3 | anlatılıyor |  |
-| ↳ return value optimization (rvo) | İleri 766 (d. 2) | II 3.2, II 3.3 | anlatılıyor |  |
+| ↳ return value optimization (rvo) | İleri 766 (d. 2) | II 3.3 | anlatılıyor |  |
 | ↳ named return value optimization (nrvo) | İleri 1643 (d. 3) (metin) | II 3.4 | anlatılıyor |  |
 | ↳ throwing by value | İleri 1107 (d. 3) (metin) | II 3.1–3.3, II 3.7; I 18.3 | anlatılıyor |  |
-| ↳ catching by value | İleri 1107 (d. 3) (metin) | II 3.1 | anlatılıyor |  |
+| ↳ catching by value | İleri 1107 (d. 3) (metin) | I 18.3; II 3.1 (geçiyor) | anlatılıyor |  |
 | ↳ scenarios blocking copy elision | — | II 3.5 | anlatılıyor |  |
 | typical mistakes & misconceptions | İleri 884 (d. 2); C++ 84 (d. 2) | I 13.11; II 2.6, II 2.7, II 3.5 | anlatılıyor |  |
 | move semantics in STL | C++ 43329 (d. 37) | I 23.5, I 23.19; II 2.5, II 4.12 | anlatılıyor |  |
 | ↳ std::move_iterator | İleri 5065 (d. 6) (metin) | II 4.12 | anlatılıyor |  |
 | ↳ STL moving algorithms | İleri 4863 (d. 6) | I 23.19 | anlatılıyor |  |
-| typical mistakes & misconceptions | — | I 13.11 | kısmen | Notlarda bulunamadı |
-| guidelines | — | — | yok | Notlarda bulunamadı |
+| typical mistakes & misconceptions | — | I 13.11, I 13.12; II 2.5, II 2.6, II 2.7, II 3.5 | anlatılıyor | Notlarda bulunamadı |
+| guidelines | — | I 13.9, I 13.12; II 2.6, II 2.7 | kısmen | Kurallar konuların içinde; ayrıca toplanmamış. Notlarda bulunamadı |
 | **perfect forwarding** | | | | |
 | forwarding (universal) references | İleri 2973 (d. 4) | II 1.2 | anlatılıyor |  |
 | forwarding reference vs R value reference | İleri 22412 (d. 23) | II 1.2; I 8.9 | anlatılıyor |  |
 | std::forward | İleri 3033 (d. 4) (metin) | II 1.2 | anlatılıyor |  |
 | auto && for perfect forwarding | C++ 943 (d. 3) | II 1.2; I 23.3 | anlatılıyor |  |
 | decltype(auto) and perfect returning | İleri 4251 (d. 5) | II 1.2.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
-| deferred perfect_returning | — | — | yok | Notlarda bulunamadı |
-| perfect forwarding of return values | — | — | yok | Notlarda bulunamadı |
+| deferred perfect_returning | — | II 1.2.8 | anlatılıyor | Notlarda bulunamadı |
+| perfect forwarding of return values | — | II 1.2.8, II 1.2.7 | anlatılıyor | Notlarda bulunamadı |
 | perfect forwarding in STL | C++ 23751 (d. 23) | I 23.5; II 1.2.5, II 4.5 | anlatılıyor |  |
-| typical mistakes & misconceptions | — | — | yok | Notlarda bulunamadı |
-| guidelines | — | — | yok | Notlarda bulunamadı |
+| typical mistakes & misconceptions | — | II 1.2.5, II 1.2.6, II 1.2.8 | anlatılıyor | Notlarda bulunamadı |
+| guidelines | — | II 1.2.5, II 1.2.8 | kısmen | Kurallar konuların içinde; ayrıca toplanmamış. Notlarda bulunamadı |
 | **type deduction (C++11/14/17/20/23)** | | | | |
 | auto type deduction | İleri 3687 (d. 5); C++ 22266 (d. 22) | I 4.1–4.5 | anlatılıyor |  |
 | decltype specifier | İleri 4247 (d. 5); C++ 834 (d. 3) | II 1.1.4 | anlatılıyor |  |
@@ -699,7 +699,7 @@ notlarda karşılık bulunamadı.
 | constexpr functions | İleri 16260 (d. 16); C++ 1204 (d. 4) | I 6.6; II 18.1 | anlatılıyor |  |
 | constexpr functions & undefined behaviors | İleri 16324 (d. 16) | II 18.5 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | constexpr constructors | — | II 18.2 | anlatılıyor |  |
-| literal types | C++ 1331 (d. 4) | II 18.1, II 18.2 | anlatılıyor |  |
+| literal types | C++ 1331 (d. 4) | II 18.2, II 18.1 | anlatılıyor |  |
 | consteval & immediate functions | İleri 16575 (d. 16) | II 18.3 | anlatılıyor |  |
 | constinit | İleri 16592 (d. 16) | II 18.4 | anlatılıyor |  |
 | constexpr virtual functions | — | II 18.1 | kısmen | Tek cümle ("sanal fonksiyon çağrıları") |
@@ -717,7 +717,7 @@ notlarda karşılık bulunamadı.
 | recursive lambda | İleri 33976 (d. 25) | II 12.6 | anlatılıyor |  |
 | lambda expressions in member functions | İleri 41599 (d. 44) (metin) | I 24.3; II 12.3 | anlatılıyor |  |
 | lambda expressions for functional programming | — | — | yok | Notlarda bulunamadı (fonksiyonel programlama yalnızca ranges bağlamında anılıyor) |
-| lambda expressions in (C++20/23) | İleri 13665 (d. 13) (metin) | II 12.4, II 12.6–12.9 | kısmen | C++20 yenilikleri ve açık nesne parametresi anlatılıyor; C++23'ün `static` çağrı operatörü yok |
+| lambda expressions in (C++20/23) | İleri 13665 (d. 13) (metin) | II 12.4, II 12.6–12.9; II 12.1 | anlatılıyor | C++20 yenilikleri ve açık nesne parametresi; C++23'ün `static` çağrı operatörü bir cümleyle |
 | template parameter lists on lambdas (C++20) | İleri 13869 (d. 13) (metin) | II 12.4 | anlatılıyor |  |
 | new lambda captures (C++20) | İleri 14085 (d. 13) (metin) | I 24.3 | anlatılıyor |  |
 | lambda expressions in unevaluated context (C++20) | İleri 1099 (d. 2); C++ 21726 (d. 21) | II 12.8 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
@@ -726,9 +726,9 @@ notlarda karşılık bulunamadı.
 | multiple lambda | İleri 8687 (d. 9) | II 14.4 | anlatılıyor |  |
 | IIFE | İleri 12144 (d. 12); C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
 | lambda call once | İleri 42868 (d. 44) | II 15.11 | anlatılıyor | Hemen çağrılan lambda ile `static` değişken; kitapta zaten vardı |
-| type distinction through lambda | İleri 34473 (d. 32) | I 24.1; II 12.1, II 14.10 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
+| type distinction through lambda | İleri 34473 (d. 32) | II 14.10; II 12.1, II 12.8; I 24.1 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | **generic programming** | | | | |
-| template terminology | — | I 22.1 | kısmen | Şablon terimleri ayrıca toplanmamış |
+| template terminology | — | I 22.3, I 22.5; II 4.2 | kısmen | Şablon terimleri ayrıca toplanmamış |
 | function templates | C++ 23768 (d. 23) | I 22.2 | anlatılıyor |  |
 | class templates | İleri 25574 (d. 25) (metin) | I 22.4 | anlatılıyor |  |
 | variable templates | İleri 26730 (d. 25) | II 4.10 | anlatılıyor |  |
@@ -738,13 +738,13 @@ notlarda karşılık bulunamadı.
 | ↳ type parameters | İleri 27887 (d. 25); C++ 22072 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ non-type parameters | İleri 25901 (d. 25); C++ 22091 (d. 22) | I 22.3; II 4.1 | anlatılıyor |  |
 | ↳ auto non-type parameters | İleri 16116 (d. 16) (metin) | II 4.15 | anlatılıyor |  |
-| ↳ template template parameters | İleri 26402 (d. 25) | I 22.3; II 4.1 | anlatılıyor |  |
+| ↳ template template parameters | İleri 26402 (d. 25) | II 4.1; I 22.3 (geçiyor) | anlatılıyor |  |
 | function templates & overloading | İleri 27141 (d. 25) (metin) | I 22.2 | anlatılıyor |  |
 | explicit specialization | C++ 24830 (d. 24) | II 4.3 | anlatılıyor |  |
 | partial specialization | İleri 27132 (d. 25); C++ 25014 (d. 24) | II 4.4 | anlatılıyor |  |
 | template instantiation | İleri 3381 (d. 4); C++ 24823 (d. 24) | I 22.5; II 4.2 | anlatılıyor |  |
 | ↳ explicit instantiation | İleri 30837 (d. 25) | I 22.5; II 4.2 | anlatılıyor |  |
-| template arguments | İleri 10922 (d. 10); C++ 22106 (d. 22) | I 22.2, I 22.5 | anlatılıyor |  |
+| template arguments | İleri 10922 (d. 10); C++ 22106 (d. 22) | I 22.3, I 22.2 | anlatılıyor |  |
 | template argument deduction | C++ 22266 (d. 22) | I 22.2; II 4.7 | anlatılıyor |  |
 | dependent & non-dependent names templates & friendship | İleri 819 (d. 2) (metin) | II 4.9, II 4.16 | anlatılıyor |  |
 | CTAD | İleri 9681 (d. 10) | II 4.7 | anlatılıyor |  |
@@ -760,7 +760,7 @@ notlarda karşılık bulunamadı.
 | ↳ fold expressions / unary_fold / binary_fold | İleri 29290 (d. 25) | II 4.6 | anlatılıyor |  |
 | sfinae / std::enable_if / std::void_t | C++ 1132 (d. 3) | II 4.8; II 7.8 | anlatılıyor |  |
 | std::declval | İleri 18865 (d. 18) | II 5.5 | anlatılıyor |  |
-| C++20/23 additions | İleri 19775 (d. 19) | II 7 | anlatılıyor |  |
+| C++20/23 additions | İleri 19775 (d. 19) | II 7; II 4.7, II 4.15, II 5.7, II 16.3 | anlatılıyor |  |
 | **concepts (C++20)** | | | | |
 | constraints | İleri 16798 (d. 17) | II 7.1, II 7.7 | anlatılıyor |  |
 | requires clauses | İleri 16911 (d. 17) | II 7.2 | anlatılıyor |  |
@@ -775,7 +775,7 @@ notlarda karşılık bulunamadı.
 | exception guarantees (basic / strong / noexcept) | İleri 2360 (d. 3); C++ 20791 (d. 21) | II 13.1 | anlatılıyor |  |
 | noexcept specifier | İleri 997 (d. 2); C++ 20843 (d. 21) | II 13.2 | anlatılıyor |  |
 | noexcept operator | İleri 1058 (d. 2) (metin) | II 13.2 | anlatılıyor |  |
-| when to throw when to catch | — | I 18.7 | anlatılıyor |  |
+| when to throw when to catch | — | I 18.7 (yakalama); I 18.1, I 18.11, II 11.9 (gönderme) | anlatılıyor |  |
 | what to throw what to catch | İleri 39848 (d. 44) | I 18.3 | anlatılıyor |  |
 | std::exception_ptr / std::current_exception / std::rethrow_exception | İleri 35789 (d. 32) | II 13.4 | anlatılıyor |  |
 | std::nested_exception | İleri 36081 (d. 32) (metin) | II 13.6 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
@@ -785,7 +785,7 @@ notlarda karşılık bulunamadı.
 | comparison categories | İleri 11249 (d. 11) | II 16.4 | anlatılıyor |  |
 | strong/weak/partial ordering | İleri 11249 (d. 11) | II 16.4 | anlatılıyor |  |
 | partial ordering | İleri 11871 (d. 12) | II 16.4 | anlatılıyor |  |
-| spaceship operator in STL | İleri 11414 (d. 11) (metin) | II 16.4 | anlatılıyor |  |
+| spaceship operator in STL | İleri 11414 (d. 11) (metin) | I 20.2, I 23.8, I 23.16 | anlatılıyor |  |
 | **std::format (C++20)** | | | | |
 | std::format | İleri 14814 (d. 15) | II 10.2, II 10.3 | anlatılıyor |  |
 | std::format_to | İleri 14493 (d. 14) (metin) | II 10.5 | anlatılıyor |  |
@@ -796,7 +796,7 @@ notlarda karşılık bulunamadı.
 | std::expected | — | II 11.9 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | C++23 ranges adaptors & ranges::to | İleri 22683 (d. 23) | II 8.6, II 8.11 | anlatılıyor | `slide`, `adjacent`, `pairwise`, `chunk_by`, `join_with`, `repeat` 2026-12'de eklendi |
 | explicit object parameter / deducing this | İleri 33668 (d. 25) | II 16.3 | anlatılıyor |  |
-| std::print / std::format | İleri 34850 (d. 32) (metin) | II 10.6 | anlatılıyor |  |
+| std::print / std::format | İleri 34850 (d. 32) (metin) | II 10.2, II 10.3, II 10.6 | anlatılıyor |  |
 | std::mdspan | — | II 11.10 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | std::flat_set, std::flat_map | — | II Kısım 19 | anlatılıyor | Aşama 3'te eklendi (2026-12); kaynağı standart |
 | std::generator ve coroutine connection | — | II 9.7 | anlatılıyor | Notlarda `std::generator` yok |
@@ -817,7 +817,7 @@ notlarda karşılık bulunamadı.
 | IIFE (immediatly invoked lambda expression) | C++ 27691 (d. 26) | II 12.5 | anlatılıyor |  |
 | implementation class | — | — | bilinçli olarak dışarıda | Kullanıcı kararı (2026-12-23); ne kastedildiği doğrulanamadı |
 | local buffer optimization | C++ 8910 (d. 13); İleri 800 (d. 2) (metin) | I 20.6 | anlatılıyor | Notlarda SSO/SBO, kitapta küçük yazı optimizasyonu adıyla |
-| memory ownership | — | I 25.5 | kısmen | Sahiplik akıllı gösterici seçimi içinde |
+| memory ownership | — | I 25.2, I 25.3, I 25.4, I 25.5; II 14.9 | anlatılıyor | Notlarda bulunamadı |
 | mixin classes | İleri 15614 (d. 15) (metin) | II 14.8 | anlatılıyor |  |
 | named parameter | C++ 2789 (*fluent api*) | II 14.14 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | nifty counter | İleri 37352 (d. 34) | II 14.5; II 17.5 | anlatılıyor |  |
@@ -843,7 +843,7 @@ notlarda karşılık bulunamadı.
 | **std::regex** | | | | |
 | regex grammer | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.1 | anlatılıyor | Notasyon (ECMAScript dilbilgisi) |
 | std::basic_regex | İleri 36293 (d. 34); C++ 47082 (d. 39) | I 30.2 | anlatılıyor |  |
-| std::sub_match | — | I 30.2 | anlatılıyor |  |
+| std::sub_match | — | I 30.2 | anlatılıyor | `std::ssub_match` ve `std::csub_match` adlarıyla; şablonun adı geçmiyor |
 | std::match_results | İleri 19388 (d. 19) (metin) | I 30.2 | anlatılıyor |  |
 | regex_match | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
 | regex_search | C++ 47748 (d. 40) | I 30.2 | anlatılıyor |  |
@@ -852,15 +852,15 @@ notlarda karşılık bulunamadı.
 | std::regex_token_iterator | İleri 37137 (d. 34) (metin) | I 30.3 | anlatılıyor |  |
 | **std::ranges (C++20)** | | | | |
 | basics | İleri 20386 (d. 20) | II 8.1–8.5 | anlatılıyor |  |
-| range access | İleri 20557 (d. 20) (metin) | II 8.2 | anlatılıyor |  |
-| range primitives | C++ 25633 (d. 25) | II 8.2 | anlatılıyor |  |
+| range access | İleri 20557 (d. 20) (metin) | II 8.2 | kısmen | Yalnızca `std::ranges::begin` ve `std::ranges::end`; `cbegin`, `rbegin` gibi ötekiler yok |
+| range primitives | C++ 25633 (d. 25) | II 8.2 | anlatılıyor | `std::ranges::size`, `empty` ve `data`; `ssize` ile `cdata` yok |
 | range concepts | İleri 21624 (d. 22) | II 8.2 | anlatılıyor |  |
 | range_factories | İleri 21630 (d. 22) | II 8.6 | anlatılıyor |  |
 | range adaptors | İleri 21630 (d. 22) | II 8.6–8.8 | anlatılıyor |  |
 | **coroutines (C++20)** | | | | |
 | basics | İleri 44661 (d. 49) | II 9.1–9.4 | anlatılıyor |  |
 | promise_type | İleri 44703 (d. 49) | II 9.3 | anlatılıyor |  |
-| awaitables and awaiters | İleri 44698 (d. 49) | II 9.5 | anlatılıyor |  |
+| awaitables and awaiters | İleri 44698 (d. 49) | II 9.5 | anlatılıyor | *Awaiter* terimi geçmiyor; üç üye fonksiyonlu nesne anlatılıyor |
 | co_await | İleri 44673 (d. 49) | II 9.5 | anlatılıyor |  |
 | co_yield | İleri 44780 (d. 49) | II 9.2 | anlatılıyor |  |
 | co_return | İleri 44807 (d. 49) | II 9.2, II 9.3 | anlatılıyor |  |
@@ -910,7 +910,7 @@ notlarda karşılık bulunamadı.
 | std::counting_semaphore | İleri 43791 (d. 44) (metin) | II 15.12 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | std::binary_semaphore | İleri 43816 (d. 44) (metin) | II 15.12 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | paralel STL algorithms | İleri 43058 (d. 44) (metin) | II 15.9 | anlatılıyor |  |
-| concurrency idioms & techniques | — | — | yok |  |
+| concurrency idioms & techniques | — | II 14.2, II 15.4, II 15.11, II 15.14; I 27.2 | anlatılıyor | Notlarda bulunamadı |
 
 ### Notlarda olup programda olmayan konular
 
@@ -924,7 +924,7 @@ notlarda karşılık bulunamadı.
 | `std::iota` | İleri 20312 (d. 20) | I 23.7 (sayım), I 23.23 | anlatılıyor |  |
 | *Exception Tracker* deyimi | İleri 24422 (d. 24) | II 14.6 | anlatılıyor |  |
 | *Fragile Base Class Problem* | İleri 25460 (d. 25) | II 6.12 | anlatılıyor |  |
-| Numaralandırma türleri için `operator|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
+| Numaralandırma türleri için `operator\|` (bit maskeleri) | İleri 33546 (d. 25) | I 14.7 | anlatılıyor |  |
 | Komut satırı argümanlarını tek satırda `std::vector<std::string_view>`'e almak | İleri 33602 (d. 25) | II 11.2; I 0.5 | anlatılıyor | Aşama 3'te eklendi (2026-12) |
 | `printf` benzeri, `std::string` döndüren fonksiyon (`<cstdarg>`) | İleri 33619 (d. 25) | — | bilinçli olarak dışarıda | Kullanıcı kararı (2026-12-23) |
 | `std::exchange` | İleri 34765 (d. 32) | II 2.9 | anlatılıyor | Aşama 3'te eklendi (2026-12) |

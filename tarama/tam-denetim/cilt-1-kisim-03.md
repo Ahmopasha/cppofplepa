@@ -72,7 +72,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 65e3bd8f | cümle | Yerleşik türlerde **her zaman sıfırlama** yapar; ömür kategorisinden bağımsızdır. | [dcl.init.list]/3.11, [dcl.init.general]/9.3: skaler nesne sıfırla ilk değer alır, ömür kategorisi koşulu yok; n4861 aynı. | doğru |
 | 7299346b | kod | 4 satır, ilki: `int x{};        // 0` | Skalerler /3.11; dizi [dcl.init.aggr]/5.2 ile boş listeden: hepsi 0; gösterici [conv.ptr] gereği boş. C++20/23, iki derleyicide assert ile sınandı. | uygun |
 | 0974ae77 | cümle | Bu, Kısım 3.2'deki çöp değer sorununu ortadan kaldırır. | Bağlam yerleşik türler: [dcl.init.general]/9.3. | doğru |
-| e3242db3 | cümle | `int()` gibi bir ifadede boş normal parantez de value-initialization yapar; değişken tanımında ise boş normal parantez değişken değil fonksiyon bildirir (Kısım 3.8). | [expr.type.conv]/2 ile [dcl.init.general]/16.4 ve Not 6 (n4861 [dcl.init]/11 ve notu): T() value-initialize eder, `X a();` fonksiyon bildirimidir. | doğru |
+| 965b3aed | cümle | `int()` gibi bir ifadede boş normal parantez de *value-initialization* yapar; değişken tanımında ise boş normal parantez değişken değil fonksiyon bildirir (Kısım 3.8). | [expr.type.conv]/2 ile [dcl.init.general]/16.4 ve Not 6 (n4861 [dcl.init]/11 ve notu): T() value-initialize eder, `X a();` fonksiyon bildirimidir. | doğru |
 | 4239cd39 | atıf | Cilt I, Kısım 3.2 | 3.2 çöp değeri anlatıyor. | uygun |
 | 9c9d4f95 | atıf | Cilt I, Kısım 3.8 | 3.8 boş parantez tuzağını anlatıyor. | uygun |
 | 88fad3da | başlık | 3.3 Value-initialization | Terimin sözlükte olmaması 3.1 başlığında yazıldı. | uygun |
@@ -96,8 +96,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 013d660d | cümle | Eşittir işaretiyle yazılır. | [dcl.init.general]/14 (n4861 [dcl.init]/15). | doğru |
 | 0ff64d3b | cümle | İsmi yanıltıcıdır: ortada mutlaka bir kopyalama olmaz. | [dcl.init.general]/16.6.1 ve /16.6.3: C++17'den beri dönüşümün ürettiği prvalue nesneyi doğrudan kurar. | doğru |
 | b9381bbc | kod | 1 satır, ilki: `Myclass mx = 10;` | Derlendi. | uygun |
-| dcd74aae | cümle | Aynı ilk değer verme eşittir yazılmadan da olur: bir fonksiyona argüman geçirmek ve bir fonksiyondan değer döndürmek de copy-initialization'dır. | [dcl.init.general]/14, [expr.call]/7, [stmt.return]/2; n4861 aynı. Liste eksiksiz olduğunu söylemiyor. | doğru |
-| 010f61ea | cümle | Direct-initialization'dan en önemli farkı şudur: **`explicit` kurucu işlevler bu yazımda devreye giremez.** | [over.match.copy]/1.1 ve [over.match.ctor]/1: yalnızca dönüştüren kurucu işlevler aday; [class.conv.ctor]/1–2. n4861 aynı. | doğru |
+| c1f8b892 | cümle | Aynı ilk değer verme eşittir yazılmadan da olur: bir fonksiyona argüman geçirmek ve bir fonksiyondan değer döndürmek de *copy-initialization*'dır. | [dcl.init.general]/14, [expr.call]/7, [stmt.return]/2; n4861 aynı. Liste eksiksiz olduğunu söylemiyor. | doğru |
+| c199f38f | cümle | *Direct-initialization*'dan en önemli farkı şudur: **`explicit` kurucu işlevler bu yazımda devreye giremez.** | [over.match.copy]/1.1 ve [over.match.ctor]/1: yalnızca dönüştüren kurucu işlevler aday; [class.conv.ctor]/1–2. n4861 aynı. | doğru |
 | a6ec60a7 | cümle | Kurucu işlev `explicit` ise bu satır sentaks hatası verir (Kısım 12.13). | [over.match.copy]/1.1, [dcl.init.general]/16.6.3; test: `=`, argüman ve dönüş değeri iki derleyicide hata. | doğru |
 | a64c958f | cümle | Bu yüzden `explicit` olmayan tek parametreli kurucu işlevlerin yol açtığı istenmeyen dönüşümler tipik olarak bu yazımda, özellikle argüman geçirirken ortaya çıkar. | [class.conv.ctor]/1 ve örneği, [over.match.copy]/1.1. | doğru |
 | 3ab5cc1a | atıf | Cilt I, Kısım 12.13 | 12.13 dönüştüren kurucu işlevi ve explicit'i anlatıyor. | uygun |
@@ -234,11 +234,11 @@ void dene(Ayar a)
 |---|---|---|
 | 26c8864f | **`std::initializer_list` alan kaplar.** `std::initializer_list`, küme parantezi içindeki değerleri taşıyan standart kütüphane türüdür (Kısım 23.27); kaplar Kısım 23.4'te anlatılır. |  doğru |
 | a6ec60a7 | Kurucu işlev `explicit` ise bu satır sentaks hatası verir (Kısım 12.13). |  doğru |
-| e3242db3 | `int()` gibi bir ifadede boş normal parantez de value-initialization yapar; değişken tanımında ise boş normal parantez değişken değil fonksiyon bildirir (Kısım 3.8). |  doğru |
+| 965b3aed | `int()` gibi bir ifadede boş normal parantez de value-initialization yapar; değişken tanımında ise boş normal parantez değişken değil fonksiyon bildirir (Kısım 3.8). |  doğru |
 | e57a7fd1 | Bu kuralın en bilinen tuzağına **en can sıkıcı ayrıştırma** *(most vexing parse)* denir: |  doğru |
 | a8534c69 | Göstericiden `bool`'a dönüşüm de daraltıcıdır; kaynağın sabit ifade (Kısım 6.5) olması bunu değiştirmez: |  doğru |
 | 33eba4bb | Yazılmayan elemanlar, **sınıf içi ilk değerleri** *(default member initializer)* (Kısım 12.11) varsa onu, yoksa (referans değillerse, Kısım 8) boş küme parantezinden ilk değer alır; yerleşik türlerde bu sıfırdır. |  doğru |
-| 010f61ea | Direct-initialization'dan en önemli farkı şudur: **`explicit` kurucu işlevler bu yazımda devreye giremez.** |  doğru |
+| c199f38f | Direct-initialization'dan en önemli farkı şudur: **`explicit` kurucu işlevler bu yazımda devreye giremez.** |  doğru |
 | 4591508c | Kullanıcının bildirdiği kurucu işlevi olmayan, veri elemanları `public` (Kısım 12.3) olan sade yapılar **bileşik tür** *(aggregate)* sayılır ve küme parantezi içinde eleman eleman ilk değer alabilir. |  doğru |
 | f9267c09 | Gerçek sayıdan tamsayıya dönüşüm her zaman daraltıcıdır. |  doğru |
 | 0ff64d3b | İsmi yanıltıcıdır: ortada mutlaka bir kopyalama olmaz. |  doğru |

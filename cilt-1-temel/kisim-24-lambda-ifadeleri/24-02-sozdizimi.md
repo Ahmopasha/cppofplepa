@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "24 — Lambda İfadeleri"
 baslik: "24.2 Sözdizimi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 kutular: ["Standart Notu — C++23"]
 ---
 

@@ -3,12 +3,12 @@ cilt: "I — Temel"
 kisim: "21 — Composition"
 baslik: "21.3 Özel üye fonksiyonlar ve composition"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 21.3 Özel üye fonksiyonlar ve composition
 
-Composition'ın en büyük pratik kazancı burada ortaya çıkar.
+*Composition*'ın en büyük pratik kazancı burada ortaya çıkar.
 
 Veri elemanlarınızın hepsi kendi kaynaklarını doğru yönetiyorsa, **sizin kopyalama ve
 taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmanıza gerek kalmaz** (türemiş sınıf
@@ -38,5 +38,5 @@ Kayit c = std::move(a); // geçerli
 `std::unique_ptr` (Kısım 25) kopyalanamadığı için `Kayit`'in kopyalayan kurucu işlevi de
 kopyalayan atama fonksiyonu da silinmiş sayılır; `Kayit` kopyalanamaz, `b`'nin tanımı bu
 yüzden sentaks hatasıdır. Taşıma fonksiyonları ve sonlandırıcı işlev ise doğru çalışır;
-tek satır yazmadınız. Kısım 13.9'daki Rule of Zero tam olarak budur ve composition onun
+tek satır yazmadınız. Kısım 13.9'daki *Rule of Zero* tam olarak budur ve *composition* onun
 uygulama aracıdır.

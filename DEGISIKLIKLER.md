@@ -10,9 +10,13 @@
   check-list ile baştan denetlenecek. Aylık sekiz kısımlık tarama durdu.
 - Tam denetimin işaretleme geçişi bitti: iki cildin bütün kısımları, ön metinler ve cilt geçişleri
   check-list ile denetlendi. 8.330 maddenin 598'inde sorun bulundu, 17'si yanlış cümleydi.
-  Cilt I'in 297 maddesi düzeltildi (bkz. "Düzeltmeler"); Cilt II ve kitap geneli sırada.
+- Düzeltme geçişi bitti (2027-01-01): 598 maddenin hepsi düzeltildi ya da gerekçesiyle kapatıldı
+  (bkz. "Düzeltmeler"). Metinler hakem panelinden geçti; değişen maddeler bağımsız olarak yeniden
+  denetlendi.
+- Tam denetimde baştan sona okunan ama değişmesi gerekmeyen dosyaların `son_kontrol` alanı denetimin
+  ayına (2026-12) çekildi.
 - `kapsam.md`, terim sözlüğü ve başvuru tabloları kitabın bugünkü metniyle karşılaştırıldı; 160
-  bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Dosyalar düzeltme geçişinin sonunda güncellenecek.
+  bulgu `tarama/kapsam-sozluk-denetimi.md`'de. Üç dosya da buna göre güncellendi.
 - Standart ufku kuralı netleşti (kullanıcı kararı, 2026-12-25): C++23'ten sonraki bir kusur raporu
   yalnızca kitaptaki cümle derlenen kodla çelişiyorsa işlenir; kusur raporu sayılmamış kütüphane
   düzeltmeleri işlenmez. Sekiz madde bu kararla kapatıldı.
@@ -44,8 +48,39 @@
   - 31.1: `[[maybe_unused]]` etikete, `[[deprecated]]` *concept*'e de yazılabilir.
 - Cilt I: terimlerin çoğu artık ilk anlatıldıkları yerde İngilizceleriyle tanıtılıyor. Terim
   sözlüğüne yeni terimler eklendi, yer sütunu düzeltilen metne göre güncellendi.
-- Cilt II 16.1: tür dönüştürme operatör fonksiyonunun hedef türü referans da olabilir (Cilt I 2.4'teki
-  yeni atıfın dayanağı).
+- Cilt II (Kısım 1–19): tam denetimin bulduğu 289 madde ele alındı; düzen Cilt I'dekiyle aynı. Okuru
+  en çok ilgilendirenler:
+  - 1.1, 1.2: bit alanının adresi, `void` ifadeler, koşul operatörünün koşulları; *forwarding
+    reference*'ın ölçütü ve PR-Value'nun X-Value olarak iletilmesi.
+  - 2.7, 3.3, 3.4: taşımanın ve NRVO'nun gerçek koşulları; küme parantezli ilk değer vermenin farkı.
+  - 4.2: `extern template`; 4.7: bileşik türlerde CTAD; 4.8: `std::void_t`; 4.16: `requires` cümlesi
+    olan `friend`.
+  - 5.4, 5.6: seçilmeyen dalda nelerin denetlendiği ve oradaki `return`'lerin tür çıkarımına
+    katılmadığı; `static_assert(false)`'ın C++23'teki davranışı (Standart Notu kutusu).
+  - 6.9: kısıtlı çok biçimlilik, ders notlarındaki gibi `private` kalıtım ve `friend` ile anlatılıyor
+    (kullanıcı kararı, 2027-01-01). 6.12: kırılgan taban sınıf örneği söylenen hatayı gerçekten veriyor.
+  - 8.2: ranges'ın temel araçları; 8.1, 8.7, 8.11: eski algoritmaların ara kap gerektirmediği durumlar.
+  - 9.4: *coroutine* tutamacının ön koşulları; örnek sınıfın kopyalanması kapatıldı.
+  - 10.3, 10.4: biçim alanlarının hangi türlerde geçerli olduğu; `L` seçeneğinin genel yerel ayara
+    bağlı olması; C++23'te aralıkların biçimlenmesi.
+  - 11.7: katı örtüşme kuralının izin verdiği türler. 12.1: C++23'ün `static` lambdası (Standart Notu
+    kutusu).
+  - 13.4, 13.5: hata nesnesi kopyalanamazsa ne olduğu; fonksiyon `try` bloğunda üyelere erişim.
+  - 15.4, 15.8: koşulu kilitsiz yazmanın *data race* olması; atomik işlemlerin kilitsizliğinin garanti
+    olmadığı. 15.5: `std::shared_future` eklendi.
+  - 16.1: tür dönüştürme operatör fonksiyonunun hedef türü referans da olabilir. 16.4: `operator!=`
+    bildirilmişse yeniden yazmanın ne zaman yapılmadığı; kesir örneği doğru karşılaştırıyor.
+  - 17.1: hizalamalı ve boyutlu silme biçimleri; 17.4: hiçbir şey yapmayan *new handler* sonsuz döngü
+    değil, tanımsız davranıştır; `std::get_new_handler` eklendi. 17.5, 17.6: yok edilme sırası ve geçici
+    nesnelerin ömrü.
+  - 18.1, 18.5: `constexpr`'in C++11'den C++23'e değişimi; tanımsız davranış kuralının iki istisnası.
+- Cilt II'nin terimleri de tanıtıldıkları yerde İngilizceleriyle veriliyor. `std::bind`'ın argüman yeri
+  *placeholder*, `std::format`'ın `{}` alanı *format specifier* diye anılıyor (kullanıcı kararı,
+  2027-01-01); "yer tutucu" kullanılmıyor.
+- Ön metinler, cilt geçişleri ve kısım geçişleri kitabın bugünkü içeriğine göre düzeltildi.
+- "Başvuru Tabloları" listesine on iki tablo eklendi. "Terimler" bölümünün son sütunu artık "ilk geçtiği"
+  değil "tanıtıldığı" yeri gösteriyor; sözlük kitabın metnine göre güncellendi.
+- `kapsam.md`: 60 satırın yeri, durumu ya da notu kitaba göre düzeltildi.
 
 ### Araçlar
 

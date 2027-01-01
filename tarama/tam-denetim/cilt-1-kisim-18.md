@@ -146,7 +146,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 53591776 | cümle | **RAII** *(Resource Acquisition Is Initialization)*: kaynak, bir nesnenin kurucu işlevinde edinilir ve sonlandırıcı işlevinde bırakılır. | yerleşik tanım (standartta terim olarak geçmez); [except.ctor]/2 ile uyumlu | uygun |
 | dd0fdb23 | cümle | Nesnenin ömrü bittiğinde — normal yoldan da, yığın geri sarılarak da — kaynak serbest kalır. | [stmt.jump]/2 Not 1, [except.ctor]/2 | doğru |
 | f4e363eb | kod | 5 satır, ilki: `void f()` | [except.ctor]/2, [unique.ptr.single.dtor]; hata yakalanmazsa geri sarılma gerçeklemeye bağlı (18.5) | uygun |
-| a643f48e | cümle | Bu, Kısım 13.9'daki Rule of Zero ile aynı fikrin başka bir yüzüdür. | 13.9 ile uyumlu | uygun |
+| dd4f5c60 | cümle | Bu, Kısım 13.9'daki *Rule of Zero* ile aynı fikrin başka bir yüzüdür. | 13.9 ile uyumlu | uygun |
 | a5065525 | cümle | `std::string`, `std::vector` ve akıllı göstericiler zaten RAII uygular; siz de kaynak yönetirken aynısını yapmalısınız. | iddia içermiyor | uygun |
 | fa984000 | cümle | **C++'ta hata yönetiminin temeli `try`/`catch` değil, RAII'dir.** `try`/`catch`, hataya *müdahale edeceğiniz* yerde kullanılır; kaynak temizliği için değil. | yazar görüşü, açık | uygun |
 | adadd4bf | atıf | Cilt I, Kısım 13.9 | 13.9 Rule of Zero | uygun |
@@ -202,7 +202,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 380ed3f9 | cümle | Devreden kurucu işlevin gövdesinden hata ile çıkılırsa durum farklıdır (Kısım 12.12). | [except.ctor]/4; test b.cpp (clang++ ve g++-16, C++20/23) | doğru |
 | 1f81da48 | cümle | Sonuç: veri elemanlarınız RAII uyguluyorsa, kurucu işlevde hata oluşsa bile kaynak sızmaz. | [except.ctor]/3 | doğru |
 | ee670233 | cümle | Çıplak kaynak tutuyorsanız sızar. | [except.ctor]/3: yalnızca alt nesnelerin sonlandırıcısı çalışır, nesneninki çalışmaz | doğru |
-| c131194f | cümle | Bu, Rule of Zero'yu tercih etmenin bir sebebi daha. | 13.9 ile uyumlu | uygun |
+| 5c884a1e | cümle | Bu, *Rule of Zero*'yu tercih etmenin bir sebebi daha. | 13.9 ile uyumlu | uygun |
 | 7068ebdc | atıf | Cilt I, Kısım 12.12 | 12.12 gövdeden hatayla çıkışta sonlandırıcının çağrıldığını anlatıyor | uygun |
 | 21aa58a0 | başlık | 18.9 Kurucu işlevde hata | iddia içermiyor | uygun |
 

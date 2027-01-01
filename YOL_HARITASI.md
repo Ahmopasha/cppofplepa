@@ -284,7 +284,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | Adım | Kapsam | Cümle | Tablo satırı | Kod bloğu | Öteki | Toplam | Durum |
 |---|---|---|---|---|---|---|---|
 | 0 | Hazırlık: betik, Cilt I'in C++23 denetimi, hakem sınaması | — | — | — | — | — | bitti: betik, C++23 denetimi ve hakem sınaması (geçti, 2026-12-31) |
-| 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | işaretlendi: 51 madde düzeltme bekliyor |
+| 1 | Deneme: Cilt II 17 | 155 | 2 | 19 | 37 | 213 | 17 düzeltildi (51 madde, 2027-01-01) |
 | 2 | Cilt I 0–2 | 251 | 18 | 45 | 90 | 404 | 0–2 düzeltildi (48 madde, 2027-01-01) |
 | 3 | Cilt I 3–6 | 208 | 4 | 42 | 99 | 353 | 3–6 düzeltildi (31 madde, 2026-12-31) |
 | 4 | Cilt I 7–11 | 233 | 22 | 42 | 132 | 429 | 7–11 düzeltildi (41 madde, 2026-12-31) |
@@ -294,14 +294,14 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 8 | Cilt I 23 | 789 | 50 | 129 | 229 | 1.197 | 23 düzeltildi (37 madde, 2026-12-31) |
 | 9 | Cilt I 24–27 | 202 | 4 | 35 | 75 | 316 | 24–27 düzeltildi (18 madde, 2026-12-31) |
 | 10 | Cilt I 28–32 | 373 | 46 | 67 | 70 | 556 | 28–32 düzeltildi (23 madde, 2026-12-31); iddia tablosu hiç olmadı |
-| 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | 1–3 işaretlendi (52 düzeltme) |
-| 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 işaretlendi (55 düzeltme) |
-| 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | 7–10 işaretlendi (40 düzeltme) |
-| 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | 11–13 işaretlendi (24 düzeltme) |
-| 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | 14–15 işaretlendi (35 düzeltme) |
-| 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | 16 ve 18 işaretlendi (30 düzeltme) |
-| 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | 19 işaretlendi (2 düzeltme); iddia tablosu hiç olmadı |
-| 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | işaretlendi: ön metinler ve cilt geçişleri 12, `kapsam.md` 60, sözlük 83, başvuru tabloları 17 bulgu |
+| 11 | Cilt II 1–3 | 360 | 38 | 48 | 89 | 535 | 1–3 düzeltildi (52 madde, 2027-01-01) |
+| 12 | Cilt II 4–6 | 474 | 25 | 87 | 137 | 723 | 4–6 düzeltildi (55 madde, 2027-01-01) |
+| 13 | Cilt II 7–10 | 322 | 54 | 53 | 96 | 525 | 7–10 düzeltildi (40 madde, 2027-01-01) |
+| 14 | Cilt II 11–13 | 412 | 0 | 76 | 106 | 594 | 11–13 düzeltildi (24 madde, 2027-01-01) |
+| 15 | Cilt II 14–15 | 550 | 33 | 83 | 129 | 795 | 14–15 düzeltildi (35 madde, 2027-01-01) |
+| 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | 16 ve 18 düzeltildi (30 madde, 2027-01-01) |
+| 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | 19 düzeltildi (2 madde, 2027-01-01); iddia tablosu hiç olmadı |
+| 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | düzeltildi (2027-01-01): ön metinler ve cilt geçişleri 12, `kapsam.md` 60, sözlük 83, başvuru tabloları 17 bulgu |
 | 19 | Son sürüm | — | — | — | — | — | |
 
 Geçiş paragrafı, başına geldiği kısımla birlikte denetlenir; sayılar onu da içerir.
@@ -327,8 +327,18 @@ sonra kısa bir durum özeti verilir. Cilt I bitince ara sürüm sorulur.
 - Son çalışma (`duz-c1-ek`), kabul edilen dört küçük düzeltme uygulanmadan yanlışlıkla kapatıldı.
   Dördü kitaba editörün verdiği metinle elle işlendi ve sonra denetlendi.
 
+**Cilt II'nin ve kitap genelinin düzeltmeleri bitti (2027-01-01).** 289 + 12 maddenin hepsi kapandı;
+kısım başına bir commit var.
+
+- Metin on iki panel çalışmasından geçti; değişen maddeler bağımsız denetçilerce yeniden okundu.
+- Dört turda bir ya da iki hakem kullanım sınırına takıldı. Her çalışma, üç hakemin de katıldığı en az
+  bir turla kapandı.
+- İki terim kullanıcıya soruldu: kısıtlı çok biçimlilik (6.9) ders notlarındaki teknik için kullanılıyor;
+  `{}` *format specifier*, `std::bind`'daki *placeholder* oldu.
+- `kapsam.md`, sözlük ve başvuru tabloları aynı geçişte güncellendi.
+
 **İşaretleme geçişinin sonucu (2026-12-25).** İki cildin 52 kısmı, ön metinleri ve cilt geçişleri
-işaretlendi: 8.330 tekil maddenin 598'i düzeltme bekliyor (Cilt I 297, Cilt II 289, ön metinler
+işaretlendi: 8.330 tekil maddenin 598'inde düzeltme gerekiyordu (Cilt I 297, Cilt II 289, ön metinler
 12). 17'si yanlış cümle; ötekiler çoğunlukla söylenmeyen bir istisna, tanıtılmamış bir terim ya da
 yanlış yere giden bir atıf.
 
@@ -341,7 +351,7 @@ yanlış yere giden bir atıf.
   başka kısımlarda da hafif eksikler kalmış olabilir.
 - **Kitap geneli dosyalar:** `kapsam.md`, sözlük ve başvuru tabloları satır satır denetlendi
   (`tarama/kapsam-sozluk-denetimi.md`). `kapsam.md`'nin "anlatılıyor" dediği dokuz konu kitapta
-  eksik ya da çok yetersiz çıktı. Bu dosyalar düzeltme geçişinin sonunda bir kerede güncellenir.
+  eksik ya da çok yetersiz çıktı. Bu dosyalar düzeltme geçişinin sonunda bir kerede güncellendi.
 - Dokuz madde kullanıcı kararıyla kapatıldı: sekizinin tek dayanağı C++23'ten sonraki bir kusur
   raporuydu, biri (Cilt I 7.2) basitleştirme olarak kaldı.
   Yukarıdaki sayılar bu karardan sonrasınındır.

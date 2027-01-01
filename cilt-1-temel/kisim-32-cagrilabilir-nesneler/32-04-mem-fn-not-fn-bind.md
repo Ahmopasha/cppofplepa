@@ -4,7 +4,7 @@ kisim: "32 — Çağrılabilir Nesneler"
 baslik: "32.4 `std::mem_fn`, `std::not_fn` ve `std::bind`"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 32.4 `std::mem_fn`, `std::not_fn` ve `std::bind`
@@ -66,8 +66,7 @@ auto t = std::count_if(v.begin(), v.end(), std::not_fn(cift_mi));    // 3
 
 Bir çağrılabilirin argümanlarından bazılarını ya da hepsini önceden bağlar. Çağrı
 sırasında verilecek argümanların yerine `std::placeholders` isim alanındaki
-**yer tutucular** *(placeholder)* yazılır: `_1` çağrının birinci, `_2` ikinci
-argümanıdır.
+**placeholder**'lar yazılır: `_1` çağrının birinci, `_2` ikinci argümanıdır.
 
 ```cpp
 void yaz(int a, int b, int c)
@@ -86,10 +85,10 @@ int main()
 }
 ```
 
-**Bağlanan argümanlar değerle saklanır:** bir değişken verilirse kopyası tutulur.
-Nesnenin kendisi bağlanacaksa `std::ref` kullanılır; `std::cout` kopyalanamadığı ve
-taşınamadığı için yalnızca `std::ref` ile bağlanabilir. Yer tutucuyla verilen argüman
-ise kopyalanmadan iletilir:
+**Bağlanan argümanlar değerle saklanır:** bir değişken verilirse kopyası tutulur. Nesnenin
+kendisi bağlanacaksa `std::ref` kullanılır; `std::cout` kopyalanamadığı ve taşınamadığı
+için yalnızca `std::ref` ile bağlanabilir. *Placeholder* ile verilen argüman ise
+kopyalanmadan iletilir:
 
 ```cpp
 void artir(int& a, int& b) { ++a; ++b; }

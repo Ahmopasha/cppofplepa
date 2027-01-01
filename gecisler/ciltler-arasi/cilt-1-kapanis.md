@@ -16,10 +16,12 @@ kütüphanenin kaplarını, algoritmalarını, akıllı göstericilerini ve akı
 Bazı konular bilinçli olarak yarıda bırakıldı. Bırakılan her yerde anlatılanlar
 basitleştirildi, ama yanlış anlatılmadı; Cilt II, burada söylenenlerden hiçbirini geri
 almadan devam eder. Bölüm sonlarındaki geçiş kutuları ve metin içindeki atıflar, her
-konunun Cilt II'de nereden sürdüğünü gösterir. Aynı bağların toplu hâli, Cilt II'nin
-başındaki tabloda.
+konunun Cilt II'de nereden sürdüğünü gösterir. Ana bağların toplu hâli, Cilt II'nin
+başındaki tablodadır.
 
-Cilt II'de soru değişir. Bir aracın nasıl kullanılacağı değil, neden öyle çalıştığı
-sorulur: değer kategorilerinin arkasındaki model, taşımanın hangi durumlarda sessizce
-devre dışı kaldığı, sanal gönderimin maliyeti, şablonların nasıl yazıldığı. Bu bilgiye en
-çok, başkalarının kullanacağı kodu yazarken ihtiyaç duyulur.
+Cilt II'de soru değişir. Burada gördüğünüz araçların nasıl kullanılacağı değil, neden öyle
+çalıştığı sorulur: değer kategorilerinin arkasındaki model, taşımanın hangi durumlarda
+sessizce devre dışı kaldığı, sanal gönderimin maliyeti, şablonların nasıl yazıldığı. Bu
+bilgiye en çok, başkalarının kullanacağı kodu yazarken ihtiyaç duyulur. Cilt I'de
+anlatılmayan araçlar da (ör. kavramlar *(concepts)*, *coroutine*'ler, `std::optional`)
+orada, kullanımlarıyla birlikte ele alınır.

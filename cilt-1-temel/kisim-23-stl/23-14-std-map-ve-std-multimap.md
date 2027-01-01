@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "23 — STL"
 baslik: "23.14 `std::map` ve `std::multimap`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 23.14 `std::map` ve `std::multimap`
@@ -49,7 +49,7 @@ eklenen elemanı gösteren bir iteratör. `std::map`'te anahtar zaten varsa kap 
 
 **`std::map`'in `[]` operatörü, anahtar yoksa önce o anahtarla bir eleman ekler.** `m[k]`,
 `k`'ye eşdeğer anahtarlı elemanın değerine bir referans döndürür. Böyle bir eleman yoksa
-anahtarı `k` olan ve değeri value-initialization ile (Kısım 3.3) oluşturulan bir eleman
+anahtarı `k` olan ve değeri *value-initialization* ile (Kısım 3.3) oluşturulan bir eleman
 eklenir; referans bu elemanın değerine bağlanır. Bu yüzden `[]` hem değer atamak hem de
 değeri artırmak için kullanılabilir:
 
@@ -65,7 +65,7 @@ for (const auto& ad : adlar)
 
 Aynı kural `[]`'yi salt okuma için uygun olmaktan çıkarır: `sayi["veli"]` ifadesi `veli`
 yoksa onu ekler ve kabın boyutu bir artar. `const` bir kap için `[]` çağırmak sentaks
-hatasıdır; `[]` ayrıca, anahtar kapta olsa bile, değer türünde value-initialization
+hatasıdır; `[]` ayrıca, anahtar kapta olsa bile, değer türünde *value-initialization*
 yapılabilmesini ister; varsayılan kurucu işlevi olmayan bir sınıf türünde `[]`
 kullanılmaz. **Okumak için `find` ya da `at` kullanın.** `at(k)` de değere bir referans
 döndürür, ama `k`'ye eşdeğer anahtar yoksa eleman eklemez, `std::out_of_range` gönderir

@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "27 — Concurrency'ye Giriş"
 baslik: "27.2 Data race"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 27.2 Data race
@@ -42,10 +42,10 @@ araya girdiğinde artışlar kaybolur.
 ### Neden "yanlış sonuç" demek yetmiyor
 
 Yukarıdaki programın 200000'den küçük bir sayı yazdıracağını düşünmek doğal ama eksiktir.
-Data race **tanımsız davranıştır**; Kısım 2.5'te anlatıldığı gibi, standart hiçbir şey
+*Data race* **tanımsız davranıştır**; Kısım 2.5'te anlatıldığı gibi, standart hiçbir şey
 garanti etmez.
 
-Derleyici, data race olmadığını **varsayarak** optimizasyon yapma hakkına sahiptir.
+Derleyici, *data race* olmadığını **varsayarak** optimizasyon yapma hakkına sahiptir.
 Değişkeni bir yazmaca alıp döngü boyunca belleğe hiç yazmayabilir; bu durumda bir iş
 parçacığının yaptığı artışların hiçbiri diğerine görünmez. Programın davranışı
 derleyiciye, optimizasyon seviyesine ve işlemci mimarisine göre değişir.
@@ -77,11 +77,11 @@ if (hesap.bakiye() >= 100)        // kilitli
     hesap.cek(100);               // kilitli — ama arada başkası çekmiş olabilir
 ```
 
-Burada hiçbir data race yoktur; her erişim senkronize. Yine de program yanlıştır, çünkü
+Burada hiçbir *data race* yoktur; her erişim senkronize. Yine de program yanlıştır, çünkü
 denetim ile işlem arasındaki boşlukta durum değişebilir.
 
 Tersi de mümkündür: senkronize olmayan bir erişimin mantıksal sonucu doğru çıkabilir ama
-yine de data race vardır ve program tanımsız davranıştadır.
+yine de *data race* vardır ve program tanımsız davranıştadır.
 
 **Kural: data race her zaman tanımsız davranıştır; yarış koşulu ise tek başına tanımsız
 davranış değildir, ama programın yanlış sonuç vermesine, kimi zaman da tanımsız davranışa
@@ -91,14 +91,14 @@ altında birleştirip araya başka bir iş parçacığının girmesini önleyere
 
 ### Neden test ederek bulunamaz
 
-Data race'in belirtisi, başka etkenlerin yanında iş parçacıklarının hangi sırayla
+*Data race*'in belirtisi, başka etkenlerin yanında iş parçacıklarının hangi sırayla
 ilerlediğine göre de değişebilir. Standart bu sırayı belirlemez; aynı program her
 çalıştırmada farklı davranabilir.
 
 Bir program yıllarca sorunsuz çalışıp, farklı bir makinede veya farklı bir derleyici
 sürümüyle bozulabilir. Hatanın yeniden üretilmesi çoğu zaman mümkün olmaz.
 
-Bu yüzden data race, **test edilerek değil, tasarımla** önlenir. Çalışma anında erişimleri
+Bu yüzden *data race*, **test edilerek değil, tasarımla** önlenir. Çalışma anında erişimleri
 izleyen denetim araçları yardımcı olur ama garanti vermez; yalnızca o çalıştırmada
 gerçekleşen erişimleri görürler.
 

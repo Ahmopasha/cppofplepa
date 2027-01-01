@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "14 — Operator Overloading"
 baslik: "14.7 Bit bayrakları"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 14.7 Bit bayrakları

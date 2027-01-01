@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "25 — Akıllı Göstericiler"
 baslik: "25.2 `std::unique_ptr`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 kutular: ["Standart Notu — C++17"]
 ---
 

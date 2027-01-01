@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "3 — İlk Değer Verme"
 baslik: "3.5 Copy-initialization"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 3.5 Copy-initialization
@@ -15,9 +15,9 @@ Myclass mx = 10;
 ```
 
 Aynı ilk değer verme eşittir yazılmadan da olur: bir fonksiyona argüman geçirmek ve bir
-fonksiyondan değer döndürmek de copy-initialization'dır.
+fonksiyondan değer döndürmek de *copy-initialization*'dır.
 
-Direct-initialization'dan en önemli farkı şudur:
+*Direct-initialization*'dan en önemli farkı şudur:
 **`explicit` kurucu işlevler bu yazımda devreye giremez.** Kurucu işlev `explicit` ise bu
 satır sentaks hatası verir (Kısım 12.13).
 

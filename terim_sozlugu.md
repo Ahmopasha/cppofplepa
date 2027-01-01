@@ -43,7 +43,7 @@ başlığı gösterir.
 
 ### Temel kavramlar
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | declaration | bildirim | Cilt I 2.1 |
 | definition | tanım | Cilt I 2.1 |
@@ -76,11 +76,13 @@ başlığı gösterir.
 | complete type | tamamlanmış tür | Cilt I 2.6 |
 | incomplete type | tamamlanmamış tür | Cilt I 2.6 |
 | padding | dolgu | Cilt II 17.8 |
+| padding bits | dolgu bitleri | Cilt II 11.8 |
 | alignment | hizalama | Cilt I 10.4 (ayrıntısı Cilt II 17.8) |
 | strict aliasing | katı örtüşme kuralı | Cilt I 10.4 (ayrıntısı Cilt II 11.7) |
+| serialization | serileştirme | Cilt I 10.4 |
 | inline substitution | satır içi yerleştirme | Cilt I 11.2 |
 | deprecated | artık önerilmiyor | Cilt I 5.2 |
-| literal type | literal tür | Cilt II 18.1 |
+| literal type | literal tür | Cilt II 18.1 (ayrıntısı Cilt II 18.2) |
 | explicit object parameter | açık nesne parametresi | Cilt I 12.6 (ayrıntısı Cilt II 16.3) |
 | defect report | kusur raporu | Cilt II 17.6 |
 | attribute | çevrilmedi | Cilt I 31.1 |
@@ -99,10 +101,11 @@ başlığı gösterir.
 | constant expression | sabit ifade | Cilt I 1.3 (ayrıntısı Cilt I 6.5) |
 | specifier | belirteç | Cilt I 11.3 |
 | module | modül | Cilt I 0.2 |
+| stringizing | çevrilmedi | Cilt II 1.1.7 |
 
 ### Değer kategorileri ve referanslar
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | value category | değer kategorisi | Cilt I 2.4.1 |
 | L-Value | çevrilmedi | Cilt I 2.4.2 |
@@ -128,17 +131,20 @@ başlığı gösterir.
 | result object | çevrilmedi | Cilt II 1.1.5 |
 | reference | referans | Cilt I 2.4.1 |
 | temporary object | geçici nesne | Cilt I 2.4.5 (ayrıntısı Cilt I 12.17) |
+| primary value category | birincil kategori | Cilt II 1.1.1 |
+| mixed value category | bileşik kategori | Cilt II 1.1.1 |
+| move-eligible | taşınmaya uygun | Cilt II 1.1.2 |
 
 ### Sınıflar ve kalıtım
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | data member | veri elemanı | Cilt I 12.2 |
 | member function | üye fonksiyon | Cilt I 12.2 |
 | type member | tür üyesi | Cilt I 12.2 |
 | nested type | içsel tür | Cilt I 12.18 |
 | constructor | kurucu işlev | Cilt I 3.1 (ayrıntısı Cilt I 12.8) |
-| destructor | sonlandırıcı işlev | Cilt I 2.6 (ayrıntısı Cilt I 12.9) |
+| destructor | sonlandırıcı işlev | Cilt I 12.9 |
 | access specifier | erişim belirleyicisi | Cilt I 12.3 |
 | delegation | devretme | Cilt I 12.12 |
 | delegating constructor | devreden kurucu işlev | Cilt I 12.12 |
@@ -158,7 +164,7 @@ başlığı gösterir.
 | covariant return type | çevrilmedi | Cilt II 6.4 |
 | final overrider | son geçersiz kılan | Cilt II 6.1 |
 | vtable | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
-| vptr | çevrilmedi (gerçekleme kavramı) | Cilt II 6.1 |
+| vptr | çevrilmedi (gerçekleme kavramı) | Cilt I 0.1 (ayrıntısı Cilt II 6.1) |
 | empty base optimization | çevrilmedi | Cilt II 6.8 |
 | standard-layout class | standart düzenli sınıf | Cilt II 6.8 |
 | aggregate | bileşik tür | Cilt I 3.10 |
@@ -187,38 +193,43 @@ başlığı gösterir.
 | copy constructor | kopyalayan kurucu işlev | Cilt I 13.1 |
 | copy assignment operator | kopyalayan atama fonksiyonu | Cilt I 13.1 |
 | Big-Three | çevrilmedi | Cilt I 13.6 |
-| Big-Five | çevrilmedi | Cilt I 12.9 (ayrıntısı Cilt I 13.8) |
+| Big-Five | çevrilmedi | Cilt I 13.8 |
 | Rule of Zero | çevrilmedi | Cilt I 13.9 |
 | is-a relationship | is-a ilişkisi | Cilt I 17.1 |
 | has-a relationship | has-a ilişkisi | Cilt I 17.1 |
 | improper inheritance | çevrilmedi | Cilt I 17.10 |
 | conversion function | tür dönüştürme operatör fonksiyonu | Cilt I 2.4.5 |
+| virtual dispatch | sanal gönderim | Cilt II 6.1 |
+| virtual constructor | sanal kurucu işlev | Cilt II 6.5 |
+| restricted polymorphism | kısıtlı çok biçimlilik | Cilt II 6.9 |
+| multiple inheritance | çoklu kalıtım | Cilt II 6.10 |
+| fragile base class problem | çevrilmedi | Cilt II 6.12 |
 
 ### Fonksiyonlar ve şablonlar
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | function overloading | çevrilmedi | Cilt I 9.1 |
 | overload | çevrilmedi | Cilt I 9.1 |
 | operator overloading | çevrilmedi | Cilt I 14.1 |
 | three-way comparison operator | üç yollu karşılaştırma operatörü | Cilt I 14.5 (ayrıntısı Cilt II 16.4) |
 | hash function | karma fonksiyonu | Cilt I 23.4 |
-| overload resolution | çevrilmedi | Cilt I 9.3 |
+| overload resolution | çevrilmedi | Cilt I 2.3 (ayrıntısı Cilt I 9.3) |
 | viable function | uygun aday | Cilt I 9.4 |
 | ambiguity | çift anlamlılık | Cilt I 1.5 (ayrıntısı Cilt I 9.4) |
 | exact match | tam uyum | Cilt I 9.6 |
-| candidate | aday | Cilt I 9.4 |
+| candidate | aday | Cilt I 9.3 |
 | rewritten candidate | yeniden yazılmış aday | Cilt II 16.4 |
 | comparison category | sıralama kategorisi | Cilt II 16.4 |
 | contextual conversion to bool | `bool`'a bağlamsal dönüşüm | Cilt II 16.1 |
 | ref-qualifier | referans niteleyicisi | Cilt II 16.2 |
-| user-provided | kullanıcının sağladığı | Cilt II 16.6 |
+| user-provided | kullanıcının sağladığı | Cilt II 2.1 |
 | promotion | yükseltme | Cilt I 9.6 |
 | conversion | sıradan dönüşüm | Cilt I 9.6 |
 | name mangling | çevrilmedi | Cilt I 9.9 |
 | instantiation | örnekleme | Cilt I 22.5 (ayrıntısı Cilt II 4.2) |
 | explicit instantiation | açık örnekleme | Cilt I 22.5 (ayrıntısı Cilt II 4.2) |
-| specialization | özelleştirme *(iki anlamlı, bkz. Cilt II 4.2)* | Cilt II 4.3 |
+| specialization | özelleştirme *(iki anlamlı, bkz. Cilt II 4.2)* | Cilt II 4.2 |
 | type parameter | tür parametresi | Cilt I 22.3 |
 | non-type template parameter | tür olmayan parametre | Cilt I 22.3 |
 | template template parameter | şablon şablon parametresi | Cilt I 22.3 |
@@ -240,6 +251,7 @@ başlığı gösterir.
 | implicit instantiation | örtülü örnekleme | Cilt I 22.5 (ayrıntısı Cilt II 4.2) |
 | explicit specialization | tam özelleştirme | Cilt II 4.3 |
 | partial specialization | kısmi özelleştirme | Cilt II 4.4 |
+| primary template | asıl şablon | Cilt II 4.4 |
 | function parameter pack | fonksiyon parametre paketi | Cilt II 4.5 |
 | stream iterator | akım iteratörü | Cilt II 4.12 |
 | insert iterator | ekleme iteratörü | Cilt I 23.19 (Cilt II 4.12) |
@@ -273,10 +285,30 @@ başlığı gösterir.
 | template | şablon | Cilt I 0.2 (ayrıntısı Cilt I 22.1) |
 | generic programming | jenerik programlama | Cilt I 22.1 |
 | template argument deduction | şablon argüman çıkarımı | Cilt I 22.2 |
+| explicit instantiation declaration | açık örnekleme bildirimi | Cilt II 4.2 |
+| variadic template | çevrilmedi | Cilt II 4.5 |
+| unary fold | tekli katlama | Cilt II 4.6 |
+| binary fold | ikili katlama | Cilt II 4.6 |
+| CTAD | çevrilmedi, açılımı verilir | Cilt I 22.4 (ayrıntısı Cilt II 4.7) |
+| SFINAE | çevrilmedi, açılımı verilir | Cilt I 22.6 (ayrıntısı Cilt II 4.8) |
+| CRTP | çevrilmedi, açılımı verilir | Cilt II 4.16 (ayrıntısı Cilt II 6.13) |
+| unevaluated operand | değerlendirilmeyen bağlam | Cilt II 5.5 |
+| constraint | kısıt | Cilt II 7.1 |
+| atomic constraint | atomik kısıt | Cilt II 7.7 |
+| primary expression | birincil ifade | Cilt II 7.2 |
+| requirement | gereklilik | Cilt II 7.4 |
+| simple requirement | basit gereklilik | Cilt II 7.4 |
+| type requirement | tür gerekliliği | Cilt II 7.4 |
+| compound requirement | bileşik gereklilik | Cilt II 7.4 |
+| nested requirement | iç içe gereklilik | Cilt II 7.4 |
+| abbreviated function template | kısaltılmış şablon sözdizimi | Cilt II 7.5 |
+| user-defined literal | kullanıcı tanımlı literal | Cilt II 16.5 |
+| literal operator | literal operatörü | Cilt II 16.5 |
+| raw literal operator | ham biçim | Cilt II 16.5 |
 
 ### Kaynak yönetimi ve hata yönetimi
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | stack unwinding | yığının geri sarılması | Cilt I 18.5 |
 | storage duration | ömür kategorisi | Cilt I 3.2 (ayrıntısı Cilt I 15.1) |
@@ -308,6 +340,7 @@ başlığı gösterir.
 | catch (an exception) | yakalamak | Cilt I 18.1 |
 | exception object | hata nesnesi | Cilt I 18.3 |
 | dynamic type | dinamik tür | Cilt I 19.1 |
+| RTTI (run-time type information) | çevrilmedi | Cilt I 19.1 |
 | static type | statik tür | Cilt I 17.10 (ayrıntısı Cilt I 19.1) |
 | small string optimization | küçük yazı optimizasyonu | Cilt I 20.6 |
 | basic guarantee | temel garanti | Cilt II 13.1 |
@@ -316,11 +349,11 @@ başlığı gösterir.
 | potentially-throwing expression | hata gönderebilen ifade | Cilt II 13.2 |
 | dynamic exception specification | dinamik hata belirtimi | Cilt II 13.2 |
 | function-try-block | fonksiyon `try` bloğu | Cilt II 13.5 |
-| moved-from state | kaynağı devralınmış nesne durumu | Cilt I 2.4.7 |
+| moved-from object | kaynağı devralınmış nesne | Cilt I 2.4.7 |
 | self-assignment | çevrilmedi | Cilt I 13.11 |
 | self-move assignment | çevrilmedi | Cilt II 2.5 |
 | copy elision | kopyalama eliminasyonu | Cilt I 0.2 (ayrıntısı Cilt II 3.1) |
-| pessimistic move | çevrilmedi | Cilt II 2.7 |
+| pessimizing move | çevrilmedi | Cilt II 2.7 |
 | move-only | çevrilmedi | Cilt I 23.13 (Cilt II 2.3) |
 | control block | kontrol bloğu | Cilt I 25.3 |
 | deleter | silici | Cilt I 25.5 (ayrıntısı Cilt II 17.9) |
@@ -333,10 +366,17 @@ başlığı gösterir.
 | exception handling | hata yönetimi (kısım başlığında çevrilmedi) | Cilt I 18.1 |
 | terminate handler | çevrilmedi | Cilt I 18.10 |
 | smart pointer | akıllı gösterici | Cilt I 0.2 (ayrıntısı Cilt I 25.1) |
+| implicit move | örtülü taşıma | Cilt II 3.4 |
+| trivial (special member function) | çevrilmedi | Cilt II 2.4 |
+| static initialization | statik ilk değer verme | Cilt II 17.5 |
+| dynamic initialization | dinamik ilk değer verme | Cilt II 17.5 |
+| placement new | çevrilmedi | Cilt II 17.3 |
+| new handler | çevrilmedi | Cilt II 17.4 |
+| pool allocator | havuz ayırıcı | Cilt II 17.2 |
 
 ### STL ve kütüphane
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | container | kap | Cilt I 23.1 |
 | algorithm | algoritma | Cilt I 23.1 |
@@ -420,10 +460,13 @@ başlığı gösterir.
 | tick | tik | Cilt I 28.2 |
 | time point | zaman noktası | Cilt I 28.3 |
 | nondeterministic | belirlenimci olmayan | Cilt I 29.1 |
+| pipeline (range adaptors) | boru hattı | Cilt II 8.7 |
+| format specifier (`{}`; standarttaki adı replacement field) | çevrilmedi | Cilt II 10.2 |
+| visitor | ziyaretçi | Cilt II 11.5 |
 
 ### Lambda ve çağrılabilirler
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | capture | yakalama | Cilt I 24.3 |
 | capture default | varsayılan yakalama | Cilt I 24.3 |
@@ -431,16 +474,16 @@ başlığı gösterir.
 | closure object | kapanış nesnesi | Cilt I 24.1 |
 | stateless lambda | çevrilmedi | Cilt II 12.8 |
 | positive lambda | çevrilmedi | Cilt II 12.8 |
-| function call operator | çağrı operatörü | Cilt I 14.5 (ayrıntısı 24.1) |
-| init capture | ilk değerli yakalama | Cilt II 12.3 |
+| function call operator | çağrı operatörü | Cilt I 14.5 (ayrıntısı Cilt I 24.1) |
+| init-capture | ilk değerli yakalama | Cilt II 12.3 |
 | generic lambda | genelleştirilmiş lambda | Cilt I 0.2 (ayrıntısı Cilt II 12.4) |
 | IIFE | hemen çağrılan lambda | Cilt II 12.5 |
 | pointer to member | üye göstericisi | Cilt I 32.3 |
-| placeholder (std::bind) | yer tutucu | Cilt I 32.4 |
+| placeholder (std::bind) | çevrilmedi | Cilt I 32.4 |
 
 ### Concurrency
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
 | thread | iş parçacığı | Cilt I 27.1 |
 | concurrency | çevrilmedi | Cilt I 27 |
@@ -470,10 +513,12 @@ başlığı gösterir.
 | binary semaphore | ikili semafor | Cilt II 15.12 |
 | critical section | kritik bölge | Cilt II 15.12 |
 | thread pool | iş parçacığı havuzu | Cilt II 15.14 |
+| cache line | önbellek satırı | Cilt II 17.8 |
 | false sharing | yanlış paylaşım | Cilt II 17.8 |
 | constant initialization | sabit ilk değer verme | Cilt II 3.1 (ayrıntısı Cilt II 17.5) |
 | eligible (special member function) | uygun | Cilt II 3.3 |
 | zero-initialization | sıfırla ilk değer verme | Cilt II 17.5 |
+| One Definition Rule (ODR) | çevrilmedi | Cilt I 0.3 (ayrıntısı Cilt I 2.7) |
 | odr-use | ODR kullanımı | Cilt II 17.5 |
 | ordered (initialization) | sıralı | Cilt II 17.5 |
 | partially-ordered (initialization) | kısmen sıralı | Cilt II 17.5 |
@@ -494,6 +539,7 @@ başlığı gösterir.
 | locale-specific form | yerel ayara özgü biçim | Cilt II 10.3 |
 | ordinary literal encoding | sıradan yazı sabiti kodlaması | Cilt II 10.6 |
 | fixed underlying type | temel türü belli | Cilt II 11.7 |
+| similar types | benzer türler | Cilt II 11.7 |
 | trivially copyable | çevrilmedi | Cilt II 11.8 |
 | little-endian | çevrilmedi | Cilt II 11.8 |
 | big-endian | çevrilmedi | Cilt II 11.8 |
@@ -501,12 +547,18 @@ başlığı gösterir.
 | immediate function context | ivedi fonksiyon bağlamı | Cilt II 18.3 |
 | manifestly constant-evaluated | derleme zamanında değerlendirildiği kesin olan | Cilt II 18.6 |
 | atomic | atomik | Cilt I 27.2 (ayrıntısı Cilt II 15.8) |
+| generator (coroutine) | üreteç | Cilt II 9.1 |
+| handle (coroutine) | tutamaç | Cilt II 9.4 |
+| total order | toplam sıra | Cilt II 15.1 |
+| value computation | değer hesabı | Cilt II 15.1 |
+| stop request | durma isteği | Cilt II 15.2 |
+| vectorization | vektörleşme | Cilt II 15.9 |
 
 ### Deyimler
 
-| İngilizce | Türkçe | İlk geçtiği yer |
+| İngilizce | Türkçe | Tanıtıldığı yer |
 |---|---|---|
-| idiom | deyim | Cilt II 14.1 |
+| idiom | deyim (*statement* de "deyim"dir; hangisinin kastedildiği bağlamdan anlaşılır) | Cilt II 14.1 |
 | container idiom | kap deyimi | Cilt II 14.12 |
 | gather | çevrilmedi | Cilt II 14.13 |
 | named parameter | çevrilmedi | Cilt II 14.14 |
@@ -521,9 +573,26 @@ başlığı gösterir.
 | factory function | fabrika fonksiyonu | Cilt II 14.9 |
 | strong type | çevrilmedi | Cilt II 14.10 |
 | Singleton | çevrilmedi | Cilt II 14.9 |
+| Meyers singleton | çevrilmedi | Cilt II 17.5 |
+| NVI (Non-Virtual Interface) | çevrilmedi | Cilt II 6.6 |
 | SOLID ve ilkelerinin adları (Single Responsibility, Open–Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) | çevrilmedi | Cilt II 14.11 |
-| type erasure | çevrilmedi | Cilt II 14.3 |
+| type erasure | çevrilmedi | Cilt II 6.13 (ayrıntısı Cilt II 14.3) |
 | RAII | çevrilmedi, açılımı verilir | Cilt I 18.6 |
+| Pimpl (pointer to implementation) | çevrilmedi | Cilt II 14.2 |
+| Fast Pimpl | çevrilmedi | Cilt II 14.2 |
+| Attorney-Client | çevrilmedi | Cilt II 14.2 |
+| Hidden Friend | çevrilmedi | Cilt II 14.2 |
+| Thread-Safe Interface | çevrilmedi | Cilt II 14.2 |
+| Strategy | çevrilmedi | Cilt II 14.3 |
+| Polymorphic Exception | çevrilmedi | Cilt II 14.3 |
+| Overloader | çevrilmedi | Cilt II 14.4 |
+| ADL Fallback | çevrilmedi | Cilt II 14.4 |
+| Return Type Resolver | çevrilmedi | Cilt II 14.4 |
+| Scope Guard | çevrilmedi | Cilt II 14.5 |
+| Nifty Counter | çevrilmedi | Cilt II 14.5 |
+| Exception Tracker | çevrilmedi | Cilt II 14.6 |
+| Exception Dispatcher | çevrilmedi | Cilt II 14.6 |
+| designated initialization | belirteçli ilk değer verme | Cilt II 14.14 (ayrıntısı Cilt II 16.6) |
 
 ---
 
@@ -540,29 +609,30 @@ başlığı gösterir.
 | concurrency, coroutine, asynchronous, task, cooperative multitasking, self-assignment, self-move assignment | İngilizce adlarıyla kullanılır (kullanıcı kararı, 2026-12-23). *Concurrency* ve *coroutine* standardın da kullandığı adlardır; notlarda "eşzamanlılık" ve "eşyordam" hiç geçmiyor |
 | mixin, type erasure, deduction guide | Literatürde İngilizce dolaşıyor; çevirisi arama yapmayı zorlaştırır |
 | materialization, result object | C++17 tanımına ait; standart metnine bağlı kalındı |
-| pessimistic move | Kalıbın adı; betimleme değil |
+| pessimizing move | Kalıbın adı; betimleme değil |
 | vocabulary types | Bir tür ailesinin adı, kavram değil |
 | composition | Yerleşik; "bileşik" aggregate'in karşılığı (Cilt I 3.10), çakışmayı önlemek için çevrilmedi; Cilt I 17.1, 21 (yazar kararı) |
-| move-only | Ders notlarında çevrilmeden kullanılıyor; ilk geçtiği yerde "yalnızca taşınabilir" diye açıklanır (kullanıcı kararı, 2026-12-23) |
+| move-only | Ders notlarında çevrilmeden kullanılıyor; ilk geçtiği yerde (Cilt I 23.13) "kopyalanamaz ama taşınabilir" diye açıklanır (kullanıcı kararı, 2026-12-23) |
 | heap (veri yapısı ve algoritmaları) | "yığın" `std::stack`'in karşılığı (Cilt I 23.16); çakışmayı önlemek için çevrilmedi; Cilt I 23.22 (yazar kararı, 2026-12-13) |
 | attribute | Ders notlarında çevrilmeden kullanılıyor; metinde *heap* gibi italik yazılır (*attribute*'lar); Cilt I 31.1 (kullanıcı kararı, 2026-12-22) |
 | function overloading, operator overloading, overload resolution, overload | Ders notlarında çevrilmeden kullanılıyor; "yükleme" bırakıldı. Kavram *overloading*, tek tek fonksiyonlar *overload*, eylem *overload* etmek diye, italik yazılır; Cilt I 9, 14 (kullanıcı kararı, 2026-12-23) |
 | dangling reference, dangling pointer, dangling iterator | Ders notlarında hep İngilizce geçiyor, "sarkan" hiç yok; *dangling reference* ve *dangling iterator* standardın da kullandığı adlardır. Metinde italik yazılır; görünüm gibi türler için "*dangling* hâle gelir" denir (kullanıcı kararı, 2026-12-25) |
+| placeholder (`std::bind`), format specifier (`std::format`) | Ders notlarındaki adlar; "yer tutucu" iki ayrı kavrama birden karşılık geldiği için bırakıldı. *Placeholder*, `std::bind`'da `_1`, `_2` adlarıdır (Cilt I 32.4). *Format specifier*, `{}` alanının bütünüdür; standart bu alana *replacement field* der, *format-specifier* adını ise yalnızca iki noktayla başlayan bölümüne verir. Kitapta o bölüm için ayrı bir ad kullanılmaz, "biçim" denir (Cilt II 10.2; kullanıcı kararı, 2027-01-01) |
 
 ---
 
 ## 4. Kayda geçen terim kararları
 
-Karar kayıtlarında dağınık duran kararların dizini.
+Kitabın yazımı sırasında verilen terim kararları.
 
-| Karar | Nerede kayıtlı |
+| Karar | İlgili yer |
 |---|---|
-| `forwarding reference` birincil, `universal reference` eş anlamlı | Cilt II 1.2 karar kaydı |
-| `L-Value Referance` yazımı `reference` olarak normalize edildi | Prototip 1 karar kaydı |
-| `specialization` iki anlamlı; açıklanarak bırakıldı, tek anlama indirgenmedi | Cilt II 4 karar kaydı |
-| `opaque` betimlemesi çevrilmedi, sözlüğe alınmadı | Cilt II 9 karar kaydı |
-| `requires requires` yazımı kitapta hiç kullanılmadı | Cilt II 7 karar kaydı |
-| Deyim numaraları (notlardaki 1–21) kitaba taşınmadı | Cilt II 14 karar kaydı |
+| `forwarding reference` birincil, `universal reference` eş anlamlı | Cilt II 1.2.1 |
+| `L-Value Referance` yazımı `reference` olarak normalize edildi | Cilt I 2.4 |
+| `specialization` iki anlamlı; açıklanarak bırakıldı, tek anlama indirgenmedi | Cilt II 4.2 |
+| `opaque` betimlemesi çevrilmedi, sözlüğe alınmadı | Cilt II 9.2 |
+| `requires requires` yazımı kitapta hiç kullanılmadı | Cilt II 7.4 |
+| Deyim numaraları (notlardaki 1–21) kitaba taşınmadı | Cilt II 14.1 |
 | *function* → fonksiyon; yalnızca "kurucu işlev" ve "sonlandırıcı işlev" kalır. Notlardaki kullanım böyle: "fonksiyon" ağır basıyor, "üye fonksiyon" ve "sanal fonksiyon" var, "kurucu fonksiyon" hiç yok (kullanıcı kararı, 2026-12-22) | DEGISIKLIKLER.md, 2026-12 |
 
 ---
@@ -577,8 +647,8 @@ Yeni bir terim eklenirken üç soru sorulur:
 3. Aynı kavram kitapta başka bir adla geçiyor mu? Geçiyorsa biri seçilip diğeri
    düzeltilir.
 
-Üçüncü soru için son geçişte otomatik denetim yapıldı: 61 terimin hiçbirinde çakışan
-karşılık bulunmadı.
+Üçüncü soru için 2027-01'de bütün sözlük kitapla karşılaştırıldı; iki karşılığı olan
+kavramlarda tek karşılık bırakıldı.
 
 ---
 

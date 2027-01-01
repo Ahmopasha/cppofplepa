@@ -219,9 +219,10 @@ da öneklidir. İç isim alanındaki adlar tam nitelenir (`std::ranges::forward_
 
 **Terimler.** Yeni bir terim ilk geçtiği yerde `**Türkçe karşılık** *(İngilizce terim)*`
 biçiminde tanıtılır ve `terim_sozlugu.md`'ye eklenir. Çevrilmeyen terim de tanıtıldığı yerde
-kalın, sonraki yerlerde italik yazılır (kullanıcı kararı, 2026-12-25). Sözlüğün sonundaki üç soru,
+kalın, sonraki yerlerde italik yazılır (kullanıcı kararı, 2026-12-25); değer kategorilerinin adları
+(L-Value gibi) ve kısaltmalar (RAII, STL, CRTP gibi) düz yazılır. Sözlüğün sonundaki üç soru,
 karşılık seçerken sorulacak sorulardır. Sözlüğün 2. bölümü kitabın sonundaki "Terimler"
-bölümüne girer: her satıra tek terim yazılır, son sütun terimin ilk geçtiği başlıktır.
+bölümüne girer: her satıra tek terim yazılır, son sütun terimin tanıtıldığı başlıktır.
 Betik birden çok terimli satırı, yinelenen terimi ve var olmayan başlığı uyarır.
 
 **Karar ve başvuru tabloları.** Tablo, konusunun anlatıldığı başlıkta durur; kuralı yeniden

@@ -135,7 +135,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | a392e1c4 | cümle | Buna **taşıma** *(move)* denir. | Terim İngilizcesiyle tanıtılmış. | uygun |
 | 53397b90 | kod | 9 satır, ilki: `class Yazi {` | Giderildi: 13.7'nin üçüncü paragrafı, 13.5'teki kopyalayan kurucu eklenirse other.p'nin boşluğunun std::strlen'den önce denetlenmesi gerektiğini söylüyor. Kod tek başına doğru; önerilen denetimle birleştirilmiş sınıf ASan ve UBSan ile temiz. | uygun |
 | b99b872c | cümle | `noexcept`, fonksiyonun hata göndermeyeceğini (Kısım 18) bildirir; taşımadaki önemi Cilt II, Kısım 2.6'dadır. | [except.spec]/1-2: noexcept, fonksiyonun hata ile çıkamayacağı belirtimidir (18.8 aynı şeyi söylüyor). Cilt II 2.6 taşımadaki rolünü anlatıyor. | doğru |
-| 0bb2b3ae | cümle | Taşıyan fonksiyonun iki görevi vardır ve ikisi de zorunludur (taşıyan atama fonksiyonu ayrıca hedef nesnenin eski kaynağını sızdırmaz: ya serbest bırakır ya da kaynağı devralınmış nesneye verir): kaynağı almak, ve kaynağı devralınmış nesneyi geçerli bir durumda, en azından **sonlandırıcı işlevi güvenle çalışabilecek** ve yeniden atanabilecek biçimde bırakmak (Kısım 2.4.7). | Kullanıcı sınıfı için tasarım kuralı; standart bunu yalnızca kütüphane türleri için söyler ([lib.types.movedfrom]/1) ve kütüphaneye verilen türden ister ([utility.arg.requirements], MoveConstructible notu). Çift serbest bırakma gerekçesi [basic.stc]/4. Parantezdeki iki seçenek (serbest bırakma ya da takas) doğru. | doğru |
+| 3739f8e9 | cümle | Taşıyan fonksiyonun iki görevi vardır ve ikisi de zorunludur (taşıyan atama fonksiyonu ayrıca hedef nesnenin eski kaynağını sızdırmaz: ya serbest bırakır ya da kaynağı devralınmış nesneye verir): kaynağı almak ve kaynağı devralınmış nesneyi geçerli bir durumda, en azından **sonlandırıcı işlevi güvenle çalışabilecek** ve yeniden atanabilecek biçimde bırakmak (Kısım 2.4.7). | Kullanıcı sınıfı için tasarım kuralı; standart bunu yalnızca kütüphane türleri için söyler ([lib.types.movedfrom]/1) ve kütüphaneye verilen türden ister ([utility.arg.requirements], MoveConstructible notu). Çift serbest bırakma gerekçesi [basic.stc]/4. Parantezdeki iki seçenek (serbest bırakma ya da takas) doğru. | doğru |
 | d35eda32 | cümle | İkincisini ihmal ederseniz aynı belleği iki kez serbest bırakırsınız; bu tanımsız davranıştır. | [basic.stc]/4; [expr.delete]/2. | doğru |
 | 2f6c401b | cümle | İki adımı tek ifadede birleştiren `std::exchange` Cilt II, Kısım 2.9'da anlatılır. | Cilt II 2.9; [utility.exchange] tanımıyla uyumlu: eski değeri döndürüp yenisini atar. | doğru |
 | e6f6a3b4 | cümle | Sınıfın öteki fonksiyonları da kaynağı devralınmış nesneyi hesaba katmalıdır: Kısım 13.5'teki kopyalayan kurucu işlev bu sınıfa eklenecekse `other.p`'nin boş olup olmadığına `p`'ye ilk değer verirken, yani `std::strlen` çağrılmadan önce bakmalı, boşsa `p`'ye `nullptr` vermeli ve gövdedeki `std::strcpy`'yi çağırmamalıdır; çünkü bu fonksiyonlara boş gösterici geçirmek tanımsız davranıştır. | [res.on.arguments]/1.1 ve [library.c]/2: std::strlen ve std::strcpy'ye boş gösterici geçirmek tanımsızdır; std::strlen ilk değer verme listesinde, std::strcpy gövdede çağrılıyor. Anlatılan biçimde düzeltilen sınıf iki derleyicide ASan ve UBSan ile temiz (C++20 ve C++23). | doğru |
@@ -178,14 +178,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 2dc6b61c | cümle | Big-Five'ın doğru okunuşu "beşini de yaz" değil, **"hiçbirini yazmak zorunda kalmayacak şekilde tasarla"**dır. | Tasarım tavsiyesi. | uygun |
+| 974ce0e2 | cümle | *Big-Five*'ın doğru okunuşu "beşini de yaz" değil, **"hiçbirini yazmak zorunda kalmayacak şekilde tasarla"**dır. | Tasarım tavsiyesi. | uygun |
 | 17a6315a | cümle | Kaynağı doğrudan tutmak yerine, kaynağı zaten doğru yöneten bir sınıfa devredin: | Tasarım tavsiyesi. | uygun |
 | cafcb2ee | kod | 3 satır, ilki: `class Yazi {` | Anlatılanı gösteriyor; altı fonksiyon da kullanılabilir (static_assert, C++20/23). | uygun |
 | 7c57bd5e | cümle | Bu sınıf için altı fonksiyonun hiçbirini yazmanıza gerek yoktur. | [special]/1; [class.copy.ctor]/6, /8; [class.copy.assign]/2, /4; test. | doğru |
 | 7f1b0f9d | cümle | Derleyicinin yazdığı hepsi doğru çalışır, çünkü `std::string`'in kendi fonksiyonları doğru çalışır. | [class.copy.ctor]/14, [class.copy.assign]/12, [class.dtor]: üyenin kendi fonksiyonları çağrılır. | doğru |
 | 5cef1f4b | cümle | **Rule of Zero:** Kaynak yönetimini `std::string`, `std::vector`, `std::unique_ptr`, `std::shared_ptr` (Kısım 25) gibi bunun için yazılmış sınıflara bırakın; kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmayın (türemiş sınıf nesneleri taban sınıf göstericisiyle siliniyorsa sanal sonlandırıcı için Kısım 17.7). | Tasarım kuralı; sanal sonlandırıcı istisnası ve atfı verilmiş. std::unique_ptr elemanı kopyalamayı siler, tavsiyeyle çelişmez. | uygun |
 | 30f95503 | cümle | Pratikte yazdığınız sınıfların ezici çoğunluğu bu kurala uyar. | Deneyime dayanan değerlendirme. | uygun |
-| 784b1445 | cümle | Big-Five'a ihtiyaç duyduğunuz yer, o kaynak yöneten sınıfların kendisini yazdığınız yerdir. | Değerlendirme. | uygun |
+| 166c7365 | cümle | *Big-Five*'a ihtiyaç duyduğunuz yer, o kaynak yöneten sınıfların kendisini yazdığınız yerdir. | Değerlendirme. | uygun |
 | a91bacde | atıf | Cilt I, Kısım 25 | Kısım 25: akıllı göstericiler. | uygun |
 | 8f3d00b3 | atıf | Cilt I, Kısım 17.7 | 17.7: sanal sonlandırıcı işlev. | uygun |
 | 8f536943 | başlık | 13.9 Rule of Zero | Giderildi: terim_sozlugu.md'de 'Rule of Zero, çevrilmedi, Cilt I 13.9' satırı var. | uygun |
@@ -258,7 +258,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| ae5ba5f5 | cümle | **Cilt II'ye geçiş** Bildirimlerin birbirini nasıl bastırdığı, kaynağı devralınmış nesnenin garantileri, `noexcept`'in taşımadaki belirleyici rolü ve taşımanın sessizce devre dışı kaldığı iki senaryo için: **Cilt II, Kısım 2.** | Cilt II 2.2, 2.5, 2.6 ve 2.7 sırasıyla bu konuları anlatıyor. | uygun |
+| a4ac545e | cümle | **Cilt II'ye geçiş** Bildirimlerin birbirini nasıl bastırdığı, kaynağı devralınmış nesnenin garantileri, `noexcept`'in taşımadaki belirleyici rolü ve ucuz yolun sessizce kapandığı iki senaryo için: **Cilt II, Kısım 2.** | Cilt II 2.2, 2.5, 2.6 ve 2.7 (Ucuz yolun sessizce kapandığı iki senaryo) sayılan dört konuyu anlatıyor. | uygun |
 | f0652275 | cümle | 13.12'deki ilk iki kuralın nedeni ve kopyalamanın hiç yapılmadığı durumlar için: **Cilt II, Kısım 3.** | Cilt II 3.5 13.12'deki std::move ve const dönüş kurallarının nedenini, 3.1-3.4 elemeyi anlatıyor; 13.12'nin sonundaki atıfla da uyumlu. | uygun |
 | 3aa353f7 | atıf | Cilt II, Kısım 2 | Cilt II Kısım 2 — Taşıma Semantiği ve Bildirim Kuralları. | uygun |
 | f8b70fee | atıf | Cilt II, Kısım 3 | Cilt II Kısım 3 — Kopyalama Eliminasyonu. | uygun |

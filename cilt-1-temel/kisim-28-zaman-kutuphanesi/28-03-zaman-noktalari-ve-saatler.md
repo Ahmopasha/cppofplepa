@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "28 — Zaman Kütüphanesi"
 baslik: "28.3 Zaman Noktaları ve Saatler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 28.3 Zaman Noktaları ve Saatler
@@ -146,7 +146,7 @@ altında, akıma tarih ve saat olarak yazdırılabilir.** `std::chrono::sys_seco
 `std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds>` için bir tür eş
 ismidir. `std::cout << std::chrono::sys_seconds{0s}` `1970-01-01 00:00:00`,
 `std::cout << std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now())`
-şimdiki zamanı UTC olarak yazar. Bunun için zaman noktasının tik türü kayan noktalı
+şimdiki zamanı UTC olarak yazar. Bunun için zaman noktasının tik türü gerçek sayı türü
 sayılmamalı, bir tiki de bir günden kısa olmalıdır; `std::chrono::system_clock`'un tik
 türü ve uzunluğu belirtilmediği için ikinci örnek,
 `std::chrono::floor<std::chrono::seconds>` ile zaman noktasını bu koşulları sağlayan

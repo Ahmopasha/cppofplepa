@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "4 — Tür Çıkarımı"
 baslik: "4.2 Üç çıkarım kalıbı"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 4.2 Üç çıkarım kalıbı
@@ -51,8 +51,8 @@ okuma amaçlı en yaygın kullanımdır.
 
 ### `auto&& x = expr;`
 
-Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir forwarding
-reference'tır (Kısım 8.9). Cilt I için bilmeniz gereken, bunun aralık tabanlı `for`
+Hem L-Value'ya hem R-Value'ya bağlanabilen bir referans üretir; bir *forwarding
+reference*'tır (Kısım 8.9). Cilt I için bilmeniz gereken, bunun aralık tabanlı `for`
 döngülerinde güvenli tercih olduğudur (Kısım 23.3). Ayrıntısı: **Cilt II, Kısım 1.2.**
 
 ### Kalıpların özeti

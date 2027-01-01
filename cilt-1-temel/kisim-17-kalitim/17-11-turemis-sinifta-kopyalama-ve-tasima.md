@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "17 — Kalıtım"
 baslik: "17.11 Türemiş sınıfta kopyalama ve taşıma"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 17.11 Türemiş sınıfta kopyalama ve taşıma
@@ -99,6 +99,6 @@ private:
   yüzden sonraki satırda `other.sube_` hâlâ kullanılabilir.
 
 Örnekteki dört fonksiyon yalnızca kuralı göstermek içindir; yazılmasalar derleyicinin
-yazdıkları aynı işi yapardı. Rule of Zero (Kısım 13.9) türemiş sınıflar için de
+yazdıkları aynı işi yapardı. *Rule of Zero* (Kısım 13.9) türemiş sınıflar için de
 geçerlidir: bu fonksiyonları yalnızca türemiş sınıfın kendisi bir kaynak yönetiyorsa
 yazın.

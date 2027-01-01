@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.7 Birden fazla parametre"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 9.7 Birden fazla parametre
@@ -13,7 +13,7 @@ fonksiyonun üzerinde çağrıldığı nesne de bir argüman gibi karşılaştı
 `const` olmayan iki sürümden (Kısım 12.7) hangisinin seçileceğini bu belirler. Bir
 fonksiyonun kazanması için diğer uygun adayların her birine karşı:
 
-- **Hiçbir argümanda o adaydan kötü olmaması**, ve
+- **Hiçbir argümanda o adaydan kötü olmaması** ve
 - **En az bir argümanda o adaydan iyi olması** ya da bütün argümanlarda eşitlerse ek
   ölçütlerle öne geçmesi
 

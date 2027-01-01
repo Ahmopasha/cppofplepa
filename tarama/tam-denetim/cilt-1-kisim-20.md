@@ -32,7 +32,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c2850e89 | cümle | Bellek yönetimi, uzunluk takibi ve taşma denetimi programcıya aittir; hataların büyük kısmı bu üç işten çıkar. | Hataların kaynağına ilişkin bölüm yazarın değerlendirmesi; standart iddiası gibi yazılmamış | uygun |
 | 87362531 | cümle | `std::string` yazıyı bir nesne olarak ele alır: belleğini kendi yönetir, uzunluğunu kendi tutar, gerektiğinde kendi büyür. | [string.require]/3: belleği Allocator ile gerektikçe ayırır ve bırakır; [string.capacity] size(); [string.append]. n4861 ile n4950 aynı | doğru |
 | 2e9ea866 | cümle | RAII uygular (Kısım 18.6). | [string.require]/3: ayrılan bellek nesne tarafından bırakılır; [container.reqmts] sonlandırıcı işlev; 18.6 aynı şeyi söylüyor | doğru |
-| ba04f587 | cümle | Kısım 13.9'daki Rule of Zero'yu mümkün kılan sınıflardandır: kaynak yönetimini `std::string` gibi veri elemanlarına bırakan bir sınıf, kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmak zorunda kalmaz. | [class.copy.ctor]/6, 8, 14; [class.copy.assign]/12; [class.dtor]/13 (n4861: /14): üyelerin kendi fonksiyonları çağrılır. Sanal sonlandırıcı istisnası atıf verilen 13.9'da yazılı | doğru |
+| 4e6f8f82 | cümle | Kısım 13.9'daki *Rule of Zero*'yu mümkün kılan sınıflardandır: kaynak yönetimini `std::string` gibi veri elemanlarına bırakan bir sınıf, kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmak zorunda kalmaz. | [class.copy.ctor]/6, 8, 14; [class.copy.assign]/12; [class.dtor]/13 (n4861: /14): üyelerin kendi fonksiyonları çağrılır. Sanal sonlandırıcı istisnası atıf verilen 13.9'da yazılı | doğru |
 | 18eed21e | atıf | Cilt I, Kısım 18.6 | 18.6 RAII'yi tanımlıyor ve std::string'i örnek veriyor | uygun |
 | b41a2469 | atıf | Cilt I, Kısım 13.9 | 13.9 Rule of Zero'yu std::string elemanlı örnekle anlatıyor | uygun |
 | e4316886 | başlık | 20.1 Neden `char*` değil |  | uygun |
@@ -175,7 +175,7 @@ static_assert(std::string_view{"Zeynep"} < std::string_view{"ahmet"});
 | b9f3e843 | `operator==` ve `operator<=>`'nin ikişer *overload*'u vardır: biri iki `std::string`, öteki solda `std::string`, sağda C yazısı alır. |  doğru |
 | ce0412eb | **`compare` üye fonksiyonu `int` döndürür:** `*this` küçükse negatif, eşitse sıfır, büyükse pozitif bir değer. |  doğru |
 | ed0166e1 | `npos`, `std::string::size_type` türünden temsil edilebilen en büyük değerdir. |  doğru |
-| ba04f587 | Kısım 13.9'daki Rule of Zero'yu mümkün kılan sınıflardandır: kaynak yönetimini `std::string` gibi veri elemanlarına bırakan bir sınıf, kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmak zorunda kalmaz. |  doğru |
+| 4e6f8f82 | Kısım 13.9'daki Rule of Zero'yu mümkün kılan sınıflardandır: kaynak yönetimini `std::string` gibi veri elemanlarına bırakan bir sınıf, kopyalama ve taşıma fonksiyonlarını ve sonlandırıcı işlevi yazmak zorunda kalmaz. |  doğru |
 | 19d9776e | Nesnenin ömrü bittiğinde gösterici geçersiz olur. |  doğru |
 | f0ff476b | Bir karakterle karşılaştırma için fonksiyon yoktur: |  doğru |
 | df0c13c7 | `==`, `!=`, `<`, `<=`, `>`, `>=` ifadelerinin sonucu `bool`'dur. |  doğru |

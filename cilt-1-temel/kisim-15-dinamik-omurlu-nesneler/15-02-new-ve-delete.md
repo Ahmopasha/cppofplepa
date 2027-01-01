@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "15 — Dinamik Ömürlü Nesneler"
 baslik: "15.2 `new` ve `delete`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 15.2 `new` ve `delete`
@@ -22,7 +22,7 @@ delete[] a;
 `new` iki iş yapar: bellek ayırır ve nesneyi hayata getirir. `new Myclass{10}` örneğinde
 bu, kurucu işlevin çağrılmasıdır; `new int[100]` gibi yerleşik türde ilk değer
 belirtilmezse elemanlara değer verilmez ve bu değerleri okumak tanımsız davranıştır
-(default-initialization, Kısım 3.2); `new int[100]{}` yazılırsa elemanlar sıfırla ilk
+(*default-initialization*, Kısım 3.2); `new int[100]{}` yazılırsa elemanlar sıfırla ilk
 değer alır. `delete` de iki iş yapar: sınıf türünde sonlandırıcı işlevi çağırır ve belleği
 geri verir. `std::malloc` ve `std::free` ise kurucu ve sonlandırıcı işlev çağırmaz,
 nesneye ilk değer vermez; sınıf nesnesi oluşturup yok etmek için `new` ve `delete` yerine

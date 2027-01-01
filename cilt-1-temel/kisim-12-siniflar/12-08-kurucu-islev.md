@@ -3,13 +3,13 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.8 Kurucu işlev"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 12.8 Kurucu işlev
 
 **Kurucu işlev** *(constructor)*, nesneyi hayata getiren üye fonksiyondur. Üç özelliği
-vardır: ismi sınıfın ismiyle aynıdır, geri dönüş türü **yoktur** (`void` de değil), ve
+vardır: ismi sınıfın ismiyle aynıdır, geri dönüş türü **yoktur** (`void` de değil) ve
 `static` olamaz.
 
 ```cpp

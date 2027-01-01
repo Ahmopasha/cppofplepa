@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "12 — Sınıflar"
 baslik: "12.9 Sonlandırıcı işlev"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 12.9 Sonlandırıcı işlev
@@ -26,6 +26,6 @@ davranıştır. Açık çağrının başlıca meşru kullanımı, `placement new
 oluşturulan nesnelerdir (Cilt II, Kısım 17.3).
 
 Sonlandırıcı işlev yazmanız gereken başlıca durum, sınıfın bir kaynak yönetmesidir; o
-durumda Big-Five kuralı (Kısım 13.8) devreye girer. Türemiş sınıf nesneleri taban sınıf
+durumda *Big-Five* kuralı (Kısım 13.8) devreye girer. Türemiş sınıf nesneleri taban sınıf
 göstericisiyle siliniyorsa taban sınıfın sonlandırıcı işlevi `virtual` olmalıdır (Kısım
 17.7).

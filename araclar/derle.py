@@ -432,7 +432,7 @@ TERIM_LISTELERI = ("İngilizce → Türkçe", "Türkçe → İngilizce")
 CEVRILMEDI = "çevrilmedi"
 TERIMLER_GIRISI = f"""\
 Bu bölümdeki iki liste, kitapta geçen terimleri alfabetik sırayla verir. Son sütun, terimin
-ilk geçtiği başlığı gösterir; numaralar o başlığa giden bağlantılardır. "{CEVRILMEDI}" yazan
+tanıtıldığı başlığı gösterir; numaralar o başlığa giden bağlantılardır. "{CEVRILMEDI}" yazan
 terimler kitapta İngilizce adlarıyla kullanılır; bu yüzden yalnızca birinci listede yer alırlar."""
 
 ALFABE = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
@@ -452,7 +452,7 @@ def terimleri_yukle(yol=TERIM_SOZLUGU):
             if hucreler[0] == "İngilizce":
                 continue
             if len(hucreler) != 3 or not all(hucreler):
-                uyar(f"{goreli(yol)}:{no}: satırda üç dolu sütun olmalı (İngilizce, Türkçe, ilk geçtiği yer)")
+                uyar(f"{goreli(yol)}:{no}: satırda üç dolu sütun olmalı (İngilizce, Türkçe, tanıtıldığı yer)")
                 continue
             terimler.append(dict(zip(("ing", "tr", "yer"), hucreler), satir=no))
     if not terimler:
@@ -479,7 +479,7 @@ def terim_yerlerini_denetle(terimler, numaralar, yol=TERIM_SOZLUGU):
         gorulen.setdefault(t["ing"].lower(), t["satir"])
         parcalar = list(yer_parcalari(t["yer"]))
         if not parcalar:
-            uyar(f"{konum}: ilk geçtiği yer 'Cilt I 2.1' biçiminde olmalı")
+            uyar(f"{konum}: tanıtıldığı yer 'Cilt I 2.1' biçiminde olmalı")
         for m, kod in parcalar:
             if kod is None or m.group(2) not in numaralar[kod]:
                 uyar(f"{konum}: Cilt {kod or '?'} içinde {m.group(2)} numaralı başlık yok")
@@ -529,8 +529,8 @@ def terimler_bolumu(terimler):
                     key=lambda s: siralama_anahtari(s[0]))
     return "\n\n".join([
         f"# {TERIMLER_BASLIGI}", f"## {TERIM_LISTELERI[0]}", TERIMLER_GIRISI,
-        terim_tablosu(("İngilizce", "Türkçe", "İlk geçtiği yer"), ing_tr),
-        f"## {TERIM_LISTELERI[1]}", terim_tablosu(("Türkçe", "İngilizce", "İlk geçtiği yer"), tr_ing)]) + "\n"
+        terim_tablosu(("İngilizce", "Türkçe", "Tanıtıldığı yer"), ing_tr),
+        f"## {TERIM_LISTELERI[1]}", terim_tablosu(("Türkçe", "İngilizce", "Tanıtıldığı yer"), tr_ing)]) + "\n"
 
 
 # ---------------------------------------------------------------------------

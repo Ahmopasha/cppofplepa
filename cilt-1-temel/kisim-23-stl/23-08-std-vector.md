@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "23 — STL"
 baslik: "23.8 `std::vector`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 23.8 `std::vector`
@@ -38,7 +38,7 @@ std::vector<int> v7{std::move(v6)};           // taşıyan kurucu işlev
 ```
 
 `v2`'deki gibi yalnızca eleman sayısı verildiğinde elemanlar `T()` ifadesiyle, yani
-value-initialization ile (Kısım 3.3) oluşturulur: `int` için 0; sınıf türlerinde bunun
+*value-initialization* ile (Kısım 3.3) oluşturulur: `int` için 0; sınıf türlerinde bunun
 için varsayılan kurucu işlev kullanılır, bu yüzden sınıf türündeki elemanın varsayılan
 kurucu işlevi olmalıdır. Normal parantez ile küme parantezi arasındaki fark Kısım 3.9'da
 anlatıldı; `std::vector<int> v();` ise bir nesne değil, bir fonksiyon bildirimidir

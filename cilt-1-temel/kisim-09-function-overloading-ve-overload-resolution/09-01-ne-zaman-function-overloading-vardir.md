@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "9 — Function Overloading ve Overload Resolution"
 baslik: "9.1 Ne zaman function overloading vardır"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 9.1 Ne zaman *function overloading* vardır

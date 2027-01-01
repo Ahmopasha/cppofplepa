@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "4 — Tür Çıkarımı"
 baslik: "4.3 Dizi ve fonksiyon isimlerinin çürümesi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2026-12 (C++20)"
 ---
 
 ## 4.3 Dizi ve fonksiyon isimlerinin çürümesi

@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "18 — Exception Handling"
 baslik: "18.9 Kurucu işlevde hata"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 18.9 Kurucu işlevde hata
@@ -16,4 +16,4 @@ sonlandırıcı işlevleri çalıştırılır. Devreden kurucu işlevin gövdesi
 Sonuç: veri elemanlarınız RAII uyguluyorsa, kurucu işlevde hata oluşsa bile kaynak
 sızmaz. Çıplak kaynak tutuyorsanız sızar.
 
-Bu, Rule of Zero'yu tercih etmenin bir sebebi daha.
+Bu, *Rule of Zero*'yu tercih etmenin bir sebebi daha.
