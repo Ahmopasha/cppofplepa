@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-12-13)
 
@@ -72,7 +72,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | edb5089d | kod | 5 satır, ilki: `template<typename T>` | Test: swap noexcept ise takas noexcept, değilse değil; iki derleyicide derlendi. | uygun |
 | 01ac0214 | cümle | **Operatör**, bir ifadenin hata gönderebilen bir ifade olup olmadığını derleme zamanında sorgular: ifade hata gönderebilen bir ifade değilse `true`, öyleyse `false` üretir. | [expr.unary.noexcept]/2-3, CWG 2792 (DR) ile aynı anlam; sonuç tamsayı sabit ifadesi. | doğru |
 | d08dd01b | cümle | Cevap gövdelere bakılarak değil bildirimlere göre verilir: `noexcept` bildirilmemiş sıradan bir fonksiyonun çağrısı, fonksiyon gerçekte hiç hata göndermese de `false` verir. | [except.spec]/6.1-6.2 ve /3: ölçüt çağrılan fonksiyonun hata belirtimi; 'sıradan' sözcüğü sonlandırıcı, deallocation ve ilk bildiriminde default fonksiyonları dışarıda bırakıyor. static_assert ile sınandı. | doğru |
-| b0c34e85 | cümle | Operanddaki bir `throw` ifadesi de sonucu `false` yapar. | Hafif: 'throw ifadesi de' sözü bildirimler dışındaki tek nedenin throw olduğunu düşündürüyor. [except.spec]/6.4-6.5'e göre çalışma zamanı denetimi gereken dynamic_cast<T&> ve çok biçimli sınıf göstericisine uygulanan typeid(*p) de sonucu false yapar (static_assert ile sınandı, iki derleyici). | eksik |
+| b8f3c57b | cümle | Operandın kendisinin ya da bir alt ifadesinin bir `throw` ifadesi, çalışma zamanında denetlenen ve referansa dönüştüren bir `dynamic_cast` ya da çok biçimli bir sınıfın göstericisiyle yazılmış bir `typeid(*p)` olması da sonucu `false` yapar. | [except.spec]/6.3-6.6 ve [intro.execution]/3-4; static_assert ile olumlu ve olumsuz hâller iki derleyicide sınandı. | doğru |
 | daca0423 | kod | 3 satır, ilki: `void g();` | static_assert'ler iki derleyicide geçti; f bağlamı önceki bloktan. | uygun |
 | f934b695 | cümle | Operatör ifadeyi **çalıştırmaz**; operandı, `sizeof`'unki gibi, değerlendirilmeyen bir bağlamdır (bkz. Kısım 5.5). | [expr.unary.noexcept]/1, [expr.context]/1: noexcept ve sizeof operandları unevaluated operand'dır. | doğru |
 | 722ced6c | cümle | `noexcept` bildirilmiş bir fonksiyondan yine de hata ile çıkılmaya çalışılırsa, yani uygun `catch` bloğu aranırken fonksiyonun en dış bloğuna ulaşılırsa, `std::terminate` çağrılır; `std::terminate` çağrılmadan önce yığının tamamen mi, kısmen mi geri sarıldığı, yoksa hiç mi geri sarılmadığı gerçeklemeye bağlıdır. | [except.spec]/5, [except.terminate]/1.3 ve /2: tamamen, kısmen ya da hiç; implementation-defined. N4861 ile aynı. | doğru |
@@ -123,16 +123,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 653a9431 | cümle | C++11 ile geldi. | N3337 [propagation] (18.8.5); N2179. | doğru |
 | c8b566ed | kod | 11 satır, ilki: `#include <exception>` | Test: hata saklandı, sonra yeniden gönderildi (iki derleyici); exception_ptr bool bağlamında kullanılabilir (Cpp17NullablePointer). | uygun |
 | 12f7e343 | cümle | Üç fonksiyon birlikte çalışır. | Tanıtım cümlesi. | uygun |
-| b3181a4c | cümle | `std::current_exception` genellikle bir `catch` bloğu içinde çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir `std::exception_ptr` döndürür; hangisinin döndüğü belirtilmemiştir. | Hafif: [propagation]/8'in istisnası yok. Kopya için bellek ayrılamazsa std::bad_alloc, kopyalama hata gönderirse o hata (ya da std::bad_exception) gösteren bir std::exception_ptr döner; yani saklanan, işlenmekte olan hata olmayabilir. 13.7 kopyalamanın hata gönderebileceğini kendisi söylüyor. | eksik |
+| b3181a4c | cümle | `std::current_exception` genellikle bir `catch` bloğu içinde çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir `std::exception_ptr` döndürür; hangisinin döndüğü belirtilmemiştir. | Giderildi: kopyanın yapılamadığı hâller aynı paragraftaki yeni cümlede (4bff6ac3) anlatılıyor. [propagation]/8. | doğru |
 | 4042963c | cümle | İşlenmekte olan bir hata yoksa boş bir değer döndürür. | [propagation]/8; test. | doğru |
-| fc01d771 | cümle | `std::rethrow_exception` gösterilen hatayı ya da onun bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. | Hafif: [propagation]/10.1-10.2 (C++23'te eklendi, N4861'de yok): kopya için bellek ayrılamazsa std::bad_alloc, kopyalama hata gönderirse o hata gönderilir. Cümle yalnızca iki sonuç olduğunu düşündürüyor. | eksik |
-| 6a79e5f8 | cümle | Boş bir `std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız davranıştır. | [propagation]/9 (Preconditions), [structure.specifications]/3.3: önkoşul ihlali tanımsız davranış. | doğru |
-| 188512d0 | cümle | `std::make_exception_ptr` ise bir fabrika fonksiyonudur; elinizdeki hata nesnesinin kopyasını gösteren bir `std::exception_ptr` üretir. | [propagation]/11: E değerle alınır, throw e + current_exception() gibi. Kopya başarısızlığındaki istisna b3181a4c ile ortak. Kopya argümanın statik türündendir. | doğru |
+| fc01d771 | cümle | `std::rethrow_exception` gösterilen hatayı ya da onun bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. | Giderildi: [propagation]/10.1-10.2'nin iki hâli aynı paragraftaki yeni cümlede (4bff6ac3) anlatılıyor. | doğru |
+| 07a2026b | cümle | Bu fonksiyon boş bir `std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız davranıştır. | [propagation]/9 Preconditions; [structure.specifications]/3.3: ihlali tanımsız davranıştır. | doğru |
+| 4bff6ac3 | cümle | İki fonksiyonda da kopya gerekir ama yapılamazsa asıl hatanın yerini, kopyalama sırasında oluşan hata alır (örneğin bellek yetmezse `std::bad_alloc`); `std::current_exception`'da bu yeni hata da gösterilemiyorsa onun yerini `std::bad_exception` alır. | [propagation]/8 (bad_alloc, kopyalamanın gönderdiği hata, olmazsa bad_exception) ve /10.1-10.2. | doğru |
+| 6fe8a655 | cümle | `std::make_exception_ptr` ise bir fabrika fonksiyonudur (Kısım 14.9); elinizdeki hata nesnesinin kopyasını gösteren bir `std::exception_ptr` üretir. | [propagation]/11: e'nin kopyasını gösteren exception_ptr oluşturur; standardın özet cümlesiyle aynı. | doğru |
 | 949502b9 | cümle | Asıl kullanım alanı **iş parçacıkları arasıdır.** | N2179 'Language Support for Transporting Exceptions between Threads': özelliğin tasarım amacı. | doğru |
 | 4d1fee5f | cümle | Bir iş parçacığında oluşan hata diğerine kendiliğinden geçmez; `std::thread` ya da `std::jthread`'e verilen fonksiyondan yakalanmadan çıkan hatada `std::terminate` çağrılır. | [except.throw]/4 Not 3; [thread.thread.constr]/5, [thread.jthread.cons]/5, [except.terminate]/1.10. | doğru |
 | d757b38a | cümle | `std::future` hatayı başka bir iş parçacığına taşıyabilir: `std::promise::set_exception` hatayı `std::exception_ptr` olarak alır, `std::future::get` çağrıldığında saklanan hata yeniden gönderilir (bkz. Kısım 15.5). | [futures.promise]/20-21, [futures.unique.future]/19. | doğru |
+| 2d414557 | atıf | Cilt II, Kısım 14.9 | 14.9 fabrika fonksiyonunu İngilizcesiyle tanıtıyor. | uygun |
 | 7a19cc59 | atıf | Cilt II, Kısım 15.5 | 15-05 hatanın set_exception ve get ile taşınmasını anlatıyor, 13.4'e geri atıf veriyor. | uygun |
-| c32e5f3f | başlık | 13.4 `std::exception_ptr` | Hafif: 'fabrika fonksiyonu' kitapta ilk kez bu dosyada geçiyor (std::make_exception_ptr cümlesi), İngilizcesi ya da ileri atıf yok; sözlük ve metin onu Cilt II 14.9'da tanıtıyor. | biçim |
+| c32e5f3f | başlık | 13.4 `std::exception_ptr` | Giderildi: fabrika fonksiyonu geçtiği yerde Kısım 14.9'a atıf veriyor; sözlük de orayı gösteriyor. | uygun |
 
 ## 13.5 Fonksiyon try blokları
 
@@ -140,15 +142,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 672cb2c0 | cümle | **Fonksiyon `try` bloğu** *(function-try-block)*, kurucu işlevde taban sınıf kısımlarının ve veri elemanlarının ilk değer almasında oluşan hatayı, kurucu işlevin içinde yakalamanın tek yoludur. | Hafif: 'tek yoludur' standartta yok ve fazla kesin. İlk değer ifadesinde hemen çağrılan lambda (12.5) ya da yardımcı fonksiyon kendi try bloğuyla hatayı yakalayabilir; zorunlu eliminasyonla elemanın kendi kurucusundan gelen hata bile yakalanıp başka değer verildi (iki derleyicide sınandı). Doğru olan, kurucu işlevin kendi catch bloğuyla tek yol olmasıdır. | eksik |
+| 76162443 | cümle | **Fonksiyon `try` bloğu** *(function-try-block)*, kurucu işlevde taban sınıf kısımlarının ve veri elemanlarının ilk değer almasında oluşan hatayı, kurucu işlevin kendi `catch` bloğuyla yakalamanın tek yoludur. | [except.pre]/4: alt nesnelerin ilk değer almasındaki hatayı yalnızca fonksiyon try bloğunun işleyicisi alır; gövdedeki try bunu kapsamaz. | doğru |
 | d908070b | cümle | Bu, **ilk değer verme listesinin** yanında sınıf içi ilk değerleri ve ikisinde de ilk değeri belirtilmeyen alt nesneleri de kapsar; kurucu işlevin gövdesi de bloğun içindedir. | [except.pre]/4: handler'lar ctor-initializer, gövde ve alt nesnelerin ilk değer almasıyla ilişkilidir. Test: taban, sınıf içi ilk değer, varsayılan ilk değer ve gövde hataları yakalandı. | doğru |
 | c288fb78 | cümle | Sıradan bir `try` bloğu gövdenin içindedir ve alt nesnelerin ilk değer almasını kapsamaz. | [except.pre]/1-4: try-block bir deyimdir, compound-statement'ı gövdededir. | doğru |
 | bfa5bc9c | kod | 12 satır, ilki: `class Myclass {` | İki derleyicide derlendi ve çalıştı; [except.pre] dilbilgisi: try ctor-initializer compound-statement handler-seq. | uygun |
-| 6656f91d | cümle | Bir kısıtı vardır ve önemlidir: **kurucu işlevin `catch` bloğu hatayı yutamaz.** | 'Bir kısıtı vardır' denip yalnızca yeniden gönderme söyleniyor. [except.handle]/10: kurucunun fonksiyon try bloğunun catch'inde static olmayan üyeye ya da taban kısmına erişmek tanımsız davranıştır. Bölüm bu bloğu günlüğe yazmak için önerdiğinden okur üyeleri yazdırabilir; kural 14.6'da var, burada atıf bile yok. | eksik |
-| 74c73dbc | cümle | Blok normal biterse hata otomatik olarak yeniden gönderilir. | [except.handle]/13; /12: catch içinde return de sentaks hatasıdır. Test: dört durumda yeniden gönderildi. | doğru |
+| 8bead7ea | cümle | İki kısıtı vardır. | Geçiş cümlesi; iki kısıt hemen ardından [except.handle]/10, /12 ve /13 ile uyumlu anlatılıyor. | uygun |
+| 53d99b15 | cümle | Birincisi, **kurucu işlevin `catch` bloğu hatayı yutamaz.** | [except.handle]/13; bağlam fonksiyon try bloğunun işleyicisidir. Çalıştırılan örnekte hata dışarı çıktı. | doğru |
+| 221a7a9d | cümle | Blok normal biterse hata otomatik olarak yeniden gönderilir; bu blokta `return` yazmak da sentaks hatasıdır. | [except.handle]/13 ve /12; return iki derleyicide de hata verdi. | doğru |
 | 882037ed | cümle | Sebep, nesnenin hayata gelmemiş olmasıdır; hata yutulursa çağıran kodun elinde geçersiz bir nesne kalırdı (bkz. Cilt I Kısım 18.9). | [basic.life]/1.2, [except.ctor]/3-4: ilk değer alma tamamlanmaz, alt nesneler handler'dan önce yok edilir. Standart gerekçe yazmaz; aynı gerekçe GotW #66'da. | doğru |
+| ece39017 | cümle | İkincisi, `catch` bloğuna girildiğinde kurulması tamamlanmış taban sınıf kısımları ve veri elemanları çoktan yok edilmiştir, ötekilerin kurulması ise hiç tamamlanmamıştır; blokta nesnenin `static` olmayan veri elemanlarına ya da taban sınıf kısımlarına erişmek ve `static` olmayan üye fonksiyonlarını çağırmak tanımsız davranıştır (Kısım 14.6). | [except.ctor]/3: tamamlanmış alt nesneler işleyiciye girilmeden yok edilir; [except.handle]/10: static olmayan üyeye ya da tabana başvurmak tanımsızdır. | doğru |
+| dc8a997b | cümle | Kurucu işlevin parametreleri ise kullanılabilir. | [basic.scope.param]/1.1 ve [dcl.fct.def.general]/1: parametrenin kapsamı işleyicileri de içeren fonksiyon tanımının sonuna uzanır; ömrü [expr.call]/6. N4861 [except.handle]/11 bunu açıkça söyler. | doğru |
 | 2d697228 | cümle | Bu yüzden kullanım alanı dardır: hatayı **dönüştürmek** veya günlüğe yazmak için uygundur, düzeltmek için değil. | [except.handle]/13'ün sonucu olan kullanım öğüdü; üyelere erişim kısıtı 6656f91d'de yazıldı. | uygun |
 | ea841e3a | atıf | Cilt I, Kısım 18.9 | 18-09 nesnenin hayata gelmemiş sayıldığını anlatıyor. | uygun |
+| a9e5f999 | atıf | Cilt II, Kısım 14.6 | 14.6 aynı tanımsız davranışı ve parametrenin kullanılabildiğini anlatıyor. | uygun |
 | 70269b65 | başlık | 13.5 Fonksiyon try blokları | function-try-block tanıtılmış, sözlükte. | uygun |
 
 ## 13.6 `std::nested_exception`

@@ -4,7 +4,7 @@ kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.3 `noexcept` ve geçersiz kılma"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 13.3 `noexcept` ve geçersiz kılma

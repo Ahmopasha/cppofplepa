@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.4 `std::exception_ptr`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 13.4 `std::exception_ptr`
@@ -34,10 +34,14 @@ if (tutulan)
 içinde çağrılır ve işlenmekte olan hatayı ya da onun bir kopyasını gösteren bir
 `std::exception_ptr` döndürür; hangisinin döndüğü belirtilmemiştir. İşlenmekte olan bir
 hata yoksa boş bir değer döndürür. `std::rethrow_exception` gösterilen hatayı ya da onun
-bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. Boş bir
-`std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız davranıştır.
-`std::make_exception_ptr` ise bir fabrika fonksiyonudur; elinizdeki hata nesnesinin
-kopyasını gösteren bir `std::exception_ptr` üretir.
+bir kopyasını yeniden gönderir; kopya yapılıp yapılmadığı belirtilmemiştir. Bu fonksiyon
+boş bir `std::exception_ptr` ile çağrılmamalıdır; bu ön koşulun ihlali tanımsız
+davranıştır. İki fonksiyonda da kopya gerekir ama yapılamazsa asıl hatanın yerini,
+kopyalama sırasında oluşan hata alır (örneğin bellek yetmezse `std::bad_alloc`);
+`std::current_exception`'da bu yeni hata da gösterilemiyorsa onun yerini
+`std::bad_exception` alır. `std::make_exception_ptr` ise bir fabrika fonksiyonudur
+(Kısım 14.9); elinizdeki hata nesnesinin kopyasını gösteren bir `std::exception_ptr`
+üretir.
 
 Asıl kullanım alanı **iş parçacıkları arasıdır.** Bir iş parçacığında oluşan hata diğerine
 kendiliğinden geçmez; `std::thread` ya da `std::jthread`'e verilen fonksiyondan

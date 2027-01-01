@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.1 Garanti seviyeleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 13.1 Garanti seviyeleri

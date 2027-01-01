@@ -4,7 +4,7 @@ kisim: "13 — İleri Hata Yönetimi"
 baslik: "13.2 `noexcept` belirteci ve operatörü"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 13.2 `noexcept` belirteci ve operatörü
@@ -34,8 +34,10 @@ void takas(T& a, T& b) noexcept(noexcept(a.swap(b)))
 **Operatör**, bir ifadenin hata gönderebilen bir ifade olup olmadığını derleme zamanında
 sorgular: ifade hata gönderebilen bir ifade değilse `true`, öyleyse `false` üretir. Cevap
 gövdelere bakılarak değil bildirimlere göre verilir: `noexcept` bildirilmemiş sıradan bir
-fonksiyonun çağrısı, fonksiyon gerçekte hiç hata göndermese de `false` verir. Operanddaki
-bir `throw` ifadesi de sonucu `false` yapar.
+fonksiyonun çağrısı, fonksiyon gerçekte hiç hata göndermese de `false` verir. Operandın
+kendisinin ya da bir alt ifadesinin bir `throw` ifadesi, çalışma zamanında denetlenen ve
+referansa dönüştüren bir `dynamic_cast` ya da çok biçimli bir sınıfın göstericisiyle
+yazılmış bir `typeid(*p)` olması da sonucu `false` yapar.
 
 <!-- kod-baglam
 void f() noexcept;
