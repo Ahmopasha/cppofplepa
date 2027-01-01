@@ -4,7 +4,7 @@ kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.3 Açık nesne parametresi"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.3 Açık nesne parametresi
@@ -38,10 +38,15 @@ public:
 };
 ```
 
-`Self`, nesnenin kategorisini ve `const`luğunu taşır; bu, Kısım 1.2'deki forwarding
-reference mekanizmasının üye fonksiyonlara uygulanmış hâlidir. Bu şablon Kısım 16.2'deki
-iki sürümle aynı şeyi yapmaz: `const` olmayan L-Value nesnede `const std::vector<int>&`
-yerine `std::vector<int>&` döndürür, yani `veri` değiştirilebilir. `const` olmayan R-Value
+`Self`, nesnenin kategorisini ve `const`luğunu taşır; bu, Kısım 1.2'deki *forwarding
+reference* mekanizmasının üye fonksiyonlara uygulanmış hâlidir. Nesne ifadesinin
+**türünü** de taşır: `al`, statik türü `Sarmal`'dan türeyen bir sınıf olan bir ifadeyle
+çağrılırsa `Self` türemiş sınıfa göre çıkarılır (L-Value nesnede türemiş sınıfa referans
+olarak) ve `self.veri` türemiş sınıfta aranır; orada da `veri` adlı bir eleman varsa
+`Sarmal`'ınki yerine o bulunur: erişilebiliyorsa o döndürülür, erişilemiyorsa (ör.
+`private` ise) çağrı sentaks hatası olur. Bu şablon Kısım 16.2'deki iki sürümle aynı şeyi
+yapmaz: `const` olmayan L-Value nesnede `const std::vector<int>&` yerine
+`std::vector<int>&` döndürür, yani `veri` değiştirilebilir. `const` olmayan R-Value
 nesnede `veri`'yi değer olarak değil `std::vector<int>&&` olarak döndürür (`const` R-Value
 nesnede `const std::vector<int>&&`). Dönen referans nesnenin `veri` elemanını gösterir;
 nesne geçiciyse `veri` de onunla birlikte ömrünü yitirir; `auto&& r = Sarmal{}.al();`

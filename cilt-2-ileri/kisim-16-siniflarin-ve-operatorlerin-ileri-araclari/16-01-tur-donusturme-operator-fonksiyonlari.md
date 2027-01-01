@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.1 Tür dönüştürme operatör fonksiyonları"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.1 Tür dönüştürme operatör fonksiyonları
@@ -25,7 +25,7 @@ double d = k;          // 0.5
 ```
 
 Yazımın üç özelliği vardır: geri dönüş türü **yazılmaz** (isimden anlaşılır), nesne
-parametresi dışında parametre almaz, ve `static` olamaz. Neredeyse her zaman `const`
+parametresi dışında parametre almaz ve `static` olamaz. Neredeyse her zaman `const`
 olmalıdır. C++23'ten itibaren nesne parametresi açıkça da yazılabilir (Kısım 16.3).
 
 Hedef tür bir referans da olabilir: `operator int&()` tanımlayan bir sınıfın nesnesiyle
@@ -61,7 +61,7 @@ double d = static_cast<double>(k);     // açık çağrı
 yerleşik `!`, `&&` ve `||` operatörlerinin operandlarında **açık çağrı olmadan** devreye
 girer. Bu konumlardaki ifade, `bool t(e);` bildirimindeki gibi doğrudan ilk değer
 verilerek `bool`'a dönüştürülür; buna **`bool`'a bağlamsal dönüşüm**
-*(contextual conversion to bool)* denir. Bu dönüşümde `explicit` bir dönüşüm fonksiyonu da
-kullanılabilir, ama yalnızca `bool`'a dönüştürüyorsa; `explicit operator double()` bu
-yoldan da devreye girmez. Akıllı göstericiler ve akım sınıfları bu mekanizmayı kullanır;
-`if (p)` ve `while (std::cin >> x)` böyle çalışır.
+*(contextual conversion to bool)* denir. Bu dönüşümde `explicit` bir tür dönüştürme
+operatör fonksiyonu da kullanılabilir, ama yalnızca `bool`'a dönüştürüyorsa;
+`explicit operator double()` bu yoldan da devreye girmez. Akıllı göstericiler ve akım
+sınıfları bu mekanizmayı kullanır; `if (p)` ve `while (std::cin >> x)` böyle çalışır.

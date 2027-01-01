@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.6 Bileşik türler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.6 Bileşik türler
@@ -34,18 +34,18 @@ kısmı ilk sırada yazılır hâle geldi:
 D d{{1, 2}, 3};       // A kısmı {1,2}, z ise 3
 ```
 
-C++20 bileşik türlere başlıca üç değişiklik getirdi (şablon argümanı çıkarımı için bkz.
-Kısım 14.4). İlki koşulu bu kez sıkılaştırdı: kullanıcının bildirdiği bir kurucu işlev,
-`= default` ya da `= delete` ile bildirilse bile, sınıfı bileşik tür olmaktan çıkarır hâle
-geldi (C++17'de yalnızca **kullanıcının sağladığı** *(user-provided)*, `explicit` ya da
-kalıtımla alınan kurucu işlev sınıfı bileşik tür olmaktan çıkarıyordu).
-**Belirteçli ilk değer verme** *(designated initializers)* eklendi:
+C++20 bileşik türlere başlıca üç değişiklik getirdi (şablon argümanı çıkarımı için
+bkz. Kısım 14.4). İlki koşulu bu kez sıkılaştırdı: kullanıcının bildirdiği bir kurucu
+işlev, `= default` ya da `= delete` ile bildirilse bile, sınıfı bileşik tür olmaktan
+çıkarır hâle geldi (C++17'de yalnızca kullanıcının sağladığı, `explicit` ya da kalıtımla
+alınan kurucu işlev sınıfı bileşik tür olmaktan çıkarıyordu). Belirteçli ilk değer verme
+(Kısım 14.14) eklendi:
 
 ```cpp
 struct Nokta { int x; int y; };
 Nokta n{.x = 3, .y = 5};      // C++20
 ```
 
-Belirteçler bildirim sırasına uymak zorundadır; C dilindeki karşılığı bu kısıtı taşımaz.
+Adlar bildirim sırasıyla yazılmak zorundadır; C dilindeki karşılığı bu kısıtı taşımaz.
 Üçüncü olarak bileşik türlere parantezle de ilk değer verilebilir oldu: `Nokta m(3, 5);`
 geçerlidir.

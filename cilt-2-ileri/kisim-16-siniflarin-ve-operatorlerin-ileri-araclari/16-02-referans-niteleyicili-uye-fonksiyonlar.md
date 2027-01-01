@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.2 Referans niteleyicili üye fonksiyonlar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.2 Referans niteleyicili üye fonksiyonlar
@@ -29,8 +29,11 @@ Myclass{}.func();       // R-Value nesne
 std::move(m).func();    // R-Value nesne
 ```
 
-Aynı imzanın hem niteleyicili hem niteleyicisiz sürümünü bir arada bildiremezsiniz;
-ya hepsi niteleyicili olur ya hiçbiri.
+Adı, parametreleri ve `const` nitelemesi aynı olan iki sürümden birini referans
+niteleyicili, ötekini referans niteleyicisiz bildiremezsiniz: `void func();` ile
+`void func() &;` bir arada sentaks hatasıdır. `const` nitelemesi farklıysa, örneğin
+`void func() const;` ile `void func() &&;`, C++23'ten itibaren ikisi bir arada
+bildirilebilir.
 
 Asıl kullanım yeri, içerideki kaynağı döndüren fonksiyonlardır. Nesne bir R-Value ise
 kaynağı kopyalamak yerine taşıyabilirsiniz:

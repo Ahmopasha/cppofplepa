@@ -4,7 +4,7 @@ kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.4 Üç yollu karşılaştırma"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.4 Üç yollu karşılaştırma
@@ -14,10 +14,10 @@ yazıp kalanını türetmenin yaygın olduğu söylenmişti. C++20 bu tekrarı t
 kaldırdı.
 
 ```cpp
-class Kesir {
-    int pay, payda;
+class Surum {
+    int ana, alt;
 public:
-    auto operator<=>(const Kesir&) const = default;
+    auto operator<=>(const Surum&) const = default;
 };
 ```
 
@@ -25,7 +25,8 @@ Bu tek satır, altı karşılaştırma operatörünü birden sağlar. Derleyici 
 sınıf alt nesnelerini, sonra `static` olmayan veri elemanlarını bildirim sırasına göre
 sırayla karşılaştırır.
 
-`<=>` operatörü `bool` değil, bir **sıralama kategorisi** *(comparison category)* döndürür:
+`<=>` operatörü `bool` değil, bir **sıralama kategorisi** *(comparison category)*
+döndürür:
 
 | Kategori | Anlamı |
 |---|---|
@@ -38,14 +39,26 @@ yeri değiştirilerek `0 < (b <=> a)` biçimi de aday olur. `operator<=>` burada
 **yeniden yazılmış aday** *(rewritten candidate)* olarak değerlendirilir. Aynı biçimde
 `a == b` için `b == a`, `a <=> b` için de `0 <=> (b <=> a)` ters çevrilmiş aday olur.
 Böylece `<=>` dört ilişkisel operatörü karşılar; `!=` ise `!(a == b)` ya da `!(b == a)`
-biçiminde `==` ile yeniden yazılır.
+biçiminde `==` ile yeniden yazılır. Bir istisnası vardır: `operator==` üyeyse üzerinde
+çağrılacağı nesnenin sınıfında (taban sınıfları dahil), değilse ait olduğu isim alanında
+`operator!=` adı da aranır. Arama, üye `operator==`'de `a == b` ve `b == a` sıralarının
+her biri için ilk operandın sınıfında ayrı yapılır; üye olmayanda aranan isim alanı iki
+sıra için de aynıdır. Arama ona karşılık gelen bir `operator!=` bulursa o `operator==`'den
+o sıra için yeniden yazılmış aday üretilmez. İki sırada da bulursa (üye olmayan
+`operator==`'de ya da iki operand aynı sınıftansa iki sıranın sonucu aynıdır) o
+`operator==`'den ne `a == b` için `b == a` ne de `!=` için `!(a == b)` ve `!(b == a)`
+adayları üretilir (Cilt I, Kısım 14.3). Sınıf içinde `friend` olarak bildirilmiş, isim
+alanında ayrıca bildirilmemiş bir `operator!=` bu aramada bulunmaz.
 
 `==` operatörü ayrıdır ve `<=>`'den türetilmez; eşitlik denetimi çoğu zaman sıralamadan
 ucuzdur. **Ancak `<=>` operatörü `= default` ile bildirilmişse ve sınıf üye ya da friend
 olarak hiçbir `operator==` bildirmemişse, derleyici `==` operatörünü de örtülü olarak
 bildirir.**
 
-Elle yazmak da mümkündür:
+Üye üye karşılaştırma her türe uymaz: `1/2` ile `2/4` eşdeğer kesirlerdir, ama elemanları
+farklıdır. Böyle bir türde, örneğin elemanları `int pay, payda;` olan bir `Kesir`
+sınıfında, `<=>` elle yazılır; aşağıda üye fonksiyon olarak verilmiştir. Eşdeğer kesirler
+elemanlarına bakılarak ayırt edilebildiği için dönüş türü `std::weak_ordering`'dir:
 
 <!-- kod-baglam
 struct Kesir {
@@ -54,7 +67,10 @@ struct Kesir {
 };
 -->
 ```cpp
-std::strong_ordering operator<=>(const Kesir& d) const
+/*
+* paydalar pozitif olmalı, iki çarpım da int'e sığmalı
+*/
+std::weak_ordering operator<=>(const Kesir& d) const
 {
     return pay * d.payda <=> d.pay * payda;
 }

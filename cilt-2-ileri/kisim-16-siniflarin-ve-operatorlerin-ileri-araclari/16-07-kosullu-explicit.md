@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "16 — Sınıfların ve Operatörlerin İleri Araçları"
 baslik: "16.7 Koşullu `explicit`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 16.7 Koşullu `explicit`
@@ -69,4 +69,4 @@ C++20'den önce aynı sonuç için biri `explicit` olan, öteki olmayan iki kuru
 yazılır, hangisinin aday olacağını SFINAE (Kısım 4.8) belirlerdi.
 
 Koşul, `explicit`'in yazılabildiği öteki yerlerde, yani tür dönüştürme operatör
-fonksiyonlarında (Kısım 16.1) ve deduction guide'larda (Kısım 4.7) da kullanılabilir.
+fonksiyonlarında (Kısım 16.1) ve *deduction guide*'larda (Kısım 4.7) da kullanılabilir.
