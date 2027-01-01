@@ -4,21 +4,23 @@ kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.8 Stateless lambda ve positive lambda"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 12.8 *Stateless lambda* ve *positive lambda*
 
-Yakalama listesi boş (`[]`) olan lambdaya *stateless lambda* denir. Belirleyici olan
+Yakalama listesi boş (`[]`) olan lambdaya **stateless lambda** denir. Belirleyici olan
 listenin boş olmasıdır: gövdesi hiçbir şey yakalamasa da `[=]` ya da `[&]` ile yazılan
 lambda bu gruba girmez. *Stateless lambda*, öbür lambdalarda bulunmayan üç özellik taşır:
-fonksiyon göstericisine dönüşür (Kısım 12.1), varsayılan olarak kurulabilir ve atanabilir.
+fonksiyon göstericisine dönüşür (`this` ile bildirilen parametresi yoksa; Kısım 12.1),
+varsayılan olarak kurulabilir ve atanabilir.
 
 ### *Positive lambda*
 
 Fonksiyon göstericisine dönüşüm, hedef tür yazıldığında kendiliğinden yapılır. Hedef türün
-yazılmadığı yerde lambda kapanış türünden bir nesne olarak kalır. Lambdanın önüne tekli
-`+` operatörü konursa dönüşüm orada da yapılır; bu yazıma *positive lambda* denir:
+yazılmadığı yerde lambda kapanış türünden bir nesne olarak kalır. Göstericiye dönüşebilen
+ve genelleştirilmemiş bir lambdanın önüne tekli `+` operatörü konursa dönüşüm orada da
+yapılır; bu yazıma **positive lambda** denir:
 
 ```cpp
 auto f = [](int x) { return x * 2; };      // f: kapanış türünden
@@ -107,7 +109,7 @@ void dene(int m)
 ### `decltype` içinde lambda
 
 C++20'den itibaren lambda ifadesi, `decltype` ve `sizeof` gibi değerlendirilmeyen
-operandlarda (Kısım 5.5) ve şablon argümanlarında da yazılabilir. Varsayılan olarak
+bağlamlarda (Kısım 5.5) ve şablon argümanlarında da yazılabilir. Varsayılan olarak
 kurulabilmeyle birleşince lambda, kullanılacağı türün içine yazılabilir:
 
 ```cpp
@@ -133,10 +135,10 @@ Bu ayrımı bilerek kullanan bir örnek ve başlık dosyalarındaki sonucu Kıs�
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Kapanış türünün varsayılan kurucu işlevi yoktu, kopyalayan atama
 > fonksiyonu da silinmişti. Ölçüt nesnesi elle verilirdi:
-> `std::set<int, decltype(buyuk)> s(buyuk);`. Lambda ifadesi değerlendirilmeyen operandda,
+> `std::set<int, decltype(buyuk)> s(buyuk);`. Lambda ifadesi değerlendirilmeyen bağlamda,
 > şablon argümanında, `using` ile yapılan tür eş ismi bildiriminde ve `typedef`
 > bildiriminde yazılamazdı.
-> **C++20 ile:** *Stateless lambda* varsayılan olarak kurulur ve atanır; lambda ifadesi
-> bu yerlerde de yazılabilir.
-> **Neden değişti:** Lambda, aynı işi yapan bir fonksiyon nesnesinin kullanıldığı yerlerde
-> kullanılabilsin diye (P0624R2, P0315R4).
+> **C++20 ile:** *Stateless lambda* varsayılan olarak kurulur ve atanır; lambda ifadesi bu
+> yerlerde de yazılabilir (P0315R4).
+> **Neden değişti:** Varsayılan olarak kurma ve atama, lambda aynı işi yapan bir fonksiyon
+> nesnesinin kullanıldığı yerlerde kullanılabilsin diye eklendi (P0624R2).

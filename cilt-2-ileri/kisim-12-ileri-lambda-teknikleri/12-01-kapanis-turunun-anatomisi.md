@@ -3,13 +3,14 @@ cilt: "II — İleri"
 kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.1 Kapanış türünün anatomisi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+kutular: ["Standart Notu — C++23"]
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 12.1 Kapanış türünün anatomisi
 
-Cilt I Kısım 24.1'de lambdanın derleyiciye isimsiz bir sınıf yazdırdığı söylenmişti.
-O sınıfa **kapanış türü** *(closure type)* denir ve yapısı şudur:
+Cilt I Kısım 24.1'de lambdanın derleyiciye isimsiz bir sınıf yazdırdığı söylenmişti. O
+sınıfa **kapanış türü** *(closure type)* denir. Şu lambdaya bakalım:
 
 ```cpp
 int a = 10;
@@ -39,22 +40,32 @@ tehlikesinin sebebi budur: değişken bir referans değilse ve ömrü bittikten 
 Yakalanan değişken bir referanssa ad, bağlı olduğu nesneyi gösterir; belirleyici olan o
 nesnenin ömrüdür.
 
-**`operator()` varsayılan olarak `const`'tur.** `mutable` yazılırsa (Kısım 12.2) ya da
-C++23'te parametre listesinde `this` ile bildirilen bir parametre varsa (Kısım 12.6)
-`const` değildir.
+**`operator()` varsayılan olarak `const`'tur.** `mutable` yazılırsa (Kısım 12.2) `const`
+değildir. C++23'te `const` olmadığı iki hâl daha vardır: parametre listesinde `this` ile
+bildirilen bir parametrenin bulunması (Kısım 12.6) ve lambdanın `static` ile bildirilmesi
+(`[](int x) static { return x * 2; }`). Sonuncusunda çağrı operatörü statik üye
+fonksiyondur; bu yüzden yakalama listesi boş olmalıdır; `static`, `mutable` ile ya da
+`this` ile bildirilen bir parametreyle birlikte de yazılamaz.
+
+> **Standart Notu — C++23**
+> **C++23 öncesi:** Lambdanın çağrı operatörü statik olamazdı.
+> **C++23 ile:** Yakalama listesi boş lambda `static` ile bildirilebilir.
+> **Neden değişti:** Çağrı operatörünün kullanmadığı nesne argümanının geçirilmesi
+> gerekmesin diye (P1169R4).
 
 **Her lambda ifadesinin kapanış türü ayrıdır.** İki lambda birebir aynı yazılmış olsa bile
 türleri farklıdır. Türün adı olmadığı için onu yazarak bildirim yapılamaz; kapanış
 nesnesini tutan değişken `auto` ile bildirilir ya da tür `decltype` ile alınır.
 
-Yakalama listesi boş bir lambda, aynı parametre ve dönüş türlerine sahip bir fonksiyon
-göstericisine örtülü olarak dönüşür:
+Yakalama listesi boş olan ve `this` ile bildirilen bir parametresi bulunmayan (Kısım 12.6)
+bir lambda, aynı parametre ve dönüş türlerine sahip bir fonksiyon göstericisine örtülü
+olarak dönüşür:
 
 ```cpp
 int (*fp)(int) = [](int x) { return x * 2; };     // yakalama listesi boş: geçerli
 ```
 
-Bu dönüşüm yakalama listesi boş genelleştirilmiş lambdalarda (Kısım 12.4) da vardır.
-Yakalama listesi doluysa, gövde hiçbir şey yakalamasa bile (`[=]` gibi), dönüşüm yoktur;
-veri taşıyabilen bir nesne fonksiyon göstericisine sığmaz. Yakalama listesi boş
-lambdaların öbür özellikleri Kısım 12.8'dedir.
+Bu dönüşüm aynı koşullarla genelleştirilmiş lambdalarda (Kısım 12.4) da vardır. Yakalama
+listesi doluysa, gövde hiçbir şey yakalamasa bile (`[=]` gibi), dönüşüm yoktur; veri
+taşıyabilen bir nesne fonksiyon göstericisine sığmaz. Yakalama listesi boş lambdaların
+öbür özellikleri Kısım 12.8'dedir.

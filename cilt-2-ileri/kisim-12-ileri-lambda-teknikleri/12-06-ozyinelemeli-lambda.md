@@ -4,7 +4,7 @@ kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.6 Özyinelemeli lambda"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 12.6 Özyinelemeli lambda
@@ -24,8 +24,8 @@ std::function<int(int)> fak = [&fak](int n) {
 };
 ```
 
-C++23'te `this` ile bildirilen bir parametre (bkz. Kısım 16.3), lambdaya kendisine
-doğrudan erişmenin yolunu verir:
+C++23'te `this` ile bildirilen bir parametre, yani açık nesne parametresi
+(bkz. Kısım 16.3), lambdaya kendisine doğrudan erişmenin yolunu verir:
 
 ```cpp
 auto fak = [](this auto&& self, int n) -> int {
@@ -39,7 +39,7 @@ hatası olur. Özyinelemesiz `return` deyimi önce gelirse (`if (n <= 1) return 
 türü ondan çıkarılır ve yazmak gerekmez.
 
 > **Standart Notu — C++23**
-> **C++23 öncesi:** **Açık nesne parametresi** *(explicit object parameter)* yoktur; lambda
-> kendisini doğrudan çağıramaz, yukarıdaki gibi dolaylı bir çözüm gerekir.
+> **C++23 öncesi:** Açık nesne parametresi yoktur; lambda kendisini doğrudan çağıramaz,
+> yukarıdaki gibi dolaylı bir çözüm gerekir.
 > **C++23 ile:** Lambda, `this` ile bildirilen açık nesne parametresi üzerinden kendisine
 > erişebilir (Kısım 16.3).

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "12 — İleri Lambda Teknikleri"
 baslik: "12.2 `mutable` ve çağrı operatörünün `const`luğu"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 12.2 `mutable` ve çağrı operatörünün `const`luğu
@@ -68,7 +68,9 @@ f();                         // a artık 11
 
 Yakalama listesi boş olmayan `mutable` bir lambda, `const` bir kapanış nesnesi üzerinden
 çağrılamaz; liste boş ve lambda genelleştirilmemişse çağrı, fonksiyon göstericisine
-dönüşüm (Kısım 12.1) üzerinden yapılabilir. Genelleştirilmiş lambdada bu yol yoktur, çünkü
-dönüşüm fonksiyonu bir şablondur. Durum taşıyan bir lambdayı algoritmalara geçirirken de
-dikkat edin: standart algoritmalar, aksi belirtilmedikçe fonksiyon nesnelerini serbestçe
-kopyalayabilir; kopyalanırsa her kopya kendi durumunu taşır.
+dönüşüm (Kısım 12.1) üzerinden yapılabilir. Genelleştirilmiş lambdada bu yola güvenmeyin:
+orada tür dönüştürme operatör fonksiyonu bir şablondur ve standart, çağrı sırasında böyle
+bir şablonun hesaba katılıp katılmadığını belirtmez. Durum taşıyan bir lambdayı
+algoritmalara geçirirken de dikkat edin: standart algoritmalar, aksi belirtilmedikçe
+fonksiyon nesnelerini serbestçe kopyalayabilir; kopyalanırsa her kopya kendi durumunu
+taşır.
