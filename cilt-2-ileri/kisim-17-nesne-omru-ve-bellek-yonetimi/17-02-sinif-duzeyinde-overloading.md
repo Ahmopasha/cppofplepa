@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.2 Sınıf düzeyinde overloading"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 17.2 Sınıf düzeyinde *overloading*
@@ -28,11 +28,13 @@ public:
 };
 ```
 
-Üç nokta önemlidir.
+Dört nokta önemlidir.
 
-**Bu fonksiyonlar örtülü olarak `static`'tir.** `static` yazmasanız da öyledirler;
-`operator new` nesne henüz yokken, `operator delete` ise nesne yok edildikten sonra
-çağrıldığı için `this` göstericileri olamaz.
+**Bu fonksiyonlar örtülü olarak `static`'tir.** `static` yazmasanız da öyledirler; `this`
+göstericileri yoktur. `operator new` nesne henüz yokken, `operator delete` ise kural
+olarak nesne yok edildikten sonra çağrılır. (C++20'nin `std::destroying_delete_t` alan
+`operator delete` biçimi bunun dışındadır: nesne yaşarken çağrılır ve onu kendisi yok
+eder; o da `static`'tir.)
 
 **İkisi eşleştirilmelidir.** Yalnızca `operator new`'u *overload* edip `operator delete`'i
 etmezseniz, hem `delete` ifadesi hem de kurucu işlev hata gönderdiğinde yapılan temizlik
@@ -41,6 +43,11 @@ eşleşmeyen ayırma ve bırakmadır; tanımsız davranıştır.
 
 **Dizi biçimleri ayrıdır.** `operator new[]` ve `operator delete[]` ayrıca *overload*
 edilmelidir.
+
+**Sınıftaki `operator new`, global `operator new` biçimlerinin hepsini gizler.**
+Yukarıdaki sınıfta `new (adres) Myclass` (Kısım 17.3) yazmak sentaks hatasıdır, çünkü
+adres alan biçim sınıfta bildirilmemiştir. Ya o biçim de sınıfta bildirilir ya da
+`::new (adres) Myclass` yazılır.
 
 Sınıf düzeyindeki `operator delete`, boyut bilgisini ikinci parametre olarak da alabilir:
 
@@ -54,9 +61,9 @@ public:
 static void operator delete(void* p, std::size_t n) noexcept;
 ```
 
-Sınıfta yalnızca bu biçim varsa `delete` ifadesi nesnenin boyutunu ona geçirir;
-ayırıcının boyutu ayrıca saklamasına gerek kalmaz. İki biçim birlikte bildirilirse
-boyutsuz olan seçilir.
+Sınıfta yalnızca bu biçim varsa `delete` ifadesi nesnenin boyutunu ona geçirir; boyutun
+ayrıca saklanmasına gerek kalmaz. İki biçim birlikte bildirilirse boyutsuz olan seçilir.
 
-Kullanım alanı, çok sayıda küçük nesne üreten sınıflarda havuz ayırıcı kurmaktır. Havuz
-ayırıcı bir kez büyük bir blok alıp onu aynı boyutlu parçalara böler.
+Kullanım alanı, çok sayıda küçük nesne üreten sınıflarda **havuz ayırıcı**
+*(pool allocator)* kurmaktır. Havuz ayırıcı bir kez büyük bir blok alıp onu aynı boyutlu
+parçalara böler.

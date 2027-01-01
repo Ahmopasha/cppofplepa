@@ -4,7 +4,7 @@ kisim: "17 — Nesne Ömrü ve Bellek Yönetimi"
 baslik: "17.9 Özel silici, kontrol bloğu ve `enable_shared_from_this`"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 17.9 Özel silici, kontrol bloğu ve `enable_shared_from_this`
@@ -14,10 +14,11 @@ bırakılmıştı. Üçü de akıllı göstericinin nesnenin ömrünü nasıl bi
 
 ### Özel silici
 
-Akıllı gösterici, sahip olduğu nesnenin ömrünü varsayılan olarak `delete` ile bitirir.
-Kaynak `delete` ile geri verilmiyorsa, örneğin bir C kütüphanesinin açma–kapama fonksiyon
-çiftiyle yönetiliyorsa, bu iş bir **özel silici** *(custom deleter)* ile yapılır:
-göstericiyi alıp kaynağı geri veren bir çağrılabilir.
+Akıllı gösterici, sahip olduğu nesnenin ömrünü varsayılan olarak `delete`, dizi
+biçimlerinde (`std::unique_ptr<T[]>` gibi) `delete[]` ile bitirir. Kaynak bu yollardan
+biriyle geri verilmiyorsa, örneğin bir C kütüphanesinin açma–kapama fonksiyon çiftiyle
+yönetiliyorsa, bu iş bir **özel silici** *(custom deleter)* ile yapılır: göstericiyi alıp
+kaynağı geri veren bir çağrılabilir.
 
 `std::unique_ptr`'da silici **türün parçasıdır**; silicinin türü ikinci şablon
 parametresidir. Varsayılanı `std::default_delete<T>`'dir.
@@ -62,10 +63,10 @@ kurucu işleve argüman olarak verilir:
 std::shared_ptr<std::FILE> dosya{std::fopen("veri.txt", "r"), DosyaKapat{}};
 ```
 
-Silici, aşağıda anlatılan kontrol bloğunda saklanır. Bu yüzden silicileri farklı iki
-`std::shared_ptr<std::FILE>` aynı türdendir ve aynı kapta tutulabilir; silicinin türü type
-erasure ile gizlenir (bkz. Kısım 14.3). `std::make_shared` özel silici kabul etmez; silici
-gerekiyorsa `std::shared_ptr` doğrudan kurulur.
+Bu yüzden silicileri farklı iki `std::shared_ptr<std::FILE>` aynı türdendir ve aynı kapta
+tutulabilir; silicinin türü *type erasure* ile gizlenir (bkz. Kısım 14.3). Yaygın
+gerçeklemelerde silici, aşağıda anlatılan kontrol bloğunda saklanır. `std::make_shared`
+özel silici kabul etmez; silici gerekiyorsa `std::shared_ptr` doğrudan kurulur.
 
 Örneklerdeki `if (f)` denetimi `std::shared_ptr` için gereklidir. `std::unique_ptr` boş
 bir göstericiyi siliciye vermez; `std::shared_ptr` ise silicisini boş gösterici için de
@@ -79,19 +80,19 @@ Cilt I Kısım 25.3'te, `std::shared_ptr`'ın sayacı ve öteki yönetim bilgile
 yapıya kontrol bloğu dendiği ve standardın bu bilgilerin nerede tutulacağını belirtmediği
 söylenmişti. Standart davranışı belirler: sahipliği kaç `std::shared_ptr`'ın paylaştığı
 `use_count` ile sorulabilir, son sahip yok olunca silici çağrılır (göstericiden silici
-verilmeden kurulmuşsa `delete`; `std::make_shared`'de nesne yok edilir), bir
-`std::weak_ptr` ise sahipliğin sona erip ermediğini `expired()` ile sorabilir (Cilt I
-Kısım 25.4). Bu yüzden yaygın gerçeklemelerde blokta iki sayaç bulunur: bu sahipliği
-paylaşan `std::shared_ptr`'ların ve onu gözleyen `std::weak_ptr`'ların sayısı.
-Göstericiden kurulan bir `std::shared_ptr`'da silinecek gösterici ve (verilmişse) silici
-de bu blokta tutulur; `std::make_shared` ise nesneyi genellikle kontrol bloğuyla aynı
-bellek ayırmasında kurar (aşağıya bakın). Son sahip yok olduktan sonra kontrol bloğu,
-son `std::weak_ptr` da yok olana kadar yaşar.
+verilmeden kurulmuşsa `delete`, dizi biçiminde (C++17'den itibaren) `delete[]`;
+`std::make_shared`'de nesne yok edilir), bir `std::weak_ptr` (Cilt I Kısım 25.4) ise
+sahipliğin sona erip ermediğini `expired()` ile sorabilir. Bu yüzden yaygın
+gerçeklemelerde blokta iki sayaç bulunur: bu sahipliği paylaşan `std::shared_ptr`'ların ve
+onu gözleyen `std::weak_ptr`'ların sayısı. Göstericiden kurulan bir `std::shared_ptr`'da
+silinecek gösterici ve (verilmişse) silici de bu blokta tutulur; `std::make_shared` ise
+nesneyi genellikle kontrol bloğuyla aynı bellek ayırmasında kurar (aşağıya bakın). Son
+sahip yok olduktan sonra kontrol bloğu, son `std::weak_ptr` da yok olana kadar yaşar.
 
-Yalnızca gösterici alan kurucu, verilen göstericiyi statik türüyle sahiplenir ve son
-sahip yok olurken `delete` bu gösterici üzerinden yapılır. Bu yüzden
+Yalnızca gösterici alan kurucu işlev, verilen göstericiyi statik türüyle sahiplenir ve son
+sahip yok olurken silme bu gösterici üzerinden yapılır. Bu yüzden
 `std::shared_ptr<Base> p{new Derived}`, `Base`'in sonlandırıcı işlevi sanal olmasa da
-nesneyi `Derived` olarak yok eder. Kurucuya önceden `Base*`'a dönüştürülmüş bir adres
+nesneyi `Derived` olarak yok eder. Kurucu işleve önceden `Base*`'a dönüştürülmüş bir adres
 verilirse silme `Base*` üzerinden yapılır. `std::unique_ptr<Derived>`'dan
 `std::unique_ptr<Base>`'e dönüşümde de silici `std::default_delete<Base>` olur; dönüşüm
 derlenir, ama `Base`'in sonlandırıcı işlevi sanal değilse nesnenin `Base*` üzerinden
@@ -122,8 +123,8 @@ ve çifte yıkıma yol açar.
 
 Çözüm, sınıfı `std::enable_shared_from_this`'ten türetmektir. Taban sınıf şablonuna
 türemiş sınıfın kendisi argüman olarak verilir; bu, Kısım 6.13'teki CRTP kalıbıdır. Taban,
-`std::shared_ptr` kurucusunun erişebileceği ve belirsiz olmayan bir taban olmalıdır; bu
-yüzden kalıtım `public` olmalıdır.
+`std::shared_ptr`'ın kurucu işlevinin erişebileceği ve çift anlamlı olmayan bir taban
+olmalıdır; bu yüzden kalıtım `public` olmalıdır.
 
 ```cpp
 class Gorev : public std::enable_shared_from_this<Gorev> {
@@ -143,14 +144,14 @@ Mekanizma şudur: taban sınıf, nesneyi gözleyen bir `std::weak_ptr` tutar. Ne
 olan ilk `std::shared_ptr` kurulurken bu `std::weak_ptr` doldurulur; `shared_from_this`
 ondan yeni bir `std::shared_ptr` üretir. Bu yüzden **`shared_from_this` yalnızca nesne
 zaten bir `std::shared_ptr` tarafından sahiplenilmişse çağrılabilir.** Sahiplenilmemiş bir
-nesnede (örneğin yığında ya da `new` ile oluşturulup henüz bir `std::shared_ptr`'a
+nesnede (örneğin otomatik ömürlü ya da `new` ile oluşturulup henüz bir `std::shared_ptr`'a
 verilmemiş) ya da kurucu işlevin içinde çağrılırsa `std::bad_weak_ptr` gönderilir. Hata
 göndermeden denetlemek için C++17 ile gelen `weak_from_this` kullanılır; nesnenin sahibi
 yoksa döndürdüğü `std::weak_ptr`'ın `expired()` sonucu `true` olur (hiç sahiplenilmemiş
 nesnede bu `std::weak_ptr` boştur), bu yüzden denetim `expired()` ya da `lock()` ile
-yapılır. `class` bildiriminde `public` unutulursa kod yine derlenir, ama `std::shared_ptr`
-kurucusu tabanı göremediği için `std::weak_ptr` doldurulmaz ve `shared_from_this`
-C++17'den itibaren çalışma zamanında `std::bad_weak_ptr` gönderir.
+yapılır. `class` bildiriminde `public` unutulursa kod yine derlenir, ama
+`std::shared_ptr`'ın kurucu işlevi tabanı göremediği için `std::weak_ptr` doldurulmaz ve
+`shared_from_this` C++17'den itibaren çalışma zamanında `std::bad_weak_ptr` gönderir.
 
 > **Standart Notu — C++17**
 > **C++17 öncesi:** Sahiplenilmemiş bir nesnede `shared_from_this` çağırmak tanımsız
