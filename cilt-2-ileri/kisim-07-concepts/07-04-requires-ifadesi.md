@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "7 — Concepts"
 baslik: "7.4 `requires` ifadesi"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 7.4 `requires` ifadesi
@@ -20,12 +20,17 @@ concept Toplanabilir = requires(T a, T b) {
 ```
 
 Parantez içindeki değişkenler gerçek değildir; yalnızca gövdedeki ifadeleri yazabilmek
-için vardır. Gövdedeki ifadeler **çalıştırılmaz**, yalnızca geçerli olup olmadıklarına
-bakılır.
+için vardır. Gövdedeki ifadeler **çalıştırılmaz**; yalnızca gövdede yazılan koşulların
+sağlanıp sağlanmadığına bakılır. Koşullardan biri sağlanmıyorsa, örneğin bir ifade
+geçersizse, `requires` ifadesinin değeri `false` olur. Geçersiz bir ifade ya da tür, ancak
+geçersizlik şablon argümanları yerine konurken doğrudan bağlamda (Kısım 4.8) ortaya
+çıkıyorsa `false` verir; şablon dışında yazılmışsa sentaks hatasıdır. Hiçbir argümanla
+geçerli olamayacak biçimde yazılmışsa da program hatalıdır, ama derleyici bunu bildirmek
+zorunda değildir.
 
-Dört tür gereklilik yazılabilir.
+Dört tür **gereklilik** *(requirement)* yazılabilir.
 
-**Basit gereklilik.** İfade geçerli olmalıdır.
+**Basit gereklilik** *(simple requirement)*. İfade geçerli olmalıdır.
 
 <!-- kod-baglam
 template<typename T>
@@ -36,7 +41,7 @@ concept Ornek =
 requires(T a) { a.func(); };
 ```
 
-**Tür gerekliliği.** Belirtilen tür var olmalıdır.
+**Tür gerekliliği** *(type requirement)*. Belirtilen tür var olmalıdır.
 
 <!-- kod-baglam
 template<typename T>
@@ -47,10 +52,10 @@ concept Ornek =
 requires { typename T::value_type; };
 ```
 
-**Bileşik gereklilik.** İfade geçerli olmalıdır; `->` yazılmışsa ifadenin
-`decltype((ifade))` türü (Kısım 1.1.4; ifade sol değerse bu bir referans türüdür) `->`
-sağındaki kavramı, bu tür ilk argüman olarak eklenmiş hâliyle sağlamalı, `noexcept`
-yazılmışsa ifade hata gönderebilecek bir ifade olmamalıdır.
+**Bileşik gereklilik** *(compound requirement)*. İfade geçerli olmalıdır; `->` yazılmışsa
+ifadenin `decltype((ifade))` türü (Kısım 1.1.4; ifade PR-Value değilse bu bir referans
+türüdür) `->` sağındaki kavramı, bu tür ilk argüman olarak eklenmiş hâliyle sağlamalı,
+`noexcept` yazılmışsa ifade hata gönderebilecek bir ifade olmamalıdır.
 
 <!-- kod-baglam
 template<typename T>
@@ -66,7 +71,7 @@ requires(T a) {
 
 Süslü parantez zorunludur ve `->` sağındaki, bir türü değil bir **kavramı** belirtir.
 
-**İç içe gereklilik.** Başka bir kısıtın sağlanmasını ister.
+**İç içe gereklilik** *(nested requirement)*. Başka bir kısıtın sağlanmasını ister.
 
 <!-- kod-baglam
 template<typename T>

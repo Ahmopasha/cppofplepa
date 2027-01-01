@@ -9,6 +9,6 @@ son_kontrol: "2026-10 (C++23)"
 ---
 
 Kalıtımda, bir türün hangi işlemleri desteklemesi gerektiği taban sınıfın arayüzünde
-yazılıdır. Şablonlarda böyle yazılı bir arayüz yoktu; şablonun bir türden ne beklediği
-ancak gövdesinden anlaşılırdı. C++20'nin kavramları bu beklentiyi şablonun bildirimine
-taşır.
+yazılıdır. Şablonlarda böyle bir arayüzü doğrudan yazmanın yolu yoktu; şablonun bir türden
+ne beklediği çoğu zaman ancak gövdesinden anlaşılırdı. C++20'nin kavramları bu beklentiyi
+şablonun bildirimine taşır.

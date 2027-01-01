@@ -4,7 +4,7 @@ kisim: "7 — Concepts"
 baslik: "7.8 SFINAE'nin yerini alması"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 7.8 SFINAE'nin yerini alması
@@ -15,8 +15,8 @@ kılar.
 | İhtiyaç | C++20 öncesi | C++20 |
 |---|---|---|
 | Türü kısıtlamak | `std::enable_if_t` ile ek parametre | `requires` cümlesi |
-| *Overload* seçmek | Tag dispatching | Kısıt sıralaması |
-| Derleme zamanı dallanma | `std::enable_if` ile ikiz fonksiyon | `if constexpr` (Kısım 5.4) |
+| *Overload* seçmek | *Tag dispatching* | Kısıt sıralaması |
+| Derleme zamanı dallanma | `std::enable_if` ile ikiz fonksiyon (C++17 öncesi) | `if constexpr` (C++17'den beri; Kısım 5.4) |
 | Kısıt ihlalini bildirmek | `static_assert` | Kavramın kendisi |
 
 SFINAE hâlâ dilde vardır ve mevcut kodda karşınıza çıkacaktır; ama yeni kod yazarken
