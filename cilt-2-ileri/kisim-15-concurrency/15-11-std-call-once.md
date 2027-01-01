@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.11 `std::call_once`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.11 `std::call_once`
@@ -34,7 +34,7 @@ varsa sonraki argümanlar ona geçirilir.
 `oku`'yu birçok iş parçacığı aynı anda çağırabilir. Biri `kur`'u çalıştırırken ötekiler
 `std::call_once` içinde onun bitmesini bekler; iş yapıldıktan sonraki çağrılar `kur`'u
 çalıştırmadan döner. Hepsi `kur`'un yazdığını görür; bu yazma ile `*deger`'i okumak
-arasında data race yoktur.
+arasında *data race* yoktur.
 
 **"Bir kez" bayrağa bağlıdır, fonksiyona değil.** Aynı bayrakla farklı fonksiyonlar
 verilirse, hata gönderilmedikçe yalnızca biri çalışır:

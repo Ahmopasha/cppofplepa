@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.2 İş parçacığı yönetimi"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.2 İş parçacığı yönetimi
@@ -16,6 +16,7 @@ girdiğinde `join` çağrısına hiç gelinmez.
 C++20 bunu çözen bir tür ekledi:
 
 ```cpp
+#include <stop_token>
 #include <thread>
 
 void is(std::stop_token st)
@@ -32,10 +33,10 @@ int main()
 
 `std::jthread`, sonlandırıcı işlevinde otomatik olarak `join` eder; RAII'yi iş parçacığı
 yönetimine uygular. Ayrıca **iptal desteği** getirir: `std::stop_token` üzerinden iş
-parçacığına durma isteği iletilir. İstek, sonlandırıcı işlevi beklemeden
-`t.request_stop()` ile de gönderilebilir.
+parçacığına **durma isteği** *(stop request)* iletilir. İstek, sonlandırıcı işlevi
+beklemeden `t.request_stop()` ile de gönderilebilir.
 
-> Yeni kodda `std::jthread` kullanın. `std::thread`, ancak iptal ve otomatik birleşme
+> Yeni kodda `std::jthread` kullanın. `std::thread`, ancak iptal ve otomatik `join`
 > istemediğiniz özel durumlarda gerekir.
 
 ### Argüman geçirmek
@@ -125,8 +126,8 @@ sayısını döndürür. Değer yalnızca bir ipucudur ve belirlenemiyorsa 0 ola
 
 ### Karışmayan çıktı
 
-Birden çok iş parçacığının aynı anda `std::cout`'a yazması varsayılan durumda data race
-oluşturmaz, ama yazılan karakterler birbirine karışabilir. Data race güvencesi,
+Birden çok iş parçacığının aynı anda `std::cout`'a yazması varsayılan durumda *data race*
+oluşturmaz, ama yazılan karakterler birbirine karışabilir. *Data race* güvencesi,
 `std::ios_base::sync_with_stdio(false)` çağrıldıktan sonra geçerli değildir. C++20'de
 gelen `std::osyncstream` (`<syncstream>`) kendisine yazılanları biriktirir ve yok
 edilirken hedef akıma tek parça hâlinde aktarır:

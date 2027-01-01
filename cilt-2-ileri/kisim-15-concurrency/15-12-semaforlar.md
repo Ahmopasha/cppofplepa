@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.12 Semaforlar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.12 Semaforlar
@@ -96,7 +96,7 @@ int main()
 ```
 
 `release()`'ten önce yazılanları, onun verdiği izni alan iş parçacığı görür; `veri`
-üzerinde data race yoktur. `hazirla` önce davranırsa haber kaybolmaz: sayaç bir olur ve
+üzerinde *data race* yoktur. `hazirla` önce davranırsa haber kaybolmaz: sayaç bir olur ve
 `acquire()` beklemeden döner. `std::condition_variable` ise bildirimi saklamaz; bu yüzden
 yanında bir koşul ve bir `std::mutex` gerekir (Kısım 15.4). Her `release()` tek bir
 `acquire()`'ı geçirir. İkili semaforda önceki haber alınmadan yeniden `release()`

@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.8 Atomik işlemler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.8 Atomik işlemler
 
-Cilt I Kısım 27.2'de anlatılan data race'ten kaçınmanın kilitsiz yoludur. Atomik bir
-işlem bölünemez; yarım görülemez.
+Cilt I Kısım 27.2'de anlatılan *data race*'ten `std::mutex` kullanmadan kaçınmanın
+yollarından biridir. Atomik bir işlem bölünemez; yarım görülemez.
 
 ```cpp
 #include <atomic>
@@ -26,13 +26,14 @@ void artir() { ++sayac; }        // kilit gerekmez
 olup olmadığını bildirir. `is_always_lock_free` (C++17) ise türün işlemlerinin her zaman
 kilitsiz olup olmadığını derleme zamanında bildirir; değeri `true` ise `is_lock_free()` de
 `true` döner. Kilitsiz olmayan işlemler bloklayabilir. İşlemleri kilitsiz olmayan bir
-atomik tür de data race'i önler; standart performans hakkında bir şey söylemez.
+atomik tür de *data race*'i önler; standart performans hakkında bir şey söylemez.
 
 C++20'ye kadar **her zaman kilitsiz olma garantisi veren** tek tür `std::atomic_flag`'ti.
-C++20'den beri **barındırılan** *(hosted)* gerçeklemelerde `std::atomic_signed_lock_free`
-ve `std::atomic_unsigned_lock_free` tür eş adları da her zaman kilitsizdir.
-`std::atomic_flag`'in işlemleri `test_and_set` ve `clear`'dı; C++20 `test`, `wait`,
-`notify_one` ve `notify_all`'ı ekledi. İlkel bir kilit kurmaya yeter.
+C++20'den beri **barındırılan** *(hosted)*, yani standart kütüphanenin tamamını sunan
+gerçeklemelerde `std::atomic_signed_lock_free` ve `std::atomic_unsigned_lock_free` tür eş
+isimleri de her zaman kilitsizdir. `std::atomic_flag`'in işlemleri `test_and_set` ve
+`clear`'dı; C++20 `test`, `wait`, `notify_one` ve `notify_all`'ı ekledi. İlkel bir kilit
+kurmaya yeter.
 
 ### Bellek sıralaması
 
@@ -43,7 +44,7 @@ operatör biçimleri (`=`, `++`, `T`'ye dönüşüm) her zaman varsayılanı kul
 | Sıralama | Ne garantiler |
 |---|---|
 | `std::memory_order::seq_cst` | Bütün `std::memory_order::seq_cst` işlemleri için tek bir toplam sıra; en güçlü |
-| `std::memory_order::acquire` / `std::memory_order::release` / `std::memory_order::acq_rel` | `std::memory_order::release` işlemiyle, onun yazdığı değeri okuyan `std::memory_order::acquire` işlemi arasında sıralama (*synchronizes-with*, Kısım 15.1); `std::memory_order::acq_rel` okuyup yazan işlemlerde ikisini birden yapar; yaygın ve yeterli |
+| `std::memory_order::acquire` / `std::memory_order::release` / `std::memory_order::acq_rel` | `std::memory_order::release` işlemiyle, onun yazdığı değeri okuyan `std::memory_order::acquire` işlemi arasında sıralama (*synchronizes-with*, Kısım 15.1); `std::memory_order::acq_rel` okuyup yazan işlemlerde ikisini birden yapar. Eşleşen yazma ve okuma için yeterlidir; farklı atomik nesnelerdeki işlemler arasında tek bir toplam sıra kurmaz |
 | `std::memory_order::relaxed` | Yalnızca atomiklik; başka verilere sıralama getirmez, ama aynı atomik nesne üzerindeki değişikliklerin tek bir sırası yine vardır |
 
 Altıncı değer `std::memory_order::consume`'dur; standart bir notta onun yerine
@@ -61,7 +62,7 @@ kilit kurulumunda `std::memory_order::acquire`/`std::memory_order::release` gere
 Aynı kaynağı paylaşan ayrı `std::shared_ptr` nesneleri, farklı iş parçacıklarında
 senkronizasyonsuz kopyalanabilir, atanabilir ve yok edilebilir.
 **Aynı `std::shared_ptr` nesnesine** bir iş parçacığı yazarken bir başkası erişiyorsa
-data race oluşur. C++20'de `std::shared_ptr` ve `std::weak_ptr` için gelen `std::atomic`
+*data race* oluşur. C++20'de `std::shared_ptr` ve `std::weak_ptr` için gelen `std::atomic`
 özelleştirmeleri (`<memory>`) bunu önler:
 
 ```cpp

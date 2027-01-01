@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.9 Paralel algoritmalar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.9 Paralel algoritmalar
@@ -20,9 +20,11 @@ std::sort(std::execution::par, v.begin(), v.end());
 
 Standart dört ilke tanımlar: `std::execution::seq` (sıralı), `std::execution::par`
 (paralel), `std::execution::par_unseq` (paralel ve vektörleşmiş), `std::execution::unseq`
-(yalnızca vektörleşmiş, C++20). `std::execution::seq` dışındaki ilkeler birer izindir,
-zorunluluk değildir: `std::execution::par` paralel yürütmeye izin verir, ama gerçekleme
-işi çağıran iş parçacığında da yapabilir.
+(yalnızca vektörleşmiş, C++20). **Vektörleşme** *(vectorization)*, tek iş parçacığının
+birden çok veri öğesi üzerinde birlikte çalışan komutlar kullanmasıdır.
+`std::execution::seq` dışındaki ilkeler birer izindir, zorunluluk değildir:
+`std::execution::par` paralel yürütmeye izin verir, ama gerçekleme işi çağıran iş
+parçacığında da yapabilir.
 
 Kullanım koşulları katıdır. Geçirdiğiniz çağrılabilir nesneler **data race üretmemeli**.
 `std::execution::par_unseq` ve `std::execution::unseq` durumunda kilit almak gibi

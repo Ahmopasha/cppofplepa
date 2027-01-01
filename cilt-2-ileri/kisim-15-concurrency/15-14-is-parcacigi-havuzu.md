@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.14 İş parçacığı havuzu"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.14 İş parçacığı havuzu
@@ -78,7 +78,7 @@ int main()
 ```
 
 Her görev `kare`'nin ayrı bir öğesine yazdığı ve `main`'in `kare`'yi okuması `get`
-çağrıları sayesinde görevlerden sonraya sıralandığı için data race yoktur. Görevlerin
+çağrıları sayesinde görevlerden sonraya sıralandığı için *data race* yoktur. Görevlerin
 referansla kullandığı nesneler havuzdan önce tanımlanmalıdır (Kısım 15.2).
 `hardware_concurrency()` 0 döndürebildiğinden (Kısım 15.2) ve iş parçacığı olmayan
 havuzda görevler hiç çalışmayacağından en az bir iş parçacığı istenir.
@@ -105,4 +105,4 @@ görevin hatası fark edilmeden kaybolur.
 
 Bir görev, aynı havuza eklediği başka bir görevin bitmesini beklememelidir. Bütün iş
 parçacıkları böyle beklerse kuyruktaki görevleri çalıştıracak iş parçacığı kalmaz:
-deadlock (Kısım 15.3) oluşur.
+*deadlock* (Kısım 15.3) oluşur.

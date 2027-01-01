@@ -8,7 +8,7 @@ kaynak: "derleyen"
 son_kontrol: "2026-10 (C++23)"
 ---
 
-Kısım 14.2'deki Thread-Safe Interface deyimi, bir sınıfın kendi kilidini nasıl
+Kısım 14.2'deki *Thread-Safe Interface* deyimi, bir sınıfın kendi kilidini nasıl
 yöneteceğini göstermişti. Bu bölüm *concurrency*'yi bütünüyle ele alıyor: iş
 parçacıklarının birbirinin yazdığını ne zaman gördüğünü belirleyen bellek modelinden
 kilitlere, iş parçacıkları arası iletişime ve atomik işlemlere kadar.

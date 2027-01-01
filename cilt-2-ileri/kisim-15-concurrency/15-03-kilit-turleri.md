@@ -4,7 +4,7 @@ kisim: "15 — Concurrency"
 baslik: "15.3 Kilit türleri"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.3 Kilit türleri
@@ -36,8 +36,8 @@ Kilit sarmalayıcıları da dörde ayrılır:
 |---|---|
 | `std::lock_guard` | En basit; taşınamaz, ertelenemez |
 | `std::unique_lock` | Taşınabilir, ertelenebilir, `std::condition_variable` ile çalışır |
-| `std::scoped_lock` | **Birden fazla** kilidi deadlock'a yol açmadan alır (C++17) |
-| `std::shared_lock` | `std::shared_mutex` ile paylaşımlı erişim (C++14) |
+| `std::scoped_lock` | **Birden fazla** kilidi *deadlock*'a yol açmadan alır (C++17) |
+| `std::shared_lock` | Paylaşımlı erişim (C++14); paylaşımlı kilitlenebilen türlerle çalışır, ör. `std::shared_timed_mutex` (C++14) ve `std::shared_mutex` (C++17) |
 
 ### Deadlock
 
@@ -80,7 +80,7 @@ std::scoped_lock kilit{m, diger.m};         // yazılma sırası fark etmez
 
 `std::scoped_lock` birden çok kilidi `std::lock` fonksiyonuyla alır. Standart,
 `std::lock`'un kilitleri hangi sırayla deneyeceğini belirtmez, ama bu denemelerin
-deadlock'a yol açmayacağını garanti eder. Garanti, **aynı çağrıda alınan kilitler**
+*deadlock*'a yol açmayacağını garanti eder. Garanti, **aynı çağrıda alınan kilitler**
 içindir. İş parçacığı başka bir kilidi zaten tutuyorken yenisini alıyorsa ters sıra sorunu
 geri gelebilir; bu durumda kilitler programın her yerinde aynı sırayla alınmalıdır. Aynı
 `std::mutex`'i listeye iki kez yazmak ise tanımsız davranıştır; `this == &diger` denetimi
@@ -113,7 +113,7 @@ void sonra_al()
 > `std::adopt_lock` ile ayrı bir `std::lock_guard` kurulurdu.
 > **C++17 ile:** `std::scoped_lock kilit{m1, m2};` ikisini birden yapar.
 > **Neden değişti:** İki adımlı yazım, tek kilitli duruma göre daha karmaşıktı; bu
-> yüzden kodda sık sık deadlock'a açık biçimde ayrı ayrı alınan kilitlere ya da hata
+> yüzden kodda sık sık *deadlock*'a açık biçimde ayrı ayrı alınan kilitlere ya da hata
 > gönderildiğinde kilidi bırakmayan elle `unlock` çağrılarına rastlanıyordu (P0156R2).
 
 > **C++17'den itibaren `std::lock_guard` yerine `std::scoped_lock` kullanın.** Tek kilitle
@@ -125,7 +125,7 @@ void sonra_al()
 
 **Livelock**'ta iş parçacıkları bloklanmaz, ama sürekli birbirlerine yer verdikleri için
 hiçbiri işini yapamaz. Dar bir koridorda karşılaşan iki kişinin hep aynı yana çekilmesi
-gibidir. Çoğu zaman deadlock'tan kaçınmak için elle yazılan "alamazsan bırak, yeniden
+gibidir. Çoğu zaman *deadlock*'tan kaçınmak için elle yazılan "alamazsan bırak, yeniden
 dene" döngüsünden doğar:
 
 ```cpp
@@ -152,17 +152,17 @@ bilinemez; bu arada iki iş parçacığı da işlemciyi boşuna çalıştırır.
 Kesin çözüm, kilitleri her yerde aynı sırayla almaktır: iş parçacıklarından biri ötekini
 bekler, geri çekilmek ve yeniden denemek gerekmez. Sıra, `calis`'teki gibi çağıranlara
 bağlıysa ve iki kilit aynı yerde alınıyorsa, elle döngü yazmak yerine önceki başlıktaki
-`std::scoped_lock` kullanılır; standart onun deadlock'a yol açmayacağını güvence altına
-alır. Bu güvence yalnızca deadlock içindir; kilitlerin hangi yöntemle alınacağı
+`std::scoped_lock` kullanılır; standart onun *deadlock*'a yol açmayacağını güvence altına
+alır. Bu güvence yalnızca *deadlock* içindir; kilitlerin hangi yöntemle alınacağı
 standartta belirtilmemiştir. Bir kilit alınamadığında yeniden denemek zorunluysa
-denemelerin arasına rastgele uzunlukta bir bekleme koymak livelock olasılığını azaltır,
+denemelerin arasına rastgele uzunlukta bir bekleme koymak *livelock* olasılığını azaltır,
 ama sıfırlamaz; bekleme, ilk kilit bırakıldıktan sonra, yani `k1`'in kapsamı dışında
 yapılmalıdır.
 
 ### `std::recursive_mutex`
 
 Bir iş parçacığının zaten tuttuğu `std::mutex`'i yeniden almaya çalışması tanımsız
-davranıştır (Cilt I, Kısım 27.3); standardın bir notu, programın böyle deadlock'a
+davranıştır (Cilt I, Kısım 27.3); standardın bir notu, programın böyle *deadlock*'a
 girebileceğini belirtir. Bu genellikle, kilidi alan bir üye fonksiyon kilidi alan başka
 bir üye fonksiyonu çağırdığında olur. `std::recursive_mutex`, kilidi tutan iş parçacığının
 onu yeniden almasına izin verir:

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.13 `thread_local`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.13 `thread_local`
@@ -45,10 +45,11 @@ int main()
 `static` veri elemanlarına uygulanabilir. Yerel değişkende `static` örtülüdür:
 `thread_local int z` ile `static thread_local int z` aynı anlama gelir.
 
-Yerel bir `thread_local` değişken, her iş parçacığında akış bildirime ilk geldiğinde
-hayata gelir. Blok dışındakiler iş parçacığı başlarken hayata gelir; gerçekleme bunu, o
-iş parçacığındaki ilk kullanıma kadar erteleyebilir. Hayata gelen nesne, iş parçacığı
-biterken yok edilir:
+Dinamik ilk değer alan (Kısım 17.5) yerel bir `thread_local` değişken, her iş parçacığında
+akış bildirime ilk geldiğinde hayata gelir; yalnızca statik ilk değer alan (ör.
+`thread_local int z = 0;`) ise ilk değerini o iş parçacığı başlarken alır. Blok
+dışındakiler iş parçacığı başlarken hayata gelir; gerçekleme bunu, o iş parçacığındaki ilk
+kullanıma kadar erteleyebilir. Hayata gelen nesne, iş parçacığı biterken yok edilir:
 
 ```cpp
 struct Izci {
@@ -74,7 +75,7 @@ int main()
 
 Her iş parçacığı kendi nesnesini kullandığı için kilit gerekmez. Tipik örnek, her çağrıda
 durumu değişen rastgele sayı motorudur (Cilt I, Kısım 29.1). Tek bir motoru birden çok iş
-parçacığı senkronizasyonsuz kullanırsa data race oluşur; `thread_local` motorda oluşmaz:
+parçacığı senkronizasyonsuz kullanırsa *data race* oluşur; `thread_local` motorda oluşmaz:
 
 ```cpp
 int zar()
@@ -109,7 +110,7 @@ int main()
 }
 ```
 
-Burada iş parçacığının başlatılması ile `join` erişimleri birlikte sıraladığı için data
-race yoktur. Böyle bir sıralama yoksa `thread_local` nesne de paylaşılan her veri gibi
+Burada iş parçacığının başlatılması ile `join` erişimleri birlikte sıraladığı için *data
+race* yoktur. Böyle bir sıralama yoksa `thread_local` nesne de paylaşılan her veri gibi
 korunmalıdır. Ayrıca sahibi olan iş parçacığı bittiğinde nesne yok edilir ve gösterici
 *dangling pointer* olur.

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "15 — Concurrency"
 baslik: "15.4 `std::condition_variable`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 15.4 `std::condition_variable`
@@ -33,7 +33,7 @@ void bildiren()
 ```
 
 Bir işi, kilit altında denetlenen bir koşul sağlanana kadar iş parçacığını bloklayarak
-bekletip ondan sonra yapmaya *guarded suspension* denir; `bekleyen` bunun en yalın
+bekletip ondan sonra yapmaya **guarded suspension** denir; `bekleyen` bunun en yalın
 örneğidir. Üç nokta önemlidir.
 
 **`std::unique_lock` gerekir**, `std::lock_guard` yetmez; `wait` çağrısı kilidi geçici
@@ -46,5 +46,8 @@ eşdeğerdir: koşulu beklemeden önce ve her uyanışta yeniden denetler. Yükl
 böyle bir döngünün içinde doğru kullanılır.
 
 **Koşulu değiştiren kod kilit altında olmalıdır**, aksi hâlde bildirim kaçırılabilir.
+Koşul atomik değilse, bekleyenin okumasıyla arasında *happens-before* ilişkisi
+(Kısım 15.1) kurulmayan kilitsiz bir yazma ayrıca *data race*'tir, yani tanımsız
+davranıştır.
 
 `notify_one` bir bekleyeni, `notify_all` hepsini uyandırır.
