@@ -34,8 +34,8 @@ alınır: yanlış çıkacak bir cümleyi akıcı yapmak boşa emektir.
 ## Durum (2026-12-25)
 
 > **Güncelleme (2027-01-02):** kitabın tam denetimi bitti ve Sürüm 1.4 yayımlandı (`f4a7ba6`,
-> etiket `v1.4`, 506 sayfa). Kalan iki iş: LinkedIn duyurusu ve ayrı bir aşama olan akıcılık
-> gözden geçirmesi. Aşağıdakiler aşamanın başındaki durumdur.
+> etiket `v1.4`, 506 sayfa). LinkedIn duyurusu 4 Ocak 2027'ye zamanlandı. Sıradaki iş akıcılık
+> gözden geçirmesi: `ASAMA-6-GECIS.md`. Aşağıdakiler aşamanın başındaki durumdur.
 
 - **Aşama 4 kapandı**, Sürüm 1.3 yayında (`1898b86`, etiket `v1.3`, 484 sayfa). Son commit
   `d8585f2`; push edildi, GitHub'daki denetimler geçti. Aşamanın kaydı `ASAMA-4-GECIS.md`.

@@ -405,7 +405,11 @@ kapsarsa (kullanıcı kararıyla). Akıcılık aşaması bundan bağımsızdır.
 ## Akıcılık gözlemi
 
 Tarama, doğru ama akıcı olmayan anlatıma dokunmaz. Kitabın akıcılığı Aşama 5'ten sonra ayrı bir
-aşama olarak yeniden gözlenir; adı ve kapsamı başlarken kararlaştırılır.
+aşama olarak yeniden gözlenir; adı ve kapsamı başlarken kararlaştırılır. Geçiş belgesi
+`ASAMA-6-GECIS.md`'dir ("Aşama 6" geçici addır).
+
+Tam denetimin check-list'lerinde akıcılık için tek kayıt var (Cilt II 9.2); aşama hazır bir
+listeyle değil, kendi okumasıyla başlar.
 
 ---
 
