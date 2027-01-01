@@ -3,15 +3,18 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.2.6 Her `&&` forwarding reference değildir"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.2.6 Her `&&` forwarding reference değildir
 
-Bu, konunun en çok hata yapılan yeridir. `&&` yazılışı forwarding reference için yeterli
-değildir; **tür çıkarımı o parametre için, o çağrıdan yapılıyor olmalıdır.**
+Bu, konunun en çok hata yapılan yeridir. `&&` yazılışı *forwarding reference* için yeterli
+değildir; **parametrenin türü cv nitelemesiz `T&&` biçiminde olmalı, `T` fonksiyon
+şablonunun kendi şablon parametresi olmalı ve o çağrıdan çıkarılmalıdır.** (`auto&&`
+parametresi bunun kısaltılmış yazımıdır; Kısım 1.2.1.)
 
-Aşağıdakilerin hiçbiri forwarding reference değildir, hepsi düz R-Value referanstır:
+Aşağıdakilerin hiçbiri *forwarding reference* değildir; `T` bir L-Value referans türü
+olmadıkça (Kısım 1.2.2) hepsi düz R-Value referanstır:
 
 ```cpp
 template<typename T>
@@ -30,8 +33,11 @@ void f4(std::string&& arg);      // f4 şablon değil: çıkarım yok
 ```
 
 Üçüncüsü özellikle sinsidir: `Myclass<int>` nesnesi oluşturulduğunda `T` çoktan `int`
-olmuştur, dolayısıyla `f3`'ün parametresi `int&&`'dir. Aynı sınıfın üye fonksiyonunu
-forwarding reference yapmak için ona **kendi** şablon parametresi verilmelidir:
+olmuştur, dolayısıyla `f3`'ün parametresi `int&&`'dir. Sınıf şablonunun `Myclass(T&&)`
+biçimindeki kurucu işlevinde de durum aynıdır: `T`, argümandan çıkarılsa bile (CTAD,
+Kısım 4.7) sınıfın parametresidir ve parametre *forwarding reference* olmaz. Aynı sınıfın
+üye fonksiyonunda parametreyi *forwarding reference* yapmak için fonksiyona **kendi**
+şablon parametresi verilmelidir:
 
 ```cpp
 template<typename T>

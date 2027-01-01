@@ -4,7 +4,7 @@ kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.2.8 `decltype(auto)` ve perfect returning"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.2.8 `decltype(auto)` ve *perfect returning*
@@ -45,9 +45,12 @@ decltype(auto) j = {x};        // sentaks hatası: {x} bir ifade değildir
 
 Bir fonksiyonun geri dönüş türü olarak yazıldığında aynı kural `return` deyimindeki
 ifadeye uygulanır. Çıkarılan tür referanssa ve ifade otomatik ömürlü bir yerel nesneyi,
-değerle alınan bir parametreyi, geçici bir nesneyi ya da bunların bir parçasını (örneğin
-bir veri elemanını ya da dizi elemanını) gösteriyorsa fonksiyon **dangling reference**
-döndürür:
+değerle alınan bir parametreyi, `return` deyiminde oluşan ya da otomatik ömürlü yerel bir
+referansa bağlanarak ömrü uzatılmış geçici bir nesneyi ya da bunların bir parçasını
+(örneğin bir veri elemanını ya da dizi elemanını) gösteriyorsa fonksiyon **dangling
+reference** döndürür. (Değerle alınan parametrede referans, gerçeklemeye bağlı olarak
+fonksiyon dönünce ya da en geç çağrıyı içeren tam ifadenin sonunda geçersizleşir; iki
+durumda da dönen referansa güvenilemez.)
 
 ```cpp
 struct Myclass { int i = 0; };
@@ -72,9 +75,10 @@ olduğu için `int` döndürürdü; parantezli biçim ise X-Value olduğu için 
 döndürür. Geri dönüş türü `auto` olsaydı parantezin bir etkisi olmazdı.
 
 **Asıl kullanım yeri, başka bir fonksiyonu çağırıp sonucunu olduğu gibi geri veren
-fonksiyonlardır.** Mükemmel gönderim (Kısım 1.2.5) argümanları olduğu gibi iletir; sonucun
-türünü ve değer kategorisini bozmadan döndürmeye de *perfect returning* denir.
-(`Args&&... args` bir parametre paketidir; bkz. Kısım 4.5.)
+fonksiyonlardır.** Mükemmel gönderim argümanların türünü, `const`luğunu ve L-Value mu
+R-Value mu olduğunu koruyarak iletir (Kısım 1.2.5); sonucun türünü ve değer kategorisini
+bozmadan döndürmeye de **perfect returning** denir. (`Args&&... args` bir parametre
+paketidir; bkz. Kısım 4.5.)
 
 ```cpp
 template<typename F, typename... Args>

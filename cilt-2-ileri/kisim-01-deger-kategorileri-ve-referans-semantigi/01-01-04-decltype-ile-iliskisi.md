@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.4 `decltype` ile ilişkisi"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.1.4 `decltype` ile ilişkisi
@@ -12,7 +12,11 @@ son_kontrol: "2026-10 (C++23)"
 Değer kategorisinin dile en doğrudan yansıdığı yer burasıdır.
 
 Operand parantezsiz bir **isim** ya da parantezsiz bir sınıf üyesi erişimiyse (`s.m`,
-`p->m`), sonuç o ismin ya da üyenin bildirildiği türdür:
+`p->m`), sonuç o ismin ya da üyenin bildirildiği türdür. Yapısal bağlamanın getirdiği
+adlarda ise (Cilt I, Kısım 4.7) sonuç, adın karşılık geldiği elemanın türüdür; bildirimin
+`auto&` ile yapılması bu türü referansa çevirmez; yapısal bağlamanın eriştiği nesne
+`const` ise (ör. bildirim `const auto` ya da `const auto&` ise) referans olmayan elemanın
+türü de çoğu durumda `const` olur; `mutable` veri elemanı bunun dışındadır.
 
 ```cpp
 int x = 10;
@@ -46,4 +50,4 @@ using E = decltype(foo());    // int&& — X-Value
 ```
 
 `decltype(x)` ile `decltype((x))` arasındaki fark buradan gelir ve kasıtlıdır.
-Bir sonraki bölümde bu farkı kategori tespiti için kullanacağız.
+Kısım 1.1.7'de bu farkı kategori tespiti için kullanacağız.

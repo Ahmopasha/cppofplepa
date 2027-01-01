@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.7 Kategoriyi derleme zamanında tespit etmek"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.1.7 Kategoriyi derleme zamanında tespit etmek
@@ -27,10 +27,10 @@ constexpr const char* p<T&&> = "X-Value";
     std::cout << "Value category of '" << #e << "' is " << p<decltype((e))> << '\n'
 ```
 
-`#e` önişlemcinin *stringizing* operatörüdür, argümanı olduğu gibi yazıya çevirir.
-`decltype((e))` içindeki iç parantez zorunludur: `e` parantezsiz bir isim ya da üye
-erişimiyse `decltype` kategoriye göre değil, bildirilen türe göre sonuç verir. Makroya
-hangi ifadenin geleceği bilinmediği için parantez her durumda konur.
+`#e`'deki `#`, önişlemcinin **stringizing** operatörüdür; makro argümanını olduğu gibi
+yazıya çevirir. `decltype((e))` içindeki iç parantez zorunludur: `e` parantezsiz bir isim
+ya da üye erişimiyse `decltype` kategoriye göre değil, bildirilen türe göre sonuç verir.
+Makroya hangi ifadenin geleceği bilinmediği için parantez her durumda konur.
 
 Aynı işi `if constexpr` ile de yapabiliriz:
 

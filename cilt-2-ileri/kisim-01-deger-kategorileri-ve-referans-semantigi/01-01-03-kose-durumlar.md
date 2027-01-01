@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.3 Köşe durumlar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.1.3 Köşe durumlar
@@ -61,31 +61,39 @@ auto ornek =
 []() { return 31; }   // PR-Value
 ```
 
-**Sınıf öğelerine erişimde kategori, nesnenin kategorisine bağlıdır:**
+**Statik olmayan bir veri elemanına erişimde kategori, nesnenin kategorisine bağlıdır.**
+Statik veri elemanında ve sınıfın içinde bildirilmiş bir numaralandırıcıda bağlı değildir:
+ilki L-Value, ikincisi PR-Value'dur.
 
 ```cpp
 struct Nec { int x{}; static int sx; };
 
 Nec neco;
 neco.x                 // L-Value
-Nec{}.x                // X-Value — R-Value nesnenin non-static öğesi
+Nec{}.x                // X-Value — R-Value nesnenin statik olmayan elemanı
 std::move(neco).x      // X-Value
-std::move(neco).sx     // L-Value — static öğe, nesneden bağımsız
+std::move(neco).sx     // L-Value — statik eleman, nesneden bağımsız
 ```
 
-R-Value bir nesnenin non-static veri elemanı **referans türündense**, o erişim ifadesi
+R-Value bir nesnenin statik olmayan veri elemanı **referans türündense**, o erişim ifadesi
 yine L-Value olur.
 
-**Üçlü operatörde** ikinci ve üçüncü operand aynı türden ve aynı kategoriden GL-Value ise
-sonuç o tür ve kategoridedir (L-Value ya da X-Value). Türler farklıysa bir operand
-öbürünün türüne ve kategorisine dönüştürülmeye çalışılır. Sınıf türü olmayan operandlarda
-bu yalnızca ikisi aynı kategoriden GL-Value ise ve türleri yalnızca cv nitelemesiyle
-farklıysa olur (ör. `int` ile `const int`). Operandlardan biri sınıf türündense, öbürü
-onun türüne o kategoride bir referansla doğrudan bağlanabilmelidir (ör. türemiş ile taban
-sınıf ya da `operator A&()` gibi bir dönüşüm fonksiyonu). Bu bağlanma kurulamazsa (ya da
-hedef operand PR-Value ise), öbür operandın türüne PR-Value olarak dönüşüm de denenir (ör.
-dönüştüren bir kurucuyla). Bu denemeler iki yönde de bir dönüşüm buluyorsa ya da dönüşüm
-belirsizse ifade sentaks hatasıdır. Yalnızca bir yönde buluyorsa o operand dönüştürülür;
+**Koşul operatöründe** (`?:`) ikinci ve üçüncü operand aynı türden ve aynı kategoriden
+GL-Value ise sonuç o tür ve kategoridedir (L-Value ya da X-Value). Türler farklıysa bir
+operand öbürünün türüne ve kategorisine dönüştürülmeye çalışılır. Sınıf türü olmayan
+operandlarda bu yalnızca ikisi aynı kategoriden GL-Value ise ve türleri yalnızca cv
+nitelemesiyle farklıysa olur (ör. `int` ile `const int`). Operandlardan en az biri sınıf
+türündense deneme iki yönde de yapılır: bir operand, öbürünün türüne o kategoride bir
+referansla doğrudan bağlanabilmelidir (ör. türemiş ile taban sınıf; `operator int&()` tür
+dönüştürme operatör fonksiyonu olan bir nesne ile `int` türünde bir L-Value). Hedef
+L-Value ise referans bir GL-Value'ya bağlanmalıdır, PR-Value'dan oluşan geçici nesne
+yetmez; bu yüzden `S{}` ile `const S` türünde bir L-Value'nun sonucu `const S` türünde bir
+PR-Value'dur. Bu bağlanma kurulamazsa (ya da hedef operand PR-Value ise), öbür operandın
+türüne PR-Value olarak dönüşüm de denenir (ör. dönüştüren bir kurucu işlevle). Türler
+yalnızca cv nitelemesiyle farklı aynı sınıfsa bu ikinci deneme, nitelemesi eksik olan türe
+doğru yapılmaz; bu yüzden `S` ile `const S` türünden iki L-Value'nun sonucu `const S`
+türünde bir L-Value'dur. Denemeler iki yönde de bir dönüşüm buluyorsa ya da dönüşüm çift
+anlamlıysa ifade sentaks hatasıdır. Yalnızca bir yönde buluyorsa o operand dönüştürülür;
 operandlar böylece aynı tür ve kategoriden GL-Value olursa sonuç o tür ve kategoridedir.
 Diğer durumlarda, ifade geçerliyse sonuç PR-Value'dur. Operandlardan biri `throw`
 ifadesiyse sonuç diğer operandın türünde ve kategorisindedir:
@@ -100,5 +108,6 @@ i < 100 ? j : l       // PR-Value — türler farklı
 i < 100 ? j : throw 1 // L-Value — diğer operand j
 ```
 
-**Virgül operatörünün sonucu, sağ operandın kategorisidir.** Sol operandın kategorisi
-sonucu etkilemez.
+**Yerleşik virgül operatörünün sonucu, sağ operandın kategorisidir.** Sol operandın
+kategorisi sonucu etkilemez. Operatör *overload* edilmişse kategoriyi, her fonksiyon
+çağrısında olduğu gibi, geri dönüş türü belirler.

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.2.1 `T&&`'nin şablondaki anlamı"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.2.1 `T&&`'nin şablondaki anlamı
@@ -23,17 +23,19 @@ void bar(Myclass&& arg);  // R-Value referans
 ```
 
 İkisi de türü bakımından R-Value referanstır; fark, `T`'nin nasıl çıkarıldığındadır.
-`bar` yalnızca R-Value alır. `foo`'da ise argüman L-Value olduğunda `T` bir L-Value
-referans türüne çıkarılır ve referans çökmesiyle (bkz. Kısım 1.2.2) parametre L-Value
-referans olur. Böylece `foo`, `const` olsun olmasın, hem L-Value hem R-Value argümanları
-kabul eder. Küme parantezli bir ilk değer listesi ise bu yolla geçirilemez; ondan `T`
-çıkarılamaz.
+`bar`, `Myclass` türünden argümanlardan yalnızca R-Value olanları alır. `foo`'da ise
+argüman L-Value olduğunda `T` bir L-Value referans türüne çıkarılır ve referans çökmesiyle
+(bkz. Kısım 1.2.2) parametre L-Value referans olur. Böylece `foo`, `const` olsun olmasın,
+hem L-Value hem R-Value argümanları kabul eder. Başlıca iki istisnası vardır: `const`
+olmayan bir L-Value bit alanı geçirilemez, çünkü parametre `const` olmayan bir L-Value
+referans olur ve böyle bir referans bit alanına bağlanamaz (Cilt I, Kısım 12.11); küme
+parantezli bir ilk değer listesi de geçirilemez, çünkü ondan `T` çıkarılamaz.
 
 Bu kullanıma standart metninde **forwarding reference** denir. Literatürde
 **universal reference** adı da yaygındır; ikisi aynı şeydir. Bu kitapta
-forwarding reference kullanılacak.
+*forwarding reference* kullanılacak.
 
-Forwarding reference yalnızca iki yerde oluşur:
+*Forwarding reference* yalnızca iki yerde oluşur:
 
 ```cpp
 template<typename T>

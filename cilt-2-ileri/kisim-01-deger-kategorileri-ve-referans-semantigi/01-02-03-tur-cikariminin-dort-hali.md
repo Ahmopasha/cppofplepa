@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.2.3 Tür çıkarımının dört hâli"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.2.3 Tür çıkarımının dört hâli
 
-`foo(T&& arg)` şablonuna dört farklı kategoride argüman geçirildiğinde `T` ve `arg` şu
-değerleri alır:
+`foo(T&& arg)` şablonuna L-Value ya da R-Value, `const` olan ya da olmayan bir argüman
+geçirildiğinde `T` ve `arg`'ın türü şöyle belirlenir:
 
 ```cpp
 template<typename T>
@@ -26,6 +26,6 @@ void foo(T&& arg);
 Tablodan okunacak kural: **argüman L-Value ise `T` referans türüne çıkarılır, R-Value
 ise referanssız çıkarılır.** Çökme kuralı gerisini halleder.
 
-Sonuç olarak `T`'nin kendisi iki bilgiyi birden taşır: argümanın **L-Value mı R-Value mi**
+Sonuç olarak `T`'nin kendisi iki bilgiyi birden taşır: argümanın **L-Value mu R-Value mu**
 olduğunu ve **cv nitelemesini** (`const`/`volatile`). PR-Value ile X-Value ayrımı
 korunmaz; ikisi de aynı `T`'yi verir. Bölümün tamamı bu tek gözlemin üzerine kuruludur.

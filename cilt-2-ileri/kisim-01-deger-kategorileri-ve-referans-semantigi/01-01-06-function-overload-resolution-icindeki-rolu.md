@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "1 — Değer Kategorileri ve Referans Semantiği"
 baslik: "1.1.6 Function overload resolution içindeki rolü"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ### 1.1.6 *Function overload resolution* içindeki rolü
@@ -35,9 +35,10 @@ int main()
 }
 ```
 
-Tablodan çıkan tasarım kuralı, Cilt I, Kısım 2.4.6'daki tavsiyenin gerekçesidir:
-`const T&` her şeye bağlandığı için güvenli varsayılandır, `T&&` ise yalnızca kaynağı
-devralınabilir olanları yakalar.
+Tablodan çıkan tasarım kuralı, Cilt I, Kısım 2.4.6'daki tavsiyenin gerekçesidir: `T`
+türünden argümanlarda `const T&`, `volatile` olmayan her ifadeye bağlandığı için güvenli
+varsayılandır; `T&&` ise yalnızca kaynağı devralınabilir olanları yakalar.
 
-`const T&&` *overload*'u pratikte nadiren yazılır. Yazıldığı yer, `const` bir nesnenin
-taşınmaya çalışıldığı durumu ayırt etmek istediğiniz zamandır.
+`const T&&` *overload*'u pratikte nadiren yazılır. Başlıca iki amacı vardır: `const` bir
+nesnenin taşınmaya çalışıldığı durumu ayırt etmek ve `T&&` *overload*'u yokken, `= delete`
+ile bütün R-Value'ları reddetmek. Standart kütüphanede `std::as_const` ikincisini yapar.
