@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "19 — Flat Container'lar"
 baslik: "19.2 Kurmak ve seçmek"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 19.2 Kurmak ve seçmek
@@ -25,12 +25,13 @@ std::flat_map<int, std::string> ogrenci{std::move(nolar), std::move(adlar)};
 ogrenci.insert({{30, "naz"}, {3, "efe"}});      // toplu ekleme
 ```
 
-İki kap alan kurucu işlev kapları devralır, sıralamayı bir kez yapar ve yinelenen
-anahtarları siler; aynı anahtarla verilen değerlerden hangisinin kalacağı
-belirtilmemiştir. Kapların eleman sayısı aynı olmalıdır; değilse davranış tanımsızdır.
-N elemanlı bir *flat container*'a M elemanı toplu eklemek N + M log M ile orantılı zaman
-alır; tek tek eklemek ise her eleman için ayrı bir lineer kaydırma demektir. Veri zaten
-sıralı ve yinelenmesizse `std::sorted_unique` etiketi sıralamayı atlatır:
+`std::flat_map`'in iki kap alan kurucu işlevi kapları devralır, sıralamayı bir kez yapar
+ve yinelenen anahtarları siler; aynı anahtarla verilen değerlerden hangisinin kalacağı
+belirtilmemiştir (`std::flat_multimap`'te yinelenenler silinmez, hepsi kalır). Kapların
+eleman sayısı aynı olmalıdır; değilse davranış tanımsızdır. N elemanlı bir *flat
+container*'a M elemanı toplu eklemek N + M log M ile orantılı zaman alır; tek tek eklemek
+ise her eleman için ayrı bir lineer kaydırma demektir. Veri zaten sıralı ve yinelenmesizse
+`std::sorted_unique` etiketi sıralamayı atlatır:
 
 ```cpp
 std::flat_set<int> asal{std::sorted_unique, {2, 3, 5, 7, 11}};
@@ -75,5 +76,5 @@ gösterici saklanıyorsa onun yerine, anahtar sırası gerekiyorsa `std::map`, g
 
 Bir üye fonksiyon, örneğin bir ekleme ya da silme, hata gönderirse elemanların sıralı
 olduğu, `std::flat_map`'te iki kabın birbirine uyduğu da yine güvence altındadır, ama
-*flat container* bunun için boşaltılabilir. `std::map`'te tek eleman eklerken geçerli
-olan güçlü garanti (Kısım 13.1) burada yoktur.
+*flat container* bunun için boşaltılabilir. `std::map`'te tek eleman eklerken geçerli olan
+güçlü garantiye (Kısım 13.1) burada bu yüzden güvenilemez.

@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-18-19)
 
@@ -68,7 +68,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 78f560b3 | cümle | Tek bir eleman eklemek ya da silmek ise **lineer** zaman alır: eklenen ya da silinen elemanın arkasındakiler kaydırılır. | [flat.map.overview]/2.3, [flat.set.overview]/2.3 (tek eleman ekleme ve silme lineer, ipuçlu biçimler dahil); kaydırma [vector.modifiers]/1, /5 ve [flat.map.modifiers]/2 | doğru |
 | 2bd77aeb | cümle | Bu yüzden *flat container*'ı eleman eleman doldurmak yerine verileri toplu verin: | Öneri; dayandığı karmaşıklıklar [flat.map.overview]/2.3 ve [flat.map.modifiers]/7 | uygun |
 | 7e007e7a | kod | 7 satır, ilki: `std::vector<int> nolar{42, 7, 19};` | Derlenip çalıştırıldı: 7 can, 19 ali, 42 ece; toplu eklemeden sonra 3 efe, 7 can, 19 ali, 30 naz, 42 ece | uygun |
-| 70c2e631 | cümle | İki kap alan kurucu işlev kapları devralır, sıralamayı bir kez yapar ve yinelenen anahtarları siler; aynı anahtarla verilen değerlerden hangisinin kalacağı belirtilmemiştir. | Hafif: iki kap alan kurucu işlev std::flat_multimap'te de var, ama orada yinelenen anahtarlar silinmez ([flat.multimap.cons]/1, [flat.multimap.overview]/4 Örnek 1; test: 1,1,1 anahtarlarıyla eleman sayısı 3). Cümle 'flat container' geneline yazılmış görünüyor. std::flat_map için devralma, tek sıralama, silme ve hangisinin kalacağının belirsizliği doğru ([flat.map.cons]/1-2; sıralama kararlı denmemiş, testte kalan değer ilk verilen değil) | eksik |
+| d36faf36 | cümle | `std::flat_map`'in iki kap alan kurucu işlevi kapları devralır, sıralamayı bir kez yapar ve yinelenen anahtarları siler; aynı anahtarla verilen değerlerden hangisinin kalacağı belirtilmemiştir (`std::flat_multimap`'te yinelenenler silinmez, hepsi kalır). | [flat.map.cons]/1 (std::move, sıralama, ranges::unique ile silme), [flat.multimap.cons]/1; sıralama kararlı diye belirtilmediğinden ([algorithm.stable]) hangi değerin kaldığı belirsiz. Test: 4 anahtardan 3 eleman, multimap 3 eleman. | doğru |
 | 8da200c4 | cümle | Kapların eleman sayısı aynı olmalıdır; değilse davranış tanımsızdır. | [flat.map.overview]/9, [flat.multimap.overview]/9 | doğru |
 | 71b29c33 | cümle | N elemanlı bir *flat container*'a M elemanı toplu eklemek N + M log M ile orantılı zaman alır; tek tek eklemek ise her eleman için ayrı bir lineer kaydırma demektir. | [flat.map.modifiers]/7, /13; [flat.set.modifiers]/6, /11 (N + M log M); tek tek eklemede [flat.map.overview]/2.3 | doğru |
 | f60a5d5f | cümle | Veri zaten sıralı ve yinelenmesizse `std::sorted_unique` etiketi sıralamayı atlatır: | [flat.map.cons]/6-7, [flat.map.modifiers]/9-10, [flat.set.defn] ve [flat.set.modifiers]/9; [flat.map.overview]/10 | doğru |
@@ -89,7 +89,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 770d2607 | cümle | Bu, karmaşıklık sınıfını değiştirmez; kazanç ölçülerek görülür. | [flat.map.overview]/2 ve /2.3: arama logaritmik, tek eleman ekleme ve silme lineer; bellek yerleşimi bunu değiştirmez | doğru |
 | fb29380c | cümle | *Flat container* sürekli büyüyüp küçülüyorsa ya da elemanlarına gösterici saklanıyorsa onun yerine, anahtar sırası gerekiyorsa `std::map`, gerekmiyorsa `std::unordered_map` kullanın. | Öneri; dayanakları [flat.map.overview]/2.2-2.3, [container.adaptors.general]/5, [associative.reqmts.general]/175, [unord.req.general]/239 | doğru |
 | 1fd7a96d | cümle | Bir üye fonksiyon, örneğin bir ekleme ya da silme, hata gönderirse elemanların sıralı olduğu, `std::flat_map`'te iki kabın birbirine uyduğu da yine güvence altındadır, ama *flat container* bunun için boşaltılabilir. | [flat.map.overview]/5-6 ve Not 2, [flat.set.overview]/5-6 ve Not 2 (değişmezler yeniden sağlanır, kap boşaltılmış olabilir); multi sürümlerde aynı | doğru |
-| 0f72e038 | cümle | `std::map`'te tek eleman eklerken geçerli olan güçlü garanti (Kısım 13.1) burada yoktur. | Hafif: std::map kısmı doğru ([associative.reqmts.except]/2). 'Burada yoktur' hükmünü ise N4950 yazmıyor: [flat.map.overview]/2 bu garantiyi istisnaları arasında saymaz, yalnızca /6 Not 2 kabın boşaltılabileceğini söyler. LWG 4046 (açık, New, öncelik 2) garantinin flat container'lara örtük olarak hâlâ uygulandığını, ama sağlanamadığını söyleyerek gevşetilmesini istiyor. Tasarım niyeti kitabın dediği gibi (P0429R3 4.2.5) ve iki gerçeklemede de testte garanti yok; öğüt doğru, kesin hüküm standartta yok | gerçekleme |
+| 923102b9 | cümle | `std::map`'te tek eleman eklerken geçerli olan güçlü garantiye (Kısım 13.1) burada bu yüzden güvenilemez. | [associative.reqmts.except]/2; [flat.map.overview]/6 ve Not 2 (boşalabilir). 13.1 güçlü garantiyi tanımlıyor. | doğru |
 | 96874bbd | atıf | Cilt II, Kısım 13.1 | 13.1 güçlü garantiyi tanımlıyor | uygun |
 | ca3f4fbb | başlık | 19.2 Kurmak ve seçmek; tablo:  / `std::map` / `std::flat_map` / `std::unordered_map` | Başlık ve tablo başlığı içerikle uyumlu | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
