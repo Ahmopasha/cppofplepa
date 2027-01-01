@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-02-03)
 
@@ -38,13 +38,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d0085a58 | cümle | `return` deyimlerinde | [class.copy.elision]/1.1 | doğru |
 | 0775ba23 | cümle | `throw` ifadelerinde | [class.copy.elision]/1.2 | doğru |
 | 8d00f7f1 | cümle | Hatanın yakalandığı `catch` bildiriminde, yakalayıcı nesnenin hata nesnesinden kurulmasında | [class.copy.elision]/1.4; [except.handle]/14.2 | doğru |
-| 44266012 | cümle | Bir *coroutine*'in parametrelerinin kopyalanmasında (bkz. Kısım 9) | [class.copy.elision]/1.3; [dcl.fct.def.coroutine]/13 | doğru |
+| 3f1c9be5 | cümle | Bir *coroutine* (Kısım 9) çağrıldığında parametrelerinin kopyaları oluşturulurken | [class.copy.elision]/1.3: coroutine parametresinin kopyası elenebilir; kopyalar coroutine çağrıldığında oluşur ([dcl.fct.def.coroutine]/13). | doğru |
 | af05c856 | cümle | Sabit ifade gerektiren bağlamlarda ve **sabit ilk değer vermede** *(constant initialization)* (bkz. Kısım 17.5) bu izin yoktur. | [class.copy.elision]/1 son cümle ve Note 2 | doğru |
-| ec1e91aa | cümle | Bunlardan ayrı olarak, aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value bir nesneye ilk değer verdiğinde ortada elenecek bir kopya yoktur; C++17'den beri PR-Value nesneyi doğrudan kurar (Kısım 3.3). | [dcl.init.general]/16.6.1; N4659 [dcl.init] aynı kural, N4140'ta yok; istisnalar için 3.3'e atıf var | doğru |
+| 93d3149b | cümle | Bunlardan ayrı olarak, C++17'den beri aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value, Kısım 3.3'te anlatılan durumlarda nesneyi doğrudan kurar; bu durumlarda ortada elenecek bir kopya yoktur. | [dcl.init.general]/16.6.1: cv dışında aynı sınıf türünden prvalue hedef nesneye doğrudan ilk değer verir. C++17'den beri geçerli; istisnası 3.3'te söyleniyor ([class.temporary]/3). | doğru |
 | 8b069617 | cümle | **Hayata gelmiş iki nesne arasındaki atamada söz konusu değildir.** Atamada taşıma fonksiyonlarını kullanmak maliyeti düşürür, ama ortada zaten iki nesne olduğu için elenecek bir şey yoktur. | [class.copy.elision]/1 yalnızca nesne kurulmasını kapsar, atamayı değil; [class.copy.assign] | doğru |
 | 29ac7a9a | cümle | Bu ayrım sürekli karıştırılır. | Gözlem | uygun |
 | 5c2dc164 | kod | 3 satır, ilki: `Myclass a = foo();      // a doğrudan kurulur (Kısım 3.3)` | Derlendi; benzer sınıfla çalıştırıldı: ilkinde kopya/taşıma yok, atamada taşıyan atama çağrıldı | uygun |
-| f5b4a067 | atıf | Cilt II, Kısım 9 | Hafif: atıf coroutine parametrelerinin kopyalanması için veriliyor, ama Kısım 9'un hiçbir bölümünde parametrelerin kopyalandığı anlatılmıyor ([dcl.fct.def.coroutine]/13); 9.4 yalnızca yerel değişkenlerin coroutine state'te tutulduğunu, 9.8 referans parametre tehlikesini söylüyor. Okur orada bu maddenin karşılığını bulamaz; atıf yalnızca coroutine kavramı için yararlı. | sorun |
+| f5b4a067 | atıf | Cilt II, Kısım 9 | Giderildi: atıf artık yalnızca coroutine sözcüğünün yanında, kavramı gösteriyor; Kısım 9 coroutine'i tanıtıyor (9.1). | uygun |
 | 7a22fb70 | atıf | Cilt II, Kısım 17.5 | 17.5 sabit ilk değer vermeyi anlatıyor | uygun |
 | e1e35cd3 | atıf | Cilt II, Kısım 3.3 | 3.3 kuralı ve istisnasını anlatıyor | uygun |
 | cc166208 | başlık | 3.1 Ne zaman söz konusudur | Terimler sözlükte | uygun |
@@ -75,10 +75,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 270116b3 | cümle | Aynı türden (cv nitelemesi dışında) bir nesneye ilk değer verdiğinde onu doğrudan kurar; standart arada başka bir nesne gerektirmez. | [dcl.init.general]/16.6.1; 'gerektirmez' [class.temporary]/3 iznine yer bırakıyor | doğru |
 | 27bf414c | cümle | Zorunlu eliminasyon bu tanımın doğrudan sonucudur: elenecek bir kopyalama yoktur, çünkü kopyalanacak ikinci bir nesne hiç oluşmamıştır. | [dcl.init.general]/16.6.1 | doğru |
 | 3b35d1b2 | cümle | Bu yüzden bir optimizasyon değil, dilin kuralıdır. | [dcl.init.general]/16.6.1; [class.copy.elision]/1 bu durumu artık saymıyor | doğru |
-| ed648916 | cümle | Kural geneldir: aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value bir nesneye ilk değer verdiğinde nesneyi doğrudan kurar. | Hafif: 'Kural geneldir' denirken küme parantezli yazım dışarıda kalıyor. Aggregate olmayan sınıfta Myclass m{foo()}; [dcl.init.list]/3.7'ye düşer: kurucular aday olur ve taşıyan (ya da kopyalayan) kurucu seçilir, PR-Value nesneyi doğrudan kurmaz; doğrudan kurma yalnızca aggregate'te var (/3.2). CWG2311 bunu açık kayıt olarak izliyor (durum: open). GCC ve Clang silinmiş kurucuyla da kabul ediyor, yani fark derlemede görünmez. Taban sınıf alt nesnesinde de metin tartışmalı (CWG2403, drafting) ve iki derleyici silinmiş kurucuyu istiyor. | eksik |
-| d68e611f | cümle | `Myclass m = foo();` ve `Myclass m = Myclass{};` da böyledir. | [dcl.init.general]/16.6.1 ve Example 2 | doğru |
+| 907e2cc2 | cümle | Kural geri dönüş değeriyle sınırlı değildir: aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value, küme parantezi içine alınmadan (`{foo()}` biçiminde yazılmadan), bir değişkene `=` ya da yuvarlak parantezle ilk değer verdiğinde veya değerle alınan bir fonksiyon parametresine argüman olarak geçirildiğinde de o değişkeni ya da parametreyi doğrudan kurar. | [dcl.init.general]/16.6.1. Küme parantezinin dışlanması [dcl.init.list]/3.7 ve açık CWG 2311 ile uyumlu; kopyalanamayan türle dört biçim iki derleyicide derlendi. | doğru |
+| b8488d43 | cümle | `Myclass m = foo();` ve `Myclass m = Myclass{};` böyledir. | [dcl.init.general]/16.6.1; iki başlatıcı da aynı türden prvalue'dur, kopyalanamayan türle iki derleyicide derlendi. | doğru |
 | e1fa1a5c | cümle | `throw Myclass{};` ifadesinde de hata nesnesi PR-Value'dan doğrudan kurulur, ama kopyalayan kurucunun silinmemiş ve erişilebilir olması yine gerekir. | [except.throw]/5: nesne L-Value sayılarak seçilen kurucu da silinmemiş ve erişilebilir olmalı; CWG2775 (DR, Mart 2024) koşulu const L-Value'dan kopyalama olarak koruyor. Derleyiciler denetlemiyor, dayanak standarttır | doğru |
-| 3b81182f | cümle | Doğrudan kurma kuralının bir istisnası vardır: türün en az bir **uygun** *(eligible)*, yani silinmemiş, varsa kısıtları sağlanan ve aynı türden daha kısıtlı bir eşi bulunmayan kopyalayan ya da taşıyan kurucusu varsa, bunların hepsi trivial ve sonlandırıcısı trivial ya da silinmişse, gerçekleme fonksiyon parametresi ya da dönüş nesnesi için ek bir geçici nesne oluşturabilir. | Hafif: 'aynı türden daha kısıtlı bir eşi bulunmayan' koşulu N4950 [special]/6.3'ün sözüdür, ama CWG2595 (DR, Kasım 2023) onu düzeltti: yalnızca kısıtları sağlanan daha kısıtlı eş sayılır. Metindeki koşula göre, daha kısıtlı eşinin kısıtı sağlanmayan bir kurucu uygun sayılmaz; oysa düzeltilmiş kurala göre uygundur. Cümlenin geri kalanı [class.temporary]/3 ile uyuşuyor (CWG2886 sonrası da). Karar (kullanıcı, 2026-12-25): cümle C++23 metnine uyuyor; tek dayanak C++23'ten sonraki kusur raporu (CWG 2595), işlenmeyecek. | kapatıldı |
+| ee184928 | cümle | Doğrudan kurma kuralının bir istisnası vardır: türün en az bir **uygun** *(eligible)*, yani silinmemiş, varsa kısıtları sağlanan ve aynı türden daha kısıtlı bir eşi bulunmayan kopyalayan ya da taşıyan kurucusu varsa, bunların hepsi *trivial* ve sonlandırıcısı *trivial* ya da silinmişse, gerçekleme fonksiyon parametresi ya da dönüş nesnesi için ek bir geçici nesne oluşturabilir. | Hafif: 'aynı türden daha kısıtlı bir eşi bulunmayan' koşulu N4950 [special]/6.3'ün sözüdür, ama CWG2595 (DR, Kasım 2023) onu düzeltti: yalnızca kısıtları sağlanan daha kısıtlı eş sayılır. Metindeki koşula göre, daha kısıtlı eşinin kısıtı sağlanmayan bir kurucu uygun sayılmaz; oysa düzeltilmiş kurala göre uygundur. Cümlenin geri kalanı [class.temporary]/3 ile uyuşuyor (CWG2886 sonrası da). Karar (kullanıcı, 2026-12-25): cümle C++23 metnine uyuyor; tek dayanak C++23'ten sonraki kusur raporu (CWG 2595), işlenmeyecek. | kapatıldı |
 | 63f01914 | cümle | Kuralın en sık görüldüğü iki yer şunlardır. | Giriş | uygun |
 | a2ab2910 | cümle | Geri dönüş ifadesi aynı türden bir PR-Value ise: | [stmt.return]/2; [dcl.init.general]/16.6.1 | doğru |
 | 5fc3b530 | kod | 5 satır, ilki: `Myclass foo()` | Derlendi; test: hiç kopya ya da taşıma yok | uygun |
@@ -96,24 +96,26 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| a9072b9c | cümle | Geri dönüş ifadesi **isimlendirilmiş yerel bir nesne** ise durum farklıdır: | Hafif: NRVO'nun koşulu 'isimlendirilmiş yerel nesne' diye veriliyor. [class.copy.elision]/1.1 ayrıca nesnenin otomatik ömürlü (static yerel değil), volatile olmayan ve cv dışında fonksiyonun dönüş türüyle aynı türden olmasını ister. Tür koşulu kısımda hiç geçmiyor: Taban döndüren fonksiyonda return turemis; NRVO'ya uygun değildir. 'Otomatik ömürlü' koşulu ancak 3.7 tablosunda görünüyor. | eksik |
+| 155e00e6 | cümle | Geri dönüş ifadesi **isimlendirilmiş yerel bir nesne** ise durum farklıdır. | Geçiş cümlesi; koşullar hemen sonraki cümlede veriliyor ([class.copy.elision]/1.1). | uygun |
+| 28ca0e45 | cümle | Standart burada eliminasyona yalnızca izin verir; bunun için nesne otomatik ömürlü olmalı, `volatile` olmamalı ve türü (cv nitelemesi dışında) fonksiyonun geri dönüş türüyle aynı olmalıdır. | [class.copy.elision]/1.1: volatile olmayan, otomatik ömürlü, cv dışında dönüş türüyle aynı türden nesne; "is allowed to omit" yalnızca izindir. | doğru |
+| 534b8e94 | cümle | Fonksiyon parametreleri (Kısım 3.5) ve `catch` bildiriminde tanıtılan değişken bu iznin dışındadır. | [class.copy.elision]/1.1: "other than a function parameter or a variable introduced by the exception-declaration of a handler". | doğru |
 | c9fb97ad | kod | 5 satır, ilki: `Myclass bar()` | Derlendi; test: eleme açıkken 0, kapalıyken 1 taşıma | uygun |
-| eb3a6f33 | cümle | Buna *Named Return Value Optimization* denir ve **zorunlu değildir.** | [class.copy.elision]/1 'allowed to omit' | doğru |
+| 70801544 | cümle | Buna **Named Return Value Optimization** denir ve **zorunlu değildir.** | [class.copy.elision]/1: gerçeklemeye yalnızca izin verilir, zorunluluk yoktur. | doğru |
 | f95906d9 | cümle | Sonuçları: | Listeye giriş | uygun |
 | 97dfab78 | cümle | Gerçekleme bu eliminasyonu yapmak zorunda değildir; standart yapılıp yapılmayacağını belirtmez. | [class.copy.elision]/1 | doğru |
 | 087b0125 | cümle | Dönüş nesnesini kuracak kurucu **çağrılabilir olmak zorundadır**, eliminasyon yapılacak olsa bile. | [dcl.init.general]/16.6.2, [over.match.general]/3, [dcl.fct.def.delete]/2; [class.copy.ctor]/12 Note 5; N4861 [class.copy.elision]/3 notu bunu açıkça söylüyordu | doğru |
 | 158453c1 | cümle | Kurucu, X-Value olan `mx` için *overload resolution* ile seçilir: X-Value'yu kabul eden bir taşıyan kurucu *overload resolution*'a katılıyorsa o, katılmıyorsa (bildirilmemişse ya da Kısım 2.1'deki gibi yok sayılıyorsa) ya da nesne `const` olduğu için `T&&`'ye bağlanamıyorsa X-Value'yu kabul eden kopyalayan kurucu seçilir. | [expr.prim.id.unqual]/3-4; [dcl.init.general]/16.6.2; [over.match.funcs.general]/9; test: const yerelde ve yok sayılan taşıyanda kopyalayan seçildi | doğru |
 | 4df8fb32 | cümle | X-Value'yu kabul eden taşıyan kurucu açıkça silinmişse seçilen odur ve kopyalayan kurucu olsa bile sentaks hatasıdır. | [dcl.fct.def.delete]/2; iki derleyicide C++20 ve C++23'te hata | doğru |
 | c9543c77 | cümle | NRVO yapılmadığında bu kurucu çağrılır. | [dcl.init.general]/16.6.2.1 | doğru |
-| 7fe6e968 | cümle | Adın `std::move` yazılmadan R-Value olarak ele alınmasına **örtülü taşıma** denir; seçilen kurucu taşıyan kurucu olmayabilir. | [expr.prim.id.unqual]/3-4 (N4861 [class.copy.elision]/3); 'implicitly movable entity' terimi; const yerel örneği 'taşıyan olmayabilir'i gösteriyor | doğru |
+| 1fea92d8 | cümle | Adın `std::move` yazılmadan R-Value olarak ele alınmasına **örtülü taşıma** *(implicit move)* denir; seçilen kurucu taşıyan kurucu olmayabilir. | [expr.prim.id.unqual]/4 ve P2266R3 (Simpler implicit move). const yerel nesnede kopyalayan kurucunun seçildiği eliminasyon kapatılarak sınandı. | doğru |
 | 849cdad3 | cümle | Örtülü taşıma sayesinde `return mx;`, `return std::move(mx);` ile aynı kurucuyu seçer; üstelik NRVO'yu engellemez (Kısım 3.5). | [expr.prim.id.unqual]/4.1: iki ifade de aynı türden X-Value; [class.copy.elision]/1.1 eleme için ad ister | doğru |
 | c9156f70 | cümle | C++23'ten itibaren `return` deyimindeki taşınmaya uygun ad (Kısım 1.1.2) bir X-Value'dur. | N4950 [expr.prim.id.unqual]/3-4.1; N4861'de yok (P2266R3) | doğru |
 | 9acd0720 | cümle | C++20'de bu ad bir L-Value'dur; kurucu önce ad R-Value sayılarak seçilir, bu *overload resolution* başarısız olursa ad L-Value sayılarak yeniden seçilir. | N4861 [class.copy.elision]/3; test: X(X&) kuruculu sınıf C++20'de derlendi, C++23'te derlenmedi | doğru |
 | 1acbd829 | cümle | C++11–17'de bu kurala ek bir koşul vardı. | N3337 ve N4140 [class.copy]/32, N4659 [class.copy.elision]/3: seçilen kurucunun ilk parametresi nesnenin türüne R-Value referans olmalıydı; N4861'de kalktı | doğru |
-| 9f1e9cda | atıf | Cilt II, Kısım 2.1 | 2.1 yok sayılan silinmiş taşıyanı anlatıyor | uygun |
 | d28cf6a4 | atıf | Cilt II, Kısım 3.5 | 3.5 std::move'un NRVO'yu engellemesini anlatıyor | uygun |
+| 9f1e9cda | atıf | Cilt II, Kısım 2.1 | 2.1 yok sayılan silinmiş taşıyanı anlatıyor | uygun |
 | 673a901b | atıf | Cilt II, Kısım 1.1.2 | 1.1.2 taşınmaya uygun adı tanımlıyor | uygun |
-| c05bf2a5 | başlık | 3.4 NRVO — hâlâ bir optimizasyon | Hafif: 'örtülü taşıma' burada kalın yazılıp tanımlanıyor ama sözlük kuralındaki gibi İngilizcesi (implicit move) verilmiyor; terim sözlükte de yok. Ad ilk kez 1.1.2'nin kutusunda, yine İngilizcesi olmadan geçiyor. | biçim |
+| c05bf2a5 | başlık | 3.4 NRVO — hâlâ bir optimizasyon | Giderildi: 3.4'te "örtülü taşıma (implicit move)" diye tanıtılıyor, sözlükte Cilt II 3.4 olarak var; 1.1.2'deki ilk anış 3.4'e ileri atıf veriyor. | uygun |
 
 ## 3.5 Eliminasyonu engelleyen yazımlar
 
@@ -122,7 +124,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 8297336e | cümle | Üçü de iyi niyetle yazılır, üçü de zarar verir; biri eliminasyonu değil taşımayı engeller. | [class.copy.elision]/1.1 (cv yok sayılır, bu yüzden const T elemeyi engellemez); [expr.cond]/5 | doğru |
-| 01fe57cb | cümle | Kuralları Cilt I, Kısım 13.12'de; burada sebepleri. | Bölüme yönlendirme; atıfın kapsam sorunu 1efeb6ae maddesinde | uygun |
+| d9175154 | cümle | İlk ikisinin kuralı Cilt I, Kısım 13.12'de; burada sebepleri. | Cilt I 13.12 ilk iki yazımın kuralını (return std::move, const dönüş türü) içeriyor ve nedenleri için 3.5'i gösteriyor. | uygun |
 | ff3816ad | cümle | **`return std::move(mx);`** — Dönüş ifadesi artık yerel nesnenin *ismi* değil, bir fonksiyon çağrısıdır. | [class.copy.elision]/1.1: operand bir nesnenin adı olmalı | doğru |
 | a99590e6 | cümle | NRVO'nun ön koşulu ortadan kalkar, eliminasyon yapılamaz ve taşıyan kurucu işlev çağrılır. | [class.copy.elision]/1.1; [dcl.init.general]/16.6.2; test: 1 taşıma | doğru |
 | 549ce162 | cümle | Hiçbir şey yapmamak, taşımaktan ucuzdur. | Yorum | uygun |
@@ -138,7 +140,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | ad8d8ccc | cümle | **Değerle alınan parametreyi döndürmek**: parametre de otomatik ömürlüdür, ama standart parametreleri NRVO'dan açıkça dışlar; örtülü taşıma ise çalışır. | [class.copy.elision]/1.1 'other than a function parameter'; [basic.stc.auto]/1; [expr.prim.id.unqual]/4.1; test: 1 taşıma | doğru |
 | 024b9321 | cümle | **Bir veri elemanını döndürmek**: ne NRVO ne örtülü taşıma uygulanır; nesne hâlâ sahibine aittir, dolayısıyla kopyalanır. | [expr.prim.id.unqual]/4: veri elemanı otomatik ömürlü değişken değildir, ifade L-Value'dur; [class.copy.elision]/1.1; test: 1 kopya | doğru |
 | 889c8652 | cümle | Kaynağını gerçekten devretmek istiyorsanız burada `std::move` yazmak doğrudur. | Öğüt; std::move X-Value verir, taşıyan kurucu seçilebilir | uygun |
-| 1efeb6ae | atıf | Cilt I, Kısım 13.12 | Metin üç yazımın kuralları için de Cilt I 13.12'yi gösteriyor, ama 13.12 yalnızca ikisini içeriyor (return std::move(mx) ve const dönüş türü). Oradaki üçüncü kural yerel nesneye referans döndürmektir; koşullu dönüş (return b ? a : c;) Cilt I'in hiçbir yerinde anlatılmıyor. | sorun |
+| 1efeb6ae | atıf | Cilt I, Kısım 13.12 | Giderildi: cümle artık yalnızca ilk iki yazım için 13.12'yi gösteriyor; ikisi de orada anlatılıyor. | uygun |
 | 4ae570b4 | atıf | Cilt II, Kısım 2.7 | 2.7 const dönüş ve kopyalayan atamayı anlatıyor | uygun |
 | 0a708cd9 | başlık | 3.5 Eliminasyonu engelleyen yazımlar | Üç yazımdan const T elemeyi engellemiyor; bölümün ilk cümlesi bunu açıkça söylüyor | uygun |
 

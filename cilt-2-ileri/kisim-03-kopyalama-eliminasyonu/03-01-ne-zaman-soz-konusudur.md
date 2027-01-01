@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "3 — Kopyalama Eliminasyonu"
 baslik: "3.1 Ne zaman söz konusudur"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 3.1 Ne zaman söz konusudur
@@ -19,13 +19,13 @@ izin verir:
 - `throw` ifadelerinde
 - Hatanın yakalandığı `catch` bildiriminde, yakalayıcı nesnenin hata nesnesinden
   kurulmasında
-- Bir *coroutine*'in parametrelerinin kopyalanmasında (bkz. Kısım 9)
+- Bir *coroutine* (Kısım 9) çağrıldığında parametrelerinin kopyaları oluşturulurken
 
 Sabit ifade gerektiren bağlamlarda ve **sabit ilk değer vermede**
-*(constant initialization)* (bkz. Kısım 17.5) bu izin yoktur. Bunlardan ayrı olarak, aynı
-sınıf türünden (cv nitelemesi dışında) bir PR-Value bir nesneye ilk değer verdiğinde
-ortada elenecek bir kopya yoktur; C++17'den beri PR-Value nesneyi doğrudan kurar (Kısım
-3.3).
+*(constant initialization)* (bkz. Kısım 17.5) bu izin yoktur. Bunlardan ayrı olarak,
+C++17'den beri aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value, Kısım 3.3'te
+anlatılan durumlarda nesneyi doğrudan kurar; bu durumlarda ortada elenecek bir kopya
+yoktur.
 
 **Hayata gelmiş iki nesne arasındaki atamada söz konusu değildir.** Atamada taşıma
 fonksiyonlarını kullanmak maliyeti düşürür, ama ortada zaten iki nesne olduğu için

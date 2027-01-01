@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "3 — Kopyalama Eliminasyonu"
 baslik: "3.5 Eliminasyonu engelleyen yazımlar"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 3.5 Eliminasyonu engelleyen yazımlar
 
 Üçü de iyi niyetle yazılır, üçü de zarar verir; biri eliminasyonu değil taşımayı engeller.
-Kuralları Cilt I, Kısım 13.12'de; burada sebepleri.
+İlk ikisinin kuralı Cilt I, Kısım 13.12'de; burada sebepleri.
 
 **`return std::move(mx);`** — Dönüş ifadesi artık yerel nesnenin *ismi* değil, bir
 fonksiyon çağrısıdır. NRVO'nun ön koşulu ortadan kalkar, eliminasyon yapılamaz ve taşıyan

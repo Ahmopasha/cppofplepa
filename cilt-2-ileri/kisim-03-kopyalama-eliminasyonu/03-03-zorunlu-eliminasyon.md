@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "3 — Kopyalama Eliminasyonu"
 baslik: "3.3 Zorunlu eliminasyon"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 3.3 Zorunlu eliminasyon
@@ -17,14 +17,17 @@ Zorunlu eliminasyon bu tanımın doğrudan sonucudur: elenecek bir kopyalama yok
 çünkü kopyalanacak ikinci bir nesne hiç oluşmamıştır. Bu yüzden bir optimizasyon değil,
 dilin kuralıdır.
 
-Kural geneldir: aynı sınıf türünden (cv nitelemesi dışında) bir PR-Value bir nesneye ilk
-değer verdiğinde nesneyi doğrudan kurar. `Myclass m = foo();` ve `Myclass m = Myclass{};`
-da böyledir. `throw Myclass{};` ifadesinde de hata nesnesi PR-Value'dan doğrudan kurulur,
-ama kopyalayan kurucunun silinmemiş ve erişilebilir olması yine gerekir.
+Kural geri dönüş değeriyle sınırlı değildir: aynı sınıf türünden (cv nitelemesi dışında)
+bir PR-Value, küme parantezi içine alınmadan (`{foo()}` biçiminde yazılmadan), bir
+değişkene `=` ya da yuvarlak parantezle ilk değer verdiğinde veya değerle alınan bir
+fonksiyon parametresine argüman olarak geçirildiğinde de o değişkeni ya da parametreyi
+doğrudan kurar. `Myclass m = foo();` ve `Myclass m = Myclass{};` böyledir.
+`throw Myclass{};` ifadesinde de hata nesnesi PR-Value'dan doğrudan kurulur, ama
+kopyalayan kurucunun silinmemiş ve erişilebilir olması yine gerekir.
 
 Doğrudan kurma kuralının bir istisnası vardır: türün en az bir **uygun** *(eligible)*,
 yani silinmemiş, varsa kısıtları sağlanan ve aynı türden daha kısıtlı bir eşi bulunmayan
-kopyalayan ya da taşıyan kurucusu varsa, bunların hepsi trivial ve sonlandırıcısı trivial
+kopyalayan ya da taşıyan kurucusu varsa, bunların hepsi *trivial* ve sonlandırıcısı *trivial*
 ya da silinmişse, gerçekleme fonksiyon parametresi ya da dönüş nesnesi için ek bir geçici
 nesne oluşturabilir.
 
