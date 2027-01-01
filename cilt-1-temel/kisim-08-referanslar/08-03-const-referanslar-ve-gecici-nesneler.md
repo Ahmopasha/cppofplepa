@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "8 — Referanslar"
 baslik: "8.3 `const` referanslar ve geçici nesneler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 kutular: ["Standart Notu — C++23"]
 ---
 
@@ -46,8 +46,8 @@ reference* olarak kalır.
 > **Standart Notu — C++23**
 > **C++23 öncesi:** Aralık tabanlı `for` döngüsü (Kısım 23.3), `:`'dan sonra yazılan
 > ifadeyi arka planda bir referansa bağlar. Bu ifadede oluşan geçici nesneler için
-> yalnızca yukarıdaki kurallar geçerliydi: ömrü uzatılmayanlar döngü başlamadan yok
-> olurdu.
+> döngüye özgü bir kural yoktu, ömrün uzatılmasının genel kuralları geçerliydi: ömrü
+> uzatılmayanlar döngü başlamadan yok olurdu.
 > **C++23 ile:** Bu ifadede oluşan geçici nesneler, çağrılan fonksiyonların değerle
 > alınan parametreleri dışında, döngü bitene kadar yaşar.
 > **Neden değişti:** Geçici bir nesnenin elemanına referans döndüren bir çağrının

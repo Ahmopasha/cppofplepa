@@ -323,7 +323,9 @@ sonra kısa bir durum özeti verilir. Cilt I bitince ara sürüm sorulur.
 **Cilt I'in düzeltmeleri bitti (2027-01-01).** 297 maddenin hepsi kapandı; kısım başına bir commit var.
 
 - Metin on panel çalışmasından geçti (24 tur), değişen maddeler bağımsız olarak yeniden denetlendi.
-- İki turda Codex hakemi kullanım sınırına takıldı; kalan iki hakemle kapandı.
+- İki çalışmanın son turunda Codex hakemi kullanım sınırına takıldı; kalan iki hakemle kapandı. Codex'in
+  görmediği altı yer `duz-c1-son` çalışmasında üç hakemle yeniden okundu (2 tur, 2027-01-01): 8.3, 26.4
+  ve 31.1'de üç küçük düzeltme çıktı, 24.3, 26.7 ve 30.1 değişmedi.
 - Son çalışma (`duz-c1-ek`), kabul edilen dört küçük düzeltme uygulanmadan yanlışlıkla kapatıldı.
   Dördü kitaba editörün verdiği metinle elle işlendi ve sonra denetlendi.
 

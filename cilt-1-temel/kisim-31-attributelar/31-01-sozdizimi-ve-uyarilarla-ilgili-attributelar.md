@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "31 — Attribute'lar"
 baslik: "31.1 Sözdizimi ve Uyarılarla İlgili Attribute'lar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 31.1 Sözdizimi ve Uyarılarla İlgili *Attribute*'lar
@@ -44,7 +44,7 @@ C++20'nin standart *attribute*'ları şunlardır:
 | *Attribute* | Sürüm | Ne söyler |
 |---|---|---|
 | `noreturn` | C++11 | Fonksiyon çağırana geri dönmez |
-| `carries_dependency` | C++11 | *Concurrent* programlamada `std::memory_order::consume` sıralamasının dayandığı veri bağımlılığı, parametre ya da geri dönüş değeri üzerinden fonksiyona girer ya da fonksiyondan çıkar (Kısım 31.2) |
+| `carries_dependency` | C++11 | *Concurrent* programlamada, `std::memory_order::consume` ile okunan bir değere bağımlılık parametre ya da geri dönüş değeri üzerinden fonksiyona girer ya da fonksiyondan çıkar (Kısım 31.2) |
 | `deprecated` | C++14 | Adın kullanılması artık önerilmiyor |
 | `fallthrough` | C++17 | `case`/`default` bilerek sonrakine geçiyor |
 | `maybe_unused` | C++17 | Ad bilerek kullanılmamış olabilir |

@@ -33,6 +33,7 @@
   - 8.6: `int&` döndüren fonksiyonda `return x;` (yerel `x`) C++23'te sentaks hatasıdır; kod ve
     anlatım iki standartta da doğru.
   - 8.3: aralık tabanlı `for`'daki geçici nesnelerin ömrü C++23'te uzuyor (Standart Notu kutusu).
+    26.4: alan genişliğini hangi işlemlerin kullanıp sıfırladığı.
   - 2.4: C++23'te `return` deyimindeki yerel nesne ifadesinin değer kategorisi.
   - 2.7, 7.4, 11.1: tek tanım kuralının ve `inline`'ın koşulları; modüllerin farkı.
   - 9.2, 9.7: imzanın tam tanımı; overload seçiminde nesne argümanı ve ek ölçütler.
