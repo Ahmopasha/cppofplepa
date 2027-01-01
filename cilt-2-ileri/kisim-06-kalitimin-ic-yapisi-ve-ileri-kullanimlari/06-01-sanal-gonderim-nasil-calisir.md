@@ -3,18 +3,20 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.1 Sanal gönderim nasıl çalışır"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 6.1 Sanal gönderim nasıl çalışır
 
 Standart yalnızca sonucu belirler: sanal bir fonksiyon bir gösterici ya da referans
-üzerinden çağrıldığında, nesnenin dinamik türündeki **son geçersiz kılan** *(final
-overrider)* fonksiyon çalışır. Bir türün son geçersiz kılanı, fonksiyonun o türden tabana
-doğru çıkıldığında rastlanan ilk bildirimidir. Bunun nasıl sağlanacağını standart
-belirtmez. Yaygın gerçekleme şudur: sanal fonksiyonu olan her sınıf için fonksiyon
-adreslerinden oluşan bir tablo, *vtable* üretilir; böyle bir sınıf türünden her nesneye de
-bu tabloyu gösteren gizli bir gösterici, *vptr* eklenir.
+üzerinden çağrıldığında, nesnenin dinamik türündeki **son geçersiz kılan**
+*(final overrider)* fonksiyon çalışır. Tekli kalıtımda bu, fonksiyonun dinamik türden
+tabana doğru çıkıldığında rastlanan ilk bildirimidir. Çalışacak fonksiyonun böyle, çalışma
+zamanında seçilmesine **sanal gönderim** *(virtual dispatch)* denir (Cilt I, Kısım 17.6'da
+*dynamic binding* adıyla anlatılan kavram). Bunun nasıl sağlanacağını standart belirtmez.
+Yaygın gerçekleme şudur: sanal fonksiyonu olan her sınıf için fonksiyon adreslerinden
+oluşan bir tablo, *vtable* üretilir; böyle bir sınıf türünden her nesneye de bu tabloyu
+gösteren gizli bir gösterici, *vptr* eklenir.
 
 ```cpp
 class Base {

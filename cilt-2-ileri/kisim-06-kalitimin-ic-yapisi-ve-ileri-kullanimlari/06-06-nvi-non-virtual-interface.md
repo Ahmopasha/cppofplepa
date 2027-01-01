@@ -3,17 +3,20 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.6 NVI — Non-Virtual Interface"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 6.6 NVI — Non-Virtual Interface
 
 Taban sınıfın arayüzü ile özelleştirme noktalarını ayırmaya yarar. Arayüz fonksiyonları
-`public` ve sanal **değildir**; özelleştirme noktaları `private` ve sanaldır.
+`public` ve sanal **değildir**; özelleştirme noktaları `private` ve sanaldır. Sonlandırıcı
+işlev bu ayrımın dışındadır: nesneler taban sınıf göstericisiyle silinecekse `public` ve
+sanal olmalıdır (Cilt I, Kısım 17.7).
 
 ```cpp
 class Rapor {
 public:
+    virtual ~Rapor() = default;
     void yazdir() const          // arayüz: sanal değil
     {
         baslik();

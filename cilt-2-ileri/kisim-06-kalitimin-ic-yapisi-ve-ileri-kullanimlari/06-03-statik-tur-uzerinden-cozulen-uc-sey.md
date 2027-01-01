@@ -3,14 +3,14 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.3 Statik tür üzerinden çözülen üç şey"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 6.3 Statik tür üzerinden çözülen üç şey
 
-Cilt I Kısım 2.3'te, isim arama / *overload resolution* / erişim kontrolü sıralaması
-verilmiş ve üçünün de derleme zamanında işlediği söylenmişti. Kalıtım, o sıralamanın en
-şaşırtıcı sonuçlarını doğurur.
+Cilt I Kısım 2.3'te isim arama, *overload resolution* ve erişim kontrolünün sırası
+verilmişti. Üçü de derleme zamanında işler. Kalıtım, o sıralamanın en şaşırtıcı
+sonuçlarını doğurur.
 
 Çok biçimlilik yalnızca **hangi gövdenin çalışacağını** çalışma zamanına bırakır. Bunun
 dışındaki her şey derleme zamanında ve statik türe göre kararlaştırılır. Üç kalem

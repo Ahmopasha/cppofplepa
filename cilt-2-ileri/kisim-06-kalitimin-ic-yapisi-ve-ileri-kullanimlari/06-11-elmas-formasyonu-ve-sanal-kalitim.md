@@ -3,13 +3,14 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.11 Elmas formasyonu ve sanal kalıtım"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 6.11 Elmas formasyonu ve sanal kalıtım
 
-En tepede bir taban sınıf, ondan ayrı ayrı türetilen iki sınıf, ve o ikisinden çoklu
-kalıtımla türetilen bir dördüncü sınıf. Bu şekle *diamond formation* denir.
+En tepede bir taban sınıf, ondan ayrı ayrı türetilen iki sınıf ve o ikisinden çoklu
+kalıtımla türetilen bir dördüncü sınıf. Bu şekle **elmas formasyonu**
+*(diamond formation)* denir.
 
 ```
         Device
@@ -22,15 +23,16 @@ kalıtımla türetilen bir dördüncü sınıf. Bu şekle *diamond formation* de
 `FaxModem` nesnesinin içinde **iki adet** `Device` alt nesnesi bulunur: biri `Fax`
 üzerinden, biri `Modem` üzerinden. Bu iki soruna yol açar.
 
-**Birincisi derleme zamanına ilişkindir:** `Device`'ın bir öğesine erişmeye
-çalıştığınızda hangisi olduğu belirsizdir, çift anlamlılık hatası alırsınız. Niteleyerek
-çözülebilir ama bu, semptomu gizlemekten ibarettir.
+**Birincisi derleme zamanına ilişkindir:** `FaxModem` üzerinden `Device`'ın statik olmayan
+bir veri elemanına ya da fonksiyonuna erişmeye çalıştığınızda bunun hangi alt nesneye ait
+olduğu belli değildir, çift anlamlılık hatası alırsınız. Niteleyerek çözülebilir ama bu,
+semptomu gizlemekten ibarettir.
 
 **İkincisi mantıksaldır:** iki `Device` alt nesnesinden birinde yaptığınız değişiklik
 diğerine yansımaz. Problem alanında tek bir cihaz varken bellekte iki tane vardır.
 
-Çözüm **sanal kalıtımdır**. Ara sınıflar taban sınıftan `virtual` olarak türetilirse, en
-alttaki sınıfta yalnızca bir adet taban sınıf alt nesnesi bulunur.
+Çözüm **sanal kalıtımdır** *(virtual inheritance)*. Ara sınıflar taban sınıftan `virtual`
+olarak türetilirse, en alttaki sınıfta yalnızca bir adet taban sınıf alt nesnesi bulunur.
 
 ```cpp
 class Device { };

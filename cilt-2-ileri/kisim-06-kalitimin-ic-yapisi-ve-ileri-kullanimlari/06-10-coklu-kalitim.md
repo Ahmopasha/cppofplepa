@@ -3,13 +3,14 @@ cilt: "II — İleri"
 kisim: "6 — Kalıtımın İç Yapısı ve İleri Kullanımları"
 baslik: "6.10 Çoklu kalıtım"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 6.10 Çoklu kalıtım
 
-Bir sınıf birden fazla taban sınıftan türetilebilir. Kalıtımların hepsi `public` ise iki
-taraflı is-a ilişkisi kurulur.
+Bir sınıf birden fazla taban sınıftan türetilebilir; buna **çoklu kalıtım**
+*(multiple inheritance)* denir. Kalıtımların hepsi `public` ise iki taraflı is-a ilişkisi
+kurulur.
 
 ```cpp
 class A { public: void fA(); virtual void vfA(); };
@@ -27,8 +28,14 @@ public:
 varsayılan `public`'tir.
 
 **İsim arama.** Ad önce türemiş sınıf kapsamında aranır. Bulunamazsa taban sınıfların
-hepsinde **aynı anda** aranır. Birden fazla tabanda bulunursa çift anlamlılık hatası
-oluşur; *function overloading* devreye girmez, çünkü kapsamlar farklıdır.
+hepsinde **aynı anda** aranır. Ayrı tabanlarda ayrı bildirimler bulunur ve bunlardan biri
+ötekini gizlemezse çift anlamlılık hatası oluşur; *function overloading* devreye girmez,
+çünkü kapsamlar farklıdır. Böyle bir gizleme, ortak bir sanal tabandaki adı ara
+sınıflardan yalnızca biri yeniden bildirdiğinde oluşur. Tür adlarında karşılaştırılan,
+gösterilen türdür: iki taban aynı türü gösteren birer tür eş ismi bildiriyorsa hata
+oluşmaz. Adın bulunduğu tabanların hepsinde bütünüyle aynı bildirimlere ulaşılıyorsa hata,
+yalnızca ad statik olmayan bir veri elemanının ya da fonksiyonun adıysa ve nesnede
+bildirimin ait olduğu tabandan birden fazla alt nesne varsa oluşur (Kısım 6.11).
 
 ```cpp
 class A  { public: void func(int);    };
