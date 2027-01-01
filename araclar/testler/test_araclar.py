@@ -207,7 +207,6 @@ class TestStandartNotuKutusu(unittest.TestCase):
             self.assertEqual(derle.kutu_bolumlerini_ayir(metin), metin)
 
 
-@unittest.skipUnless(shutil.which("pandoc") and shutil.which("xelatex"), "pandoc ya da xelatex yok")
 class TestTabloKodu(unittest.TestCase):
     """Tablodaki kodun dikey çizgisi PDF'e ters bölüsüz geçer; öteki satırlara dokunulmaz."""
 
@@ -219,6 +218,7 @@ class TestTabloKodu(unittest.TestCase):
             self.assertEqual(derle.tablo_kodunu_duzelt(metin), metin)
 
 
+@unittest.skipUnless(shutil.which("pandoc") and shutil.which("xelatex"), "pandoc ya da xelatex yok")
 class TestPdfBicimi(unittest.TestCase):
     def test_code_block_longer_than_a_page(self):
         klasor = tempfile.mkdtemp(prefix="pdf-")
