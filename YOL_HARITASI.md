@@ -207,7 +207,8 @@ olan ama yanlış bir başlığa gitmesini önler (BAKIM.md, "Numaralandırma").
 
 ### Bitirme planı
 
-**Durum: onaylandı (kullanıcı, 2026-12-25).** Aşama 2'deki aylık ritmin yerini aldı.
+**Durum: tamamlandı (2027-01-02).** Sürüm 1.4 yayımlandı, aşağıdaki altı ölçüt sağlandı. Plan
+2026-12-25'te onaylanmıştı (kullanıcı); Aşama 2'deki aylık ritmin yerini aldı.
 
 **Amaç.** Kitabı içerik olarak tamamlamak (kullanıcının hedefi, 2026-12-25). Bunun için
 kitabın tamamı bir kez, baştan ve eski sonuçlara güvenmeden denetlenir. Akıcılık bu planın
@@ -221,6 +222,10 @@ dışındadır; ayrı bir aşamadır.
 4. `kapsam.md`'deki 8 `yok` ve 10 `kısmen` satırı kullanıcı kararıyla kapandı.
 5. Terim sözlüğü, başvuru tabloları ve ciltler arası atıflar bir bütün olarak denetlendi.
 6. Son sürüm yayımlandı, PDF gözle kontrol edildi, açık okur bildirimi kalmadı.
+
+**Sonuç (2027-01-02): hepsi sağlandı.** 4. ölçütte `kapsam.md`'de 2 `yok` ve 11 `kısmen` satır
+duruyor; bunlar "bunların dışında yeni konu eklenmez" kararıyla (kullanıcı, 2026-12-25) olduğu
+gibi kaldı.
 
 Denetim, kitapta hiç hata kalmadığını kanıtlamaz. Her cümleye bakıldığını, neye dayanarak
 "doğru" dendiğini ve kimin ikinci kez baktığını gösterir.
@@ -302,7 +307,7 @@ sırayla görülür. Sayılar betiğindir (`denetim_listesi.py say`, 2026-12-25)
 | 16 | Cilt II 16 ve 18 | 198 | 6 | 35 | 61 | 300 | 16 ve 18 düzeltildi (30 madde, 2027-01-01) |
 | 17 | Cilt II 19 | 38 | 5 | 6 | 11 | 60 | 19 düzeltildi (2 madde, 2027-01-01); iddia tablosu hiç olmadı |
 | 18 | Kitap geneli: ön metinler, sözlük, başvuru tabloları, ciltler arası atıflar, `kapsam.md` | 29 | 19 | 0 | 33 | 81 | düzeltildi (2027-01-01): ön metinler ve cilt geçişleri 12, `kapsam.md` 60, sözlük 83, başvuru tabloları 17 bulgu |
-| 19 | Son sürüm | — | — | — | — | — | |
+| 19 | Son sürüm | — | — | — | — | — | yayımlandı: Sürüm 1.4 (2027-01-02, etiket `v1.4`, 506 sayfa); PDF gözle denetlendi, açık okur bildirimi yok |
 
 Geçiş paragrafı, başına geldiği kısımla birlikte denetlenir; sayılar onu da içerir.
 

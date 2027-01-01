@@ -30,6 +30,10 @@ alınır: yanlış çıkacak bir cümleyi akıcı yapmak boşa emektir.
 
 ## Durum (2026-12-25)
 
+> **Güncelleme (2027-01-02):** kitabın tam denetimi bitti ve Sürüm 1.4 yayımlandı (`f4a7ba6`,
+> etiket `v1.4`, 506 sayfa). Kalan iki iş: LinkedIn duyurusu ve ayrı bir aşama olan akıcılık
+> gözden geçirmesi. Aşağıdakiler aşamanın başındaki durumdur.
+
 - **Aşama 4 kapandı**, Sürüm 1.3 yayında (`1898b86`, etiket `v1.3`, 484 sayfa). Son commit
   `d8585f2`; push edildi, GitHub'daki denetimler geçti. Aşamanın kaydı `ASAMA-4-GECIS.md`.
 - **Kitap:** 52 kısım, 492 dosya, kod blokları dışında yaklaşık 84.000 sözcük.
@@ -108,8 +112,8 @@ Başlarken kullanıcıya sorulacaklar ve öneriler (hiçbiri karar değildir):
 | Ayda bir | Okur bildirimleri (GitHub issue'ları) | Bildirim yok |
 | Ayda bir | Hocanın iki kurs programının takibi | 2026-12-25'te elle bakıldı, değişmemiş. Otomatik iş kurulmayacak (kullanıcı kararı, 2026-12-25) |
 | Üç ayda bir | Kapsam tablosu, kaynak bağlantıları, panelin modelleri | İlk sefer Mart 2027 |
-| Her sürümde | `BAKIM.md`, "Sürüm yayımlamak" | Yayındaki sürüm 1.3 |
-| Araçlara dokununca | `actions/upload-artifact@v4` (`kod-denetimi.yml`) | GitHub, eski Node.js sürümü için uyarıyor; denetim çalışıyor |
+| Her sürümde | `BAKIM.md`, "Sürüm yayımlamak" | Yayındaki sürüm 1.4 (2027-01-02) |
+| Araçlara dokununca | `actions/upload-artifact` (`kod-denetimi.yml`) | Yapıldı: `v7`'ye geçildi, GitHub'da çalıştı (2027-01-01) |
 | Sürekli | Duyurular; hocaya kitabı öğrencileriyle paylaşmayı sormak | Kullanıcı yapar |
 
 ## Kullanıcının vereceği kararlar
