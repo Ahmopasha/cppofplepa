@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Geçiş (kisim-14-15)
 
@@ -11,7 +11,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 1b039086 | cümle | Buraya kadarki örneklerde nesnelerin ömrü, tanımlandıkları yere bağlıydı: kapsam bitince ya da program sona erince hayatları da sona eriyordu. | Hafif: Giderilmedi. Kısım 13.5 ve 13.7'deki Yazi sınıfı new char[...] ile dinamik ömürlü dizi ayırıyor; o dizinin ömrü kapsama bağlı değil ([basic.stc.dynamic]/1) ve geçiş metni bunu ayırmıyor. | eksik |
+| 4477362b | cümle | Buraya kadarki örneklerin çoğunda nesnelerin ömrü, tanımlandıkları yere bağlıydı: kapsam bitince ya da program sona erince hayatları da sona eriyordu. | n4861 ve n4950 [basic.stc.auto]/1: otomatik ömürlü değişkenin belleği blok bitene kadar, [basic.stc.static]/1: statik ömürlününki program boyunca sürer; yok edilme [basic.start.term]/1. 'Çoğunda' kaydı geçici nesneleri ve new kullanan örnekleri dışarıda bırakıyor. | doğru |
 | 0afd0634 | cümle | Bu bölüm, ömrünü programcının elle yönettiği nesneleri ele alıyor; hem nasıl oluşturulup yok edildiklerini hem de modern C++'ta bunu neden doğrudan yapmamanız gerektiğini. | Kısım 15.2–15.5'in içeriğiyle uyuşuyor. | uygun |
 
 ## Kısım 15 — Dinamik Ömürlü Nesneler

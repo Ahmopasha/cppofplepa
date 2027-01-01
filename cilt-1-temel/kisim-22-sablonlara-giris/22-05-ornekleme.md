@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "22 — Şablonlara Giriş"
 baslik: "22.5 Örnekleme"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 22.5 Örnekleme
@@ -32,13 +32,14 @@ için şablonun tanımını görmek zorundadır; yalnızca bildirimi görmesi ye
 şablonunun ya da sınıf şablonu üye fonksiyonunun tanımını yalnızca bir kaynak dosyaya
 koyar, onu başka bir çeviri biriminde tanımını gerektirecek biçimde kullanırsanız (örneğin
 çağırırsanız) ve kullanılan şablon argümanları için açık örnekleme yapılmamışsa program
-hatalıdır; standart bunun bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3).
-Sınıf şablonunun kendi tanımı görünmüyorsa tamamlanmış tür gerektiren kullanım (Kısım 2.6)
-sentaks hatasıdır. Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonlarının
-tanımlarını kaynak dosyada tutmanın yolu, kullanılacak şablon argümanları için tanımın
-bulunduğu kaynak dosyada açık örnekleme yapmaktır; sınıf şablonunun açık örneklenmesi,
-kendisinden önce tanımlanmış üye fonksiyonların tanımlarını kullanılmasalar da üretir:
-Cilt II, Kısım 4.2.
+hatalıdır (C++20'nin adlandırılmış modüllerinde kurallar farklıdır; Kısım 2.7). Standart
+bu hatanın bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3). Sınıf şablonunun
+kendi tanımı görünmüyorsa tamamlanmış tür gerektiren kullanım (Kısım 2.6) sentaks
+hatasıdır. Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonlarının tanımlarını
+kaynak dosyada tutmanın yolu, kullanılacak şablon argümanları için tanımın bulunduğu
+kaynak dosyada açık örnekleme yapmaktır; sınıf şablonunun açık örneklenmesi, kendisinden
+önce tanımlanmış üye fonksiyonların tanımlarını kullanılmasalar da üretir: Cilt II,
+Kısım 4.2.
 
 Şablonlar, Kısım 2.7'deki ODR istisnasının kapsamındadır: sınıflar ve `inline`
 fonksiyonlar (Kısım 11) gibi, bütün tanımlar aynı olmak koşuluyla birden fazla çeviri

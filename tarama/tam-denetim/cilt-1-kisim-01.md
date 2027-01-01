@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Geçiş (kisim-00-01)
 
@@ -172,7 +172,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 50747d99 | cümle | C ile yazılmış bir kütüphanenin fonksiyonlarını kullanırken bu fonksiyonların C++ tarafında C **dil bağlantısıyla** *(language linkage)* bildirilmesi gerekir. | [dcl.link]/1: adların varsayılan bağlantısı C++'tır; C fonksiyonuna bağlanmak için C dil bağlantısı bildirilir. Kısım 9.9 yazımı anlatıyor. | doğru |
-| 6c69c802 | cümle | Dil bağlantısı, bir fonksiyonun adının nesne dosyasında nasıl yer aldığı ve nasıl çağrıldığı gibi, dilden dile değişebilen özellikleri belirler. | Hafif, giderilmedi: [dcl.link]/1 notu ad gösterimi ve çağrı biçimi gibi özelliklerin gerçeklemeye özgü olduğunu, standartta anlatılmadığını söyler; cümle bunları koşulsuz olarak dil bağlantısının belirlediğini söylüyor ve 1.10'da gerçekleme kaydı yok. | gerçekleme |
+| 98aaf6f6 | cümle | Gerçeklemeler, bir fonksiyonun adının nesne dosyasında nasıl yer aldığı ve nasıl çağrıldığı gibi, dilden dile değişebilen özellikleri dil bağlantısına göre belirleyebilir. | n4861 ve n4950 [dcl.link]/1 notu: dil bağlantısı, isimlerin belli bir gösterim biçimiyle ya da belli bir çağrı düzeniyle ilişkilendirilebilir ve bu özellikler gerçeklemeye özgüdür. Cümledeki 'belirleyebilir' kipi bununla örtüşüyor, 9.9 ile çelişmiyor. | doğru |
 | 72f64d1f | cümle | Bunun sebebi ve yazımı Kısım 9.9'da (`extern "C"`) anlatılır. | Kısım 9.9 sebebi (name mangling) ve extern "C" yazımını anlatıyor. | uygun |
 | 528e548b | cümle | C başlık dosyalarının C++ karşılıkları da vardır: `<stdio.h>` yerine `<cstdio>`, `<stdlib.h>` yerine `<cstdlib>`. | [headers]/3 tablosu: <cstdio>, <cstdlib> (n4861 Tablo 22, n4950 Tablo 25). Her C başlığının karşılığı yok (ör. <cstdbool> C++20'de kaldırıldı, [diff.cpp17.library]); cümle 'her' demiyor. | doğru |
 | 42e78442 | cümle | Bu biçimdeki başlıklar makrolar dışındaki isimleri `std` isim alanına (bkz. Kısım 16.2) yerleştirir; bu isimlerin global isim alanında (Kısım 2.2), yani `std::` yazılmadan da bulunup bulunmayacağı belirtilmemiştir (bkz. Kısım 2.5). | [headers]/5: C'de makro olanlar dışındaki bildirimler std içindedir; önce global isim alanında bildirilip bildirilmedikleri belirtilmemiştir. | doğru |

@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Geçiş (kisim-13-14)
 
@@ -45,11 +45,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 0e72fc15 | cümle | ***Overload* edilemeyen operatörler** vardır: `.`, `.*`, `::`, `?:`, `sizeof`, `typeid`, `alignof`, `noexcept` ve Kısım 10'daki dört tür dönüştürme operatörü (`static_cast`, `const_cast`, `reinterpret_cast`, `dynamic_cast`). | [over.oper]/1 dilbilgisinde sizeof, typeid, alignof, noexcept ve dört dönüştürme operatörü yok, /3 notu . .* :: ?: için açıkça yasaklar (n4861, n4950). Atıf verilen Kısım 10 dört operatörü anlatıyor. | doğru |
 | 7032c222 | cümle | **Yeni operatör uyduramazsınız.** `**` diye bir operatör tanımlayamazsınız. | [over.oper]/1: `operator`den sonra gelebilecekler kapalı listedir; [lex.operators]/1'de `**` diye bir simge yok. `operator**` iki derleyicide de reddedildi. | doğru |
-| d1034b80 | cümle | **Önceliği, birleşme yönünü ve operand sayısını değiştiremezsiniz.** İki operandlı `+`'nın önceliği `*`'ınkinden düşüktür, yani `a + b * c` ifadesi `a + (b * c)` demektir; *overload* etmek bunu değiştirmez. | Hafif, giderilmedi: C++23'te operator[] istenen sayıda parametre alır (n4950 [over.sub]/1; test: iki parametreli biçim C++20'de hata, C++23'te geçerli). 14.2 istisnayı anmıyor, 14.5 yalnızca operator() için söylüyor; Cilt II 16.8 ise tersini anlatıyor. | eksik |
+| d1034b80 | cümle | **Önceliği, birleşme yönünü ve operand sayısını değiştiremezsiniz.** İki operandlı `+`'nın önceliği `*`'ınkinden düşüktür, yani `a + b * c` ifadesi `a + (b * c)` demektir; *overload* etmek bunu değiştirmez. | n4861 [over.oper]/7 ve n4950 [over.oper.general]/7; öncelik [expr.add]/1 ve [expr.mul]/1 dilbilgisinden, testte a+b*c, a+(b*c) diye gruplandı. Eski eksik hemen ardından gelen operator() ve operator[] cümlesiyle (9a0f5a6b) giderildi. | doğru |
+| 9a0f5a6b | cümle | `operator()` (Kısım 14.5) ve C++23'ten itibaren `operator[]` (Cilt II, Kısım 16.8) ise istediğiniz sayıda parametreyle tanımlanabilir. | operator(): n4861 ve n4950 [over.call]/1, istenen sayıda parametre; operator[]: n4861 [over.sub]/1 tam bir parametre, n4950 [over.sub]/1 istenen sayıda. Test: sıfır ve iki parametreli operator[] iki derleyicide de C++20'de hata, C++23'te geçerli. | doğru |
 | a8e40793 | cümle | **En az bir operand kullanıcı tanımlı tür, yani bir sınıf ya da `enum` türü olmalıdır.** Yerleşik türler için operatör *overload* edemezsiniz. | [over.oper]/7 (n4950 7.2): üye olmayan operatör fonksiyonunun en az bir parametresi sınıf, enum ya da bunlara referans olmalı; üye fonksiyonda nesnenin kendisi sınıftır. Test: operator+(int, int) iki derleyicide hata; new ve delete'i ayrı tutan /5 cümleyi yanıltıcı kılmıyor. | doğru |
 | da0c1cfa | cümle | **Operatör fonksiyonları ya isim alanı kapsamında (Kısım 16) bir fonksiyon, ya da `static` olmayan bir üye fonksiyon olmalıdır.** C++20'de tek istisnası, üye olarak yazıldıklarında örtülü olarak `static` olan `operator new`, `operator delete` ve dizi biçimleri `operator new[]`, `operator delete[]`'tir (Cilt II, Kısım 17.2); C++23'ten itibaren `operator()` ve `operator[]` de `static` olabilir. | n4861 [over.oper]/7 static üyeyi dışlar, [class.free]/1 ve sonrası new ile delete biçimlerini örtülü static yapar; n4950 [over.oper]/7.1, [over.call]/1 ve [over.sub]/1 yalnız () ve [] için static'e izin verir. Test: static operator() ve operator[] C++23'te derlendi, C++20'de ve static operator+ her ikisinde hata. | doğru |
 | 72e88624 | cümle | Dördü üye fonksiyon olmak **zorundadır**: `=`, `[]`, `()`, `->`. | [over.ass]/1, [over.sub]/1, [over.call]/1, [over.ref]/1 (n4861 ve n4950: hepsi üye fonksiyon). Dördünün üye olmayan biçimi iki derleyicide de reddedildi; `+=` kabul edildi. | doğru |
 | 09f9c91f | atıf | Cilt I, Kısım 10 | Kısım 10 dört tür dönüştürme operatörünü anlatıyor. | uygun |
+| 632e1e5e | atıf | Cilt I, Kısım 14.5 | Cilt I 14.5'te çağrı operatörü anlatılıyor; parametre sayısını yazanın seçtiği orada da söyleniyor. | uygun |
+| 5bbc8790 | atıf | Cilt II, Kısım 16.8 | Cilt II 16.8'in konusu birden çok parametreli operator[]; C++23 ile istenen sayıda parametre orada anlatılıyor. | uygun |
 | 1f1d58a4 | atıf | Cilt I, Kısım 16 | 16.2 isim alanlarını ve global isim alanını anlatıyor; isim alanı kapsamı 2.2'de tanımlı. | uygun |
 | 6660c4b2 | atıf | Cilt II, Kısım 17.2 | Cilt II 17.2 sınıf düzeyindeki operator new ve delete'in örtülü static olduğunu ve dizi biçimlerini anlatıyor. | uygun |
 | 79d0c921 | başlık | 14.2 Kurallar | Terim içermiyor. | uygun |

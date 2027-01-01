@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Geçiş (kisim-12-13)
 
@@ -85,7 +85,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | ada221d1 | cümle | Hayattaki bir nesneye aynı türden bir L-Value atandığında çağrılır (`const` olmayan bir R-Value atandığında, varsa taşıyan atama fonksiyonu seçilir; Kısım 13.7). | [class.copy.assign]/1, /3 ve [over.match.best]: L-Value T&&'ye bağlanamaz, const olmayan R-Value'da T&& yeğlenir; taşıyan atama bildirilmemişse kopyalayan seçilir. Test: x = y kopya, x = f() taşıma, const dönüşte kopya (iki derleyici, C++20 ve C++23). | doğru |
-| 177cd469 | cümle | Geri dönüş türü, zincirleme atamayı mümkün kılmak için sınıfın kendisine referanstır; gövde geleneksel olarak `return *this;` ile biter (Kısım 12.6). | Hafif: Giderilmedi, cümle aynı. [class.copy.assign]/6 X& türünü yalnızca örtülü bildirilen fonksiyon için belirler; değer döndüren operator= ile de p = q = r derlenip doğru çalıştı. | eksik |
+| bb4c9905 | cümle | Geleneksel olarak, zincirleme atamayı mümkün kılmak için geri dönüş türü sınıfın kendisine referanstır ve gövde `return *this;` ile biter (Kısım 12.6). | Örtülü bildirilen atama X& döndürür (n4861 ve n4950 [class.copy.assign]/6), yerleşik atamanın sonucu sol operandı gösteren lvalue'dur ([expr.ass]/1); 'geleneksel olarak' kaydı doğru, çünkü dönüş türü zorunlu değil. Test: void döndüren sürümde a = b = c iki derleyicide de hata; Kısım 12.6 atfı yerinde. | doğru |
 | 10da751e | cümle | Bildirimi şöyledir: | Alttaki bildirim en yaygın biçimdir ve [class.copy.assign]/1'e uyar; standart X, X& ve volatile biçimlerini de sayar, değerle alan biçim Cilt II 2.8'de anlatılıyor. | uygun |
 | b334fb1b | kod | 1 satır, ilki: `Myclass& operator=(const Myclass& other);` | Geçerli bildirim; iki derleyici, C++20/23. | uygun |
 | 51183e17 | kod | 1 satır, ilki: `a = b = c;      // zincirleme atama bu sayede çalışır` | [expr.ass]/1: atama sağdan sola gruplanır; derlendi. | uygun |

@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Geçiş (kisim-21-22)
 
@@ -171,14 +171,15 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 7816f4f0 | cümle | **Bir sınıf şablonu örtülü olarak örneklendiğinde, sanal olmayan üye fonksiyonlarının tanımları yalnızca gerektiğinde üretilir.** Bu örneklemede üye fonksiyonların yalnızca bildirimleri üretilir; bir üye fonksiyonun tanımı, fonksiyon çağrıldığında ya da başka bir yolla tanımına gerek duyulduğunda üretilir (sanal üye fonksiyonlar kullanılmasalar da üretilebilir). | [temp.inst]/3.1, /4, /11 (sanal üyeler için belirtilmemiş). Silinmiş üyelerin tanımı da örneklenir (/3.2), ama gövdeleri yoktur; anlatılan sonucu değiştirmez. | doğru |
 | 78276875 | cümle | Bu yüzden bir sınıf şablonu, sanal olmayan bazı üye fonksiyonlarının tanımı (gövdesi) belirli şablon argümanları için geçersiz olsa bile, o fonksiyonlar kullanılmadıkça kullanılabilir; bir üye fonksiyonun parametre ya da dönüş türü o argümanlar için geçersizse sınıf şablonunun o argümanlarla örneklenmesi sentaks hatasıdır. | [temp.inst]/3 ve Örnek 3 (C<void>); gövdesi geçersiz üyeli S<int> derlendi, parametre türü geçersiz P<int> iki derleyicide de hata. | doğru |
 | bedfacb0 | cümle | **Şablon tanımları genellikle başlık dosyasına konur.** Derleyici, örnekleme yapabilmek için şablonun tanımını görmek zorundadır; yalnızca bildirimi görmesi yetmez. | [temp.pre]/10, [temp.inst]/2 (yalnız bildirilmiş şablon tamamlanmamış tür verir). | doğru |
-| cb5756af | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonunun tanımını yalnızca bir kaynak dosyaya koyar, onu başka bir çeviri biriminde tanımını gerektirecek biçimde kullanırsanız (örneğin çağırırsanız) ve kullanılan şablon argümanları için açık örnekleme yapılmamışsa program hatalıdır; standart bunun bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3). | Hafif: [temp.pre]/10 (N4861 ve N4950) tanımın örneklemenin yapıldığı yerden erişilebilir (reachable) olmasını ister; C++20'de tanımı yalnızca bir modül arayüzünün kaynak dosyasında duran şablon import eden birimde geçerlidir (g++-16 ile derlenip çalıştı). 0.3, 2.7 ve 11.1 modül istisnasını söylüyor, bu cümle söylemiyor; modülsüz programlarda doğru. | eksik |
+| c6477cd8 | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonunun tanımını yalnızca bir kaynak dosyaya koyar, onu başka bir çeviri biriminde tanımını gerektirecek biçimde kullanırsanız (örneğin çağırırsanız) ve kullanılan şablon argümanları için açık örnekleme yapılmamışsa program hatalıdır (C++20'nin adlandırılmış modüllerinde kurallar farklıdır; Kısım 2.7). | n4861 ve n4950 [temp.pre]/10 (iki metin aynı): tanım, örtülü örneklendiği her tanım bölgesinin sonundan erişilebilir olmalı, özelleştirme bir çeviri biriminde açıkça örneklenmişse gerekmez. 'Tanımını gerektirecek biçimde' koşulu [temp.inst]/4-5 ile uyumlu; Kısım 2.7 modül kaydını içeriyor. | doğru |
+| 44ce2e3c | cümle | Standart bu hatanın bildirilmesini istemez, bağlayıcı bildirebilir (Kısım 0.3). | n4861 ve n4950 [temp.pre]/10 'no diagnostic is required' diyor. Test: kullanan dosya tek başına uyarısız derlendi, hata bağlamada çıktı, açık örneklemeyle bağlandı; Kısım 0.3 eksik tanımı bağlayıcının bildirebileceğini söylüyor. | doğru |
 | 7a3d6958 | cümle | Sınıf şablonunun kendi tanımı görünmüyorsa tamamlanmış tür gerektiren kullanım (Kısım 2.6) sentaks hatasıdır. | [temp.inst]/2 ve Örnek 2; Bil<int> b; iki derleyicide de hata. | doğru |
 | d7ab3484 | cümle | Fonksiyon şablonunun ya da sınıf şablonu üye fonksiyonlarının tanımlarını kaynak dosyada tutmanın yolu, kullanılacak şablon argümanları için tanımın bulunduğu kaynak dosyada açık örnekleme yapmaktır; sınıf şablonunun açık örneklenmesi, kendisinden önce tanımlanmış üye fonksiyonların tanımlarını kullanılmasalar da üretir: Cilt II, Kısım 4.2. | [temp.pre]/10, [temp.explicit]/7, /10, /11; iki dosyalı denemeyle ve kullanılmayan üyesi geçersiz S<int>'in açık örneklenmesiyle sınandı. inline, constexpr ve dönüş türü çıkarılan fonksiyonların dışarıda kaldığını atıf verilen II 4.2 söylüyor. | doğru |
 | c1693214 | cümle | Şablonlar, Kısım 2.7'deki ODR istisnasının kapsamındadır: sınıflar ve `inline` fonksiyonlar (Kısım 11) gibi, bütün tanımlar aynı olmak koşuluyla birden fazla çeviri biriminde tanımlanabilirler. | [basic.def.odr]/14 (N4861 /13): templated entity; modül istisnası atıf verilen 2.7'de söyleniyor. | doğru |
+| efcdb932 | atıf | Cilt I, Kısım 2.7 | 2.7 ODR istisnasında şablonları sayıyor. | uygun |
 | b0b3a7b0 | atıf | Cilt I, Kısım 0.3 | 0.3 bağlayıcının ODR ihlallerini bildirebileceğini anlatıyor. | uygun |
 | b299fce6 | atıf | Cilt I, Kısım 2.6 | 2.6 tamamlanmış türü anlatıyor. | uygun |
 | 2cdaf33b | atıf | Cilt II, Kısım 4.2 | II 4.2 açık örneklemeyi ve sınırlarını anlatıyor. | uygun |
-| efcdb932 | atıf | Cilt I, Kısım 2.7 | 2.7 ODR istisnasında şablonları sayıyor. | uygun |
 | 453f5408 | atıf | Cilt I, Kısım 11 | Kısım 11 inline ile ODR ilişkisini anlatıyor. | uygun |
 | e188161a | başlık | 22.5 Örnekleme | Giderilmiş: ilk paragraf örtülü (implicit instantiation) ve açık örneklemeyi (explicit instantiation) tanımlarıyla tanıtıyor. İkisi de sözlükte Cilt I 22.5 ile kayıtlı. | uygun |
 

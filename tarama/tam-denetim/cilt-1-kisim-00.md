@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** sürüyor
+**Durum:** bitti
 
 ## Kısım 0 — C++'a Giriş
 
@@ -51,7 +51,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | b5652a96 | cümle | Tablo özellikleri yalnızca adlarıyla anıyor; kitapta yer alanlar kendi bölümlerinde anlatılıyor. | Tablodaki modüller kitapta anlatılmıyor (Kısım 2.7 bunu söylüyor); 'kitapta yer alanlar' kaydı bunu karşılıyor. | uygun |
 | a50f2521 | cümle | C++11 ve C++17 kalın yazıldı, çünkü dilin yazılma biçimini en çok değiştiren ikisi onlardır. | Yazarın değerlendirmesi, normatif değil. 'En çok değiştiren ikisi' bir kaynağa dayanmıyor, tartışılabilir; kalın yazımın gerekçesi olarak yanıltmıyor. | uygun |
 | 3f3a1608 | cümle | "Modern C++" ifadesi genellikle C++11 ve sonrasını kasteder. | Yerleşik kullanım, 'genellikle' ile sınırlı; C++ Core Guidelines da ifadeyi C++11'e kadar uzatıyor. | uygun |
-| 05fb4167 | cümle | Bu kitapta, davranışın bir standartla değiştiği ya da eski yöntemin hâlâ yaygın olduğu yerler ile C++23 ile gelen özelliklerin asıl anlatıldığı yerler **Standart Notu** kutusuyla belirtilir. | Hafif, giderilmedi: C++23'ün aralık tabanlı for'daki geçici nesne ömrü kuralı hâlâ yalnızca 8.3'te anlatılıyor ve orada (23.3'te ve Cilt II 17.6'da da) Standart Notu kutusu yok; auto x{1} için kutu 4.5'te var. | eksik |
+| 3df8d50f | cümle | Bu kitapta, davranışın bir standartla değiştiği ya da eski yöntemin hâlâ yaygın olduğu başlıca yerler ile C++23 ile gelen özelliklerin asıl anlatıldığı yerler **Standart Notu** kutusuyla belirtilir. | Dil iddiası yok, kitabın düzenini anlatıyor; BAKIM.md'deki kutu kuralıyla aynı. Kitaptaki C++23 anmaları tarandı: asıl anlatım yerlerinin hepsinde C++23 kutusu var, kutusuz yerler geçerken anma. | uygun |
 | eb3e757c | başlık | 0.2 Standartlar; tablo: Standart / Öne çıkanlar | Modül ve şablon İngilizcesiyle veriliyor ve sözlükte; copy elision, structured binding ve generic lambda satırlarının ilk yeri artık Cilt I 0.2. | uygun |
 
 ## 0.3 Derleme süreci

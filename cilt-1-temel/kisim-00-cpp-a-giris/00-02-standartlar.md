@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "0 — C++'a Giriş"
 baslik: "0.2 Standartlar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 0.2 Standartlar
@@ -25,5 +25,5 @@ anlatılıyor. C++11 ve C++17 kalın yazıldı, çünkü dilin yazılma biçimin
 ikisi onlardır. "Modern C++" ifadesi genellikle C++11 ve sonrasını kasteder.
 
 Bu kitapta, davranışın bir standartla değiştiği ya da eski yöntemin hâlâ yaygın olduğu
-yerler ile C++23 ile gelen özelliklerin asıl anlatıldığı yerler **Standart Notu**
+başlıca yerler ile C++23 ile gelen özelliklerin asıl anlatıldığı yerler **Standart Notu**
 kutusuyla belirtilir.

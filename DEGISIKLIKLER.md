@@ -23,7 +23,7 @@
 
 ### Düzeltmeler
 
-- Cilt I (Kısım 0–32): tam denetimin bulduğu 297 madde ele alındı. Metin, dokuz parça hâlinde AI
+- Cilt I (Kısım 0–32): tam denetimin bulduğu 297 madde ele alındı. Metin, on parça hâlinde AI
   hakem panelinden geçti; değişen maddeler ayrıca bağımsız olarak yeniden denetlendi. Dayanaklar
   `tarama/tam-denetim/` listelerinde. Okuru en çok ilgilendirenler:
   - 8.6: `int&` döndüren fonksiyonda `return x;` (yerel `x`) C++23'te sentaks hatasıdır; kod ve

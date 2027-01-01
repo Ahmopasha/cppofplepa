@@ -3,7 +3,7 @@ cilt: "I — Temel"
 kisim: "14 — Operator Overloading"
 baslik: "14.2 Kurallar"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++20)"
+son_kontrol: "2027-01 (C++20)"
 ---
 
 ## 14.2 Kurallar
@@ -16,7 +16,8 @@ son_kontrol: "2026-12 (C++20)"
 
 **Önceliği, birleşme yönünü ve operand sayısını değiştiremezsiniz.** İki operandlı `+`'nın
 önceliği `*`'ınkinden düşüktür, yani `a + b * c` ifadesi `a + (b * c)` demektir;
-*overload* etmek bunu değiştirmez.
+*overload* etmek bunu değiştirmez. `operator()` (Kısım 14.5) ve C++23'ten itibaren
+`operator[]` (Cilt II, Kısım 16.8) ise istediğiniz sayıda parametreyle tanımlanabilir.
 
 **En az bir operand kullanıcı tanımlı tür, yani bir sınıf ya da `enum` türü olmalıdır.**
 Yerleşik türler için operatör *overload* edemezsiniz.
