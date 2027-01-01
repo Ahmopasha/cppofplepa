@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.7 `std::byte`"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 11.7 `std::byte`
@@ -87,18 +87,22 @@ gelmek, koda bakan kişinin görmesi gereken bir karardır.
 
 ### Örtüşme kuralının istisnası
 
-`char`, `unsigned char` ve `std::byte`, katı örtüşme kuralının *(strict aliasing)*
-istisnasıdır: bu türlerden bir gösterici, **herhangi bir nesnenin** baytlarına bakmak
-için kullanılabilir.
+`char`, `unsigned char` ve `std::byte`, katı örtüşme kuralının (Cilt I Kısım 10.4)
+istisnasıdır: bu türlerden bir gösterici, **herhangi bir nesnenin** baytlarına bakmak için
+kullanılabilir.
 
 ```cpp
 Myclass nesne;
 auto* p = reinterpret_cast<std::byte*>(&nesne);     // tanımlı
 ```
 
-Diğer türlerle aynı şeyi yapmak tanımsız davranıştır; bir nesnenin bitlerini başka bir
+Bu üç türün dışında, bir nesnenin değerine yalnızca kendi türü, onun işaretli ya da
+işaretsiz karşılığı ve bunlara **benzer** *(similar)* türler üzerinden erişilebilir;
+örneğin yalnızca `const` ya da `volatile` nitelemesi, türün kendisinde ya da gösterici
+zincirinin, gösterilen tür dâhil, herhangi bir düzeyinde farklı olan türler benzerdir.
+Başka bir tür üzerinden erişmek tanımsız davranıştır. Bir nesnenin bitlerini başka bir
 türde okumak için `std::bit_cast` kullanılır (Kısım 11.8). Serileştirme, bellek kopyalama
-ve donanım erişimi gibi işlerde bu istisna kullanılır.
+ve donanım erişimi gibi işlerde bu üç türe tanınan istisna kullanılır.
 
 ### Ne zaman kullanmalı
 

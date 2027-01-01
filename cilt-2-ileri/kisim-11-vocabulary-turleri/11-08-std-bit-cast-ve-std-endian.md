@@ -4,7 +4,7 @@ kisim: "11 — Vocabulary Türleri"
 baslik: "11.8 `std::bit_cast` ve `std::endian`"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 11.8 `std::bit_cast` ve `std::endian`
@@ -61,10 +61,11 @@ constexpr auto bir = std::bit_cast<std::uint32_t>(1.0f);
 ```
 
 **Kaynağın bitleri hedef türün bir değerine karşılık gelmiyorsa davranış tanımsızdır.**
-Kaynaktaki dolgu bitlerinin (dolgu baytları ya da bit alanlı bir yapının kullanılmayan
-bitleri) değeri de belirsizdir; böyle bir bit hedefteki bir nesnenin değerini oluşturan
-bitlerden birine denk geliyorsa ve o nesne işaretsiz bir karakter türünden
-(`unsigned char`) ya da `std::byte` türünden değilse davranış yine tanımsızdır.
+Kaynaktaki **dolgu bitlerinin** *(padding bits)* (dolgu baytları ya da bit alanlı bir
+yapının kullanılmayan bitleri; Kısım 17.8) değeri de belirsizdir; böyle bir bit hedefteki
+bir nesnenin değerini oluşturan bitlerden birine denk geliyorsa ve o nesne işaretsiz bir
+karakter türünden (`unsigned char`) ya da `std::byte` türünden değilse davranış yine
+tanımsızdır.
 
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Bir nesnenin bitlerini başka bir türde okumanın tanımlı yolu,
@@ -95,9 +96,10 @@ else
     std::cout << "karisik\n";
 ```
 
-`std::endian`, sabitleri `little`, `big` ve `native` olan bir `enum class`'tır. Bütün
-skaler türler *little-endian* ise `native`, `little`'a; hepsi *big-endian* ise `big`'e
-eşittir. Türlerin sırası bunların ikisine de uymuyorsa `native` ikisinden de farklıdır.
+`std::endian`, numaralandırıcıları `little`, `big` ve `native` olan bir `enum class`'tır.
+Bütün skaler türler *little-endian* ise `native`, `little`'a; hepsi *big-endian* ise
+`big`'e eşittir. Türlerin sırası bunların ikisine de uymuyorsa `native` ikisinden de
+farklıdır.
 
 C++20 öncesinde bunun için çalışma zamanında bir tamsayının ilk baytına bakılırdı. Bu
 sınama tanımlıdır, çünkü nesneye `char` üzerinden erişilir (Kısım 11.7), ama sabit ifadede

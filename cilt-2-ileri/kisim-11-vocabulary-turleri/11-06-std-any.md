@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.6 `std::any`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 11.6 `std::any`
@@ -22,8 +22,8 @@ a.type();                           // std::type_info
 a.has_value();
 ```
 
-Tür bilgisi çalışma zamanında taşınır; bu, RTTI'ye dayanır (bkz. Cilt I Kısım 19) ve
-dinamik bellek ayırabilir.
+Tür bilgisi çalışma zamanında taşınır; bu, RTTI'ye dayanır (bkz. Cilt I Kısım 19).
+`std::any`, tuttuğu değer için dinamik bellek ayırabilir.
 
 `std::variant` ile karşılaştırması: `std::variant` kapalı bir tür kümesinden bir değer
 tutar; olası türler derleme zamanında bilinir ve `std::visit` hepsinin ele alınmasını

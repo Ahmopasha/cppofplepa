@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.5 `std::variant`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 11.5 `std::variant`
@@ -33,11 +33,12 @@ Erişimin asıl yolu `std::visit`'tir; bütün olasılıkları kapsamaya zorlar:
 std::visit([](const auto& deger) { std::cout << deger; }, v);
 ```
 
-Dönüş türü belirtilmeden çağrılan `std::visit`'te ziyaretçi her tür için çağrılabilir
-olmalı ve her türde aynı dönüş türünü vermelidir; değilse sentaks hatasıdır.
-Genelleştirilmiş lambda (bkz. Kısım 12.4) bütün türleri tek satırda karşılar; gövdesinin
-her türde geçerli olması ve aynı dönüş türünü vermesi ise gerekir. Türlere göre farklı
-davranmak isterseniz *overload* edilmiş bir çağrılabilir kullanılabilir.
+Dönüş türü belirtilmeden çağrılan `std::visit`'te **ziyaretçi** *(visitor)*, yani verilen
+çağrılabilir nesne, her tür için çağrılabilir olmalı ve her türde aynı dönüş türünü
+vermelidir; değilse sentaks hatasıdır. Genelleştirilmiş lambda (bkz. Kısım 12.4) bütün
+türleri tek satırda karşılar; gövdesinin her türde geçerli olması ve aynı dönüş türünü
+vermesi ise gerekir. Türlere göre farklı davranmak isterseniz *overload* edilmiş bir
+çağrılabilir kullanılabilir (Kısım 14.4).
 
 Kısım 6.13'te, `std::variant`'ın kalıtıma alternatif olduğu söylenmişti. Tür kümesi kapalı
 ve önceden biliniyorsa, sanal gönderim yerine `std::visit` kullanılabilir. Değer

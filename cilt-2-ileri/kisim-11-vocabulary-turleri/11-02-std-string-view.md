@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "11 — Vocabulary Türleri"
 baslik: "11.2 `std::string_view`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 11.2 `std::string_view`
@@ -45,9 +45,10 @@ ifadenin sonuna kadar yaşar; bu yüzden ona bakan görünüm çağrı süresinc
 Veri elemanında saklanan bir görünüm için böyle bir güvence yoktur; kaynağın ömrünü sizin
 izlemeniz gerekir.
 
-İkinci bir incelik: `std::string_view`'ün gösterdiği dizi **sonlandırıcı boş
-karakter içermek zorunda değildir.** `data()` döndürdüğü göstericiyi C arayüzlerine
-vermeyin; `std::string`'e çevirin.
+İkinci bir incelik: `std::string_view`'ün gösterdiği dizi **sonlandırıcı boş karakter
+içermek zorunda değildir.** `data()`'nın döndürdüğü göstericiyi, boş karakterle biten yazı
+bekleyen C arayüzlerine vermeyin; görünümün kendisinden bir `std::string` oluşturup
+(`std::string{sv}`) onun `c_str()` sonucunu verin.
 
 ### Komut satırı argümanları
 

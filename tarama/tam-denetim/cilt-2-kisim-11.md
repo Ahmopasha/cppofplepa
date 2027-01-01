@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-10-11)
 
@@ -30,12 +30,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 77d03c07 | cümle | Bu bölümdeki türlerin ortak yanı, **arayüzlerde ortak bir kelime dağarcığı** oluşturmalarıdır. | Amaç cümlesi; normatif iddia yok. | uygun |
-| b44a3958 | cümle | İngilizcede *vocabulary types* denmesinin sebebi budur. | Adlandırma açıklaması; terim italik ve İngilizcesiyle verilmiş. | uygun |
+| 123bbe01 | cümle | İngilizcede bunlara **vocabulary types** denmesinin sebebi budur. | Adlandırmanın açıklaması; normatif iddia yok. Terim sözlükte çevrilmedi diye kayıtlı, ilk geçişte kalın yazılmış. | uygun |
 | cb84b268 | cümle | Her proje kendi "isteğe bağlı değer" veya "şu türlerden biri" sınıfını yazarsa, iki kütüphane bir araya geldiğinde birbirine dönüştürme kodu gerekir. | Gerekçe; normatif iddia yok. | uygun |
 | 378dec86 | cümle | Standart kütüphanenin bu türleri sunması, arayüzlerin ortak bir dilde konuşmasını sağlar. | Gerekçe; normatif iddia yok. | uygun |
-| 5bbe8b2f | cümle | İki gruba ayrılırlar. | Hafif: "Bu bölümdeki türler" iki gruba ayrılıyor deniyor, ama kısmın kendi başlıklarından std::byte (11.7) ve std::endian (11.8) ne görünümdür ne sarmalayıcıdır ([cstddef.syn], [bit.endian]: ikisi de enum class). Bölme bütün türleri kapsamıyor. | eksik |
-| 928225cd | cümle | **Görünüm türleri** (`std::string_view`, `std::span`) sahiplenmeden gösterir. | Hafif: söylenen ikisi doğru ([string.view.general]/1, [span.overview]/1), ama liste kapalı yazılmış; bu kısımdaki std::mdspan da sahiplenmeyen bir görünümdür ([mdspan.mdspan.overview]/1) ve eksik. | eksik |
-| ee5d2b70 | cümle | **Sarmalayıcı türler** (`std::optional`, `std::variant`, `std::any`) değeri içlerinde tutar. | Hafif: söylenen üçü doğru ([optional.optional.general]/1, [variant.variant.general]/1, [any.class.general]/1), ama liste kapalı yazılmış; bu kısımdaki std::expected de değeri ya da hata bilgisini içinde tutar ([expected.object.general]/1) ve eksik. | eksik |
+| d28b8331 | cümle | Çoğu iki gruba ayrılır. | Kısmın türlerini gruplayan anlatım cümlesi; normatif iddia yok, dışarıda kalanlar aynı paragrafta söyleniyor. | uygun |
+| 25e3810a | cümle | **Görünüm türleri** (`std::string_view`, `std::span`, `std::mdspan`) sahiplenmeden gösterir. | [string.view.template.general], [views.span], [mdspan.mdspan.overview]/1: üçü de başka yerdeki elemanların görünümüdür, elemanlara sahip olmaz. | doğru |
+| 3312597b | cümle | **Sarmalayıcı türler** (`std::optional`, `std::variant`, `std::any`, `std::expected`) değerin sahibidir. | [optional.optional.general]/1, [variant.variant.general]/1, [any.class]/1 ve [expected.object.general]/1: değer nesnenin içinde tutulur ve ömrünü nesne yönetir. | doğru |
+| d98bc199 | cümle | Bunlardan `std::mdspan` (Kısım 11.10) ile `std::expected` (Kısım 11.9) C++23 ile geldi. | [mdspan.syn] ve [expected.expected] N4950'de var, N4861'de yok. | doğru |
+| 5a77bcd0 | cümle | Baytlarla çalışmak için kullanılan `std::byte` ve `std::endian` bu iki grubun dışındadır. | [cstddef.syn] ve [bit.endian]: ikisi de enum class; ne görünüm ne sarmalayıcı. | doğru |
+| 2910d91d | atıf | Cilt II, Kısım 11.10 | 11.10 std::mdspan'i anlatıyor. | uygun |
+| 714779aa | atıf | Cilt II, Kısım 11.9 | 11.9 std::expected'i anlatıyor. | uygun |
 | a4edeec1 | başlık | 11.1 Ortak amaç | Terim sözlükte (Cilt II 11.1). | uygun |
 
 ## 11.2 `std::string_view`
@@ -56,7 +60,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | dfc2ae22 | cümle | Argüman ifadesinde oluşturulan geçici bir `std::string`, çağrıyı içeren tam ifadenin sonuna kadar yaşar; bu yüzden ona bakan görünüm çağrı süresince geçerli kalır. | [class.temporary]/4: geçici, oluşturulduğu yeri içeren tam ifadenin son adımında yok edilir; /5-7'deki istisnalar bu durumda ömrü kısaltmaz. N4861 ile N4950 karşılaştırıldı. | doğru |
 | 2f8260c7 | cümle | Veri elemanında saklanan bir görünüm için böyle bir güvence yoktur; kaynağın ömrünü sizin izlemeniz gerekir. | [string.view.template.general]/2; [class.temporary]/6 uzatması yalnızca referans bağlanmasına uygulanır, string_view elemanı referans bağlamaz. | doğru |
 | 76027246 | cümle | İkinci bir incelik: `std::string_view`'ün gösterdiği dizi **sonlandırıcı boş karakter içermek zorunda değildir.** | [string.view.access]/14 (Note 2): data() boş karakterle bitmeyen bir tampona gösterici döndürebilir. | doğru |
-| 897d2949 | cümle | `data()` döndürdüğü göstericiyi C arayüzlerine vermeyin; `std::string`'e çevirin. | Hafif: tamlayan eki eksik; "`data()` döndürdüğü göstericiyi" değil "`data()`'nın döndürdüğü göstericiyi" olmalı. Ayrıca uyarı geniş: [string.view.access]/14 yalnızca boş karakterle biten yazı bekleyen arayüzlerden söz eder; uzunluğu da alan C fonksiyonlarına (ör. std::fwrite) data() ile size() verilebilir. | biçim |
+| b226f290 | cümle | `data()`'nın döndürdüğü göstericiyi, boş karakterle biten yazı bekleyen C arayüzlerine vermeyin; görünümün kendisinden bir `std::string` oluşturup (`std::string{sv}`) onun `c_str()` sonucunu verin. | [string.view.access]/14 (Not 2): data() boş karakterle bitmeyen bir tampon gösterebilir; [string.cons] explicit kurucu işlevi std::string{sv} yazımını sağlar. İki derleyicide derlenip çalıştırıldı. | doğru |
 | 102694e3 | cümle | `main`, `int main(int argc, char* argv[])` biçiminde tanımlanırsa `argc` argümanların sayısını, `argv[0]`'dan `argv[argc - 1]`'e kadar olan göstericiler de argümanların yazılarını verir. | [basic.start.main]/2. | doğru |
 | 9e146564 | cümle | `argc` sıfırdan büyükse `argv[0]` programın çağrıldığı addır ya da boş yazıdır. | [basic.start.main]/2: argv[0] "the name used to invoke the program or """. | doğru |
 | b9f52a3d | cümle | `argv[argc]` her zaman boş göstericidir. | [basic.start.main]/2: "The value of argv[argc] shall be 0". | doğru |
@@ -131,16 +135,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 37a691e7 | kod | 8 satır, ilki: `#include <variant>` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: index() değerleri, bad_variant_access ve nullptr çalıştırılarak doğrulandı ([variant.assign]/11, [variant.get]/6, /8). "merhaba" std::string seçer; P0608R3 ve P1957R2 sonucu değiştirmiyor. | uygun |
 | 144ba838 | cümle | Erişimin asıl yolu `std::visit`'tir; bütün olasılıkları kapsamaya zorlar: | [variant.visit]/5 (Mandates): her seçenek için çağrı geçerli olmalı. | doğru |
 | 6627af7e | kod | 1 satır, ilki: `std::visit([](const auto& deger) { std::cout << deger; }, v);` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: çıktı merhaba; lambda her türde void döndürür. | uygun |
-| 201e7381 | cümle | Dönüş türü belirtilmeden çağrılan `std::visit`'te ziyaretçi her tür için çağrılabilir olmalı ve her türde aynı dönüş türünü vermelidir; değilse sentaks hatasıdır. | [variant.visit]/5: bütün ifadeler geçerli, aynı tür ve değer kategorisinde olmalı; Mandates sağlanmazsa program hatalı kurulmuştur. visit<R> biçimi ayrı tutulmuş (/4). İki durum da derleyicilerde hata verdi. | doğru |
+| 6ec58a09 | cümle | Dönüş türü belirtilmeden çağrılan `std::visit`'te **ziyaretçi** *(visitor)*, yani verilen çağrılabilir nesne, her tür için çağrılabilir olmalı ve her türde aynı dönüş türünü vermelidir; değilse sentaks hatasıdır. | [variant.visit]/5 Mandates: her seçenek için ifade geçerli, hepsi aynı tür ve değer kategorisinde olmalı; yalnızca R verilmeyen biçimde geçerli olduğu söylenmiş. Üç ihlal ve visit<R> iki derleyicide denendi. | doğru |
 | 1e10a911 | cümle | Genelleştirilmiş lambda (bkz. Kısım 12.4) bütün türleri tek satırda karşılar; gövdesinin her türde geçerli olması ve aynı dönüş türünü vermesi ise gerekir. | [variant.visit]/5; Kısım 12.4. | doğru |
-| f0fe2c9a | cümle | Türlere göre farklı davranmak isterseniz *overload* edilmiş bir çağrılabilir kullanılabilir. | Hafif: "overload edilmiş bir çağrılabilir"in nasıl yazılacağı burada gösterilmiyor, ileri atıf da yok; konu Cilt II Kısım 14.4'te (Overloader) bu amaçla anlatılıyor ve oradan buraya atıf var. | biçim |
+| a504c2e0 | cümle | Türlere göre farklı davranmak isterseniz *overload* edilmiş bir çağrılabilir kullanılabilir (Kısım 14.4). | [variant.visit]/4-5: seçenek başına overload resolution yapılır; 14.4'teki Overloader bunun örneği. | doğru |
 | 0ed7b417 | cümle | Kısım 6.13'te, `std::variant`'ın kalıtıma alternatif olduğu söylenmişti. | 6.13 std::variant'ı sanal gönderimin alternatifi olarak sayıyor. | uygun |
 | 55d1ae76 | cümle | Tür kümesi kapalı ve önceden biliniyorsa, sanal gönderim yerine `std::visit` kullanılabilir. | 6.13 ile aynı öneri; normatif iddia yok. | uygun |
 | 339b7c80 | cümle | Değer `std::variant` nesnesinin içinde tutulur, `std::variant` onun için dinamik bellek ayırmaz; sınıflar sanal fonksiyon taşımadığı için yaygın gerçeklemedeki `vptr` maliyeti de ortadan kalkar. | [variant.variant.general]/1: ek bellek kullanılamaz. vptr maliyeti "yaygın gerçekleme" diye nitelenmiş (Kısım 6.1). | doğru |
 | 3c69eda5 | cümle | Bedeli, yeni tür eklemenin `std::variant` bildirimine dokunmayı gerektirmesidir. | Şablon argüman listesinin doğal sonucu. | uygun |
 | 234678d3 | atıf | Cilt II, Kısım 12.4 | 12.4 genelleştirilmiş lambdayı ve std::visit ile kullanımını anlatıyor. | uygun |
+| 19c5c002 | atıf | Cilt II, Kısım 14.4 | 14.4, Overloader başlığında std::visit ile kullanılan birleşik çağrılabiliri anlatıyor. | uygun |
 | a0b0c207 | atıf | Cilt II, Kısım 6.13 | 6.13'te std::variant alternatifi var, 11.5'e atıf veriyor. | uygun |
-| eb5eddeb | başlık | 11.5 `std::variant` | Hafif: "ziyaretçi" (standartta Visitor, [variant.visit]) kitapta ilk kez burada geçiyor (sonra 12.4), İngilizcesiyle tanıtılmamış ve sözlükte yok. | biçim |
+| eb5eddeb | başlık | 11.5 `std::variant` | Giderildi: ziyaretçi 11.5'te İngilizcesiyle tanıtılıyor ve sözlükte (visitor, Cilt II 11.5) var; 12.4 sonradan kullanıyor. | uygun |
 
 ## 11.6 `std::any`
 
@@ -151,7 +156,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 4989ebf9 | cümle | Kopyalanabilir **herhangi bir türü** tutar. | [any.class.general]/1, [any.cons]/6-7: VT Cpp17CopyConstructible; move-only tür iki derleyicide de hata verdi. | doğru |
 | 627cd097 | cümle | `std::variant`'tan farkı, tür kümesinin önceden belirtilmemesidir. | [any.class.general]/1. | doğru |
 | 951c5848 | kod | 6 satır, ilki: `#include <any>` | [any.nonmembers]/7, [any.observers]/2; test: g++-16 ve clang++, -std=c++23 -pedantic-errors. | uygun |
-| 8312fd34 | cümle | Tür bilgisi çalışma zamanında taşınır; bu, RTTI'ye dayanır (bkz. Cilt I Kısım 19) ve dinamik bellek ayırabilir. | Hafif: içerik doğru ([any.observers]/2 ve [any.nonmembers]/7 typeid ile tanımlı; [any.class.general]/3 dinamik belleğe izin verir), ama özne kayıyor: "Tür bilgisi ...; bu ... dinamik bellek ayırabilir" belleği tür bilgisi ayırıyormuş gibi okunuyor. Bellek tutulan değer için ayrılır. | biçim |
+| df8fa761 | cümle | Tür bilgisi çalışma zamanında taşınır; bu, RTTI'ye dayanır (bkz. Cilt I Kısım 19). | [any.observers]/2 type() sonucunu typeid(T) diye, [any.nonmembers]/7 ve /9 any_cast denetimini typeid karşılaştırmasıyla tanımlar; typeid, Cilt I 19.1'e göre RTTI aracıdır. | doğru |
+| 4872cc25 | cümle | `std::any`, tuttuğu değer için dinamik bellek ayırabilir. | [any.class.general]/3: küçük değerlerde dinamik bellekten kaçınılması yalnızca önerilir, ayırma serbesttir. | doğru |
 | f316ca34 | cümle | `std::variant` ile karşılaştırması: `std::variant` kapalı bir tür kümesinden bir değer tutar; olası türler derleme zamanında bilinir ve `std::visit` hepsinin ele alınmasını zorunlu kılar. | [variant.variant.general]/1, [variant.visit]/5. | doğru |
 | 4fb5aa9d | cümle | `std::any`'de tür kümesi açıktır; doğru türle erişilip erişilmediği yalnızca çalışma zamanında anlaşılır. | [any.nonmembers]/7, /9: denetim typeid karşılaştırmasıyla çalışma zamanında. | doğru |
 | 46fe4867 | cümle | İkisinin hızını standart belirtmez. | [variant.visit]/8 yalnızca karmaşıklık verir, [any] hız ya da karmaşıklık belirtmez; karşılaştırma standartta yok. | doğru |
@@ -193,18 +199,21 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | fc165c09 | kod | 1 satır, ilki: `auto b2 = static_cast<std::byte>(n);` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: b2 == b doğrulandı. | uygun |
 | eda9b5c2 | cümle | Her iki dönüşümün de **açıkça yazılması gerekir.** | [dcl.enum]/11; tamsayıdan enum'a örtülü dönüşüm yok ([conv.integral]). | doğru |
 | aca01057 | cümle | Ham bellekle sayı arasında gidip gelmek, koda bakan kişinin görmesi gereken bir karardır. | Değerlendirme. | uygun |
-| c22feaa2 | cümle | `char`, `unsigned char` ve `std::byte`, katı örtüşme kuralının *(strict aliasing)* istisnasıdır: bu türlerden bir gösterici, **herhangi bir nesnenin** baytlarına bakmak için kullanılabilir. | [basic.lval]/11.3: char, unsigned char, std::byte. N4861 ile N4950 karşılaştırıldı; liste aynı. | doğru |
+| a28c08d8 | cümle | `char`, `unsigned char` ve `std::byte`, katı örtüşme kuralının (Cilt I Kısım 10.4) istisnasıdır: bu türlerden bir gösterici, **herhangi bir nesnenin** baytlarına bakmak için kullanılabilir. | [basic.lval]/11.3 üç türü de sayar; Cilt I 10.4 ile tutarlı. | doğru |
 | 01da4647 | kod | 2 satır, ilki: `Myclass nesne;` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors; [expr.reinterpret.cast]/7. | uygun |
-| 5f02d84d | cümle | Diğer türlerle aynı şeyi yapmak tanımsız davranıştır; bir nesnenin bitlerini başka bir türde okumak için `std::bit_cast` kullanılır (Kısım 11.8). | Mutlak yazılmış, ama [basic.lval]/11.1-11.2 başka türleri de serbest bırakır: nesnenin (benzer biçimde nitelenmiş) kendi türü ve onun işaretli/işaretsiz karşılığı. Bir int'i unsigned* üzerinden okumak tanımlıdır; CWG2901 (DR) sonucunu da belirler. Cilt I 10.4 "gibi istisnalar" diyerek ayrıntıyı buraya bırakıyor, burada ise istisna üç türe iniyor. | eksik |
-| bdb33440 | cümle | Serileştirme, bellek kopyalama ve donanım erişimi gibi işlerde bu istisna kullanılır. | Kullanım örnekleri; normatif iddia yok. | uygun |
+| 37e426a8 | cümle | Bu üç türün dışında, bir nesnenin değerine yalnızca kendi türü, onun işaretli ya da işaretsiz karşılığı ve bunlara **benzer** *(similar)* türler üzerinden erişilebilir; örneğin yalnızca `const` ya da `volatile` nitelemesi, türün kendisinde ya da gösterici zincirinin, gösterilen tür dâhil, herhangi bir düzeyinde farklı olan türler benzerdir. | [basic.lval]/11.1-11.2 ve [conv.qual]/1-2: niteleyiciler cv0'dan cvn'e her düzeyde farklı olabilir, Pi ve U aynı kalır. Örneğin diye verildiği için dizi ve üye göstericisi hâlleri dışlanmıyor. | doğru |
+| cdfbdaae | cümle | Başka bir tür üzerinden erişmek tanımsız davranıştır. | [basic.lval]/11: listedeki türlere benzer olmayan bir türle erişim tanımsız davranıştır. | doğru |
+| 5120d987 | cümle | Bir nesnenin bitlerini başka bir türde okumak için `std::bit_cast` kullanılır (Kısım 11.8). | [bit.cast]/2: sonuç, kaynağın nesne gösterimindeki bitleri taşır; Cilt I 10.4 ile aynı. | doğru |
+| 1a725eb6 | cümle | Serileştirme, bellek kopyalama ve donanım erişimi gibi işlerde bu üç türe tanınan istisna kullanılır. | Kullanım alanı cümlesi, normatif iddia yok; dayandığı istisna [basic.lval]/11.3, bayt kopyalama [basic.types.general]/2-3. | uygun |
 | a257ce6f | cümle | Bir bayt dizisi üzerinde çalışıyor ve içeriğinin **metin de sayı da olmadığını** ifade etmek istiyorsanız `std::byte` kullanın: tampon yönetimi, ağ paketleri, dosya biçimleri, kriptografi. | Tavsiye. | uygun |
 | 8ac04a6f | cümle | Metin işliyorsanız `char`, küçük sayı tutuyorsanız `unsigned char` veya `std::uint8_t` doğru tercihtir. | Tavsiye. | uygun |
 | 2262cc5d | cümle | Türün kazancı, üç işi birbirinden ayırmasıdır; hepsine `std::byte` demek kazancı ortadan kaldırır. | Değerlendirme; P0298R3'ün amacıyla uyumlu. | uygun |
 | ab97f5b2 | atıf | Cilt I, Kısım 5.3 | 5.3 enum class'ı ve örtülü dönüşüm olmadığını anlatıyor. | uygun |
 | 3765a97e | atıf | Cilt I, Kısım 3.6 | 3.6'nın başlığı Direct-list-initialization. | uygun |
 | a31abc95 | atıf | Cilt I, Kısım 6.5 | 6.5 sabit ifadeyi ve derleme zamanında bilinen değeri anlatıyor. | uygun |
+| f5c8e814 | atıf | Cilt I, Kısım 10.4 | Cilt I 10.4 katı örtüşme kuralını İngilizcesiyle tanıtıyor. | uygun |
 | 3df4dd16 | atıf | Cilt II, Kısım 11.8 | 11.8 std::bit_cast'i anlatıyor. | uygun |
-| 31675b40 | başlık | 11.7 `std::byte`; Bir sınıf değil, bir `enum class`; İlk değer verme ve dönüştürme; Örtüşme kuralının istisnası; Ne zaman kullanmalı | Hafif: sözlük "strict aliasing / katı örtüşme kuralı"nın ilk geçtiği yeri Cilt II 11.7 gösteriyor; terim kalın yazıyla ve İngilizcesiyle Cilt I 10.4'te tanıtılmış. "fixed underlying type" kaydı doğru. | biçim |
+| 31675b40 | başlık | 11.7 `std::byte`; Bir sınıf değil, bir `enum class`; İlk değer verme ve dönüştürme; Örtüşme kuralının istisnası; Ne zaman kullanmalı | Giderildi: sözlükte strict aliasing satırı artık Cilt I 10.4 (ayrıntısı Cilt II 11.7) diyor. Benzer ve temel türü belli terimleri de sözlükte 11.7 ile kayıtlı. | uygun |
 
 ## 11.8 `std::bit_cast` ve `std::endian`
 
@@ -223,7 +232,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 9f3be522 | kod | 12 satır, ilki: `struct Cift {` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: c.a 1, c.b 2; son iki satır iki derleyicide de hata. | uygun |
 | 7880dfcd | cümle | `std::bit_cast`, türlerden biri ya da alt nesnelerinden birinin türü gösterici, `union`, üye göstericisi ya da `volatile` olmadıkça ve referans eleman içermedikçe sabit ifadede kullanılabilir: | [bit.cast]/3.1-3.5; N4861 ile aynı. union ve gösterici denemeleri sabit ifadede reddedildi. | doğru |
 | d453d0b5 | kod | 1 satır, ilki: `constexpr auto bir = std::bit_cast<std::uint32_t>(1.0f);` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors. | uygun |
-| 19511fe0 | cümle | **Kaynağın bitleri hedef türün bir değerine karşılık gelmiyorsa davranış tanımsızdır.** Kaynaktaki dolgu bitlerinin (dolgu baytları ya da bit alanlı bir yapının kullanılmayan bitleri) değeri de belirsizdir; böyle bir bit hedefteki bir nesnenin değerini oluşturan bitlerden birine denk geliyorsa ve o nesne işaretsiz bir karakter türünden (`unsigned char`) ya da `std::byte` türünden değilse davranış yine tanımsızdır. | Hafif: içerik doğru ([bit.cast]/2, [basic.types.general]/4), ama "dolgu bitleri" kitapta ilk kez burada geçiyor; terim İngilizcesiyle ancak 17.8'de tanıtılıyor (sözlük de ilk yer olarak 17.8'i gösteriyor), ileri atıf yok. 10.3'te "dolgu" başka anlamda (dolgu karakteri) kullanılmış. | biçim |
+| d0c3100c | cümle | **Kaynağın bitleri hedef türün bir değerine karşılık gelmiyorsa davranış tanımsızdır.** Kaynaktaki **dolgu bitlerinin** *(padding bits)* (dolgu baytları ya da bit alanlı bir yapının kullanılmayan bitleri; Kısım 17.8) değeri de belirsizdir; böyle bir bit hedefteki bir nesnenin değerini oluşturan bitlerden birine denk geliyorsa ve o nesne işaretsiz bir karakter türünden (`unsigned char`) ya da `std::byte` türünden değilse davranış yine tanımsızdır. | [bit.cast]/2: karşılık gelen değer yoksa tanımsız; kaynağın değer bitine denk gelmeyen bit belirsizdir, onu içeren en küçük nesne unsigned char ya da std::byte değilse tanımsız. Sıfırlanmış kaynakta da sonuç aynı; iki derleyicide sabit ifadeyle sınandı. | doğru |
 | 6611d71c | not | Standart Notu — C++20 | P0476R2, C++20 (__cpp_lib_bit_cast 201806L); önerge numarası ve gerekçe önergede doğrulandı. | doğru |
 | 6d1b121d | cümle | **C++20 öncesi:** Bir nesnenin bitlerini başka bir türde okumanın tanımlı yolu, `std::memcpy` (`<cstring>`) ile hedef türden bir nesneye kopyalamaktı. | P0476R2, Background ve Appendix; [basic.types.general]/2-3. | doğru |
 | 7d7f01a0 | cümle | Bu çağrı sabit ifadede kullanılamaz; boyutların eşitliğini de programcı denetler. | [cstring.syn]: memcpy constexpr değil; P0476R2 "memcpy itself isn't constexpr". Boyut denetimi yok. | doğru |
@@ -234,7 +243,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2e44ccd4 | cümle | *Little-endian* sırada en düşük anlamlı bayt, *big-endian* sırada en yüksek anlamlı bayt önce gelir. | [bit.endian]/1. | doğru |
 | f471a8d9 | cümle | **`std::endian::native`, programın çalışacağı ortamın sırasını derleme zamanında verir:** | [bit.endian]/1-2: çalışma ortamının sırası, sabit olarak. | doğru |
 | 1067d06f | kod | 6 satır, ilki: `if constexpr (std::endian::native == std::endian::little)` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: little-endian. | uygun |
-| ae12f2fc | cümle | `std::endian`, sabitleri `little`, `big` ve `native` olan bir `enum class`'tır. | [bit.endian]: enum class endian { little, big, native }. | doğru |
+| 9d6471d2 | cümle | `std::endian`, numaralandırıcıları `little`, `big` ve `native` olan bir `enum class`'tır. | [bit.endian]: enum class endian, numaralandırıcıları little, big, native. | doğru |
 | 01a92fd4 | cümle | Bütün skaler türler *little-endian* ise `native`, `little`'a; hepsi *big-endian* ise `big`'e eşittir. | [bit.endian]/2. | doğru |
 | 1ad60ee7 | cümle | Türlerin sırası bunların ikisine de uymuyorsa `native` ikisinden de farklıdır. | [bit.endian]/2, son cümle. | doğru |
 | 68f9a78f | cümle | C++20 öncesinde bunun için çalışma zamanında bir tamsayının ilk baytına bakılırdı. | N4659'da std::endian yok; __cpp_lib_endian C++20 ile geldi. | doğru |
@@ -242,6 +251,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 59665c3b | kod | 2 satır, ilki: `int x = 1;` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: endian::native ile aynı sonuç. | uygun |
 | c31ea800 | cümle | Bayt sırası, bir nesnenin baytları bir dosyaya ya da ağa olduğu gibi yazıldığında önem kazanır (Cilt I, Kısım 26.9): farklı sırayı kullanan bir ortam aynı baytlardan başka bir değer okur. | [bit.endian]/1; Cilt I 26.9 ikili dosyada baytların sırasından söz ediyor ve buraya atıf veriyor. | doğru |
 | b78ab5f6 | atıf | Cilt I, Kısım 23.29 | 23.29 `<bit>` fonksiyonlarını anlatıyor. | uygun |
+| d2dd02c4 | atıf | Cilt II, Kısım 17.8 | 17.8 dolguyu (elemanlar arası ve nesne sonu) anlatıyor. | uygun |
 | 91b1c745 | atıf | Cilt II, Kısım 11.7 | 11.7 örtüşme kuralının istisnasını anlatıyor. | uygun |
 | 92110897 | atıf | Cilt I, Kısım 26.9 | 26.9 write/read ile nesnenin baytlarını yazmayı ve bayt sırasını anlatıyor. | uygun |
 | acf5f3d2 | başlık | 11.8 `std::bit_cast` ve `std::endian`; `std::bit_cast`; `std::endian` | trivially copyable, little-endian, big-endian sözlükte Cilt II 11.8 ile kayıtlı. "Dolgu" için bkz. 19511fe0. | uygun |
@@ -303,35 +313,35 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 5062c02d | cümle | Elemanların sahibi değildir, onları kopyalamaz: | [mdspan.mdspan.overview]: yalnızca erişim nesnesi, eşleme ve gösterici tutar. | doğru |
 | b65c9442 | kod | 8 satır, ilki: `#include <mdspan>` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: yorumlardaki değerler ve veri[6] doğrulandı. | uygun |
 | 255cd0fc | cümle | Elemana, birden çok parametreli `operator[]` ile erişilir (Kısım 16.8). | [mdspan.mdspan.members]/1; 16.8 çok parametreli operator[]'yi anlatıyor. | doğru |
-| c436f43f | cümle | İndeksler denetlenmez; sınırların dışına çıkmak tanımsız davranıştır. | [mdspan.mdspan.members]/3 (Preconditions). | doğru |
+| 4a9ad513 | cümle | İndisler denetlenmez; sınırların dışına çıkmak tanımsız davranıştır. | [mdspan.mdspan.members]/3 Preconditions, denetim yok; [structure.specifications]/3.3: ön koşul ihlali tanımsız davranıştır. | doğru |
 | a0213f2c | cümle | `std::mdspan` gösterdiği bellekte kaç eleman olduğunu bilmez; verilen uzunlukların gerektirdiği kadar eleman bulunmasını sağlamak programcının işidir, sağlanmazsa davranış tanımsızdır. | [mdspan.mdspan.cons]/6: [0, required_span_size()) erişilebilir olmalı. | doğru |
 | fa329349 | cümle | `std::span`'deki ömür uyarısı burada da geçerlidir: `veri` yok olursa ya da belleği yeniden ayrılırsa `m` *dangling* hâle gelir. | [container.requirements.pre], [vector.capacity]: yeniden ayırma göstericileri geçersiz kılar; mdspan yalnızca göstericiyi tutar. | doğru |
 | 7aabe378 | cümle | Boyut sayısı türün parçasıdır. | [mdspan.extents.overview]: static constexpr rank() = sizeof...(Extents). | doğru |
 | 954c30cd | cümle | Uzunluğun nerede tutulduğunu ise nasıl yazıldığı belirler: `std::extents`'e sayı olarak yazılan uzunluk türde tutulur ve derleme zamanında belli olmalıdır; yerine `std::dynamic_extent` yazılan uzunluk nesnede tutulur ve çalışma zamanında belli olabilir. | [mdspan.extents.overview]/3: dynamic-extents dizisi yalnızca rank_dynamic() öğe tutar. | doğru |
 | 31b025d3 | cümle | `std::dextents`, bütün uzunlukları dinamik olan `std::extents`'in kısa yazımıdır. | [mdspan.extents.dextents]. | doğru |
-| 3e088f44 | cümle | İkisinde de ilk şablon argümanı indeks türüdür; `std::extents`'te onu uzunluklar, `std::dextents`'te ise boyut sayısı izler. | [mdspan.extents.overview], [mdspan.syn]: extents<IndexType, size_t... Extents>, dextents<IndexType, Rank>. | doğru |
+| 0df11651 | cümle | İkisinde de ilk şablon argümanı indis türüdür; `std::extents`'te onu uzunluklar, `std::dextents`'te ise boyut sayısı izler. | [mdspan.extents.overview]: extents<IndexType, size_t... Extents>; [mdspan.extents.dextents]: dextents<IndexType, size_t Rank>. | doğru |
 | a32539f3 | cümle | İlk örnekteki `m`'nin türü `std::mdspan<double, std::dextents<std::size_t, 2>>` olarak çıkarılır; 3 ile 4 nesnede tutulur. | [mdspan.mdspan.overview] deduction guide: dextents<size_t, sizeof...(Integrals)>; static_assert ile doğrulandı. | doğru |
 | d4748539 | kod | 11 satır, ilki: `using Tablo = std::mdspan<const double, std::dextents<std::size_t, 2>>;` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors; double'dan const double'a dönüşüm örtülü ([mdspan.mdspan.cons]/23, [mdspan.accessor.default.members]/1). | uygun |
 | 8119f330 | cümle | `Tablo` iki boyutludur; `yazdir` her büyüklükte tabloyu alır. | dextents<size_t, 2>: iki boyut, uzunluklar dinamik; [mdspan.extents.cons]/1. | doğru |
 | a4d64cbc | cümle | `Donus`'ün uzunlukları (3 ve | extents<size_t, 3, 3>: uzunluklar türde ([mdspan.extents.overview]/3). Cümle araçta "3)" satır başında olduğu için bölünmüş. | doğru |
 | 29b85a23 | cümle | türünde yazılıdır; kurulurken yalnızca gösterici vermek yeterlidir. | [mdspan.mdspan.cons]/5.3: N == rank_dynamic() == 0; Donus d{p} derlendi. | doğru |
 | 97359d8a | cümle | Sabit ve dinamik uzunluk aynı `std::extents`'te bulunabilir: `std::extents<std::size_t, std::dynamic_extent, 3>` türünde ilk uzunluk nesnede, ikincisi türde tutulur. | [mdspan.extents.overview]/3; rank_dynamic() == 1 doğrulandı. | doğru |
-| f00a33b3 | cümle | `std::mdspan` bir aralık değildir, `begin` ve `end` üye fonksiyonları yoktur; elemanlar indekslerle dolaşılır. | [mdspan.mdspan.overview] özetinde begin/end yok. | doğru |
-| 5a6c69b4 | cümle | İndekslerin hangi elemana karşılık geldiğini, yani **yerleşimi** *(layout)*, üçüncü şablon parametresi belirler. | [mdspan.mdspan.overview]: üçüncü parametre LayoutPolicy; terim sözlükte. | doğru |
-| af2bba02 | cümle | Varsayılan `std::layout_right`, C dizilerindeki gibi satırları art arda koyar: son indeks en hızlı değişir. | [mdspan.layout.right.overview]/1; varsayılan LayoutPolicy = layout_right. | doğru |
+| 730a0ff9 | cümle | `std::mdspan` bir aralık değildir, `begin` ve `end` üye fonksiyonları yoktur; elemanlar indislerle dolaşılır. | [mdspan.mdspan.overview] özetinde begin ve end yok; std::ranges::range sınaması iki derleyicide false. | doğru |
+| 4bc0c486 | cümle | İndislerin hangi elemana karşılık geldiğini, yani **yerleşimi** *(layout)*, üçüncü şablon parametresi belirler. | [mdspan.mdspan.overview]: üçüncü parametre LayoutPolicy; [mdspan.mdspan.members]/4 elemanı map_(i...) ile bulur. | doğru |
+| 94c6254a | cümle | Varsayılan `std::layout_right`, C dizilerindeki gibi satırları art arda koyar: son indis en hızlı değişir. | [mdspan.mdspan.overview] varsayılanı layout_right; [mdspan.layout.right.overview]/1: en sağdaki boyutun adımı 1. Örnekle sınandı. | doğru |
 | 5aadcaf8 | cümle | `std::layout_left` sütunları art arda koyar: | [mdspan.layout.left.overview]/1; iki boyutta sütunlar art arda. | doğru |
 | 80e84367 | kod | 6 satır, ilki: `std::vector<int> v{1, 2, 3, 4, 5, 6};` | test: g++-16 ve clang++, -std=c++23 -pedantic-errors: 4 ve 2, altı elemanın düzeni assert ile doğrulandı. | uygun |
 | a7cb05a9 | cümle | Aynı bellek, elemanlar kopyalanmadan iki ayrı düzende okunur. | Örnekte iki görünüm aynı v.data()'yı kullanıyor. | doğru |
 | cbe25a31 | cümle | Yerleşim türün parçasıdır; yukarıdaki `yazdir` yalnızca satırları art arda duran tabloları alır. | [mdspan.layout.right.cons]/6.1 (layout_left yalnızca rank <= 1), layout_stride'dan dönüşüm rank > 0 iken explicit; iki tür de yazdir'e geçirilemedi (static_assert). | doğru |
 | 5e31cfa6 | cümle | İki düzenle de çalışacak, örneğin verisini sütun sütun saklayan bir kütüphaneden gelen matrisi de alacak bir fonksiyon yerleşimi de eleman türünü de şablon parametresi yapar. | [temp.deduct.call]; yerleşimi ve elemanı parametre yapan şablon iki düzenle de çağrıldı. | doğru |
 | 69be1315 | cümle | Şablon argüman çıkarımı örtülü dönüşüm uygulamaz; eleman türü `const double` olarak sabit bırakılırsa `double` elemanlı bir görünüm doğrudan geçirilemez. | [temp.deduct.call]/4; const double sabit bırakılınca mdspan<double,...> ile çağrı olmadı (static_assert). | doğru |
-| dd1dbd7c | cümle | Üçüncü hazır yerleşim `std::layout_stride`, her boyutta indeks bir artınca kaç eleman ilerleneceğini nesnede tutar; büyük bir matrisin bir parçasını göstermek için kullanılır. | [mdspan.layout.stride.overview]: strides_ nesnede; N4950'de üç hazır yerleşim var. Parça görünümü test edildi. | doğru |
+| 3a862019 | cümle | Üçüncü hazır yerleşim `std::layout_stride`, her boyutta indis bir artınca kaç eleman ilerleneceğini nesnede tutar; büyük bir matrisin bir parçasını göstermek için kullanılır. | [mdspan.layout.stride.overview]: adımlar kullanıcı tanımlı, strides_ dizisinde tutulur. Alt matris örneği iki derleyicide doğru sonuç verdi. | doğru |
 | e4030599 | not | Standart Notu — C++23 | P0009R18, C++23; N4861'de <mdspan> yok. "Neden değişti" satırı yok. | doğru |
-| ed1fe9cb | cümle | **C++23 öncesi:** Standart kütüphanede çok boyutlu görünüm yoktur; indeks `i * sutun + j` gibi elle hesaplanır ya da bunu yapan bir sınıf yazılır. | N4861 [views] yalnızca span içerir. | doğru |
+| ba9134d8 | cümle | **C++23 öncesi:** Standart kütüphanede çok boyutlu görünüm yoktur; indis `i * sutun + j` gibi elle hesaplanır ya da bunu yapan bir sınıf yazılır. | N4861'de [mdspan.syn] ve çok boyutlu görünüm yok; std::span tek boyutlu. | doğru |
 | 1fd756f8 | cümle | **C++23 ile:** `<mdspan>` başlık dosyası ve `std::mdspan` eklendi. | [mdspan.syn]; __cpp_lib_mdspan 202207L. | doğru |
 | 36730578 | atıf | Cilt II, Kısım 11.3 | 11.3 std::span'i anlatıyor. | uygun |
 | fcd12e17 | atıf | Cilt II, Kısım 16.8 | 16.8 birden çok parametreli operator[]'yi anlatıyor. | uygun |
-| 0a4e71e0 | başlık | 11.10 `std::mdspan`; Yerleşim | Hafif: bölüm "indeks" diyor; aynı kavram Cilt I'in çoğunda ve bu ciltte 10.2, 14.15'te "indis". Sözlükte ikisi de yok. "Yerleşim (layout)" doğru tanıtılmış. | biçim |
+| 0a4e71e0 | başlık | 11.10 `std::mdspan`; Yerleşim | Giderildi: bölümde yalnızca indis geçiyor, kitabın geri kalanıyla aynı; indeks sözcüğü kitapta bu anlamda kalmamış. | uygun |
 <!-- Bu satırın altı elle yazılır; betik dokunmaz. -->
 
 ## Test kodları
