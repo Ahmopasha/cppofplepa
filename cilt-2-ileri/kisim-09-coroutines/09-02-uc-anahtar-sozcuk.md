@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.2 Üç anahtar sözcük"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 9.2 Üç anahtar sözcük

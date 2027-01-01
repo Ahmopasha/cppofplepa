@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.6 İş parçacıklarıyla ilişki"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 9.6 İş parçacıklarıyla ilişki
@@ -13,7 +13,7 @@ sağlamaz; yalnızca akışı bölmenin bir yoludur.
 
 Ama ikisi birlikte kullanılabilir ve asıl güçlü yanı buradadır: **bir iş parçacığında
 askıya alınan *coroutine*, başka bir iş parçacığında devam ettirilebilir.**
-`await_suspend` fonksiyonuna verilen tutamak başka bir iş parçacığına aktarılabilir.
+`await_suspend` fonksiyonuna verilen tutamaç başka bir iş parçacığına aktarılabilir.
 Standart bunu, askıya alan ve devam ettiren iş parçacıklarının her biri `std::thread` ya
 da `std::jthread` (Kısım 15.2) ile oluşturulmuşsa ya da `main`'i çalıştıran iş
 parçacığıysa güvenceye alır; öteki durumlarda davranış gerçeklemeye bağlıdır. Aynı

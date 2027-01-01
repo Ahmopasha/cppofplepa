@@ -3,13 +3,14 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.3 Geri dönüş türü sözleşmesi"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 9.3 Geri dönüş türü sözleşmesi
 
-*Coroutine*'in geri dönüş türü sıradan bir tür olamaz. Derleyicinin makineyi kurabilmesi
-için, o türün **belirli bir sözleşmeyi** sağlaması gerekir.
+*Coroutine*'in geri dönüş türü, derleyicinin makineyi kurabilmesi için **belirli bir
+sözleşmeye** bağlanmış olmalıdır; `int` gibi sıradan bir tür kendiliğinden bu sözleşmeyi
+sağlamaz.
 
 *Coroutine*'in davranışını `promise_type` adlı bir tür belirler. Bu tür
 `std::coroutine_traits<R, P...>::promise_type` ile bulunur (`R` dönüş türü, `P...`
@@ -17,7 +18,7 @@ parametre türleridir; statik olmayan üye fonksiyonlarda `P...` listesinin baş
 fonksiyonun `const`, `volatile` ve referans niteleyicisine göre `Myclass&`,
 `const Myclass&` ya da `Myclass&&` gibi bir tür gelir; ilk parametresi `this` ile
 bildirilmiş fonksiyonlarda ise o parametrenin türü gelir ve listede ikinci kez yer almaz
-(bkz. Kısım 16.3)). `std::coroutine_traits`'in birincil şablonu `R::promise_type`'ı
+(bkz. Kısım 16.3)). `std::coroutine_traits`'in asıl şablonu `R::promise_type`'ı
 kullandığından en yaygın yol, dönüş türünün içinde `promise_type` tanımlamaktır;
 `promise_type`'ın dönüş türünün içinde tanımlanması zorunlu değildir;
 `std::coroutine_traits` özelleştirilerek `promise_type` dışarıdan da verilebilir.
@@ -56,7 +57,7 @@ Her üyenin bir görevi vardır:
 sentaks hatasıdır. `return_void` yoksa akışın gövdenin sonuna ulaşması tanımsız
 davranıştır.
 
-`initial_suspend`'ın `std::suspend_always` döndürmesi, *coroutine*'in **tembel**
+`initial_suspend`'in `std::suspend_always` döndürmesi, *coroutine*'in **tembel**
 çalışacağı anlamına gelir; ilk `resume` çağrısına kadar gövde işlemez.
 `std::suspend_never` döndürürse hemen başlar.
 

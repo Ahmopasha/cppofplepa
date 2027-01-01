@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.8 Coroutine tabanlı task türü ve cooperative multitasking"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 9.8 *Coroutine* tabanlı *task* türü ve *cooperative multitasking*
@@ -81,15 +81,17 @@ Task<int> kareler_toplami(int a, int b)
 int s = kareler_toplami(3, 4).calistir();                // 25
 ```
 
-Akış şöyledir. `co_await kare(a)`, bekleyen *coroutine*'in tutamağını `kare`'nin
+Akış şöyledir. `co_await kare(a)`, bekleyen *coroutine*'in tutamacını `kare`'nin
 `promise_type` nesnesine yazar ve `kare`'yi başlatır. `kare` bitince `final_suspend`'in
-döndürdüğü nesne o tutamağı verir; bekleyen *coroutine* kaldığı yerden sürer ve
-`await_resume` sonucu döndürür. İki geçişte de `await_suspend` bir tutamak döndürür (Kısım
-9.5). Tutamak döndürüldüğünde istenen sayıda *coroutine* art arda sürdürülebilir;
-`await_suspend` içinde `resume()` çağrılsaydı iç içe çağrılar çağrı yığınını büyütürdü.
-`kare`'den çıkan hata saklanır ve `co_await` ifadesinde yeniden gönderilir (Kısım
-13.4). En dıştaki *task*'ı bekleyen yoktur; `std::noop_coroutine()` sürdürüldüğünde hiçbir
-şey yapmayan bir tutamak verir, denetim `calistir`'daki `resume`'a döner.
+döndürdüğü nesne o tutamacı verir; bekleyen *coroutine* kaldığı yerden sürer ve
+`await_resume` sonucu döndürür. İki geçişte de `await_suspend` bir tutamaç döndürür
+(Kısım 9.5). Tutamaç döndürmenin amacı, istenen sayıda *coroutine*'i iç içe çağrı yapmadan
+art arda sürdürebilmektir. `await_suspend` içinde `resume()` çağrılsaydı iç içe çağrılar,
+yaygın gerçeklemede çağrı yığınını büyütürdü; standart, tutamaç döndürüldüğünde de yığın
+için bir güvence vermez. `kare`'den çıkan hata saklanır ve `co_await` ifadesinde yeniden
+gönderilir (Kısım 13.4). En dıştaki *task*'ı bekleyen yoktur; `std::noop_coroutine()`
+sürdürüldüğünde hiçbir şey yapmayan bir tutamaç verir, denetim `calistir`'daki `resume`'a
+döner.
 
 Bu sınıf mekanizmayı göstermek içindir. `calistir` yalnızca zincirdeki her `co_await`
 yine bir `Task` bekliyorsa doğrudur: içlerinden biri dış bir olayı beklemek üzere askıya
@@ -105,7 +107,10 @@ geçici çoktan yok olmuştur; gövdenin ona erişmesi tanımsız davranıştır
 `std::string`); `std::string_view` aynı tehlikeyi taşır. Aynı kural, çağrıldığı ifade
 bittikten sonra sürdürülebilen bütün *coroutine*'ler için geçerlidir; aşağıdaki
 `Zamanlayici::Is` türünü döndürenler de böyledir. Üye *coroutine*'de nesnenin, yakalama
-yapan lambda *coroutine*'de lambda nesnesinin *coroutine* bitene kadar yaşaması gerekir.
+yapan lambda *coroutine*'de lambda nesnesinin *coroutine* bitene kadar yaşaması gerekir;
+nesne, C++23'ün açık nesne parametresiyle (Kısım 16.3) değerle alınırsa *coroutine* kendi
+kopyasını kullanır ve bu koşul kalkar; referansla yakalanan değişkenlerin ve nesnenin
+gösterdiği başka nesnelerin ise yine yaşaması gerekir.
 
 ### *Cooperative multitasking*
 
@@ -166,15 +171,15 @@ int main()
 }
 ```
 
-Örnek sade tutulmuştur, çerçeveleri yalnızca `calistir` yok eder; kuyruğa eklenmeyen ya
-da `calistir` çağrılmadan kuyrukta kalan işlerin çerçevesi sızar. Aynı `Is` nesnesi
-kuyruğa yalnızca bir kez eklenmelidir; ikinci kez eklenirse yok edilmiş bir çerçeve
-sürdürülür, bu da tanımsız davranıştır. Gerçek bir uygulamada `Is` kopyalanamayan,
-yalnızca taşınabilen bir türdür; çerçevenin sahibi önce `Is` nesnesi olur, `ekle` bu
-sahipliği zamanlayıcıya devreder, zamanlayıcı da kuyrukta kalan çerçeveleri sonlandırıcı
-işlevinde yok eder (Kısım 9.4). Kuyrukta yalnızca dıştaki işin tutamağı bulunduğundan,
-bu zamanlayıcıyla çalışan bir işin beklediği `Task` sırayı bırakmamalıdır; bırakırsa
-dıştaki iş sonuç hazır olmadan sürdürülür, bu da tanımsız davranıştır.
+Örnek sade tutulmuştur, çerçeveleri yalnızca `calistir` yok eder; kuyruğa eklenmeyen ya da
+`calistir` çağrılmadan kuyrukta kalan işlerin çerçevesi sızar. Aynı `Is` nesnesi kuyruğa
+yalnızca bir kez eklenmelidir; ikinci kez eklenirse yok edilmiş bir çerçeve sürdürülür, bu
+da tanımsız davranıştır. Gerçek bir uygulamada `Is` kopyalanamayan, yalnızca taşınabilen
+bir türdür; çerçevenin sahibi önce `Is` nesnesi olur, `ekle` bu sahipliği zamanlayıcıya
+devreder, zamanlayıcı da kuyrukta kalan çerçeveleri sonlandırıcı işlevinde yok eder
+(Kısım 9.4). Kuyrukta yalnızca dıştaki işin tutamacı bulunduğundan, bu zamanlayıcıyla
+çalışan bir işin beklediği `Task` sırayı bırakmamalıdır; bırakırsa dıştaki iş sonuç hazır
+olmadan sürdürülür, bu da tanımsız davranıştır.
 
 Bütün işler tek iş parçacığında çalışır; ikisi aynı anda çalışmaz ve iki askıya alma
 noktası arasındaki kod öteki işlerce bölünmez. Bu yüzden işlerin yalnızca kendi

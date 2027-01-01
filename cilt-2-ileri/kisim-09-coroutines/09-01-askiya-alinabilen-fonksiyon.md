@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "9 — Coroutines"
 baslik: "9.1 Askıya alınabilen fonksiyon"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 9.1 Askıya alınabilen fonksiyon
@@ -38,8 +38,8 @@ Generator sayilar()
 }
 ```
 
-Kullanım alanları iki gruptur. **Üreteçler**: değerleri talep edildikçe üretmek, hepsini
-önceden hesaplayıp bir kaba doldurmak yerine. ***Asynchronous* işlemler**: bir kaynağı
-beklerken iş parçacığını bloklamamak.
+Kullanım alanları iki gruptur. **Üreteçler** *(generators)*: değerleri talep edildikçe
+üretmek, hepsini önceden hesaplayıp bir kaba doldurmak yerine. ***Asynchronous*
+işlemler**: bir kaynağı beklerken iş parçacığını bloklamamak.
 
 C++20'de dile eklendi. `<coroutine>` başlığının dahil edilmesi gerekir.

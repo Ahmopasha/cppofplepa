@@ -4,7 +4,7 @@ kisim: "9 — Coroutines"
 baslik: "9.7 C++20'de eksik olan"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20", "Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 9.7 C++20'de eksik olan
@@ -30,9 +30,13 @@ for (int x : sayilar())
     std::cout << x;
 ```
 
-`std::generator` bir aralıktır; Kısım 8'deki görünümlerle zincirlenebilir. *Asynchronous*
-işler için gereken *task* türleri ise hâlâ standart dışıdır; üçüncü parti kütüphanelerden
-alınır ya da elle yazılır (Kısım 9.8).
+`std::generator`, kopyalanamayan ve yalnızca `std::ranges::input_range` olan bir
+aralıktır. Kısım 8'deki `std::views::filter`, `std::views::transform` ve
+`std::views::take` gibi uyumlandırıcılarla zincirlenebilir; daha güçlü bir aralık isteyen
+`std::views::reverse` ya da `std::views::slide` ile zincirlenemez. Bir değişkende
+duruyorsa zincire `std::move` ile verilir. *Asynchronous* işler için gereken *task*
+türleri ise hâlâ standart dışıdır; üçüncü parti kütüphanelerden alınır ya da elle yazılır
+(Kısım 9.8).
 
 > **Standart Notu — C++23**
 > **C++23 öncesi:** Standart kütüphanede hazır bir üreteç türü yoktur; C++20'de
