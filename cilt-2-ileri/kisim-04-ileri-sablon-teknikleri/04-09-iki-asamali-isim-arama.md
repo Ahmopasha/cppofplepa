@@ -4,7 +4,7 @@ kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.9 İki aşamalı isim arama"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.9 İki aşamalı isim arama
@@ -34,7 +34,8 @@ void func()
 }
 ```
 
-**Bağımlı bir üye şablonu çağırıyorsanız `template` yazmanız gerekir.**
+**Bağımlı bir üye şablonu, şablon argüman listesi (`<...>`) yazarak çağırıyorsanız
+`template` yazmanız gerekir.**
 
 ```cpp
 template<typename T>
@@ -44,7 +45,9 @@ void func(T t)
 }
 ```
 
-Onsuz `<` işareti karşılaştırma operatörü sanılır.
+Onsuz `<` işareti karşılaştırma operatörü sanılır. Şablon argümanları çıkarılıyor ve liste
+hiç yazılmıyorsa (`t.uye_sablon(5)`) `<` yoktur ve `template` yazılmaz; boş liste (`<>`)
+yazılırsa yine gerekir.
 
 > **Standart Notu — C++20**
 > **C++20 öncesi:** Bağımlı nitelenmiş bir isim tür belirtiyorsa, taban sınıf listesi ve

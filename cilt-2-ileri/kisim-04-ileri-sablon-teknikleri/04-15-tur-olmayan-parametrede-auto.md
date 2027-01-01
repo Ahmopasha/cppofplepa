@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.15 Tür olmayan parametrede `auto`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.15 Tür olmayan parametrede `auto`
@@ -150,6 +150,6 @@ bu sayede `ad.s`'nin karakterlerini gösterebilir. Parametre sınıf türünden 
 değilse adı bir PR-Value'dur: `Sabit<5>` içinde `v`'nin adresi alınamaz ve değeri
 değiştirilemez.
 
-Kayan noktalı türler de C++20 ile eklendi. Karşılaştırma yuvarlanmış değerler üzerinden
+Gerçek sayı türleri de C++20 ile eklendi. Karşılaştırma yuvarlanmış değerler üzerinden
 yapılır: `0.7 - 0.4` işleminin sonucu `0.3` sabitinin değerinden farklı çıkarsa
 `Sabit<0.3>` ile `Sabit<0.7 - 0.4>` ayrı türlerdir.

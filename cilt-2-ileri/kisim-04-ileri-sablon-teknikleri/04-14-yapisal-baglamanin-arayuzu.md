@@ -4,15 +4,17 @@ kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.14 Yapısal bağlamanın arayüzü"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.14 Yapısal bağlamanın arayüzü
 
 Cilt I, Kısım 4.7'de dizileri ve veri elemanlarına erişilebilen sınıfları ayrıştırdık.
 `std::pair` ve `std::tuple` nesneleri ise veri elemanlarıyla değil, bir arayüzle
-ayrıştırılır. Bu arayüzü sağlayan türler *tuple-like* diye anılır. Arayüzü kendi sınıfınız
-için yazarsanız veri elemanları `private` olan bir nesneyi de ayrıştırabilirsiniz.
+ayrıştırılır. C++23 standardı, bu arayüzü sağlayan `std::pair`, `std::tuple`, `std::array`
+ve `std::ranges::subrange` türlerini **tuple-like** diye anar. Arayüzü kendi sınıfınız
+için yazarsanız veri elemanları `private` olan bir nesneyi de ayrıştırabilirsiniz; ama
+sınıfınız bu dörtlüye katılmaz, örneğin `std::apply`'a (Kısım 4.13) verilemez.
 
 Yapısal bağlama, ilk değeri gizli bir değişkene verir ve isimleri onun öğelerine bağlar.
 Öğelerin nasıl bulunacağını gizli değişkenin türü belirler. Bu türe, referanslığı

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.17 `std::index_sequence`"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.17 `std::index_sequence`
@@ -73,7 +73,7 @@ static_assert(std::index_sequence<10, 2, 33>::size() == 3);
 
 ### Diziden demet yapmak
 
-Desende `Is`'in `std::get` ile kullanılması gerekmez; bir indeks olarak da yazılabilir:
+Desende `Is`'in `std::get` ile kullanılması gerekmez; bir indis olarak da yazılabilir:
 
 ```cpp
 template<typename T, std::size_t N, std::size_t... Is>
@@ -140,10 +140,10 @@ int s = uygula([](int a, int b) { return a - b; }, std::tuple{9, 4});    // 5
 kez taşımak değildir: `std::forward` yalnızca değer kategorisini belirler, her
 `std::get<Is>` de demetin yalnızca kendi öğesine erişir.
 
-Öğelerin kendileri yetiyorsa Kısım 4.13'teki `std::apply` yeterlidir; yukarıdaki
-`demete` de onunla yazılabilirdi. `std::index_sequence`, indeksin kendisi gerektiğinde
-ya da öğelerin yalnızca bir bölümü seçileceğinde kullanılır. İndekslerin `0`'dan
-başlaması ya da ardışık olması gerekmez:
+Öğelerin kendileri yetiyorsa Kısım 4.13'teki `std::apply` yeterlidir; yukarıdaki `demete`
+de onunla yazılabilirdi. `std::index_sequence`, indisin kendisi gerektiğinde ya da
+öğelerin yalnızca bir bölümü seçileceğinde kullanılır. İndislerin `0`'dan başlaması ya da
+ardışık olması gerekmez:
 
 ```cpp
 template<typename Demet, std::size_t... Is>

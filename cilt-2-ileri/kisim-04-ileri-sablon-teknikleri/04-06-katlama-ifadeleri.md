@@ -3,22 +3,23 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.6 Katlama ifadeleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.6 Katlama ifadeleri
 
-C++17, paketleri özyineleme olmadan işlemenin yolunu ekledi. **İfade parantez içinde
-olmak zorundadır.**
+C++17, paketin elemanlarını bir operatörle tek ifadede birleştiren **katlama ifadesini**
+*(fold expression)* ekledi; Kısım 4.5'teki özyineleme ve yardımcı dizi böyle işler için
+artık gerekmez. **İfade parantez içinde olmak zorundadır.**
 
 Dört biçimi vardır:
 
 | Biçim | Yazım | Açılımı |
 |---|---|---|
-| Sol tekli | `(... op paket)` | `((a op b) op c)` |
-| Sağ tekli | `(paket op ...)` | `(a op (b op c))` |
-| Sol ikili | `(ilk op ... op paket)` | `(((ilk op a) op b) op c)` |
-| Sağ ikili | `(paket op ... op ilk)` | `(a op (b op (c op ilk)))` |
+| Sol tekli *(unary left)* | `(... op paket)` | `((a op b) op c)` |
+| Sağ tekli *(unary right)* | `(paket op ...)` | `(a op (b op c))` |
+| Sol ikili *(binary left)* | `(ilk op ... op paket)` | `(((ilk op a) op b) op c)` |
+| Sağ ikili *(binary right)* | `(paket op ... op ilk)` | `(a op (b op (c op ilk)))` |
 
 ```cpp
 template<typename... Ts>

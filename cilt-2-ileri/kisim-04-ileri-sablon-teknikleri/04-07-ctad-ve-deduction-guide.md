@@ -4,7 +4,7 @@ kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.7 CTAD ve deduction guide"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++17"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.7 CTAD ve deduction guide
@@ -17,8 +17,10 @@ std::pair p{1, 2.5};           // std::pair<int, double>
 std::vector v{1, 2, 3};        // std::vector<int>
 ```
 
-Derleyici, kurucu işlevlerden örtülü çıkarım kuralları üretir. Bunlar yetmediğinde
-**deduction guide** yazılır:
+Derleyici, kurucu işlevlerden örtülü çıkarım kuralları üretir; bileşik türlerde C++20'den
+itibaren `{...}` ya da `(...)` içinde verilen ilk değerlerden de üretir (Kısım 14.4).
+Bunlar yetmediğinde **deduction guide** yazılır (bileşik türe *deduction guide* yazılırsa
+ilk değerlerden kural üretilmez):
 
 ```cpp
 template<typename T>
@@ -33,8 +35,8 @@ Kutu(const char*) -> Kutu<std::string>;     // deduction guide
 Kutu k{"merhaba"};      // Kutu<const char*> değil, Kutu<std::string>
 ```
 
-Deduction guide sınıfın dışında, sınıfla aynı kapsamda yazılır ve bir bildirimdir; gövdesi
-yoktur.
+*Deduction guide* sınıfın dışında, sınıfla aynı kapsamda yazılır ve bir bildirimdir;
+gövdesi yoktur.
 
 Tür olmayan parametreler de çıkarılabilir. Kurucu işlevin parametresi diziye referanssa
 (Cilt I, Kısım 8.8) hem eleman türü hem eleman sayısı argümandan gelir:
@@ -52,8 +54,9 @@ Tampon t{olcumler};      // Tampon<double, 4>
 
 C++20'den itibaren çıkarım, bir sınıf şablonunu adlandıran eş isim şablonlarıyla
 (Kısım 4.10) da yapılır. Eş ismin sabitlediği argümanlar aynı kalır, yalnızca kendi
-parametreleri çıkarılır. Bunun için ayrı bir deduction guide yazılmaz; derleyici,
-adlandırılan sınıf şablonunun deduction guide'larından eş isim şablonununkileri türetir:
+parametreleri çıkarılır. Bunun için ayrı bir *deduction guide* yazılmaz; derleyici,
+adlandırılan sınıf şablonunun örtülü çıkarım kurallarından ve *deduction guide*'larından
+eş isim şablonununkileri türetir:
 
 ```cpp
 template<typename T>

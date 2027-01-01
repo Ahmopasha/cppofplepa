@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.16 Şablonlarda `friend` bildirimi"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.16 Şablonlarda `friend` bildirimi
@@ -82,11 +82,12 @@ argümanlarda örtülü dönüşüm yapılabilir. Aynı operatör sınıf dış�
 parametresine verilen `3`'ten `T` çıkarılamaz, çıkarım `int`'ten `Kesir<int>`'e dönüşümü
 hesaba katmaz.
 
-Sınıf içinde tanımlanan `friend` fonksiyonun parametre türleri, şablonun her
-özelleştirmesinde farklı olmalıdır; bunun en kolay yolu parametrelerden birini sınıfın
-kendi türünden (`const Kesir&` gibi) yapmaktır, ADL de fonksiyonu bu sayede bulur.
-Parametre türleri aynı kalırsa ikinci özelleştirme kullanıldığında fonksiyon yeniden
-tanımlanmış olur; bu sentaks hatasıdır.
+Sınıf içinde tanımlanan `friend` fonksiyonun, `requires` cümlesi (Kısım 7.2) yoksa,
+parametre türleri şablonun her özelleştirmesinde farklı olmalıdır; bunun en kolay yolu
+parametrelerden birini sınıfın kendi türünden (`const Kesir&` gibi) yapmaktır, ADL de
+fonksiyonu bu sayede bulur. `requires` cümlesi olmayan `friend` fonksiyonun parametre
+türleri aynı kalırsa ikinci özelleştirme örneklendiğinde fonksiyon yeniden tanımlanmış
+olur; bu sentaks hatasıdır.
 
 **Sınıf dışında tanımlanan bir fonksiyon şablonunun yalnızca eşleşen özelleştirmesine
 erişim vermenin alışılmış yolu, bildirimde adın ardına şablon argüman listesi
@@ -130,18 +131,19 @@ std::ostream& operator<<(std::ostream& os, const Olcum<T>& o)
 ```
 
 `<>`, bildirilenin bir fonksiyon şablonunun özelleştirmesi olduğunu söyler; şablon
-argümanı parametreden çıkarılır. `<T>` de yazılabilir; argüman parametrelerden
-çıkarılamıyorsa açıkça yazılması gerekir. `Olcum<int>` yalnızca `T = int` ile üretilen
-`operator<<`'ya erişim verir.
+argümanı parametreden çıkarılır. `<T>` de yazılabilir; argüman fonksiyonun parametre ya da
+geri dönüş türünden çıkarılamıyorsa ve varsayılanı da yoksa açıkça yazılması gerekir.
+`Olcum<int>` yalnızca `T = int` ile üretilen `operator<<`'ya erişim verir.
 `template<typename U> friend std::ostream& operator<<(std::ostream&, const Olcum<U>&);`
-bildirimi de geçerlidir; `<>` ve ön bildirim istemez, ama şablonun bütün
+bildirimi de geçerlidir; `<>` ve ileri bildirim istemez, ama şablonun bütün
 özelleştirmelerine erişim verir. Aynı `operator<<`, `Kesir`'deki gibi sınıf içinde de
-tanımlanabilir; o durumda ön bildirim ve `<>` gerekmez.
+tanımlanabilir; o durumda ileri bildirim ve `<>` gerekmez.
 
 ### CRTP'de `friend`
 
-CRTP'de (Kısım 6.13) taban sınıfa yanlış türün verilmesi gözden kaçabilir. Kurucu işlevi
-`private` yapıp şablon parametresine `friend` vermek bu hatayı derleme zamanında yakalar:
+**CRTP** *(Curiously Recurring Template Pattern)* kalıbında (Kısım 6.13) taban sınıfa
+yanlış türün verilmesi gözden kaçabilir. Kurucu işlevi `private` yapıp şablon
+parametresine `friend` vermek bu hatayı derleme zamanında yakalar:
 
 ```cpp
 template<typename Der>
@@ -168,5 +170,7 @@ yüzden derlenmez. Bu önlem olmasaydı `y.arayuz()`, `Somut` olmayan bir nesney
 ile kullanırdı; bu tanımsız davranıştır. `Somut`'taki `friend` bildirimi ise ters
 yöndedir: `arayuz()`'ün `private` bir `impl()`'i çağırabilmesini sağlar. `Somut`'a kurucu
 işlev bildirilmezse C++20'den itibaren `Somut s{};` de sentaks hatasıdır: `Somut` bu
-hâliyle bir bileşik türdür (Cilt I, Kısım 3.10) ve `{}` ile tabanı `Somut`'un dışından
-ilklendirilir; `public` bölümde `Somut() = default;` bildirmek bunu giderir.
+hâliyle bir bileşik türdür (Kısım 16.6); `{}` yazıldığında tabanına ilk değeri `Somut`'un
+kurucu işlevi değil, bildirimin yazıldığı kod verir ve `Taban`'ın `private` kurucu
+işlevine oradan erişilemez. (C++17'de `Taban` da bileşik tür sayıldığı için kurucu işlevi
+çağrılmazdı.) `public` bölümde `Somut() = default;` bildirmek bunu giderir.

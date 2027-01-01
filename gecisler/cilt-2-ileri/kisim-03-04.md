@@ -9,5 +9,5 @@ son_kontrol: "2026-10 (C++23)"
 ---
 
 İlk üç bölüm değer kategorilerini ve onlara dayanan taşıma ve kopyalama kurallarını ele
-aldı. Kısım 1.2'deki forwarding reference ile şablonlara bir adım atılmıştı; bu bölümle
+aldı. Kısım 1.2'deki *forwarding reference* ile şablonlara bir adım atılmıştı; bu bölümle
 birlikte şablonlar kendi başlarına konu ediliyor.

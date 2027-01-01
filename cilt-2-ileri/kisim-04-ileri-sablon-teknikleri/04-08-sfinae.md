@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.8 SFINAE"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.8 SFINAE
@@ -36,5 +36,24 @@ template<typename T,
 void func(T t);        // yalnızca tamsayı türleri için
 ```
 
-Bu yazım C++20 öncesinin çözümüdür ve okunması zordur. C++20'nin kavramları aynı işi
+Bir başka araç `std::void_t`'dir (C++17). Tür argümanları ne olursa olsun `void` veren bir
+eş isim şablonudur (Kısım 4.10); ama argümanlardan biri geçersizse yerleştirme başarısız
+olur. Kısmi özelleştirmeyle birlikte, bir türün belirli bir üyesi olup olmadığını sorar:
+
+```cpp
+template<typename T, typename = void>
+struct DegerTuruVar : std::false_type { };          // asıl şablon
+
+template<typename T>
+struct DegerTuruVar<T, std::void_t<typename T::value_type>> : std::true_type { };
+
+static_assert(DegerTuruVar<std::vector<int>>::value);
+static_assert(!DegerTuruVar<int>::value);
+```
+
+`int::value_type` diye bir tür olmadığı için kısmi özelleştirmenin argüman listesine
+yapılan yerleştirme `int`'te başarısız olur; özelleştirme düşer ve asıl şablon kullanılır.
+`std::true_type` ile `std::false_type` Kısım 5.2'de.
+
+Bu yazımlar C++20 öncesinin çözümüdür ve okunmaları zordur. C++20'nin kavramları aynı işi
 çok daha açık biçimde yapar: **Kısım 7.**

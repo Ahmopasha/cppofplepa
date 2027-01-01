@@ -4,7 +4,7 @@ kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.11 Kendi iteratörünüzü yazmak"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.11 Kendi iteratörünüzü yazmak
@@ -23,7 +23,8 @@ public:
 };
 ```
 
-Algoritmalar bu bilgilere doğrudan değil, `std::iterator_traits` üzerinden erişir:
+Klasik algoritmalar bu bilgilere doğrudan değil, `std::iterator_traits` üzerinden erişir
+(Ranges'ın iteratör kavramları için bkz. Kısım 7.6):
 
 ```cpp
 template<typename Iter>
@@ -59,9 +60,8 @@ Bu, Kısım 4.4'teki kısmi özelleştirmenin standart kütüphanedeki en öğre
 > **C++20 öncesi:** C++17'de beş üye türden biri bile eksikse
 > `std::iterator_traits<I>`'nin hiç üyesi olmazdı.
 > **C++20 ile:** Öteki dört üye tür varsa `pointer` yazılmayabilir; `void` sayılır. Biri
-> eksikse ve sınıf giriş iteratörü koşullarını sağlıyorsa eksik türler (kategori dahil)
+> eksikse ve sınıf girdi iteratörü koşullarını sağlıyorsa eksik türler (kategori dahil)
 > işlemlerden hesaplanır; ama `value_type` üye olarak verilir, `difference_type` ise üye
-> yoksa `-` işleminden çıkarılır. Bu koşulu sağlamayan ama kopyalanabilir olup `*i`,
-> `I&` döndüren `++i` ve `*i++` işlemlerini sunan sınıfta kategori
-> `std::output_iterator_tag`, `value_type` `void` olur; bunlar da sağlanmıyorsa üye
-> olmaz.
+> yoksa `-` işleminden çıkarılır. Bu koşulu sağlamayan ama kopyalanabilir olup `*i`, `I&`
+> döndüren `++i` ve `*i++` işlemlerini sunan sınıfta kategori `std::output_iterator_tag`,
+> `value_type` `void` olur; bunlar da sağlanmıyorsa üye olmaz.

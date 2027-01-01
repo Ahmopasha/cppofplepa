@@ -3,13 +3,15 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.4 Kısmi özelleştirme"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.4 Kısmi özelleştirme
 
-**Kısmi özelleştirme** *(partial specialization)*, parametrelerin bir kısmını sabitleyip
-kalanını serbest bırakmaktır. Tam özelleştirmeden daha kapsayıcıdır.
+**Kısmi özelleştirme** *(partial specialization)*, belirli bir kalıba uyan bütün
+argümanlar için ayrı bir tanım yazmaktır: örneğin bir parametre sabitlenebilir ya da
+argümanın biçimi sınırlanabilir. Tek bir argüman kümesine değil bir kalıba uygulandığı
+için tam özelleştirmeden daha kapsayıcıdır.
 
 ```cpp
 template<typename T, typename U>
@@ -54,15 +56,16 @@ int d = Tur<double[4]>::no;     // 3: T[4], T[N]'den daha özel
 int e = Tur<int[12]>::no;       // 4: tam özelleştirme önce gelir
 ```
 
-Özelleştirmenin parametre sayısı asıl şablonunkiyle aynı olmak zorunda değildir:
-`Tur<T[N]>`'de `T` ile `N`, verilen dizi türünden çıkarılır.
+**Asıl şablon** *(primary template)* ile özelleştirmenin parametre sayısı aynı olmak
+zorunda değildir: `Tur<T[N]>`'de `T` ile `N`, verilen dizi türünden çıkarılır.
 
 `std::unique_ptr`'ın dizi sürümü (Cilt I, Kısım 25.2) bu yolla yazılmıştır:
 `std::unique_ptr<int[]>`, şablonun `T[]` için kısmi özelleştirmesini kullanır.
 
 Boyutu belirtilmemiş dizi tamamlanmamış bir türdür (Cilt I, Kısım 2.6); `sizeof`'a
-verilemez ve bu türden nesne oluşturulamaz. İlk değer verilen bir tanımda ise boyut,
-listedeki ilk değerlerin sayısından bulunur ve nesnenin türü boyutu belli bir dizi olur:
+verilemez ve bu türden nesne oluşturulamaz. İlk değer verilen bir tanımda ise boyut ilk
+değerden bulunur (aşağıda listedeki değerlerin sayısıdır) ve nesnenin türü boyutu belli
+bir dizi olur:
 
 ```cpp
 using Dizi = int[];

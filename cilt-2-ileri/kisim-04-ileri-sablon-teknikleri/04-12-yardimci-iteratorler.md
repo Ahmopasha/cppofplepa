@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.12 Yardımcı iteratörler"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.12 Yardımcı iteratörler
@@ -33,7 +33,8 @@ std::copy(v.begin(), v.end(), std::back_inserter(hedef));
 
 `std::back_inserter`, `std::front_inserter` ve `std::inserter` biçimleri vardır.
 
-**`std::move_iterator`.** Dolaşırken eleman kopyalamak yerine taşır.
+**`std::move_iterator`.** `*` işlemi elemanı R-Value olarak verir; bu sonuçtan nesne kuran
+ya da atayan kod, taşınabilen elemanı kopyalamak yerine taşır.
 
 ```cpp
 std::vector<std::string> kaynak{"a", "b", "c"};
@@ -45,9 +46,9 @@ std::vector<std::string> hedef{
 
 Kaynak kaptaki elemanlar artık kaynağı devralınmış durumdadır (bkz. Kısım 2.5).
 
-### Bir çıkış iteratörü yazmak
+### Bir çıktı iteratörü yazmak
 
-`std::copy` gibi klasik algoritmaların bir çıkış iteratöründen istediği azdır:
+`std::copy` gibi klasik algoritmaların bir çıktı iteratöründen istediği azdır:
 kopyalanabilmeli, atanabilmeli, `*it = deger`, `++it`, `it++` ve `*it++ = deger`
 işlemlerini sunmalıdır. Bu işlemlerin gerçekten bir kabın elemanına erişmesi gerekmez.
 `std::ostream_iterator`'ın sadeleştirilmiş bir benzeri şöyle yazılır:

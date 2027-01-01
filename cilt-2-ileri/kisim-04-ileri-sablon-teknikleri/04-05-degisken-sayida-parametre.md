@@ -3,12 +3,13 @@ cilt: "II — İleri"
 kisim: "4 — İleri Şablon Teknikleri"
 baslik: "4.5 Değişken sayıda parametre"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 4.5 Değişken sayıda parametre
 
-Parametre sayısı önceden belli olmayan şablonlar yazılabilir.
+Parametre sayısı önceden belli olmayan şablonlar yazılabilir; bunlara **variadic
+template** denir.
 
 ```cpp
 template<typename... Ts>

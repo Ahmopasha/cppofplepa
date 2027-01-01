@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-03-04)
 
@@ -12,7 +12,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 8a667dbf | cümle | İlk üç bölüm değer kategorilerini ve onlara dayanan taşıma ve kopyalama kurallarını ele aldı. | Cilt II Kısım 1–3'ün konularıyla uyuşuyor. | uygun |
-| a22a056e | cümle | Kısım 1.2'deki forwarding reference ile şablonlara bir adım atılmıştı; bu bölümle birlikte şablonlar kendi başlarına konu ediliyor. | Kısım 1.2 forwarding reference'ı anlatıyor; iddia yok. | uygun |
+| 90ddaa73 | cümle | Kısım 1.2'deki *forwarding reference* ile şablonlara bir adım atılmıştı; bu bölümle birlikte şablonlar kendi başlarına konu ediliyor. | Kısım 1.2 forwarding reference'ı anlatıyor; iddia yok. | uygun |
 | ded3f2ad | atıf | Cilt II, Kısım 1.2 | Kısım 1.2 forwarding reference bölümü. | uygun |
 
 ## Kısım 4 — İleri Şablon Teknikleri
@@ -36,17 +36,17 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 8eeb14fd | cümle | Cilt I Kısım 22.3 üç biçimi tanıtmış, ilk ikisini kullanmıştı. | Cilt I 22.3 üç biçimi adlandırıyor, örnekleri ilk ikisiyle veriyor. | uygun |
 | 6991975a | cümle | **Tür parametreleri.** | Terim Cilt I 22.3'te tanıtılmış; [temp.param]/2. | uygun |
 | c7070027 | kod | 1 satır, ilki: `template<typename T>` | Tür parametresi bildirimi; [temp.param]/1-2. | uygun |
-| c5b41571 | cümle | **Tür olmayan parametreler.** Türleri bir **yapısal tür** *(structural type)* olmalıdır: tamsayı, `enum`, kayan noktalı tür, gösterici, üye göstericisi ve `std::nullptr_t` gibi skaler türler; sol taraf referansları; bütün taban sınıfları ve statik olmayan veri elemanları `public` olan ve `mutable` olmayan, bunların türleri de yapısal tür ya da yapısal türlerin (çok boyutlu olabilen) dizisi olan literal (Kısım 18.1) sınıf türleri. | İçerik doğru: [temp.param]/6-7, skaler türler [basic.types.general]/9; n4861 ile farkı yok. Terim: "kayan noktalı tür" yazılmış, sözlükteki karşılık "gerçek sayı türü" (floating-point type, Cilt I 3.7). | biçim |
-| e02ddd45 | cümle | C++17'den itibaren tür yerine `auto` gibi bir yer tutucu da yazılabilir (Kısım 4.15). | N4659 [temp.param]/4.6 (yer tutucu içeren tür), N4140'ta yok; N4950 [temp.param]/6.2. | doğru |
-| 05145e7a | cümle | Kayan noktalı ve sınıf türleri C++20 ile eklendi. | İçerik doğru: N4659 [temp.param]/7 kayan noktalı ve sınıf türünü yasaklar, N4861 [temp.param]/6-7 izin verir. Terim: "kayan noktalı" yerine sözlükte "gerçek sayı türü". | biçim |
+| 6b7ce80b | cümle | **Tür olmayan parametreler.** Türleri bir **yapısal tür** *(structural type)* olmalıdır: tamsayı, `enum`, gerçek sayı türü, gösterici, üye göstericisi ve `std::nullptr_t` gibi skaler türler; L-Value referanslar; bütün taban sınıfları ve statik olmayan veri elemanları `public` olan ve `mutable` olmayan, bunların türleri de yapısal tür ya da yapısal türlerin (çok boyutlu olabilen) dizisi olan literal (Kısım 18.2) sınıf türleri. | [temp.param]/7 (n4950): skaler tür, L-Value referans, koşulları sayılan literal sınıf türü; liste birebir. mutable, private üye, private taban ve R-Value referans üyeli türler iki derleyicide de reddedildi. | doğru |
+| 3497756a | cümle | C++17'den itibaren tür yerine `auto` da yazılabilir (Kısım 4.15). | N4659 [temp.param]/4.6 ve N4950 [temp.param]/6.2: tür, placeholder type içerebilir. Kısım 4.15 konuyu anlatıyor; örnek C++14'te reddedildi, C++17'de derlendi. | doğru |
+| d4e83a26 | cümle | Gerçek sayı türleri ve sınıf türleri C++20 ile eklendi. | n4659 [temp.param]/4 ve /7 gerçek sayı ve sınıf türlerini dışlıyor, n4861 ve n4950 [temp.param] yapısal tür kavramıyla kabul ediyor. C++17 kipinde Sabit<1.5> iki derleyicide de hata. | doğru |
 | 4c0220c3 | kod | 2 satır, ilki: `template<typename T, std::size_t N>` | Derlendi (iki derleyici); [temp.param]/6. | uygun |
 | 234142bd | cümle | **Şablon şablon parametreleri.** Parametrenin kendisi bir şablondur. | [temp.param]/1 (template-head type-parameter-key), /3. | doğru |
 | 479d2874 | kod | 5 satır, ilki: `template<typename T, template<typename, typename> class Kap>` | Derlendi; std::vector iki tür parametreli olduğu için eşleşir, [temp.arg.template]. | uygun |
-| 5a16600a | cümle | Kullanım alanı dardır; kap türünün kendisini parametre yapmak istediğinizde gerekir. | Değerlendirme; yanıltmıyor. | uygun |
-| 88b3b6c5 | cümle | Çoğu durumda `typename Kap` yazıp `Kap<T>` beklemek daha esnektir. | Hafif: `typename Kap` ile bildirilen parametre şablon değildir, `Kap<T>` yazılamaz (sentaks hatası; [temp.names]/3, test iki derleyicide). Kastedilen, argüman olarak `std::vector<int>` gibi hazır bir tür beklemek; cümle okuru `Kap<T>` yazmaya götürüyor. | eksik |
+| eac5466b | cümle | Kullanım alanı dardır; kap şablonunun kendisini parametre yapmak istediğinizde gerekir. | Kullanım önerisi; yanıltmıyor. | uygun |
+| 7a807505 | cümle | Çoğu durumda `typename Kap` yazıp argüman olarak `std::vector<int>` gibi hazır bir tür beklemek daha esnektir. | Tasarım önerisi; yanıltmıyor. | uygun |
 | bd18262c | cümle | Üç biçimin her biri `...` ile bildirilirse bir parametre paketi olur; konusu Kısım 4.5. | [temp.param]/17, [temp.variadic]/1. | doğru |
 | 557343dd | atıf | Cilt I, Kısım 22.3 | 22.3 üç biçimi tanıtıyor. | uygun |
-| ed35958b | atıf | Cilt II, Kısım 18.1 | Hafif: Atfın konusu literal sınıf türünün ne olduğu. 18.1 yalnızca terimi anıyor ve şartlar için kendisi 18.2'ye gönderiyor; sınıflar için literal tür şartları 18.2'de. | sorun |
+| 8ac8c4c5 | atıf | Cilt II, Kısım 18.2 | 18.2 literal türü ve koşullarını anlatıyor. | uygun |
 | 40ecda96 | atıf | Cilt II, Kısım 4.15 | 4.15 tür olmayan parametrede auto'yu anlatıyor. | uygun |
 | cffba2d5 | atıf | Cilt II, Kısım 4.5 | 4.5 paketleri anlatıyor (değer paketi örneği 4.15'te). | uygun |
 | a9742131 | başlık | 4.1 Şablon parametrelerinin üç biçimi | Yapısal tür tanıtılmış ve sözlükte; öteki terimler Cilt I 22.3'te. | uygun |
@@ -64,12 +64,19 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 6d8ed71a | cümle | Örnekleme iki şekilde tetiklenir. | [temp.spec.general]/4: implicitly ya da explicitly instantiated. | doğru |
 | e27f9dde | cümle | **Örtülü örnekleme** *(implicit instantiation)*, şablonun kullanıldığı yerde kendiliğinden olur. | [temp.inst]/2, /4, /5; tamamlanmış tür ya da tanım gerektiren kullanım (ayrıntısı Cilt I 22.5'te). | doğru |
 | 556f8e46 | cümle | **Açık örnekleme** ise elle istenir: | [temp.explicit]/1-2. | doğru |
-| 6aa011f1 | kod | 1 satır, ilki: `template class Kutu<int>;      // açık örnekleme tanımı` | [temp.explicit]/2, /4; `extern` ile başlamadığı için tanım; derlendi. | uygun |
-| 63120bb0 | cümle | Açık örnekleme, özelleştirmeyi tek bir çeviri biriminde örnekler. | Açık örnekleme tanımı öteki çeviri birimlerindeki örtülü örneklemeyi engellemez: tanım başlıkta görünüyorsa onlar da örnekler ([temp.inst]/1-2, /5; nm ile sınandı). Engelleyen, tanımın görünmemesi ya da açık örnekleme bildirimidir (`extern template`; [temp.explicit]/2, /13); kitapta bu biçim hiç anılmıyor. Yukarıdaki `Kutu` gibi tanımı başlıkta kalan sınıf şablonu için cümle bu hâliyle yanlış genellemeye götürür. | eksik |
-| c73c2e5e | cümle | Fonksiyon şablonlarının ve sınıf şablonu üye fonksiyonlarının tanımları (dönüş türü çıkarılanlar ile `inline` ya da `constexpr` olanlar dışında) bu sayede başlık dosyasından çıkarılıp o çeviri birimine, açık örnekleme satırından önce konabilir; öteki çeviri birimleri yalnızca bildirimi görür ve açıkça örneklenmiş özelleştirmeleri kullanır. | [temp.pre]/10; inline: [basic.def.odr]/12, constexpr örtülü inline: [dcl.constexpr]/1; çıkarılan dönüş türü: [dcl.spec.auto.general]; açık örnekleme satırından önce tanım: [temp.explicit]/7, /11. | doğru |
+| e68b2b1e | kod | 1 satır, ilki: `template class Kutu<int>;      // açık örnekleme tanımı` | [temp.explicit]/2, /4; `extern` ile başlamadığı için tanım; derlendi. | uygun |
+| af27df62 | cümle | Açık örnekleme tanımı, özelleştirmeyi yazıldığı çeviri biriminde örnekler. | [temp.explicit]/7 ve /11 (n4950): açık örnekleme tanımı özelleştirmeyi ve o noktada tanımlı üyeleri örnekler. Ayrı çeviri birimleriyle derlenip bağlandı. | doğru |
+| 25554243 | cümle | Fonksiyon şablonlarının ve sınıf şablonu üye fonksiyonlarının tanımları (geri dönüş türü çıkarılanlar ile `inline` ya da `constexpr` olanlar dışında) bu sayede başlık dosyasından çıkarılıp o çeviri birimine, açık örnekleme satırından önce konabilir; öteki çeviri birimleri yalnızca bildirimi görür ve açıkça örneklenmiş özelleştirmeleri kullanır. | [temp.pre]/10, [temp.explicit]/7 ve /11, [temp.inst]/1 (n4950); inline için [basic.def.odr], çıkarılan dönüş türü için [dcl.spec.auto]. Tanımı ayrı kaynakta olan üye ve fonksiyon şablonu iki derleyicide bağlandı, auto üye tanımsız kullanılınca hata verdi. | doğru |
 | 32ebc33f | cümle | Sınıf şablonunun tanımı ise başlıkta kalır. | [basic.def.odr]/13, [temp.inst]/2: tamamlanmış tür gerektiren her çeviri biriminde tanım gerekir. | doğru |
 | 1c44f5c5 | cümle | Bedeli esnekliktir: hiçbir yerde açıkça örneklenmemiş bir özelleştirme, fonksiyonun tanımını görmeyen bir çeviri biriminde örnekleme gerektirecek biçimde kullanılırsa derleyicinin bildirmek zorunda olmadığı bir hata olur. | [temp.pre]/10: "no diagnostic is required". | doğru |
-| 0d5a61bb | başlık | 4.2 Örnekleme | Hafif: "özelleştirme (specialization)" burada kalın yazıyla tanıtılıyor, sözlüğün ilk geçtiği yer sütunu ise Cilt II 4.3 diyor (kitap sonundaki Terimler listesi oraya gönderir). Öteki terimler uygun. | biçim |
+| 8ca5245a | cümle | Üye fonksiyonların tanımı başlıkta duruyorsa öteki çeviri birimleri, kullandıkları üye fonksiyonları kendileri de örtülü olarak örnekler. | [temp.inst]/4 (n4950): üye, tanımı gereken bağlamda kullanılınca örtülü örneklenir; açık örnekleme tanımı başka birimdeyse ona erişilemez ve örnekleme sürer. | doğru |
+| 53ef3d39 | cümle | Bunu **açık örnekleme bildirimi** *(explicit instantiation declaration)* önler; `extern` ile başlar ve başlığa yazılır: | [temp.explicit]/2 (extern ile başlar) ve [temp.inst]/1, /4 (n4950): erişilebilir bildirim örtülü örneklemeyi önler. Başlığa yazmak kullanım biçimi; istisnalar izleyen cümlelerde. | doğru |
+| 249bc17f | kod | 2 satır, ilki: `extern template class Kutu<int>;    // başlıkta: açık örnekleme bildirimi` | İki satır iki derleyicide de derlendi; bildirim-tanım sırası [temp.explicit]/13'e uygun (ters sırayı clang++ reddetti). | uygun |
+| 3729bf30 | cümle | Bildirimi gören çeviri birimi, `Kutu<int>`'in üye fonksiyonlarını (geri dönüş türü çıkarılanlar ile `inline` ya da `constexpr` olanlar dışında) örneklemez; programın başka bir yerinde örneklendiklerini varsayar. | [temp.inst]/1 (1.1, 1.2) ve /4 (n4950); istisnalar fonksiyonlar için eksiksiz (constexpr ve consteval örtülü inline'dır). Tanımsız bağlamada iki derleyici de dis() için çözülmemiş sembol bıraktı. | doğru |
+| 31548e8a | cümle | Sınıf tanımının içinde tanımlanan üye fonksiyonlar `inline` sayıldığı için (Cilt I, Kısım 11.3) yine örneklenebilir; ama aşağıdaki tanım koşulu onlar için de geçerlidir. | [class.mfct]/1, [temp.inst]/1 (1.1) ve [temp.explicit]/13 Note 4 (n4950). Tanım birimi olmadan sınıf içi üye iki derleyicide de bağlanamadı; adlandırılmış modül istisnası atıf verilen 11.3'te. | doğru |
+| 982194cb | cümle | Bildirilen özelleştirme, bildirim olmasa örtülü örnekleme gerektirecek biçimde kullanılıyorsa açık örnekleme tanımı programın tam bir yerinde bulunmalıdır; hiç yoksa bu da derleyicinin bildirmek zorunda olmadığı bir hatadır. | [temp.explicit]/13 (bulunmalı, yoksa IFNDR) ve [temp.spec.general]/5.1 (en çok bir kez) (n4950). Tanım birimi olmadan iki derleyicide bağlama hatası. | doğru |
+| 3c874e12 | atıf | Cilt I, Kısım 11.3 | Cilt I 11.3 sınıf bloğunda tanımlanan üye fonksiyonların örtülü inline olduğunu anlatıyor. | uygun |
+| 0d5a61bb | başlık | 4.2 Örnekleme | terim_sozlugu.md'de specialization satırı artık Cilt II 4.2'yi gösteriyor; terim metinde de ilk kez 4.2'de İngilizcesiyle tanıtılıyor. Sorun giderilmiş. | uygun |
 
 ## 4.3 Tam özelleştirme
 
@@ -93,18 +100,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 3c94c9cb | cümle | **Kısmi özelleştirme** *(partial specialization)*, parametrelerin bir kısmını sabitleyip kalanını serbest bırakmaktır. | Tanım dar: kısmi özelleştirme parametrelerin bir kısmını sabitlemek zorunda değildir; argüman listesi bir kalıba uyduğunda kullanılan ayrı tanımdır ([temp.spec.partial.general]/1, /3). Aynı bölümdeki `Cift<T*, T*>`, `Tur<T[]>`, `Tur<T[N]>` ve 4.11'deki `iterator_traits<T*>` hiçbir parametreyi sabitlemez. | eksik |
-| 5fff5a82 | cümle | Tam özelleştirmeden daha kapsayıcıdır. | Bir argüman kümesine uyması anlamında; yanıltmıyor. | uygun |
+| 095ff815 | cümle | **Kısmi özelleştirme** *(partial specialization)*, belirli bir kalıba uyan bütün argümanlar için ayrı bir tanım yazmaktır: örneğin bir parametre sabitlenebilir ya da argümanın biçimi sınırlanabilir. | [temp.spec.partial.general]/1 ve /3 (n4950): argümanlar kısmi özelleştirmeninkilere uyduğunda asıl tanım yerine kullanılan ayrı tanım; sabitleme ve biçim sınırlama örnek olarak verilmiş. Cift örnekleri iki derleyicide doğrulandı. | doğru |
+| 8223cafa | cümle | Tek bir argüman kümesine değil bir kalıba uygulandığı için tam özelleştirmeden daha kapsayıcıdır. | [temp.spec.partial.general]/1, [temp.expl.spec]/1 (n4950): biri bir argüman kalıbı, öteki tek argüman kümesi içindir. | doğru |
 | b8735d69 | kod | 6 satır, ilki: `template<typename T, typename U>` | Derlendi; yorumlar doğru. | uygun |
 | aff50ec2 | cümle | **Kısmi özelleştirme yalnızca sınıf şablonlarında ve değişken şablonlarında yapılabilir.** Fonksiyon şablonlarında mümkün değildir; orada yine *function overloading* kullanılır. | [temp.decls.general]/2: "shall be a class or variable template"; test: fonksiyon şablonunda hata. | doğru |
 | dc8899a0 | cümle | Bir türe birden fazla kısmi özelleştirme uyarsa daha özel olanı seçilir; hiçbiri ötekilerden daha özel değilse kullanım sentaks hatasıdır. | [temp.spec.partial.match]/1.2. | doğru |
 | 475a5eea | cümle | Dizi türleri buna iyi bir örnektir. | İddia yok. | uygun |
 | 1ae6143b | cümle | Boyut türün parçası olduğu için `int[3]` ile `int[4]` farklı türlerdir; boyutu yazılmayan `int[]` de ayrı bir türdür ve **boyutu belirtilmemiş dizi** *(array of unknown bound)* diye anılır: | [dcl.array]/1-3; [basic.types.general]/6. | doğru |
 | 6f181087 | kod | 15 satır, ilki: `template<typename T>` | Beş değer static_assert ile doğrulandı. | uygun |
-| 30a3fe0a | cümle | Özelleştirmenin parametre sayısı asıl şablonunkiyle aynı olmak zorunda değildir: `Tur<T[N]>`'de `T` ile `N`, verilen dizi türünden çıkarılır. | [temp.spec.partial.match]/2, /4. | doğru |
+| d3eb9ca1 | cümle | **Asıl şablon** *(primary template)* ile özelleştirmenin parametre sayısı aynı olmak zorunda değildir: `Tur<T[N]>`'de `T` ile `N`, verilen dizi türünden çıkarılır. | [temp.spec.partial.general]/3 örnekleri ve [temp.spec.partial.match]/2: argümanlar çıkarımla bulunur. Terim İngilizcesiyle tanıtılmış, sözlükte var; örnek iki derleyicide doğru sonuç verdi. | doğru |
 | d7ad8100 | cümle | `std::unique_ptr`'ın dizi sürümü (Cilt I, Kısım 25.2) bu yolla yazılmıştır: `std::unique_ptr<int[]>`, şablonun `T[]` için kısmi özelleştirmesini kullanır. | [unique.ptr.runtime.general]: `template<class T, class D> class unique_ptr<T[], D>`. | doğru |
 | d5cf9c3f | cümle | Boyutu belirtilmemiş dizi tamamlanmamış bir türdür (Cilt I, Kısım 2.6); `sizeof`'a verilemez ve bu türden nesne oluşturulamaz. | [basic.types.general]/5-6; [expr.sizeof]/1; [basic.def]. | doğru |
-| 23d4af2f | cümle | İlk değer verilen bir tanımda ise boyut, listedeki ilk değerlerin sayısından bulunur ve nesnenin türü boyutu belli bir dizi olur: | Hafif: Kural her dizi için böyle değil. Yazı sabitiyle ilk değer verilince boyut karakter sayısından gelir ([dcl.init.string]/1; `char s[]{"abc"}` 4 elemanlı), iç parantezler atlanınca da eleman sayısı ilk değer sayısı değildir (`int m[][2]{1,2,3,4}` 2 elemanlı; [dcl.init.aggr]/10, CWG 2149/P3106R1 kusur raporu). İki derleyicide sınandı. | eksik |
+| c1372f73 | cümle | İlk değer verilen bir tanımda ise boyut ilk değerden bulunur (aşağıda listedeki değerlerin sayısıdır) ve nesnenin türü boyutu belli bir dizi olur: | [dcl.array]/7 ve [dcl.init.aggr]/10 (n4950): atlanan boyut ilk değerlerden hesaplanır, tür N elemanlı dizi olur. decltype(dolu) iki derleyicide int[3]. | doğru |
 | c6f1bac6 | kod | 3 satır, ilki: `using Dizi = int[];` | dolu'nun türü int[3] (static_assert); `Dizi bos;` iki derleyicide hata. | uygun |
 | 1bb67720 | cümle | Cilt II Kısım 1.1.7'deki değer kategorisi tespit kodu, değişken şablonunun kısmi özelleştirmesine dayanıyordu; oradaki `p<T&>` ve `p<T&&>` tanımları bu mekanizmanın örnekleridir. | 1.1.7'deki p, p<T&>, p<T&&> değişken şablonu ve kısmi özelleştirmeleri. | doğru |
 | 9d0f9dde | atıf | Cilt I, Kısım 25.2 | 25.2 unique_ptr'ın dizi sürümünü anıyor. | uygun |
@@ -118,7 +125,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| b7567b4f | cümle | Parametre sayısı önceden belli olmayan şablonlar yazılabilir. | [temp.variadic]/1; ilk olarak N3337 [temp.variadic]. | doğru |
+| ab61ed43 | cümle | Parametre sayısı önceden belli olmayan şablonlar yazılabilir; bunlara **variadic template** denir. | [temp.variadic] (n4950) bölüm adı Variadic templates; paket sıfır ya da daha çok argüman alır (/1). | doğru |
 | 1700c085 | kod | 2 satır, ilki: `template<typename... Ts>` | Bildirim geçerli. | uygun |
 | bced97cb | cümle | `Ts` bir **parametre paketidir**; sıfır veya daha fazla türü temsil eder. | [temp.variadic]/1, /4. | doğru |
 | c73d84d5 | cümle | `args` ise bir **fonksiyon parametre paketidir** *(function parameter pack)*. | [temp.variadic]/2. | doğru |
@@ -173,7 +180,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 9df433bf | atıf | Cilt II, Kısım 4.7 | 4.7 CTAD. | uygun |
 | 600725bc | atıf | Cilt II, Kısım 12.9 | 12.9 lambda yakalamasında paket açma. | uygun |
 | 1b91359f | atıf | Cilt II, Kısım 14.4 | 14.4 Overloader: `using Ts::operator()...`. | uygun |
-| 53b7216a | başlık | 4.5 Değişken sayıda parametre; Açma desenleri; tablo: Yazım / Desen / Açılımı; Paketin elemanlarını tek tek işlemek | Hafif: Konunun standarttaki adı (variadic template, [temp.variadic]) hiçbir yerde verilmiyor, sözlükte de yok; okur terimi aratamaz. Öteki terimler tanıtılmış. | biçim |
+| 53b7216a | başlık | 4.5 Değişken sayıda parametre; Açma desenleri; tablo: Yazım / Desen / Açılımı; Paketin elemanlarını tek tek işlemek | Variadic template 4.5'in ilk cümlesinde tanıtılıyor ve sözlükte Cilt II 4.5 olarak var. Sorun giderilmiş. | uygun |
 
 ## 4.6 Katlama ifadeleri
 
@@ -181,17 +188,18 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| b3dbd856 | cümle | C++17, paketleri özyineleme olmadan işlemenin yolunu ekledi. | Hafif: "özyineleme olmadan işlemenin yolunu ekledi" ilk kez böyle bir yol geldiği izlenimi veriyor; 4.5 ise C++17 öncesinde özyinelemesiz ikinci yolu (paketi ilk değer listesinde açmak) göstermişti. C++17'nin eklediği, paketi bir operatörle doğrudan katlamaktır ([expr.prim.fold], N4659; N4140'ta yok). | eksik |
+| c8b3135c | cümle | C++17, paketin elemanlarını bir operatörle tek ifadede birleştiren **katlama ifadesini** *(fold expression)* ekledi; Kısım 4.5'teki özyineleme ve yardımcı dizi böyle işler için artık gerekmez. | [expr.prim.fold]/1 n4659'da var, n4140'ta yok; tanım uyuyor. Özyineleme ve yardımcı dizi 4.5'te, orada da 4.6'ya gönderiliyor. | doğru |
 | a43cd686 | cümle | **İfade parantez içinde olmak zorundadır.** | [expr.prim.fold]/1 sözdizimi. | doğru |
 | 429e3340 | cümle | Dört biçimi vardır: | [expr.prim.fold]/2-3. | doğru |
-| 5caba5fc | tablo | Biçim: Sol tekli; Yazım: `(... op paket)`; Açılımı: `((a op b) op c)` | [temp.variadic]/10.1. | doğru |
-| d2e411c7 | tablo | Biçim: Sağ tekli; Yazım: `(paket op ...)`; Açılımı: `(a op (b op c))` | [temp.variadic]/10.2. | doğru |
-| 30a05c1c | tablo | Biçim: Sol ikili; Yazım: `(ilk op ... op paket)`; Açılımı: `(((ilk op a) op b) op c)` | [temp.variadic]/10.3; çıkarma ile static_assert edildi. | doğru |
-| a8f2a337 | tablo | Biçim: Sağ ikili; Yazım: `(paket op ... op ilk)`; Açılımı: `(a op (b op (c op ilk)))` | [temp.variadic]/10.4; çıkarma ile static_assert edildi. | doğru |
+| 25f5a916 | tablo | Biçim: Sol tekli *(unary left)*; Yazım: `(... op paket)`; Açılımı: `((a op b) op c)` | [expr.prim.fold]/2 ve [temp.variadic]/10.1 (n4950). Çıkarma ile iki derleyicide çalıştırıldı: (1-2)-4. | doğru |
+| 717d4785 | tablo | Biçim: Sağ tekli *(unary right)*; Yazım: `(paket op ...)`; Açılımı: `(a op (b op c))` | [expr.prim.fold]/2 ve [temp.variadic]/10.2 (n4950). Çalıştırıldı: 1-(2-4). | doğru |
+| 8a4f4722 | tablo | Biçim: Sol ikili *(binary left)*; Yazım: `(ilk op ... op paket)`; Açılımı: `(((ilk op a) op b) op c)` | [expr.prim.fold]/3 ve [temp.variadic]/10.3 (n4950). Çalıştırıldı: ((100-1)-2)-4. | doğru |
+| f3204c5d | tablo | Biçim: Sağ ikili *(binary right)*; Yazım: `(paket op ... op ilk)`; Açılımı: `(a op (b op (c op ilk)))` | [expr.prim.fold]/3 ve [temp.variadic]/10.4 (n4950). Çalıştırıldı: 1-(2-(4-100)). | doğru |
 | 529f0334 | kod | 10 satır, ilki: `template<typename... Ts>` | Çalıştırıldı; ilki sol tekli, ikincisi sağ tekli katlama. | uygun |
 | 96f47c0d | cümle | Tekli katlamada paket boşsa yalnızca birkaç operatör için tanımlı bir sonuç vardır (`&&` için `true`, `\|\|` için `false`, `,` için `void`). | [temp.variadic]/10, Tablo 20. | doğru |
 | f60a9a45 | cümle | Diğer operatörlerde boş paket sentaks hatası verir; ikili katlama bu sorunu ilk değerle çözer. | [temp.variadic]/10: listede olmayan operatörde ill-formed; test: + ile hata. | doğru |
-| 8da79b1e | başlık | 4.6 Katlama ifadeleri; tablo: Biçim / Yazım / Açılımı | "Katlama ifadesi" ilk geçtiği 4.5'te de, asıl anlatıldığı 4.6'da da İngilizcesiyle (*fold expression*) tanıtılmıyor; sözlükte 4.6 yazılı. Dört biçimin İngilizcesi de yok. | biçim |
+| 43593a4b | atıf | Cilt II, Kısım 4.5 | 4.5'in son alt başlığı özyinelemeyi ve yardımcı diziyi gösteriyor. | uygun |
+| 8da79b1e | başlık | 4.6 Katlama ifadeleri; tablo: Biçim / Yazım / Açılımı | Fold expression 4.6'nın ilk cümlesinde, dört biçimin İngilizcesi tabloda verilmiş; sözlükte fold expression, unary fold ve binary fold 4.6'yı gösteriyor. Sorun giderilmiş. | uygun |
 
 ## 4.7 CTAD ve deduction guide
 
@@ -202,16 +210,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 711793af | cümle | C++17, sınıf şablonlarında kurucu işlev argümanlarından tür çıkarımını mümkün kıldı. | N4659 [over.match.class.deduct], P0091R3; N4140'ta yok. | doğru |
 | 8c392583 | cümle | Buna **CTAD** *(class template argument deduction)* denir. | [over.match.class.deduct]; kısaltma Cilt I 22.4'te de tanıtılmış. | doğru |
 | cd669a23 | kod | 2 satır, ilki: `std::pair p{1, 2.5};           // std::pair<int, double>` | static_assert ile doğrulandı. | uygun |
-| 91cffd61 | cümle | Derleyici, kurucu işlevlerden örtülü çıkarım kuralları üretir. | Hafif: C++17 için tam, C++23 için eksik. C++20'den beri bileşik sınıf şablonunda ilk değer listesinden de aday üretilir (aggregate deduction candidate), C++23'te kalıtımla alınan kurucu işlevlerin guide'ları da eklenir ([over.match.class.deduct]/1). Ardından gelen "Bunlar yetmediğinde deduction guide yazılır" ile okur bileşik türe guide gerektiğini sanır; test: guide'sız `template<class T> struct Nokta{T x; T y;}; Nokta n{1,2};` C++20/23'te geçerli. 14.4 bunu söylüyor, burada atıf yok. | eksik |
-| 13279d37 | cümle | Bunlar yetmediğinde **deduction guide** yazılır: | [temp.deduct.guide]/1; [over.match.class.deduct]/1.4. | doğru |
+| c363b911 | cümle | Derleyici, kurucu işlevlerden örtülü çıkarım kuralları üretir; bileşik türlerde C++20'den itibaren `{...}` ya da `(...)` içinde verilen ilk değerlerden de üretir (Kısım 14.4). | [over.match.class.deduct]/1 (n4861 ve n4950): kurucu işlevlerden adaylar ve boş olmayan küme parantezli ya da parantezli listeden aggregate deduction candidate. Agg a(1,2) ve Agg a{1,2} C++20 ve C++23'te iki derleyicide çıkarıldı. | doğru |
+| c94d0575 | cümle | Bunlar yetmediğinde **deduction guide** yazılır (bileşik türe *deduction guide* yazılırsa ilk değerlerden kural üretilmez): | [over.match.class.deduct]/1 (n4861 ve n4950): aday yalnızca there are no deduction-guides for C ise eklenir. İlgisiz bir kural yazılınca Agg a{1,2} iki derleyicide de hata verdi. | doğru |
 | 5567508e | kod | 8 satır, ilki: `template<typename T>` | decltype(k) == Kutu<std::string> doğrulandı; [over.match.best.general] (guide örtülü adaya üstün). | uygun |
-| 45cb5044 | cümle | Deduction guide sınıfın dışında, sınıfla aynı kapsamda yazılır ve bir bildirimdir; gövdesi yoktur. | [temp.deduct.guide]/1, /3. | doğru |
+| 8e9d430b | cümle | *Deduction guide* sınıfın dışında, sınıfla aynı kapsamda yazılır ve bir bildirimdir; gövdesi yoktur. | [temp.deduct.guide]/1, /3. | doğru |
 | a98d9d79 | cümle | Tür olmayan parametreler de çıkarılabilir. | [over.match.class.deduct]/1.1; [temp.deduct.type]. | doğru |
 | b2e37b56 | cümle | Kurucu işlevin parametresi diziye referanssa (Cilt I, Kısım 8.8) hem eleman türü hem eleman sayısı argümandan gelir: | [temp.deduct.call], [temp.deduct.type]. | doğru |
 | 60798a0e | kod | 7 satır, ilki: `template<typename T, std::size_t N>` | decltype(t) == Tampon<double, 4> doğrulandı. | uygun |
 | f0c6e70b | cümle | C++20'den itibaren çıkarım, bir sınıf şablonunu adlandıran eş isim şablonlarıyla (Kısım 4.10) da yapılır. | N4861 [over.match.class.deduct]/2 (P1814R0); N4659'da yok. | doğru |
 | 7ffba629 | cümle | Eş ismin sabitlediği argümanlar aynı kalır, yalnızca kendi parametreleri çıkarılır. | [over.match.class.deduct]/3.2-3.3. | doğru |
-| 14b8275d | cümle | Bunun için ayrı bir deduction guide yazılmaz; derleyici, adlandırılan sınıf şablonunun deduction guide'larından eş isim şablonununkileri türetir: | Hafif: Eş ismin guide'ları, sınıf şablonunun yalnız yazılmış deduction guide'larından değil, kurucu işlevlerinden üretilen örtülü kurallardan da türetilir ([over.match.class.deduct]/1, /3: "guides of the template"). Bölüm bu ikisini ayrı adlarla anlattığı için, guide'ı olmayan sınıfta eş isimle çıkarımın çalışmadığı sanılabilir; test: guide'sız sınıfla derlendi. | eksik |
+| 91000882 | cümle | Bunun için ayrı bir *deduction guide* yazılmaz; derleyici, adlandırılan sınıf şablonunun örtülü çıkarım kurallarından ve *deduction guide*'larından eş isim şablonununkileri türetir: | [over.match.class.deduct]/3 (n4950) ve [temp.deduct.guide]/3: eş ismin kuralları adlandırılan şablonunkilerden türetilir, eş isme kural yazılamaz. Kullanıcı kuralının da taşındığı iki derleyicide doğrulandı. | doğru |
 | 54478001 | kod | 3 satır, ilki: `template<typename T>` | decltype(c) == std::pair<int, double> doğrulandı. | uygun |
 | af62a276 | not | Standart Notu — C++17 | CTAD: P0091R3, N4659'da var, N4140'ta yok; gerekçe önergede. | doğru |
 | ae7c107e | cümle | **C++17 öncesi:** Sınıf şablonlarında tür argümanları açıkça yazılmak zorundaydı. | N4140'ta CTAD yok; P0091R3 "we need to specify the template arguments". | doğru |
@@ -219,6 +227,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | a760b1d9 | cümle | **C++17 ile:** Kurucu işlev argümanlarından çıkarım yapılabilir. | N4659 [over.match.class.deduct]. | doğru |
 | df104e8b | cümle | `make_` fonksiyonlarına çoğu durumda gerek kalmadı. | Değerlendirme; P0091R3'ün amacıyla uyumlu. | uygun |
 | 40a1f0df | cümle | **Neden değişti:** Tür argümanları, fonksiyon şablonlarında olduğu gibi kurucu işlevin argümanlarından çıkarılabilirdi; `make_` fonksiyonları sınıf şablonları için ayrıca yazılan ve adlandırılışı tutarsız ek koddu. | P0091R3, The problem: "extra boilerplate", "doesn't follow any consistent convention for make functions", "as is usual with template functions". | doğru |
+| 19357681 | atıf | Cilt II, Kısım 14.4 | 14.4, bileşik sınıf şablonu için C++20'de eklenen çıkarım adayını anlatıyor. | uygun |
 | 3fb8fe40 | atıf | Cilt I, Kısım 8.8 | 8.8 diziye referansı anlatıyor. | uygun |
 | f7df8e62 | atıf | Cilt II, Kısım 4.10 | 4.10 eş isim şablonu. | uygun |
 | 387289b1 | başlık | 4.7 CTAD ve deduction guide | CTAD ve deduction guide tanıtılmış, sözlükte. | uygun |
@@ -237,8 +246,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 4a962ec9 | cümle | Yerleştirmenin tetiklediği bir sınıf şablonu örneklemesinin içi ve fonksiyonun gövdesi doğrudan bağlamda değildir; buralarda oluşan hata sentaks hatasıdır. | [temp.deduct.general]/7-8, Not 6; CWG 1844/P4149R1 bu kuralı değiştirmiyor; test: örneklenen sınıfın içindeki hata sentaks hatası. | doğru |
 | 9eeb8a28 | cümle | SFINAE'yi bilinçli olarak kullanmanın standart aracı `std::enable_if`'tir: | [meta.trans.other], enable_if. | doğru |
 | 05730c01 | kod | 3 satır, ilki: `template<typename T,` | Derlenebilir; yorum doğru (is_integral bool ve char'ı da kapsar). | uygun |
-| 05cd6999 | cümle | Bu yazım C++20 öncesinin çözümüdür ve okunması zordur. | Değerlendirme. | uygun |
+| a87b388d | cümle | Bir başka araç `std::void_t`'dir (C++17). | n4659 [meta.type.synop] void_t'yi içeriyor, n4140 içermiyor. | doğru |
+| 255edc55 | cümle | Tür argümanları ne olursa olsun `void` veren bir eş isim şablonudur (Kısım 4.10); ama argümanlardan biri geçersizse yerleştirme başarısız olur. | [meta.type.synop] void_t = void ve [temp.alias]/3 (n4950): bağımlı template-id'ye argüman yerleştirme yine uygulanır, geçersizse başarısız olur. | doğru |
+| a12960b0 | cümle | Kısmi özelleştirmeyle birlikte, bir türün belirli bir üyesi olup olmadığını sorar: | [temp.spec.partial.match] ve [temp.alias]/3 (n4950); örnek iki derleyicide doğru sonuç verdi. | doğru |
+| 64e58784 | kod | 6 satır, ilki: `template<typename T, typename = void>` | İki derleyicide C++20 ve C++23 ile derlendi, iki static_assert de sağlandı. | uygun |
+| b094794e | cümle | `int::value_type` diye bir tür olmadığı için kısmi özelleştirmenin argüman listesine yapılan yerleştirme `int`'te başarısız olur; özelleştirme düşer ve asıl şablon kullanılır. | Giderildi: asıl şablon 4.4'te (primary template) diye tanıtılıyor ve sözlükte var. İddia [temp.spec.partial.match]/1-2 ile doğru, örnek derlendi. | doğru |
+| 3a5f9781 | cümle | `std::true_type` ile `std::false_type` Kısım 5.2'de. | 5.2 iki eş ismi tanımlarıyla veriyor. | uygun |
+| f5a96e2f | cümle | Bu yazımlar C++20 öncesinin çözümüdür ve okunmaları zordur. | Değerlendirme cümlesi; kavramlar C++20 ile geldi, yanıltmıyor. | uygun |
 | 1ed31e9f | cümle | C++20'nin kavramları aynı işi çok daha açık biçimde yapar: **Kısım 7.** | [temp.constr], [temp.deduct.general]/5: sağlanmayan kısıt çıkarımı başarısız kılar; N4659'da kavram yok. | doğru |
+| 1e5059ec | atıf | Cilt II, Kısım 4.10 | 4.10 eş isim şablonlarını anlatıyor. | uygun |
+| 9d826bde | atıf | Cilt II, Kısım 5.2 | 5.2 std::true_type ve std::false_type'ı anlatıyor. | uygun |
 | ab3d7a43 | atıf | Cilt II, Kısım 7 | Kısım 7 Concepts. | uygun |
 | de86a47b | başlık | 4.8 SFINAE | SFINAE açılmış, doğrudan bağlam tanıtılmış ve sözlükte. | uygun |
 
@@ -256,9 +273,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2f6f64b9 | cümle | Bunun iki pratik sonucu vardır. | İddia yok. | uygun |
 | 25048e1d | cümle | **Bağımlı bir nitelenmiş isim tür belirtiyorsa `typename` yazmanız gerekir.** Derleyici, `T::X`'in bir tür mü yoksa bir statik veri elemanı mı olduğunu tanım anında bilemez ve varsayılan olarak tür **olmadığını** varsayar. | [temp.res.general]/3-5; C++20 istisnaları aynı bölümün notunda. | doğru |
 | a4d5f28d | kod | 5 satır, ilki: `template<typename T>` | Blok kapsamı; typename'siz hâli iki derleyicide hata. | uygun |
-| 55b39749 | cümle | **Bağımlı bir üye şablonu çağırıyorsanız `template` yazmanız gerekir.** | Fazla geniş: `template` yalnızca üye şablona şablon argümanları açıkça (`<...>`) yazılıyorsa gerekir ([temp.names]/3). Argümanlar çıkarılıyorsa (`t.uye(5)`) gerekmez; `t.template uye(5)` ise hatadır ([temp.names]/6 Örnek 3: "not a template-id"; testte Clang hata verdi, GCC tanı vermedi). Geçerli örneklemenin üyesinde de (`this->f<int>()`) gerekmez. Cilt I 22.4'ün sonu bu koşulu doğru söylüyor. | eksik |
+| f4eb7df3 | cümle | **Bağımlı bir üye şablonu, şablon argüman listesi (`<...>`) yazarak çağırıyorsanız `template` yazmanız gerekir.** | [temp.names]/3 ve Example 1 (n4950): bağımlı nitelenmiş ada gelen < işareti template yoksa küçüktür sayılır. t.f<int>() ve T::st<int>() iki derleyicide de hata. | doğru |
 | 8c628ec4 | kod | 5 satır, ilki: `template<typename T>` | template'siz hâli iki derleyicide hata. | uygun |
 | f74c13cc | cümle | Onsuz `<` işareti karşılaştırma operatörü sanılır. | [temp.names]/3 Örnek 1: "< means less than". | doğru |
+| 01c5fcdf | cümle | Şablon argümanları çıkarılıyor ve liste hiç yazılmıyorsa (`t.uye_sablon(5)`) `<` yoktur ve `template` yazılmaz; boş liste (`<>`) yazılırsa yine gerekir. | [temp.names]/3 ve /6, Example 3 (n4950): template'ten sonra argüman listesi gelmelidir, a.template f(t) hatadır, f<>(t) geçerlidir. t.uye_sablon<>(5) iki derleyicide hata; listesiz template'i clang++ reddetti, g++ kabul ediyor. | doğru |
 | 4bc0979b | not | Standart Notu — C++20 | P0634R3; N4861 [temp.res]/5'te var, N4659'da yok. | doğru |
 | f9f09c84 | cümle | **C++20 öncesi:** Bağımlı nitelenmiş bir isim tür belirtiyorsa, taban sınıf listesi ve üye ilk değer listesindeki taban sınıf adı gibi birkaç istisna dışında `typename` yazılırdı. | N4659 [temp.res]/3, /5; P0634R3: base-specifier ve mem-initializer-id istisnaları. | doğru |
 | bef3d852 | cümle | **C++20 ile:** Yalnızca türün gelebileceği bağlamlarda `typename` yazılmayabilir: eş isim bildiriminin sağ tarafı (`using deger = T::deger_turu;`), `->` ile yazılan geri dönüş türü, sınıf kapsamındaki üye bildiriminin tür belirteci gibi. | [temp.res.general]/4 (4.2.2, 4.2.4, 4.3.2) ve Örnek 5. | doğru |
@@ -290,7 +308,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | ab7b18ec | cümle | Algoritmalar iteratörün kategorisini (Cilt I Kısım 23.2) ve öteki tür bilgilerini sorgular; bunları sunmanın en açık yolu üye tür bildirimleridir: | [iterator.traits]/3.1 ile uyumlu; öneri. | uygun |
 | 201d1271 | kod | 8 satır, ilki: `class Iteratorum {` | iterator_traits üyeleri static_assert ile doğrulandı. | uygun |
-| 4682f119 | cümle | Algoritmalar bu bilgilere doğrudan değil, `std::iterator_traits` üzerinden erişir: | Hafif: Klasik algoritmalar için doğru ([iterator.traits]/1), std::ranges algoritmaları için değil: onlar özelleştirilmemiş iteratörde kategoriyi doğrudan sınıfın iterator_concept, o yoksa iterator_category üyesinden alır ([iterator.concepts.general]/1; kitapta 7.6). Test: iterator_category'si input, iterator_concept'i forward olan sınıfı std::ranges::adjacent_find kabul etti. 4.12'deki "klasik algoritmalar" ayrımı burada yok. | eksik |
+| 2dbc322f | cümle | Klasik algoritmalar bu bilgilere doğrudan değil, `std::iterator_traits` üzerinden erişir (Ranges'ın iteratör kavramları için bkz. Kısım 7.6): | [iterator.traits]/1 (n4950): algoritmaların yalnızca iteratörler üzerinden yazılabilmesi için türler iterator_traits'ten alınır. Ranges ayrımı belirtilmiş. | doğru |
 | 36476447 | kod | 6 satır, ilki: `template<typename Iter>` | Geçerli. | uygun |
 | 76a143be | cümle | Aradaki katmanın sebebi, **çıplak göstericilerin de iteratör sayılmasıdır.** | [iterator.requirements.general]/1-2 (iteratörler göstericilerin genellemesidir), [iterator.traits]/5 (gösterici özelleştirmesi). | doğru |
 | 94cfa21f | cümle | `int*` bir sınıf değildir; içine `value_type` yazamazsınız. | [basic.compound]; göstericinin üyesi olmaz. | doğru |
@@ -300,9 +318,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | af42c6b1 | not | Standart Notu — C++20 | N4659 ve N4861 [iterator.traits] karşılaştırıldı; sürüm doğru. | doğru |
 | a20072a8 | cümle | **C++20 öncesi:** C++17'de beş üye türden biri bile eksikse `std::iterator_traits<I>`'nin hiç üyesi olmazdı. | N4659 [iterator.traits]/2 (LWG 2408). | doğru |
 | b73b2d07 | cümle | **C++20 ile:** Öteki dört üye tür varsa `pointer` yazılmayabilir; `void` sayılır. | [iterator.traits]/3.1; static_assert ile doğrulandı. | doğru |
-| 476ee3c5 | cümle | Biri eksikse ve sınıf giriş iteratörü koşullarını sağlıyorsa eksik türler (kategori dahil) işlemlerden hesaplanır; ama `value_type` üye olarak verilir, `difference_type` ise üye yoksa `-` işleminden çıkarılır. | İçerik doğru: [iterator.traits]/3.2, [incrementable.traits]/1, [readable.traits]/1. Terim: "giriş iteratörü" yazılmış; sözlükteki ve kitabın başka yerlerindeki karşılık "girdi iteratörü". | biçim |
+| 37320e90 | cümle | Biri eksikse ve sınıf girdi iteratörü koşullarını sağlıyorsa eksik türler (kategori dahil) işlemlerden hesaplanır; ama `value_type` üye olarak verilir, `difference_type` ise üye yoksa `-` işleminden çıkarılır. | [iterator.traits]/3.2, [readable.traits]/1, [incrementable.traits]/1 (n4950); iki derleyicide doğrulandı. value_type yerine element_type üyesi de olabilir, ama işlemlerden hesaplanmadığı doğru; sadeleştirme yanıltmıyor. | doğru |
 | c78827b5 | cümle | Bu koşulu sağlamayan ama kopyalanabilir olup `*i`, `I&` döndüren `++i` ve `*i++` işlemlerini sunan sınıfta kategori `std::output_iterator_tag`, `value_type` `void` olur; bunlar da sağlanmıyorsa üye olmaz. | [iterator.traits]/2 (cpp17-iterator), /3.3-3.4; static_assert ile doğrulandı. | doğru |
 | f2f2552f | atıf | Cilt I, Kısım 23.2 | 23.2 kategorileri anlatıyor. | uygun |
+| e0ff4d4a | atıf | Cilt II, Kısım 7.6 | 7.6 iterator başlığının iteratör kavramlarını anlatıyor. | uygun |
 | a419c952 | atıf | Cilt II, Kısım 4.4 | 4.4 kısmi özelleştirme. | uygun |
 | 8a8ddfe7 | başlık | 4.11 Kendi iteratörünüzü yazmak | Terim sorunu yok. | uygun |
 
@@ -320,10 +339,10 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2bf90267 | cümle | Algoritmalar kabın boyutunu değiştirmez (Cilt I Kısım 23.7); ekleme iteratörü yazmayı kaba ekleme çağrısına çevirerek bu sınırı aşar. | [insert.iterators.general]/1-2; [back.insert.iter.ops]/2 push_back. | doğru |
 | db081666 | kod | 2 satır, ilki: `std::vector<int> hedef;` | Geçerli. | uygun |
 | 27060273 | cümle | `std::back_inserter`, `std::front_inserter` ve `std::inserter` biçimleri vardır. | [insert.iterators.general]/2. | doğru |
-| bae96cc3 | cümle | **`std::move_iterator`.** Dolaşırken eleman kopyalamak yerine taşır. | Hafif: move_iterator kendisi taşımaz ve dolaşmak taşıma yapmaz; `*` işlemi elemanı R-Value olarak verir, taşımayı bu sonuçtan nesne kuran ya da atayan yapar ([move.iterators.general]/1, [move.iter.elem]/1). Test: move_iterator ile dolaşıp `*it`'i kullanmayınca elemanlar değişmedi. | eksik |
+| 43407c64 | cümle | **`std::move_iterator`.** `*` işlemi elemanı R-Value olarak verir; bu sonuçtan nesne kuran ya da atayan kod, taşınabilen elemanı kopyalamak yerine taşır. | [move.iterators.general]/1 (n4950): * işlemi sonucu R-Value'ya dönüştürür. decltype std::string&&, kaynak elemanlar taşındı (iki derleyici). | doğru |
 | c2a1d8f6 | kod | 5 satır, ilki: `std::vector<std::string> kaynak{"a", "b", "c"};` | Çalıştırıldı; hedef 3 elemanlı. | uygun |
 | 66d95c05 | cümle | Kaynak kaptaki elemanlar artık kaynağı devralınmış durumdadır (bkz. Kısım 2.5). | [lib.types.movedfrom]/1. | doğru |
-| cad4edca | cümle | `std::copy` gibi klasik algoritmaların bir çıkış iteratöründen istediği azdır: kopyalanabilmeli, atanabilmeli, `*it = deger`, `++it`, `it++` ve `*it++ = deger` işlemlerini sunmalıdır. | İçerik doğru: [output.iterators] Tablo 88, [iterator.iterators]/2. Terim: "çıkış iteratörü" yazılmış; sözlükteki ve kitabın başka yerlerindeki karşılık "çıktı iteratörü". | biçim |
+| 50f7100e | cümle | `std::copy` gibi klasik algoritmaların bir çıktı iteratöründen istediği azdır: kopyalanabilmeli, atanabilmeli, `*it = deger`, `++it`, `it++` ve `*it++ = deger` işlemlerini sunmalıdır. | [output.iterators]/1 Table 88 ve [iterator.iterators]/2 (n4950). Yalnızca bu işlemleri olan, üye türü bulunmayan sınıf std::copy ile iki derleyicide C++20 ve C++23'te çalıştı. | doğru |
 | 020d4cfe | cümle | Bu işlemlerin gerçekten bir kabın elemanına erişmesi gerekmez. | [output.iterators]; std::ostream_iterator örneği. | doğru |
 | 0298e1f1 | cümle | `std::ostream_iterator`'ın sadeleştirilmiş bir benzeri şöyle yazılır: | İddia yok. | uygun |
 | 2f02c742 | kod | 24 satır, ilki: `template<typename T>` | Çalıştırıldı: "3 \| 1 \| 2 \| "; std::ostream_iterator aynı çıktıyı verdi. | uygun |
@@ -335,7 +354,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c135e51e | atıf | Cilt I, Kısım 23.7 | 23.7 algoritmanın kabın boyutunu değiştirmediğini söylüyor. | uygun |
 | b6b82c08 | atıf | Cilt II, Kısım 2.5 | 2.5 kaynağı devralınmış durum. | uygun |
 | a70cf40e | atıf | Cilt I, Kısım 26.5 | 26.5 dosya akımları. | uygun |
-| c60ca660 | başlık | 4.12 Yardımcı iteratörler; Bir çıkış iteratörü yazmak | "Bir çıkış iteratörü yazmak" başlığındaki terim sözlükte "çıktı iteratörü" (Cilt I 23.2); aynı kavram kitapta iki adla geçiyor. | biçim |
+| 525c2b93 | başlık | 4.12 Yardımcı iteratörler; Bir çıktı iteratörü yazmak | Akım iteratörü ve ekleme iteratörü İngilizcesiyle verilmiş ve sözlükte var; çıktı iteratörü Cilt I 23.2'de tanıtılmış. | uygun |
 
 ## 4.13 Demeti argüman listesine açmak
 
@@ -367,8 +386,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 |---|---|---|---|---|
 | 8adfc343 | cümle | Cilt I, Kısım 4.7'de dizileri ve veri elemanlarına erişilebilen sınıfları ayrıştırdık. | 4.7 dizileri ve erişilebilir veri elemanlı sınıfları ayrıştırıyor | uygun |
 | d28cda38 | cümle | `std::pair` ve `std::tuple` nesneleri ise veri elemanlarıyla değil, bir arayüzle ayrıştırılır. | [dcl.struct.bind]/4; [pair.astuple], [tuple.helper]/1-2 | doğru |
-| 5ac77d91 | cümle | Bu arayüzü sağlayan türler *tuple-like* diye anılır. | Hafif: C++23 standardında tuple-like, yalnızca array, pair, tuple ve ranges::subrange özelleştirmelerinin sağladığı bir kavramın adıdır ([tuple.like]/1). Arayüzü yazan bir kullanıcı sınıfı ayrıştırılır ama tuple-like olmaz: std::apply gibi C++23 fonksiyonları ([tuple.apply] `tuple-like Tuple`) onu kabul etmez. Cümle ve ardından gelen "kendi sınıfınız için yazarsanız" okura tersini düşündürür. Test: arayüzü tam yazılmış bir sınıfla std::apply iki derleyicide de derlenmedi. | eksik |
-| 110b4d00 | cümle | Arayüzü kendi sınıfınız için yazarsanız veri elemanları `private` olan bir nesneyi de ayrıştırabilirsiniz. | [dcl.struct.bind]/4: arayüz yolunda veri elemanlarının erişilebilirliği aranmaz (/5 yalnızca öteki yolda); test | doğru |
+| 2821311b | cümle | C++23 standardı, bu arayüzü sağlayan `std::pair`, `std::tuple`, `std::array` ve `std::ranges::subrange` türlerini **tuple-like** diye anar. | [tuple.like]/1 (n4950): array, pair, tuple ya da ranges::subrange özelleştirmesi; liste eksiksiz. | doğru |
+| 5ee9e7c4 | cümle | Arayüzü kendi sınıfınız için yazarsanız veri elemanları `private` olan bir nesneyi de ayrıştırabilirsiniz; ama sınıfınız bu dörtlüye katılmaz, örneğin `std::apply`'a (Kısım 4.13) verilemez. | [dcl.struct.bind]/4, [tuple.like]/1 ve [tuple.apply] (tuple-like Tuple kısıtı) (n4950). Kisi örneği ayrıştırıldı, std::apply'a verilince iki derleyicide de hata. | doğru |
 | edea60bc | cümle | Yapısal bağlama, ilk değeri gizli bir değişkene verir ve isimleri onun öğelerine bağlar. | [dcl.struct.bind]/1, 3-5 | doğru |
 | e92d9733 | cümle | Öğelerin nasıl bulunacağını gizli değişkenin türü belirler. | [dcl.struct.bind]/3-5 | doğru |
 | b6e5cc11 | cümle | Bu türe, referanslığı atılarak, `E` diyelim; derleyici şu sırayı izler: | [dcl.struct.bind]/1 ve Not 1: E referans türü değildir | doğru |
@@ -416,6 +435,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | cdc8dfa5 | cümle | **C++20 ile:** İkisi de yazılabilir; isimler kopyalanarak ya da referansla (P1381R1) yakalanabilir. | N4861 [dcl.struct.bind]/1, [expr.prim.lambda.capture]; P1091R3 (kopya), P1381R1 (referans). Bit alanının referansla yakalanamaması bütün bit alanları için geçerli genel kuraldır ([expr.prim.lambda.capture]/12) | doğru |
 | 42928cee | cümle | **Neden değişti:** Yapısal bağlama bildirimlerinin değişken bildirimlerine göre çok sayıda kısıtı vardı; amaç bunları azaltmaktı (P1091R3). | P1091R3 §3: "a lot of restriction on structured bindings compared to variable declarations" | doğru |
 | 9243db67 | atıf | Cilt I, Kısım 4.7 |  | uygun |
+| 4760ef81 | atıf | Cilt II, Kısım 4.13 | 4.13 std::apply'ı anlatıyor. | uygun |
 | d2023065 | atıf | Cilt II, Kısım 14.7 | 14.7 program tanımlı tür koşulunu anlatıyor | uygun |
 | 1c3e994a | atıf | Cilt II, Kısım 5.2 |  | uygun |
 | 5f25fa69 | atıf | Cilt II, Kısım 5.4 |  | uygun |
@@ -465,7 +485,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 1ddb4163 | cümle | Aynı türden iki argüman, taban sınıfları ve veri elemanları tek tek eşitse eşit sayılır (sınıfın `operator==` fonksiyonu kullanılmaz); bu yüzden programın neresinde yazılırsa yazılsın `Alan<"boy">` aynı türdür. | [temp.type]/1.3, 2.8, 2.10; test | doğru |
 | 2f5c2ab1 | cümle | Sınıf türünden bir parametrenin adı, `const` ve statik ömürlü bir nesneyi gösterir; `isim` bu sayede `ad.s`'nin karakterlerini gösterebilir. | [temp.param]/8 | doğru |
 | b39b4f25 | cümle | Parametre sınıf türünden ya da referans değilse adı bir PR-Value'dur: `Sabit<5>` içinde `v`'nin adresi alınamaz ve değeri değiştirilemez. | [temp.param]/8 Not 3 ve Örnek 3; [expr.prim.id.unqual]/3; test | doğru |
-| 62308510 | cümle | Kayan noktalı türler de C++20 ile eklendi. | N4861 [temp.param]/7.1; N4659 [temp.param]/7 yasaklıyor; P1907R1 | doğru |
+| 860a3cfb | cümle | Gerçek sayı türleri de C++20 ile eklendi. | n4659 [temp.param]/7 gerçek sayı türünü yasaklıyor, n4861'den beri skaler tür olarak yapısal. C++17 kipinde double argüman iki derleyicide hata. | doğru |
 | 923de58b | cümle | Karşılaştırma yuvarlanmış değerler üzerinden yapılır: `0.7 - 0.4` işleminin sonucu `0.3` sabitinin değerinden farklı çıkarsa `Sabit<0.3>` ile `Sabit<0.7 - 0.4>` ayrı türlerdir. | [temp.type]/2.2; test: iki türün farklı çıktığı görüldü | doğru |
 | 6428df9b | atıf | Cilt II, Kısım 4.1 | 4.1 yapısal türün tam koşullarını veriyor | uygun |
 | 07bc45f5 | atıf | Cilt II, Kısım 5.2 |  | uygun |
@@ -495,8 +515,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2a04f9ac | cümle | `Kesir<int>` için oluşan `operator*` şablon değildir; parametreleri `const Kesir<int>&` olan sıradan bir fonksiyondur ve ADL ile bulunur (*hidden friend*, Kısım 14.2). | [temp.friend]/1 (process örneği); [class.friend]/6; [basic.lookup.argdep]/4 | doğru |
 | b80c87e3 | cümle | Bu yüzden argümanlarda örtülü dönüşüm yapılabilir. | [over.best.ics]: şablon olmayan fonksiyonun parametrelerinde kullanıcı tanımlı dönüşüm uygulanır; test | doğru |
 | 21f17a3b | cümle | Aynı operatör sınıf dışında `template<typename T>` ile yazılsaydı `yarim * 3` sentaks hatası olurdu: `Kesir<T>` parametresine verilen `3`'ten `T` çıkarılamaz, çıkarım `int`'ten `Kesir<int>`'e dönüşümü hesaba katmaz. | [temp.deduct.call]/4; [temp.deduct.type] | doğru |
-| 21b9d465 | cümle | Sınıf içinde tanımlanan `friend` fonksiyonun parametre türleri, şablonun her özelleştirmesinde farklı olmalıdır; bunun en kolay yolu parametrelerden birini sınıfın kendi türünden (`const Kesir&` gibi) yapmaktır, ADL de fonksiyonu bu sayede bulur. | Hafif: Parametre türlerinin farklı olması her durumda zorunlu değil. C++20'den beri `requires` cümlesi olan şablon olmayan bir `friend` tanımı, başka kapsamdaki hiçbir bildirimle aynı fonksiyonu bildirmez ([temp.friend]/9); parametre türleri aynı kalsa da her özelleştirmede ayrı fonksiyon oluşur. Test: `friend void f(int) requires (sizeof(T) > 0) { }` iki özelleştirmeyle iki derleyicide de geçti, `requires`'sız biçimi hata verdi. Kısıtsız `friend` için cümle doğrudur. | eksik |
-| 30a6e38f | cümle | Parametre türleri aynı kalırsa ikinci özelleştirme kullanıldığında fonksiyon yeniden tanımlanmış olur; bu sentaks hatasıdır. | Hafif: 21b9d465 ile aynı istisna: yeniden tanımlama hatası yalnızca `requires` cümlesi olmayan `friend` için kesindir ([temp.inst]/3 örneği; istisna [temp.friend]/9). İkisi tek değişiklikle düzelir. | eksik |
+| 72fcd291 | cümle | Sınıf içinde tanımlanan `friend` fonksiyonun, `requires` cümlesi (Kısım 7.2) yoksa, parametre türleri şablonun her özelleştirmesinde farklı olmalıdır; bunun en kolay yolu parametrelerden birini sınıfın kendi türünden (`const Kesir&` gibi) yapmaktır, ADL de fonksiyonu bu sayede bulur. | [temp.inst]/3 Example 4, [temp.friend]/9 (n4950), ADL için [basic.lookup.argdep]. Aynı parametreli iki özelleştirme hata, requires cümlelisi geçerli (iki derleyici); gereğin sonucu izleyen cümlede. | doğru |
+| 12007032 | cümle | `requires` cümlesi olmayan `friend` fonksiyonun parametre türleri aynı kalırsa ikinci özelleştirme örneklendiğinde fonksiyon yeniden tanımlanmış olur; bu sentaks hatasıdır. | [temp.inst]/3 ve Example 4 (n4950): örneklenen friend bildirimi tanım sayılır, ikincisi yeniden tanımdır. İki derleyicide redefinition hatası, tek özelleştirmede hata yok. | doğru |
 | 8076b090 | cümle | **Sınıf dışında tanımlanan bir fonksiyon şablonunun yalnızca eşleşen özelleştirmesine erişim vermenin alışılmış yolu, bildirimde adın ardına şablon argüman listesi yazmaktır.** Aşağıdaki bildirim, dışarıda tanımlanan bir fonksiyon şablonuna erişim vermez: | [temp.friend]/1 (preempt<T> ile process karşılaştırması) | doğru |
 | 4359d490 | kod | 5 satır, ilki: `template<typename T>` |  | uygun |
 | 5af771f2 | cümle | `friend` satırı, `Olcum<int>` için parametresi `const Olcum<int>&` olan ve **şablon olmayan** bir fonksiyon bildirir. | [temp.friend]/1 (process örneği) | doğru |
@@ -504,26 +524,29 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 73d87eea | cümle | Yalnızca eşleşen özelleştirmeye erişim vermek için şablon önceden bildirilir ve `friend` bildiriminde adın ardına şablon argüman listesi (burada `<>`) yazılır: | [temp.friend]/1; [temp.deduct.decl]/1-2 | doğru |
 | 96f63dad | kod | 15 satır, ilki: `template<typename T> class Olcum;` | g++ 16 ve clang ile C++23 kipinde derlenip çalıştırıldı | uygun |
 | f2099ef5 | cümle | `<>`, bildirilenin bir fonksiyon şablonunun özelleştirmesi olduğunu söyler; şablon argümanı parametreden çıkarılır. | [temp.deduct.decl]/1; [temp.friend]/1 | doğru |
-| e4c393bb | cümle | `<T>` de yazılabilir; argüman parametrelerden çıkarılamıyorsa açıkça yazılması gerekir. | Hafif: "Parametrelerden çıkarılamıyorsa açıkça yazılması gerekir" standartta olmayan bir zorunluluk koyuyor. `friend` bildiriminde çıkarım bildirimin bütün fonksiyon türüyle yapılır ([temp.deduct.decl]/1: A, "the function type from the declaration"); geri dönüş türü de buna dahildir, varsayılan şablon argümanı da kullanılır. Test: `template<typename T> T yap();` için `friend T yap<>();` ve ikinci parametresi varsayılan argümanlı şablon için `friend void h<>(T);` iki derleyicide de geçti. | eksik |
+| 4ff6ea8c | cümle | `<T>` de yazılabilir; argüman fonksiyonun parametre ya da geri dönüş türünden çıkarılamıyorsa ve varsayılanı da yoksa açıkça yazılması gerekir. | [temp.deduct.decl]/1 (A, bildirimin bütün fonksiyon türü) ve [temp.arg.explicit]/3.5, /4 (n4950). Dönüş türünden, varsayılandan ve <T> ile yazılan biçimler derlendi; çıkarılamayan <> iki derleyicide hata. | doğru |
 | 62b566c3 | cümle | `Olcum<int>` yalnızca `T = int` ile üretilen `operator<<`'ya erişim verir. | [temp.friend]/1 | doğru |
-| 9e5245f9 | cümle | `template<typename U> friend std::ostream& operator<<(std::ostream&, const Olcum<U>&);` bildirimi de geçerlidir; `<>` ve ön bildirim istemez, ama şablonun bütün özelleştirmelerine erişim verir. | [temp.friend]/1 (func örneği), 3-4; test | doğru |
-| 5ef7dfa1 | cümle | Aynı `operator<<`, `Kesir`'deki gibi sınıf içinde de tanımlanabilir; o durumda ön bildirim ve `<>` gerekmez. | [class.friend]/6; [temp.friend]/1 | doğru |
-| ba22a820 | cümle | CRTP'de (Kısım 6.13) taban sınıfa yanlış türün verilmesi gözden kaçabilir. |  | uygun |
+| 7523cd57 | cümle | `template<typename U> friend std::ostream& operator<<(std::ostream&, const Olcum<U>&);` bildirimi de geçerlidir; `<>` ve ileri bildirim istemez, ama şablonun bütün özelleştirmelerine erişim verir. | [temp.friend]/3, /4 ve Example 1 (n4950): şablon friend bildirimi bütün özelleştirmeleri kapsar. İleri bildirimsiz örnekte Olcum<char>'ın private üyesine int özelleştirmesinden erişildi. | doğru |
+| cd1b76f1 | cümle | Aynı `operator<<`, `Kesir`'deki gibi sınıf içinde de tanımlanabilir; o durumda ileri bildirim ve `<>` gerekmez. | [temp.friend]/1, [temp.inst]/5 (n4950); sınıf içinde tanımlı operator<< ileri bildirimsiz iki derleyicide çalıştı. | doğru |
+| 495a1a17 | cümle | **CRTP** *(Curiously Recurring Template Pattern)* kalıbında (Kısım 6.13) taban sınıfa yanlış türün verilmesi gözden kaçabilir. | Açılım verilmiş, 6.13 ile aynı; cümle yanıltmıyor. | uygun |
 | 706c3dc8 | cümle | Kurucu işlevi `private` yapıp şablon parametresine `friend` vermek bu hatayı derleme zamanında yakalar: | [class.friend]/3; [class.default.ctor]/2 (erişilemeyen taban kurucusu); test | doğru |
 | a1fc4ad0 | kod | 14 satır, ilki: `template<typename Der>` | g++ 16 ve clang ile C++23 kipinde derlenip çalıştırıldı; Yanlis y; iki derleyicide de hata | uygun |
 | ac552570 | cümle | `Taban<Somut>`'un varsayılan kurucu işlevine yalnızca `Somut` erişebilir; `Yanlis y;` bu yüzden derlenmez. | [class.friend]/2-3, 10 (Yanlis'a arkadaşlık geçmez); [class.default.ctor]/2; test | doğru |
 | a55f20dc | cümle | Bu önlem olmasaydı `y.arayuz()`, `Somut` olmayan bir nesneyi `Somut*` ile kullanırdı; bu tanımsız davranıştır. | [expr.static.cast]/12 ("Otherwise, the behavior is undefined") | doğru |
 | ae52c340 | cümle | `Somut`'taki `friend` bildirimi ise ters yöndedir: `arayuz()`'ün `private` bir `impl()`'i çağırabilmesini sağlar. | [class.friend]/1, 3; test | doğru |
-| 5a60cb06 | cümle | `Somut`'a kurucu işlev bildirilmezse C++20'den itibaren `Somut s{};` de sentaks hatasıdır: `Somut` bu hâliyle bir bileşik türdür (Cilt I, Kısım 3.10) ve `{}` ile tabanı `Somut`'un dışından ilklendirilir; `public` bölümde `Somut() = default;` bildirmek bunu giderir. | Hafif: Sonuç ve çözüm doğru, ama verilen gerekçe "C++20'den itibaren" sınırını açıklamıyor ve sınırı yanlış yere koydurur. Somut C++17'de de bileşik türdür (N4659 [dcl.init.aggr]/1: `public` taban sınıfa izin var) ve tabanı `{}` ile yine dışarıdan ilklendirilir; buna karşın `Somut s{};` geçerliydi. C++20'de değişen Taban'dır: `Taban() = default;` artık onu bileşik tür olmaktan çıkarır ([dcl.init.aggr]/1.1), bu yüzden `private` kurucu işlevi çağrılır. Test: C++17'de iki derleyici de kabul, C++20 ve C++23'te ret. | eksik |
+| 4cd3e7f8 | cümle | `Somut`'a kurucu işlev bildirilmezse C++20'den itibaren `Somut s{};` de sentaks hatasıdır: `Somut` bu hâliyle bir bileşik türdür (Kısım 16.6); `{}` yazıldığında tabanına ilk değeri `Somut`'un kurucu işlevi değil, bildirimin yazıldığı kod verir ve `Taban`'ın `private` kurucu işlevine oradan erişilemez. | [dcl.init.aggr]/1 ve Note 1, /5 ([dcl.init.list]/3 ile; n4861 ve n4950): bileşik ilk değer verme tabanın private kurucu işlevine erişemez. Somut s{} C++20 ve C++23'te iki derleyicide hata. | doğru |
+| c4e22e04 | cümle | (C++17'de `Taban` da bileşik tür sayıldığı için kurucu işlevi çağrılmazdı.) | n4659 [dcl.init.aggr]/1: kullanıcının sağlamadığı (= default) kurucu işlev bileşik türü bozmaz, Taban da bileşiktir. Somut s{} C++17 kipinde iki derleyicide derlendi. | doğru |
+| 12d6d3e5 | cümle | `public` bölümde `Somut() = default;` bildirmek bunu giderir. | [dcl.init.aggr]/1.1 (n4861 ve n4950): bildirilen kurucu işlev bileşikliği kaldırır, taban Somut'un kurucu işlevinden kurulur ve friend erişimi vardır. İki derleyicide derlendi. | doğru |
 | 55f0a7e4 | atıf | Cilt I, Kısım 12.16 |  | uygun |
 | ebf9cf72 | atıf | Cilt I, Kısım 22.4 | 22.4'teki atama şablonu al() kullanıyor | uygun |
 | 7ad5fc94 | atıf | Cilt I, Kısım 14.4 |  | uygun |
 | cb17ed01 | atıf | Cilt II, Kısım 14.2 |  | uygun |
+| 8bb21f25 | atıf | Cilt II, Kısım 7.2 | 7.2 requires cümlesini ve sondaki biçimini anlatıyor. | uygun |
 | 1ae0c259 | atıf | Cilt I, Kısım 22.2 | şablon olmayan fonksiyonun seçilmesi kuralı orada | uygun |
 | 676df003 | atıf | Cilt I, Kısım 0.3 | bağlayıcı ve tanımsız başvuru hatası orada | uygun |
 | ea5f132b | atıf | Cilt II, Kısım 6.13 |  | uygun |
-| 45ab0b3e | atıf | Cilt I, Kısım 3.10 | Hafif: Atfın dayandığı konu 3.10'da yok. 3.10 bileşik türü "kurucu işlevi olmayan, veri elemanları public olan sade yapılar" diye tanıtır; taban sınıfı olan bir sınıfın bileşik sayılmasını, tabanın `{}` ile ilklendirilmesini ve C++17/20 değişikliklerini anlatan yer Cilt II, Kısım 16.6'dır (3.10 da oraya gönderiyor). | sorun |
-| dd395505 | başlık | 4.16 Şablonlarda `friend` bildirimi; Sınıflara `friend` vermek; Fonksiyonlara `friend` vermek; CRTP'de `friend` | Hafif: CRTP kitapta ilk kez bu bölümde (alt başlıkta ve cümlede) geçiyor, ama açılımı ne burada ne atıf yapılan 6.13'te ne de kitabın başka yerinde veriliyor. Terim sözlüğü 1. bölüm, CRTP'yi de sayarak kısaltmaların açılımının ilk geçişte verildiğini söylüyor. | biçim |
+| 94d4a564 | atıf | Cilt II, Kısım 16.6 | 16.6 bileşik tür koşullarını ve C++20 değişikliğini anlatıyor. | uygun |
+| dd395505 | başlık | 4.16 Şablonlarda `friend` bildirimi; Sınıflara `friend` vermek; Fonksiyonlara `friend` vermek; CRTP'de `friend` | CRTP'nin açılımı 4.16'daki ilk cümlede ve 6.13'te verilmiş; sözlükte Cilt II 4.16 (ayrıntısı 6.13). Sorun giderilmiş. | uygun |
 
 ## 4.17 `std::index_sequence`
 
@@ -549,7 +572,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | e507654f | tablo | Ad: `std::make_index_sequence<N>`; Karşılığı: `std::make_integer_sequence<std::size_t, N>` | [utility.syn] | doğru |
 | 033722a0 | tablo | Ad: `std::index_sequence_for<Ts...>`; Karşılığı: `std::make_index_sequence<sizeof...(Ts)>` | [utility.syn] | doğru |
 | 0b7661bc | kod | 2 satır, ilki: `static_assert(std::is_same_v<std::make_index_sequence<3>, std::index_sequence<0, 1, 2>>);` | g++ 16 ve clang ile C++23 kipinde derlenip çalıştırıldı | uygun |
-| 1a90e190 | cümle | Desende `Is`'in `std::get` ile kullanılması gerekmez; bir indeks olarak da yazılabilir: |  | uygun |
+| c2e44ee9 | cümle | Desende `Is`'in `std::get` ile kullanılması gerekmez; bir indis olarak da yazılabilir: | demete örneği iki derleyicide derlendi; desen kuralı [temp.variadic]/5 ile uyumlu. | uygun |
 | 55e28d1a | kod | 11 satır, ilki: `template<typename T, std::size_t N, std::size_t... Is>` | g++ 16 ve clang ile C++23 kipinde derlenip çalıştırıldı | uygun |
 | fdabd8bd | cümle | `Is` desende hiçbir değer vermeden, yalnızca tekrar sayısını belirlemek için de bulunabilir. | [temp.variadic]/5: desende paketin adı geçmesi yeter | doğru |
 | 9e6dcebf | cümle | Aşağıdaki fonksiyon, bütün elemanları aynı değerde olan bir dizi kurar: |  | uygun |
@@ -561,8 +584,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 34b52d5f | cümle | `std::forward<Demet>(t)` açılımda her öğe için bir kez geçer. | [temp.variadic]/8 | doğru |
 | d7de2436 | cümle | Bu, aynı nesneyi birden çok kez taşımak değildir: `std::forward` yalnızca değer kategorisini belirler, her `std::get<Is>` de demetin yalnızca kendi öğesine erişir. | [forward]/3; [tuple.elem]/2-3 | doğru |
 | e9b163db | cümle | Öğelerin kendileri yetiyorsa Kısım 4.13'teki `std::apply` yeterlidir; yukarıdaki `demete` de onunla yazılabilirdi. | [tuple.apply], [tuple.like]/1 (std::array de kabul edilir); test: demete std::apply ile yazıldı | doğru |
-| d50a2d1f | cümle | `std::index_sequence`, indeksin kendisi gerektiğinde ya da öğelerin yalnızca bir bölümü seçileceğinde kullanılır. |  | uygun |
-| 1093e71a | cümle | İndekslerin `0`'dan başlaması ya da ardışık olması gerekmez: | [intseq.intseq]: I... üzerinde kısıt yok | doğru |
+| 682bf3be | cümle | `std::index_sequence`, indisin kendisi gerektiğinde ya da öğelerin yalnızca bir bölümü seçileceğinde kullanılır. | Kullanım önerisi; 4.17'deki örneklerle tutarlı, yanıltmıyor. | uygun |
+| 7beaa2fa | cümle | İndislerin `0`'dan başlaması ya da ardışık olması gerekmez: | [intseq.intseq]/1 (n4950): integer_sequence<T, I...> için değerlere sıra koşulu yok. index_sequence<0, 2> ve <3, 0, 0> ile iki derleyicide derlendi. | doğru |
 | fe4de379 | kod | 7 satır, ilki: `template<typename Demet, std::size_t... Is>` | g++ 16 ve clang ile C++23 kipinde derlenip çalıştırıldı | uygun |
 | 0a439eff | atıf | Cilt II, Kısım 4.5 |  | uygun |
 | 79a7ddd6 | atıf | Cilt II, Kısım 12.4 | 12.4 []<...> yazımını gösteriyor | uygun |
