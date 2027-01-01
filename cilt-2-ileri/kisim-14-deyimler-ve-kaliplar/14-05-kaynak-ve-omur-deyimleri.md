@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.5 Kaynak ve ömür deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.5 Kaynak ve ömür deyimleri
@@ -60,9 +60,10 @@ tabanlı kodda kullanılır.
 
 ### Nifty Counter
 
-Farklı çeviri birimlerindeki statik ömürlü nesnelerin dinamik ilk değer alma sırası
-belirtilmemiştir (bkz. Kısım 17.5). Nifty Counter, bir global nesnenin, ona bağımlı başka
-bir çeviri birimindeki nesnelerden önce hayata gelmesini garantilemek için kullanılır.
+Farklı çeviri birimlerindeki statik ömürlü nesnelerin dinamik ilk değer alma sırası kural
+olarak belirtilmemiştir (istisnaları Kısım 17.5'te). *Nifty Counter*, bir global nesnenin,
+ona bağımlı başka bir çeviri birimindeki nesnelerden önce hayata gelmesini garantilemek
+için kullanılır.
 
 Tek bir kaynak dosyada ilk değeri sıfır olan ortak bir sayaç tanımlanır; statik ilk değer
 verme her dinamik ilk değer vermeden önce tamamlandığı için sayaç, yardımcı nesneler

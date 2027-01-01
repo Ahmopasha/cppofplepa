@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.1 Deyim nedir"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.1 Deyim nedir
@@ -23,4 +23,4 @@ veriliyor.
 | Copy-and-Swap | Kısım 2.8 |
 | Sanal kurucu işlev (clone) | Kısım 6.5 |
 | RAII | Cilt I Kısım 18.6 |
-| Rule of Zero | Cilt I Kısım 13.9 |
+| *Rule of Zero* | Cilt I Kısım 13.9 |

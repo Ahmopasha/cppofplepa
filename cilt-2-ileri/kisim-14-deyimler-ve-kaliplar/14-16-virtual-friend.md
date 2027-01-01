@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.16 Virtual friend"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.16 *Virtual friend*
@@ -39,9 +39,9 @@ void goster(const Arac& a) { std::cout << a << '\n'; }
 ```
 
 `goster(Tesla{})` "Tesla", `goster(Volvo{})` "Volvo" yazar. Türemiş sınıflar için ayrı bir
-`operator<<` gerekmez; `std::cout << Tesla{}` de çalışır: `operator<<` bir Hidden Friend
-olarak yazılmıştır (Kısım 14.2), ADL taban sınıfların `friend` fonksiyonlarını da bulur
-ve `Tesla`, `const Arac&` parametresine bağlanır.
+`operator<<` gerekmez; `std::cout << Tesla{}` de çalışır: `operator<<` bir *hidden friend*
+olarak yazılmıştır (Kısım 14.2), ADL taban sınıfların `friend` fonksiyonlarını da bulur ve
+`Tesla`, `const Arac&` parametresine bağlanır.
 
 Sanal fonksiyonun `private` olması NVI'dakiyle (Kısım 6.6) aynı düşüncedir: dışarıya
 yalnızca `operator<<` açılır. Aynı yol, üye olamayan ya da global olması istenen öteki

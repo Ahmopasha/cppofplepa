@@ -3,13 +3,13 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.8 Mixin sınıflar"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.8 Mixin sınıflar
 
 **Mixin**, bir sınıfa bağımsız bir davranış parçası eklemek için yazılan, tek başına
-kullanılması amaçlanmayan sınıftır. Tekniğin kilit noktası, mixin'in **kendi taban
+kullanılması amaçlanmayan sınıftır. Tekniğin kilit noktası, *mixin*'in **kendi taban
 sınıfını şablon parametresi olarak almasıdır.**
 
 ```cpp
@@ -24,7 +24,7 @@ protected:
 };
 ```
 
-Sıradan kalıtımda türemiş sınıf hangi tabandan türeyeceğini bilir. Mixin'de tersidir:
+Sıradan kalıtımda türemiş sınıf hangi tabandan türeyeceğini bilir. *Mixin*'de tersidir:
 **taban, kullanım anında belirlenir.**
 
 ```cpp
@@ -37,7 +37,7 @@ nesne.erisim_sayisi();                         // mixin'den geldi
 
 ### Zincirleme
 
-Asıl kazanç, birden fazla mixin'in üst üste bindirilebilmesidir. Her biri bir öncekinin
+Asıl kazanç, birden fazla *mixin*'in üst üste bindirilebilmesidir. Her biri bir öncekinin
 üzerine bir katman ekler.
 
 <!-- kod-baglam
@@ -55,7 +55,7 @@ using Nesne = Gunlukleyen<Kilitleyen<Sayilabilir<Cekirdek>>>;
 bileşimde kullanılabilir. Aynı şeyi sıradan kalıtımla yapmak, her bileşim için ayrı bir
 sınıf yazmayı gerektirirdi.
 
-Sıra önemlidir: dıştaki mixin, içtekinin üzerine kurulur. `Kilitleyen<Gunlukleyen<...>>`
+Sıra önemlidir: dıştaki *mixin*, içtekinin üzerine kurulur. `Kilitleyen<Gunlukleyen<...>>`
 ile `Gunlukleyen<Kilitleyen<...>>` farklı davranır; birinde günlükleme kilit altında,
 diğerinde değildir.
 
@@ -66,17 +66,17 @@ diğerinde değildir.
 | | Bilgi yönü | Yazım |
 |---|---|---|
 | **CRTP** | Taban, türemiş sınıfı bilir | `class Somut : public Taban<Somut>` |
-| **Mixin** | Türemiş sınıf, tabanı bilir | `class Mixin : public Taban` (Taban parametre) |
+| **Mixin** | Türemiş sınıf, tabanını yalnızca şablon parametresi olarak bilir | `class Mixin : public Taban` (Taban parametre) |
 
 CRTP'de amaç, taban sınıfın türemiş sınıfın fonksiyonlarını çağırabilmesidir; statik çok
-biçimlilik kurulur (bkz. Kısım 6.13). Mixin'de amaç, davranışı katman katman
+biçimlilik kurulur (bkz. Kısım 6.13). *Mixin*'de amaç, davranışı katman katman
 eklemektir; çok biçimlilik hedeflenmez.
 
-İkisi birlikte de kullanılır: bir mixin, aynı zamanda CRTP tabanı olabilir.
+İkisi birlikte de kullanılır: bir *mixin*, aynı zamanda CRTP tabanı olabilir.
 
-### Boş taban sınıf optimizasyonu
+### *Empty base optimization*
 
-Mixin'lerin çoğu **durumsuzdur**; yalnızca fonksiyon ekler, veri elemanı eklemez. Böyle
+*Mixin*'lerin çoğu **durumsuzdur**; yalnızca fonksiyon ekler, veri elemanı eklemez. Böyle
 bir katman nesneye kendi verisini katmaz. Zincirdeki bütün katmanlar böyleyse ve
 `Cekirdek` de boşsa, en dıştaki katman dışında zincirdeki her sınıf boş bir taban sınıf
 olur; boş ve standart düzenli bir taban sınıfın alt nesnesi sıfır boyutludur, en dıştaki
@@ -86,7 +86,7 @@ gerçeklemeye bağlıdır (Kısım 6.8); sanal fonksiyonlu ya da sanal taban sı
 katmanın boyutu ise sıfırdan büyüktür. `Cekirdek` veri taşıyorsa katmanlar boş taban sınıf
 değildir; boyutun artmayacağını standart güvence altına almaz.
 
-Aynı davranışları composition ile eklemek — her katmanı veri elemanı yapmak — her katman
+Aynı davranışları *composition* ile eklemek — her katmanı veri elemanı yapmak — her katman
 için en az bir bayt getirir. C++20'den itibaren `[[no_unique_address]]` ile veri elemanı
 da sıfır boyutlu olabilir, ama bu gerçeklemeye bağlıdır (Kısım 6.8).
 
@@ -103,12 +103,12 @@ class Nesne {
 };
 ```
 
-Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** Mixin'de eklenen fonksiyonlar
+Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** *Mixin*'de eklenen fonksiyonlar
 nesnenin `public` arayüzünde görünür; yukarıdaki gibi veri elemanı olarak tutulan ilke
 sınıflarının fonksiyonları görünmez, sınıf onları içeride kullanır.
 
 Seçim kuralı şudur: eklenen davranışı kullanıcının **doğrudan çağırması** gerekiyorsa
-mixin, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı.
+*mixin*, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı.
 
-Standart kütüphanede ilke yaklaşımı yaygındır; `std::vector`'ün ayırıcı parametresi
+Standart kütüphanede ilke yaklaşımı yaygındır; `std::vector`'ün bellek ayırıcı parametresi
 (bkz. Kısım 17.7) ve birleşik kapların karşılaştırıcı parametresi ilke sınıflarıdır.

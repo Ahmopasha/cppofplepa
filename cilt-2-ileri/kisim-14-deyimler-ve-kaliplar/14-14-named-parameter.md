@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.14 Named parameter"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.14 *Named parameter*
@@ -53,7 +53,9 @@ gösterir; ifade bitince geçici yok olduğundan bu referansı saklamayın.
 
 ### Belirteçli ilk değer vermeyle
 
-C++20'den itibaren parametreleri bir bileşik türde toplamak yeter (Kısım 16.6):
+C++20'den itibaren parametreleri bir bileşik türde toplamak yeter. **Belirteçli ilk değer
+vermede** *(designated initialization)* küme parantezinin içine elemanların adları
+başlarında noktayla yazılır (Kısım 16.6):
 
 ```cpp
 struct PencereAyari {
@@ -74,8 +76,8 @@ void ornek()
 
 Yazılmayan eleman, varsa sınıf içindeki ilk değerini alır, yoksa boş `{}` ile ilk değer
 alır; sınıf içinde ilk değeri olmayan referans türünden bir eleman ise yazılmak
-zorundadır, yoksa kod derlenmez. Bu yol daha kısadır, ama belirteçler bildirim sırasına
-uymalıdır ve `baslik` yazılmasa da kod derlenir, başlık boş kalır. Zorunlu parametre,
+zorundadır, yoksa kod derlenmez. Bu yol daha kısadır, ama adlar bildirim sırasıyla
+yazılmalıdır ve `baslik` yazılmasa da kod derlenir, başlık boş kalır. Zorunlu parametre,
 sıra serbestliği ya da değerlerin denetlenmesi gerekiyorsa ilk yol seçilir. Yalnızca aynı
 türden argümanların karışması önlenmek isteniyorsa *strong type* kullanmak yeterli
 olabilir (Kısım 14.10).

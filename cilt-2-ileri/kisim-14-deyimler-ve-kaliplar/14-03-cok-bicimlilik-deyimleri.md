@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.3 Çok biçimlilik deyimleri"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.3 Çok biçimlilik deyimleri
@@ -40,8 +40,10 @@ public:
 };
 ```
 
-`Cizilebilir` nesnesi, `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o
-türün hiçbir taban sınıftan türemesi gerekmez.
+`Cizilebilir` nesnesi, kendi türünden bir R-Value'dan örtülü olarak kurulabilen (taşıyan
+kurucu işlevi `= delete` edilmemiş kopyalanabilir türler de böyledir) ve `const` nesnede
+çağrılabilen bir `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o türün
+hiçbir taban sınıftan türemesi gerekmez.
 
 `std::function` (Cilt I, Kısım 32.2) bu deyimin standart kütüphanedeki uygulamasıdır;
 `std::any` de öyle.
@@ -62,13 +64,13 @@ public:
 
 Şablon parametresiyle kurulan biçim derleme zamanında çözülür; çağrı için sanal fonksiyon
 ya da `std::function` gibi bir sarmalayıcı gerekmez. STL kaplarının karşılaştırıcı ve
-ayırıcı (bkz. Kısım 17.7) parametreleri bu biçimdedir.
+bellek ayırıcı (bkz. Kısım 17.7) parametreleri bu biçimdedir.
 
 ### Polymorphic Exception
 
 Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu `throw h;` ile
 göndermek dilimlenmeye yol açar: yeni hata nesnesinin türü referansın statik türünden
-alınır (bkz. Cilt I Kısım 18.3). Parametresiz `throw;` dilimlemez, ama yalnızca işlenmekte
+alınır (bkz. Cilt I Kısım 18.7). Parametresiz `throw;` dilimlemez, ama yalnızca işlenmekte
 olan hatayı yeniden gönderir (Kısım 14.6). Elinizdeki nesne işlenmekte olan hata değilse
 çözüm, hata sınıfına sanal bir `raise()` fonksiyonu eklemektir:
 

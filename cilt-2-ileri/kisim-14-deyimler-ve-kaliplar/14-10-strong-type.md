@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.10 Strong type"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.10 *Strong type*
@@ -13,9 +13,9 @@ fonksiyona argümanları ters sırayla geçirirseniz program derlenir. `double` 
 `Kilogram` adında bir tür eş ismi bildirmek de bir şey değiştirmez; tür eş ismi yeni bir
 tür oluşturmaz.
 
-*Strong type*, başka bir türden (çoğu zaman temel türden) bir değeri yalnızca tek bir
+**Strong type**, başka bir türden (çoğu zaman yerleşik türden) bir değeri yalnızca tek bir
 kavram için kullanılan ayrı bir sınıfla sarmalar. Standart kütüphanedeki örneği
-`std::chrono` süreleridir (Cilt I, Kısım 28.1). Her kavram için ayrı sınıf yazmak yerine
+`std::chrono` süreleridir (Cilt I, Kısım 28.2). Her kavram için ayrı sınıf yazmak yerine
 tek bir sınıf şablonu yeter:
 
 ```cpp
@@ -110,7 +110,7 @@ auto k = Kilogram{1.5} + Kilogram{2.0};       // 3.5 kilogram
 auto m = MusteriNo{1} + MusteriNo{2};         // sentaks hatası: Toplanabilir eklenmedi
 ```
 
-`Islem`, şablon alan bir şablon parametresi paketidir (Kısım 4.1, 4.5); her eleman
+`Islem`, bir şablon şablon parametresi paketidir (Kısım 4.1, 4.5); her eleman
 `StrongType`'ın kendisiyle özelleştirilip taban sınıf yapılır. Operatörler *hidden friend*
 olarak yazıldığından (Kısım 14.2) yalnızca ilgili tür için aday olur.
 

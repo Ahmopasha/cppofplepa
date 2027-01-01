@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.12 Kap deyimleri"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.12 Kap deyimleri
@@ -37,7 +37,7 @@ void sirasiz_sil(std::vector<T>& v, std::size_t i)      // i < v.size() olmalı
 Yapılan iş, elemanın yerinden bağımsız olarak en çok bir taşıma ataması ve bir yok
 etmedir. `if`, son eleman silinirken *self-move assignment*'ı (Kısım 2.5) önler.
 
-### Sıralı bir kaptan aralık silmek
+### Sıralı birleşik kaptan aralık silmek
 
 Sıralı birleşik kapların `erase` fonksiyonu iki iteratör de alır. Sınırlar `lower_bound`
 ve `upper_bound` ile bulunur (Cilt I, Kısım 23.13):
@@ -66,7 +66,9 @@ std::string dosyayi_oku(const std::string& ad)
 }
 ```
 
-`std::istreambuf_iterator` (`<iterator>`), akımın karakterlerini biçimsiz (Cilt I, Kısım
-26.9) olarak tek tek veren bir girdi iteratörüdür; boşluklar ve satır sonları atlanmaz.
-Varsayılan kurucu işleviyle oluşturulanı akımın sonunu temsil eder. `std::string`'in iki
-iteratör alan kurucu işlevi aradaki bütün karakterleri kopyalar.
+`std::istreambuf_iterator` (`<iterator>`), akımın karakterlerini biçimsiz (Cilt I,
+Kısım 26.9) olarak tek tek veren bir girdi iteratörüdür; boşluklar ve satır sonları
+atlanmaz. Varsayılan kurucu işleviyle oluşturulanı akımın sonunu temsil eder.
+`std::string`'in iki iteratör alan kurucu işlevi aradaki bütün karakterleri kopyalar.
+Yazma yönündeki karşılığı, karakterleri çıktı akımına art arda yazan
+`std::ostreambuf_iterator`'dır.

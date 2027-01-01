@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.9 Named constructor, fabrika fonksiyonları ve Singleton"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.9 *Named constructor*, fabrika fonksiyonları ve *Singleton*
@@ -41,7 +41,8 @@ Karmasik c{3.0, 4.0};                      // sentaks hatası: kurucu işlev pri
 ```
 
 `static` üye fonksiyon sınıfın üyesi olduğu için `private` kurucu işlevi çağırabilir.
-`return` ifadesi PR-Value olduğundan nesne ayrıca kopyalanmaz ya da taşınmaz (Kısım 3.3).
+`return` ifadesi PR-Value olduğundan kopyalayan ya da taşıyan kurucu işlev gerekmez
+(Kısım 3.3).
 
 **Nesnenin nerede oluşturulacağı da böyle sınırlanabilir.** Aşağıdaki sınıfın nesneleri
 yalnızca dinamik ömürlü olabilir:
@@ -167,7 +168,7 @@ Gunluk* Gunluk::p_ = nullptr;
 ```
 
 Bu biçimin iki kusuru vardır. Nesne hiç yok edilmez, sonlandırıcı işlevi çalışmaz. İki iş
-parçacığı `ornek`'i aynı anda ilk kez çağırırsa `p_` üzerinde data race oluşur (Cilt I,
+parçacığı `ornek`'i aynı anda ilk kez çağırırsa `p_` üzerinde *data race* oluşur (Cilt I,
 Kısım 27.2). Kısım 17.5'teki *Meyers singleton*, tek nesneyi yerel `static` nesne yaparak
 ikisini de giderir:
 

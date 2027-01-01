@@ -3,16 +3,17 @@ cilt: "II — İleri"
 kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.15 Vekil nesne (proxy)"
 kaynak: "derleyen (ders notlarında yok)"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.15 Vekil nesne *(proxy)*
 
 **Vekil nesne**, başka bir nesnenin yerine geçer ve ona erişimi kendi üzerinden geçirir.
 Standart kütüphanedeki örnekleri `std::vector<bool>` ve `std::bitset`'in `operator[]`
-fonksiyonlarının döndürdüğü nesnelerdir (Cilt I, Kısım 23.3 ve 23.28). Kendi sınıfınızda
-en sık gereken yer de `operator[]`'dir: `int&` döndüren bir `operator[]`, çağıranın
-elemanı okuyacağını mı değiştireceğini mi bilemez. Vekil nesne ikisini ayırır:
+fonksiyonlarının, `const` olmayan nesnelerde döndürdüğü nesnelerdir (Cilt I, Kısım 23.3 ve
+23.28). Kendi sınıfınızda en sık gereken yer de `operator[]`'dir: `int&` döndüren bir
+`operator[]`, çağıranın elemanı okuyacağını mı değiştireceğini mi bilemez. Vekil nesne
+ikisini ayırır:
 
 ```cpp
 class Tablo {

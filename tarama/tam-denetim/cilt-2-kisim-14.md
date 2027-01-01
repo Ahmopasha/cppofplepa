@@ -3,7 +3,7 @@
 Maddeleri `araclar/denetim_listesi.py` üretir; elle yalnızca "Dayanak" ve "Sonuç"
 sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
-**Durum:** işaretlendi
+**Durum:** bitti
 
 ## Geçiş (kisim-13-14)
 
@@ -38,7 +38,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | f78d07ac | tablo | Daha önce anlatılan deyim: Copy-and-Swap; Yeri: Kısım 2.8 | Hedef başlık açıldı: copy-and-swap Cilt II 2.8'de anlatılıyor. | uygun |
 | 5250ce72 | tablo | Daha önce anlatılan deyim: Sanal kurucu işlev (clone); Yeri: Kısım 6.5 | Hedef başlık açıldı: sanal kurucu işlev (clone) Cilt II 6.5'te anlatılıyor. | uygun |
 | 2f44ae8b | tablo | Daha önce anlatılan deyim: RAII; Yeri: Cilt I Kısım 18.6 | Hedef başlık açıldı: RAII Cilt I 18.6'da anlatılıyor. | uygun |
-| a3e2d457 | tablo | Daha önce anlatılan deyim: Rule of Zero; Yeri: Cilt I Kısım 13.9 | Hedef başlık açıldı: Rule of Zero Cilt I 13.9'da anlatılıyor. | uygun |
+| a6f0c4f6 | tablo | Daha önce anlatılan deyim: *Rule of Zero*; Yeri: Cilt I Kısım 13.9 | Hedef başlık açıldı: Rule of Zero Cilt I 13.9'da anlatılıyor. | uygun |
 | 15eec1d7 | atıf | Cilt II, Kısım 6.6 | Hedef başlık açıldı: NVI Cilt II 6.6'da anlatılıyor. | uygun |
 | 0493b322 | atıf | Cilt II, Kısım 6.13 | Hedef başlık açıldı: CRTP Cilt II 6.13'te anlatılıyor. | uygun |
 | e1190d76 | atıf | Cilt II, Kısım 2.8 | Hedef başlık açıldı: copy-and-swap Cilt II 2.8'de anlatılıyor. | uygun |
@@ -53,7 +53,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 7c9485fa | cümle | Sınıfın gerçeklemesini, başlık dosyasında görünmeyen bir içsel sınıfa taşır. | Deyimin betimi; normatif iddia yok. | uygun |
+| 75f44321 | cümle | **Pimpl** *(pointer to implementation)*, sınıfın gerçeklemesini, başlık dosyasında görünmeyen bir içsel sınıfa taşır. | Deyimin tanımı; açılım doğru ve sözlükte var. Başlıkta görünmeyen, içsel sınıfın tanımıdır (adı class Impl; diye bildirilir); hemen altındaki kod bunu gösterdiği için yanıltmıyor. | uygun |
 | 9369faca | cümle | Başlıkta yalnızca bir gösterici kalır. | Deyimin betimi; normatif iddia yok. | uygun |
 | cfe7c898 | kod | 9 satır, ilki: `// myclass.h` | clang++ ve g++-16, C++23, -pedantic-errors -Wall ile derlenip çalıştırıldı; kurucu ve sonlandırıcı işlev bildirimleri doğru yerde. | uygun |
 | 72cdfb47 | cümle | İki kazancı vardır. | Deyimin betimi; normatif iddia yok. | uygun |
@@ -66,7 +66,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 6e7c5f3f | cümle | **`const` üye fonksiyonlarda `pimpl`'e doğrudan erişmeyin.** `const` bir üye fonksiyonda `pimpl` göstericisi `const`'tur, gösterdiği `Impl` nesnesi değildir; `const` bir fonksiyonun gerçeklemedeki veriyi değiştirmesi sentaks hatası olmaz. | [unique.ptr.single.observers]: operator* ve operator-> const üye, T& / pointer döndürür. Test: const fonksiyonda pimpl->art() derleniyor. | doğru |
 | 57579370 | cümle | Erişimi, `const`'luğu aktaran iki fonksiyona toplayın: | Deyimin betimi; normatif iddia yok. | uygun |
 | 901afdfb | kod | 11 satır, ilki: `class Myclass {` | İki derleyiciyle derlendi; const fonksiyonda const Impl& döndüren overload seçiliyor. | uygun |
-| 207b47fb | cümle | Pimpl'in bedeli, her erişimde bir dolaylılık ve her nesne için bir dinamik bellek ayırmadır. | Deyimin betimi; normatif iddia yok. | uygun |
+| bb8d20ec | cümle | *Pimpl*'in bedeli, her erişimde bir dolaylılık ve her nesne için bir dinamik bellek ayırmadır. | Deyimin betimi; normatif iddia yok. | uygun |
 | e1ef1a26 | cümle | *Fast pimpl*, dinamik bellek ayırmayı ortadan kaldırmak için gerçeklemeyi sınıfın içindeki hizalanmış bir tamponda tutar (Kısım 17.8); `pimpl` göstericisine de gerek kalmaz. | [intro.object]/3: byte dizisi nesneye depolama sağlar; ayrı bellek ayırma ve gösterici gerekmez. Kısım 17.8 hizalı tamponu anlatıyor. | doğru |
 | 30aef4d9 | cümle | `Impl` nesnesi tamponda `placement new` ile oluşturulur (Kısım 17.3): | [expr.new]/18 ve [new.delete.placement]; Kısım 17.3 placement new'i anlatıyor. | doğru |
 | 4f5dea10 | kod | 33 satır, ilki: `// gunlukcu.h` | İki derleyiciyle derlendi, ASan/UBSan ile çalıştırıldı, hata yok; Impl'in sonlandırıcısı bir kez çalışıyor; boyut/hizalama denetimi ve launder doğru. | uygun |
@@ -83,7 +83,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 23d98790 | cümle | **C++23 ile:** `std::aligned_storage` artık önerilmiyor; yerine yukarıdaki gibi `alignas` ile hizalanmış bir `std::byte` dizisi yazılır. | [depr.meta.types]/6-9 (N4950); P1413R3 yerine alignas'lı std::byte dizisi gösteriyor. | doğru |
 | 817f041d | cümle | **Neden değişti:** Arayüzü hataya açıktı: `::type` yazmayı unutmak ya da hizalamayı vermemek derlenen ama yanlış kod üretebiliyordu; sağlanan boyutun bir üst sınırı da yoktu (P1413R3). | P1413R3 metni: ::type'ı unutma, hizalamanın varsayılana bırakılması ve sağlanan boyutun üst sınırının olmaması gerekçeler arasında. | doğru |
 | b7611a28 | cümle | `friend` bildirimi, Cilt I Kısım 12.16'da belirtildiği gibi sınıfın **bütün** `private` ve `protected` üyelerini açar. | [class.friend]/2; [class.access.general]/1. Cilt I 12.16 bunu söylüyor. | doğru |
-| 21208215 | cümle | Attorney-Client, bu erişimi daraltır. | Deyimin betimi; normatif iddia yok. | uygun |
+| 86746f96 | cümle | *Attorney-Client*, bu erişimi daraltır. | Deyimin betimi; normatif iddia yok. | uygun |
 | 66d75dec | cümle | Araya bir vekil sınıf konur; asıl sınıf yalnızca ona `friend` verir, vekil sınıf da yalnızca gerekli üyeleri kendi `private` bölümünden seçilmiş taraflara açar. | Deyimin betimi; normatif iddia yok. | uygun |
 | 656d7bbb | kod | 9 satır, ilki: `class Myclass {` | İki derleyiciyle derlendi; Vekil yalnızca gizli_a'yı Musteri'ye açıyor ([class.friend]/2). | uygun |
 | 8f85a574 | cümle | Sınıf içinde `friend` olarak **tanımlanan** ve başka hiçbir yerde bildirilmeyen bir fonksiyon, sıradan isim aramada bulunmaz; yalnızca ADL yoluyla, argümanlarından biri o sınıfla ilişkili olduğunda bulunur (bkz. Cilt I Kısım 14.4). | [class.friend]/6, [dcl.meaning.general]/2.1 (friend bildirimi isim bağlamaz), [basic.lookup.argdep]/3-4.2. Test: f(1) iki derleyicide de hata, f(M{1}) derleniyor. | doğru |
@@ -102,7 +102,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 2c854bc2 | atıf | Cilt I, Kısım 14.4 | Hedef başlık açıldı: sınıf içinde tanımlanan friend ve ADL orada. | uygun |
 | 8800d8c0 | atıf | Cilt II, Kısım 15.3 | Hedef başlık açıldı: kilit sınıfları orada. | uygun |
 | b6ff5516 | atıf | Cilt I, Kısım 12.15 | Hedef başlık açıldı: mutable orada. | uygun |
-| a295c444 | başlık | 14.2 Kapsülleme deyimleri; Pimpl; Fast Pimpl; Attorney-Client; Hidden Friend; Thread-Safe Interface | Hafif: Şu adlar sözlüğün 'Deyimler' tablosunda yok: Pimpl, Fast Pimpl, Attorney-Client, Hidden Friend, Thread-Safe Interface. Aynı kısmın öteki deyim adları (type erasure, mixin, named constructor, gather, named parameter, virtual friend) orada, BAKIM.md yeni terimin sözlüğe eklenmesini istiyor. Pimpl'in açılımı (pointer to implementation) metinde hiç verilmiyor. | biçim |
+| a295c444 | başlık | 14.2 Kapsülleme deyimleri; Pimpl; Fast Pimpl; Attorney-Client; Hidden Friend; Thread-Safe Interface | Beş deyim adı sözlükte, Pimpl açılımı metinde. Denetçinin bulduğu ilk geçiş hatası (Hidden Friend: Cilt II 4.16) sözlükte düzeltildi. | uygun |
 
 ## 14.3 Çok biçimlilik deyimleri
 
@@ -115,23 +115,23 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 4f679e2f | cümle | Dışarıdan görünen sınıf şablon değildir; içeride şablon bir sarmalayıcı tutar. | Gösterilen kurgunun betimi; dış sınıf tuttuğu tür üzerinden şablon değildir (std::function imza üzerinden şablondur, bu cümleyi yanıltıcı kılmıyor). | uygun |
 | 19982a70 | cümle | Şablon sarmalayıcı, soyut bir taban sınıftan türer ve gerçek türü bilir; dış sınıf ise yalnızca taban sınıf göstericisi tutar. | Deyimin betimi; normatif iddia yok. | uygun |
 | 08e7012c | kod | 17 satır, ilki: `class Cizilebilir {` | İki derleyiciyle derlenip çalıştırıldı: iki ilgisiz tür tutuluyor, taşınıyor; tabanın sanal sonlandırıcısı var, nesne unique_ptr'da tutuluyor. | uygun |
-| d77f90bd | cümle | `Cizilebilir` nesnesi, `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o türün hiçbir taban sınıftan türemesi gerekmez. | Hafif: 'Herhangi bir türü' geniş kalıyor: Sarmal::ciz() const içinden çağrıldığı için ciz() const nesnede çağrılabilir olmalı ([over.match.funcs.general]/4-5), tür de değerle alınıp taşınabilmeli. Test: ciz() const değilse iki derleyicide de hata. | eksik |
+| f484897f | cümle | `Cizilebilir` nesnesi, kendi türünden bir R-Value'dan örtülü olarak kurulabilen (taşıyan kurucu işlevi `= delete` edilmemiş kopyalanabilir türler de böyledir) ve `const` nesnede çağrılabilen bir `ciz()` üye fonksiyonu olan **herhangi bir türü** tutabilir; o türün hiçbir taban sınıftan türemesi gerekmez. | [over.best.ics.general], [dcl.init.general]/16.6, [class.copy.ctor]: std::move(n) ile T parametresine kopya ilk değer verme örtülü kurucu ister; defaulted ama silinmiş taşıyan kurucu *overload resolution*’a girmez. Sınandı: bileşik, yalnızca taşınabilir, yalnızca kopyalanabilir, final türler derlendi; T(T&&)=delete ve explicit kopyalayan kurucu derlenmedi. | doğru |
 | d791e205 | cümle | `std::function` (Cilt I, Kısım 32.2) bu deyimin standart kütüphanedeki uygulamasıdır; `std::any` de öyle. | [func.wrap.func.general]/1 herhangi bir çağrılabilir nesneyi, [any.class.general]/1 kurulum koşullarını sağlayan herhangi bir türün nesnesini saklar; tür ortak taban gerektirmeden gizlenir. | doğru |
 | 2318eb79 | cümle | Bir algoritmanın değişken kısmını dışarıdan alınabilir hâle getirir. | Deyimin betimi; normatif iddia yok. | uygun |
 | 6bf1c80b | cümle | C++'ta üç yolla kurulur: sanal fonksiyonla, şablon parametresiyle, veya çağrılabilir nesneyle. | Deyimin betimi; normatif iddia yok. | uygun |
 | 2d92d256 | kod | 6 satır, ilki: `// Çağrılabilir ile — en esneği` | İki derleyiciyle derlendi; lambda ile kullanılıyor. | uygun |
 | 413a6dbe | cümle | Şablon parametresiyle kurulan biçim derleme zamanında çözülür; çağrı için sanal fonksiyon ya da `std::function` gibi bir sarmalayıcı gerekmez. | [over.call.object]/1: çağrı, derleme zamanında bilinen şablon argümanı türünün operator()'ına çözülür. | doğru |
-| 3cec9987 | cümle | STL kaplarının karşılaştırıcı ve ayırıcı (bkz. Kısım 17.7) parametreleri bu biçimdedir. | [associative.reqmts.general]/2 (Compare), [vector.overview] (Allocator) şablon parametreleridir; Kısım 17.7 ayırıcıları anlatıyor. | doğru |
-| 3ea89deb | cümle | Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu `throw h;` ile göndermek dilimlenmeye yol açar: yeni hata nesnesinin türü referansın statik türünden alınır (bkz. Cilt I Kısım 18.3). | [expr.throw]/2: hata nesnesinin türü işlenenin statik türünden belirlenir. Test: AltHata'yı gösteren const Hata& ile throw h; Hata olarak yakalanıyor. | doğru |
+| 2df570a1 | cümle | STL kaplarının karşılaştırıcı ve bellek ayırıcı (bkz. Kısım 17.7) parametreleri bu biçimdedir. | [associative.reqmts.general]/2, [vector.overview]: Compare ve Allocator şablon parametresidir, derleme zamanında bağlanır; 17.7 bellek ayırıcıyı anlatıyor. | doğru |
+| e1179b8e | cümle | Elinizde taban sınıf referansıyla tutulan bir hata nesnesi varsa, onu `throw h;` ile göndermek dilimlenmeye yol açar: yeni hata nesnesinin türü referansın statik türünden alınır (bkz. Cilt I Kısım 18.7). | [expr.throw]/2: hata nesnesinin türü işlenenin statik türünden, üst düzey cv atılarak belirlenir; [except.throw]/3 kopya ilk değer verme. Sınandı: throw h; AltHata yerine Hata olarak yakalandı. | doğru |
 | 2e401d7e | cümle | Parametresiz `throw;` dilimlemez, ama yalnızca işlenmekte olan hatayı yeniden gönderir (Kısım 14.6). | [expr.throw]/3: işlenmekte olan hata aynı nesneyle yeniden gönderilir. Test: throw; sonrası AltHata olarak yakalanıyor. | doğru |
 | 9458d131 | cümle | Elinizdeki nesne işlenmekte olan hata değilse çözüm, hata sınıfına sanal bir `raise()` fonksiyonu eklemektir: | [expr.throw]/2: raise() içinde *this'in statik türü ezen sınıftır. Test: h.raise() AltHata olarak yakalanıyor. | doğru |
 | 40c530ca | kod | 7 satır, ilki: `struct Hata {` | İki derleyiciyle derlenip çalıştırıldı; doğru tür gönderiliyor, sanal sonlandırıcı var. | uygun |
 | e9519628 | atıf | Cilt II, Kısım 6.13 | Hedef başlık açıldı: type erasure orada alternatif olarak anılıyor. | uygun |
 | fa2cdc91 | atıf | Cilt I, Kısım 32.2 | Hedef başlık açıldı: std::function orada. | uygun |
 | 4a6f4472 | atıf | Cilt II, Kısım 17.7 | Hedef başlık açıldı: ayırıcılar orada. | uygun |
-| da5c0345 | atıf | Cilt I, Kısım 18.3 | Hafif: Atıf, throw h; ile göndermedeki dilimlenme ve türün statik türden alınması için veriliyor; Cilt I 18.3 ise yalnızca catch parametresinin değerle alınmasındaki dilimlenmeyi anlatıyor, statik türden söz etmiyor. throw ex; ile kopyalama ve dilimlenme Cilt I 18.7'de. | sorun |
+| 3d4e2b1e | atıf | Cilt I, Kısım 18.7 | Cilt I 18.7, throw ex; yazımında kopyalama olduğunu ve dilimlenme riski doğduğunu söylüyor. | uygun |
 | 997b59c3 | atıf | Cilt II, Kısım 14.6 | Hedef başlık açıldı: parametresiz throw; orada. | uygun |
-| 5e8c5848 | başlık | 14.3 Çok biçimlilik deyimleri; Type Erasure; Strategy; Polymorphic Exception | Hafif: Şu adlar sözlüğün 'Deyimler' tablosunda yok: Strategy, Polymorphic Exception. Aynı kısmın öteki deyim adları (type erasure, mixin, named constructor, gather, named parameter, virtual friend) orada, BAKIM.md yeni terimin sözlüğe eklenmesini istiyor. | biçim |
+| 5e8c5848 | başlık | 14.3 Çok biçimlilik deyimleri; Type Erasure; Strategy; Polymorphic Exception | Giderildi: Strategy ve Polymorphic Exception terim_sozlugu.md Deyimler tablosunda, Cilt II 14.3 ile. | uygun |
 
 ## 14.4 İsim arama ve gönderim deyimleri
 
@@ -144,24 +144,26 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 8aacb745 | kod | 4 satır, ilki: `template<typename... Ts>` | İki derleyiciyle C++23'te derlenip çalıştırıldı. | uygun |
 | f872cbe9 | kod | 4 satır, ilki: `std::visit(Overloader{` | İki derleyiciyle derlenip çalıştırıldı; etkin seçeneğe uyan lambda çağrılıyor. | uygun |
 | 61c2c643 | cümle | Deyim, değişken sayıda parametreli kalıtımı ve `using` bildirimiyle paket açmayı (bkz. Kısım 4.5) birlikte kullanır. | [temp.variadic]/5 (taban listesinde ve using bildiriminde paket açma), [namespace.udecl]/1. Kısım 4.5'te var. | doğru |
-| 0e98cc2a | cümle | C++17'de bunlara bir deduction guide eklemek gerekir (bkz. Kısım 4.7). | N4659 [over.match.class.deduct]'te aggregate deduction candidate yok. Test: rehbersiz kod -std=c++17'de iki derleyicide de hata. | doğru |
+| c81f060e | cümle | C++17'de bunlara bir *deduction guide* eklemek gerekir (bkz. Kısım 4.7). | N4659 [over.match.class.deduct]'te aggregate deduction candidate yok. Test: rehbersiz kod -std=c++17'de iki derleyicide de hata. | doğru |
 | 2362f8ed | cümle | `Overloader` lambdalardan kurulduğunda kurucu işlev bildirmez, kalıtımla da almaz; sanal fonksiyonu yoktur, tabanları `public`'tir ve sanal değildir. | [dcl.init.aggr]/1 koşullarının hepsi denetlendi; struct'ta taban erişimi varsayılan public ([class.access.base]/2), using Ts::operator() kurucu almaz. | doğru |
 | a752c1cd | cümle | Bu yüzden bir **bileşik türdür** (Cilt I Kısım 3.10). | [dcl.init.aggr]/1. Test: is_aggregate_v<decltype(o)> doğru. | doğru |
 | 8e4272d2 | cümle | C++17'den itibaren taban sınıfları olan sınıflar da bu koşullarla bileşik tür olabilir; küme parantezindeki değerler önce taban alt nesnelerine verilir. | N4659 [dcl.init.aggr]/1-2 public, sanal olmayan tabanlara izin verir; N4140 'no base classes' der. /2: önce doğrudan tabanlar bildirim sırasıyla. | doğru |
-| e67e4ff2 | cümle | C++20'den itibaren, deduction guide yazılmamışsa, bileşik bir sınıf şablonu için boş olmayan bir ilk değer listesinden çıkarım yapan ek bir aday kullanılır; yukarıdaki örnekteki deduction guide satırı silinirse lambda türleri bu adayla çıkarılır; yani C++20'de o satır gerekmez. | [over.match.class.deduct]/1 (N4861 ve N4950): rehber yoksa ve boş olmayan ilk değer listesi varsa aggregate deduction candidate. Test: satır silinince C++20/23'te derleniyor, C++17'de derlenmiyor. | doğru |
+| d7885e3d | cümle | C++20'den itibaren, *deduction guide* yazılmamışsa, bileşik bir sınıf şablonu için boş olmayan bir ilk değer listesinden çıkarım yapan ek bir aday kullanılır; yukarıdaki örnekteki *deduction guide* satırı silinirse lambda türleri bu adayla çıkarılır; yani C++20'de o satır gerekmez. | [over.match.class.deduct]/1 (N4861 ve N4950): rehber yoksa ve boş olmayan ilk değer listesi varsa aggregate deduction candidate. Test: satır silinince C++20/23'te derleniyor, C++17'de derlenmiyor. | doğru |
 | 102abc0d | cümle | Kullanıcının kendi türü için özelleştirebileceği bir fonksiyonu, özelleştirmediğinde varsayılan bir sürüme düşecek şekilde çağırmaktır. | Deyimin betimi; normatif iddia yok. | uygun |
 | aec9c136 | kod | 5 satır, ilki: `namespace detay {` | İki derleyiciyle derlenip çalıştırıldı: isim alanındaki ve gizli friend swap seçiliyor, yoksa std::swap. | uygun |
 | 736eb868 | cümle | `swap` nitelenmeden çağrıldığı için, `T`'nin isim alanında bir `swap` varsa ADL onu bulur (bkz. Cilt I Kısım 16.5); yoksa `using` ile getirilen `std::swap` kullanılır. | [basic.lookup.argdep]/1-4: sıradan arama using bildirimiyle std::swap'i, ADL türün isim alanını bulur. Test edildi. Cilt I 16.5 ADL'i anlatıyor. | doğru |
-| e361e834 | cümle | Geri dönüş türünün, atandığı değişkenin türüne göre belirlenmesini sağlar. | Hafif: 'Atandığı değişken' geniş kalıyor; örnek ilk değer vermeyi gösteriyor. Gerçek atamada deyim her türde çalışmaz: std::string s; s = Olustur{}; ifadesi operator= overload'ları arasında çift anlamlıdır ([over.ics.rank]/3.3: farklı dönüştürme fonksiyonları sıralanamaz). Test: std::string ve std::vector'de iki derleyicide de hata, int'te derleniyor. | eksik |
+| c95d2e87 | cümle | Geri dönüş türünün, `=` ile ilk değer verdiği değişkenin türüne göre belirlenmesini sağlar. | [over.match.copy]/1, [temp.deduct.conv]: = ile ilk değer vermede dönüşüm fonksiyonu şablonunun T’si hedef türden çıkarılır. Sınandı: int, double, std::string, std::vector. | doğru |
 | c6576a86 | cümle | Normalde mümkün değildir; tür dönüştürme operatör fonksiyonu şablonu ile kurulur (bkz. Kısım 16.1). | [basic.scope.scope]/4-5: yalnızca geri dönüş türüyle ayrılan fonksiyonlar overload edilemez; [temp.deduct.conv]/1 dönüştürme şablonunda T hedef türden çıkarılır. | doğru |
 | bfe7e030 | kod | 6 satır, ilki: `struct Olustur {` | İki derleyiciyle derlenip çalıştırıldı; int ve std::string ilk değer alıyor. | uygun |
+| 30f5cd13 | cümle | Var olan bir nesneye atamada her türde çalışmaz: `s = Olustur{};` sentaks hatasıdır, çünkü `std::string`'in atama *overload*'larından hangisinin seçileceği çift anlamlıdır. | [string.cons] operator= *overload*’ları (const basic_string&, basic_string&&, const charT*, charT, initializer_list) için her biri ayrı kullanıcı tanımlı dönüşüm ister; [over.ics.rank]/3.3 farklı dönüşüm fonksiyonlarını sıralamaz. clang++ ve g++-16 ikisi de ambiguous hatası verdi. | doğru |
+| b67e0727 | cümle | Küme paranteziyle ilk değer vermede ise (`std::string s{Olustur{}};` ya da `std::string s = {Olustur{}};`) kod derlenir, ama `T = char` seçilir ve boş yazı yerine tek karakterlik bir yazı oluşur. | [over.match.list]/1.1: önce initializer_list kurucuları denenir; initializer_list<char> için T = char çıkarılır. Sınandı: iki yazımda da size() == 1 ve eleman sıfır karakteri. | doğru |
 | 13ef8ada | atıf | Cilt II, Kısım 11.5 | Hedef başlık açıldı: std::variant ve std::visit orada. | uygun |
 | 4cd714da | atıf | Cilt II, Kısım 4.5 | Hedef başlık açıldı: paket açma orada. | uygun |
 | e8668845 | atıf | Cilt II, Kısım 4.7 | Hedef başlık açıldı: deduction guide orada. | uygun |
 | 9f39e8cd | atıf | Cilt I, Kısım 3.10 | Hedef başlık açıldı: bileşik tür orada. | uygun |
 | 33b9e0cd | atıf | Cilt I, Kısım 16.5 | Hedef başlık açıldı: ADL orada. | uygun |
 | 2e78c450 | atıf | Cilt II, Kısım 16.1 | Hedef başlık açıldı: tür dönüştürme operatör fonksiyonları orada. | uygun |
-| 7e297009 | başlık | 14.4 İsim arama ve gönderim deyimleri; Overloader; ADL Fallback; Return Type Resolver | Hafif: Şu adlar sözlüğün 'Deyimler' tablosunda yok: Overloader, ADL Fallback, Return Type Resolver. Aynı kısmın öteki deyim adları (type erasure, mixin, named constructor, gather, named parameter, virtual friend) orada, BAKIM.md yeni terimin sözlüğe eklenmesini istiyor. | biçim |
+| 7e297009 | başlık | 14.4 İsim arama ve gönderim deyimleri; Overloader; ADL Fallback; Return Type Resolver | Giderildi: Overloader, ADL Fallback ve Return Type Resolver terim_sozlugu.md Deyimler tablosunda, Cilt II 14.4 ile. | uygun |
 
 ## 14.5 Kaynak ve ömür deyimleri
 
@@ -174,8 +176,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | d3e9edcd | kod | 11 satır, ilki: `template<typename F>` | İki derleyiciyle derlenip çalıştırıldı; kopyalama silinmiş, iptal() temizliği durduruyor. | uygun |
 | cf8bf3bc | kod | 5 satır, ilki: `std::FILE* f = std::fopen("veri.txt", "r");` | İki derleyiciyle derlenip çalıştırıldı; dosya kapsam sonunda bir kez kapanıyor. | uygun |
 | fc5a12cf | cümle | `iptal()` fonksiyonu, işlem başarılı olduğunda geri almayı durdurmaya yarar; işlem tabanlı kodda kullanılır. | Deyimin betimi; normatif iddia yok. | uygun |
-| 29feb705 | cümle | Farklı çeviri birimlerindeki statik ömürlü nesnelerin dinamik ilk değer alma sırası belirtilmemiştir (bkz. Kısım 17.5). | Hafif: Genel kural olarak yazılmış ama [basic.start.dynamic]/3 iki durumda sırayı belirler: modül arayüz bağımlılığı ve başlıkta tanımlı inline değişkenin ondan sonra gelen sıralı değişkenlerden önce ilk değer alması. İstisnalar yalnızca atıf verilen Kısım 17.5'te. | eksik |
-| 136a67e5 | cümle | Nifty Counter, bir global nesnenin, ona bağımlı başka bir çeviri birimindeki nesnelerden önce hayata gelmesini garantilemek için kullanılır. | [basic.start.dynamic]/3.1: başlıktaki yardımcı nesne aynı birimde sonra tanımlanandan önce ilk değer alır. İki çeviri birimiyle, iki bağlama sırasıyla test edildi: nesne hep hazır. | doğru |
+| 757a1522 | cümle | Farklı çeviri birimlerindeki statik ömürlü nesnelerin dinamik ilk değer alma sırası kural olarak belirtilmemiştir (istisnaları Kısım 17.5'te). | [basic.start.dynamic]/3.3: öteki durumlarda ilk değer vermeler indeterminately sequenced. 3.1’deki istisnalar (kısmen sıralı inline değişkenler, arayüz bağımlılığı) 17.5’te anlatılıyor. | doğru |
+| 8d384031 | cümle | *Nifty Counter*, bir global nesnenin, ona bağımlı başka bir çeviri birimindeki nesnelerden önce hayata gelmesini garantilemek için kullanılır. | [basic.start.dynamic]/3.1: başlıktaki yardımcı nesne aynı birimde sonra tanımlanandan önce ilk değer alır. İki çeviri birimiyle, iki bağlama sırasıyla test edildi: nesne hep hazır. | doğru |
 | 2364a610 | cümle | Tek bir kaynak dosyada ilk değeri sıfır olan ortak bir sayaç tanımlanır; statik ilk değer verme her dinamik ilk değer vermeden önce tamamlandığı için sayaç, yardımcı nesneler kurulmaya başladığında sıfırdır (bkz. Kısım 17.5). | [basic.start.static]/2: bütün statik ilk değer verme her dinamik ilk değer vermeden önce olur. | doğru |
 | 1c8183ee | cümle | Başlık dosyasına ise iç bağlantılı (Cilt I Kısım 6.5), statik ömürlü bir yardımcı nesne konur. | Örnek kurgunun betimi; başlıktaki static nesne iç bağlantılıdır ([basic.link]/3). | uygun |
 | 52c09b76 | cümle | Başlığı dahil eden her çeviri biriminde bu nesnenin ayrı bir kopyası olur ve o birimde başlıktan sonra tanımlanan sıralı değişkenlerden (bkz. Kısım 17.5) önce ilk değer alır. | [basic.link]/3 (her birimde ayrı nesne), [basic.start.dynamic]/3.1 (aynı birimde tanım sırası). | doğru |
@@ -186,7 +188,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 111458ad | atıf | Cilt II, Kısım 17.5 | Hedef başlık açıldı: statik ilk değer verme sırası orada. | uygun |
 | 26f3ece6 | atıf | Cilt I, Kısım 6.5 | Hedef başlık açıldı: iç bağlantı orada anılıyor. | uygun |
 | 1abab91f | atıf | Cilt II, Kısım 17.3 | Hedef başlık açıldı: placement new orada. | uygun |
-| 9c003182 | başlık | 14.5 Kaynak ve ömür deyimleri; Scope Guard; Nifty Counter | Hafif: Şu adlar sözlüğün 'Deyimler' tablosunda yok: Scope Guard, Nifty Counter. Aynı kısmın öteki deyim adları (type erasure, mixin, named constructor, gather, named parameter, virtual friend) orada, BAKIM.md yeni terimin sözlüğe eklenmesini istiyor. | biçim |
+| 9c003182 | başlık | 14.5 Kaynak ve ömür deyimleri; Scope Guard; Nifty Counter | Giderildi: Scope Guard ve Nifty Counter terim_sozlugu.md Deyimler tablosunda, Cilt II 14.5 ile. | uygun |
 
 ## 14.6 Hata yönetimi deyimleri
 
@@ -212,7 +214,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 8484572d | cümle | Bu yüzden bir `catch` bloğundan **çağrılan** bir fonksiyonun içinde de çalışır; deyimin dayandığı nokta budur. | [expr.throw]/3, [except.throw]/6: hata handler'dan çıkılana dek işlenmektedir. Test edildi. | doğru |
 | 873625b5 | cümle | İşlenmekte olan bir hata yokken çalışırsa `std::terminate` çağrılır. | [expr.throw]/4: işlenmekte olan hata yoksa std::terminate çağrılır. | doğru |
 | 686a7172 | atıf | Cilt II, Kısım 13.5 | Hedef başlık açıldı: fonksiyon try bloğu orada. | uygun |
-| 600577fa | başlık | 14.6 Hata yönetimi deyimleri | Hafif: Şu adlar sözlüğün 'Deyimler' tablosunda yok: Exception Tracker (construction tracker), Exception Dispatcher. Aynı kısmın öteki deyim adları (type erasure, mixin, named constructor, gather, named parameter, virtual friend) orada, BAKIM.md yeni terimin sözlüğe eklenmesini istiyor. | biçim |
+| 600577fa | başlık | 14.6 Hata yönetimi deyimleri | Giderildi: Exception Tracker ve Exception Dispatcher terim_sozlugu.md Deyimler tablosunda, Cilt II 14.6 ile. | uygun |
 
 ## 14.7 Karma fonksiyonunu özelleştirme
 
@@ -220,21 +222,26 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
-| 1f1a2e0c | cümle | Kendi türünüzü `std::unordered_map` (bkz. Cilt I Kısım 23.4) anahtarı yapmanın iki yolu vardır: `std::hash` şablonunu o tür için özelleştirmek ya da kabın şablon argümanı olarak kendi karma türünüzü vermek. | Hafif: 'Kendi türünüz' bir numaralandırma türüyse iki yoldan hiçbiri gerekmez; std::hash bütün numaralandırma türleri için etkin özelleştirme sağlar ([unord.hash]/2; LWG 2148, C++14). Aynı bölüm program tanımlı türü 'sınıf ya da numaralandırma türü' diye tanımladığı için okur enum için de özelleştirme gerektiğini sanabilir; Cilt I 23.15 kuralı doğru olarak 'kendi sınıf türleriniz' ile sınırlıyor. Sınıf türlerinde iki yol doğru ([unord.map.overview]/3, [namespace.std]/2). Test: enum class anahtar özelleştirmesiz derlenip çalışıyor, struct anahtar derlenmiyor. | eksik |
+| 69a41a97 | cümle | Kendi sınıf türünüzü `std::unordered_map` (bkz. Cilt I Kısım 23.4) anahtarı yapmanın iki yolu vardır: `std::hash` şablonunu o tür için özelleştirmek ya da kabın şablon argümanı olarak kendi karma türünüzü vermek. | [unord.map.overview]: Hash = hash<Key> varsayılanı, [unord.hash]/2: program özelleştirmesi yoksa sınıf türü için hash<Key> kapalıdır. İki yol da derlenip çalıştırıldı; Cilt I 23.4 kabı tanıtıyor. | doğru |
 | e2e04de2 | cümle | Kap, karma türü verilmezse `std::hash`'i kullanır. | [unord.map.overview]: class Hash = hash<Key>. | doğru |
+| 8b7ed0a6 | cümle | Numaralandırma türleri için `std::hash` hazırdır; özelleştirme gerekmez. | [unord.hash]/2: nullptr_t ile bütün cv nitelemesiz aritmetik, numaralandırma ve gösterici türleri için açık özelleştirme sağlanır (n4861’de de aynı). enum ve enum class ile sınandı. | doğru |
 | 2636c143 | kod | 8 satır, ilki: `struct Nokta { int x, y; bool operator==(const Nokta&) const = default; };` | İki derleyiciyle derlenip unordered_map ile çalıştırıldı; const, noexcept ve nitelenmiş özelleştirme geçerli. | uygun |
 | 41f4e23c | cümle | Standart kütüphanenin bir sınıf şablonunu özelleştirmek, açıkça yasaklanmadıkça serbesttir; yeter ki özelleştirme bir **program tanımlı türe** *(program-defined type)*, yani standart kütüphanenin ya da gerçeklemenin tanımlamadığı bir sınıf ya da numaralandırma türüne bağlı olsun ve asıl şablonun gereklerini karşılasın. | [namespace.std]/2; [defns.prog.def.type]. | doğru |
 | f4143b29 | cümle | `std::hash<Nokta>` bu koşulları sağlar. | Nokta program tanımlı tür; özelleştirme [unord.hash]/5 gereklerini karşılıyor. Test edildi. | doğru |
-| f7681a17 | cümle | İzin sınıf şablonları içindir; standart kütüphanenin fonksiyon şablonlarını özelleştirmek tanımsız davranıştır; örneğin `std::swap`'i özelleştirmek yerine türün kendi isim alanında bir `swap` *overload*'u yazılır ve `swap` nitelenmeden çağrılır (bkz. Kısım 14.4). | Hafif: 'İzin sınıf şablonları içindir' dar: [namespace.std]/3, belirtiminde açıkça izin verilen değişken şablonlarının özelleştirilmesini de kabul eder (ör. std::ranges::enable_view). Fonksiyon şablonlarıyla ilgili kısım doğru ([namespace.std]/1). | eksik |
+| 10cfccf9 | cümle | Bu izin sınıf şablonları içindir. | [namespace.std]/2: izin any standard library class template için verilir. | doğru |
+| 2e384208 | cümle | Standart kütüphanenin değişken şablonları yalnızca belirtimlerinde açıkça izin verilmişse özelleştirilebilir (ör. `std::ranges::enable_view`, Kısım 8.4); aksi hâlde davranış tanımsızdır. | [namespace.std]/3: değişken şablonu özelleştirmesi, belirtiminde açıkça izin verilmedikçe tanımsız; [range.view]/7 enable_view için izin verir. Örnek iki derleyicide derlendi. | doğru |
+| 1bb44564 | cümle | Standart kütüphanenin fonksiyon şablonlarını özelleştirmek de tanımsız davranıştır; örneğin `std::swap`'i özelleştirmek yerine türün kendi isim alanında bir `swap` *overload*'u yazılır ve `swap` nitelenmeden çağrılır (bkz. Kısım 14.4). | [namespace.std]/1 ve /2: std isim alanına bildirim eklemek kural olarak tanımsız, izin yalnızca sınıf şablonlarına; [swappable.requirements]/3 ADL kümesini std::swap ile birlikte aday sayar. 14.4 ADL Fallback bunu anlatıyor. | doğru |
 | 212a0149 | not | Standart Notu — C++20 | P0551R3, C++20; N4861 [namespace.std]/1-3'te uygulanmış, N4659'da yok. Notun içindeki 'yalnızca' için e91ffb04'e bakın. | doğru |
 | 82174cc1 | cümle | **C++20 öncesi:** Koşulları sağlayan her standart kütüphane şablonu, fonksiyon şablonları da (ör. `std::swap`) dahil, kullanıcı tanımlı bir türe bağlı olarak özelleştirilebilirdi. | N4659 [namespace.std]/1: kullanıcı tanımlı türe bağlı, asıl şablonun gereklerini karşılayan ve açıkça yasaklanmamış her standart kütüphane şablonu özelleştirilebilir. | doğru |
-| e91ffb04 | cümle | **C++20 ile:** İzin yalnızca sınıf şablonları içindir; standart kütüphanenin fonksiyon şablonlarını özelleştirmek tanımsız davranıştır. | 'İzin yalnızca sınıf şablonları içindir' dar: [namespace.std]/3 (N4861 ve N4950) belirtiminde açıkça izin verilen değişken şablonlarının özelleştirilmesini de kabul eder: std::ranges::enable_view, enable_borrowed_range, disable_sized_range, std::numbers sabitleri, C++23'te std::format_kind. Kitabın 8.4 ve 8.10'u ilk ikisini anlatıyor. Fonksiyon şablonu kısmı doğru. | eksik |
+| cdfbb1ba | cümle | **C++20 ile:** Genel izin yalnızca sınıf şablonları içindir. | [namespace.std]/2: n4659’da any standard library template, n4861 ve n4950’de any standard library class template. | doğru |
+| 5ac7d5b1 | cümle | Standart kütüphanenin fonksiyon şablonlarını ve açıkça izin verilmeyen değişken şablonlarını özelleştirmek tanımsız davranıştır. | n4861 ve n4950 [namespace.std]/1-3: fonksiyon şablonu için izin yok, değişken şablonu için yalnızca açık izinle. n4659’da değişken şablonu kısıtı yoktu, yani değişiklik C++20 ile geldi. | doğru |
 | d0d42474 | cümle | **Neden değişti:** Fonksiyon şablonlarını, özellikle `std` içinde, özelleştirmenin pratikte sorunlu olduğu görüldü (P0551R3). | P0551R3 metni: fonksiyon şablonu özelleştirmenin pratikte sorunlu, std içinde daha da sorunlu olduğunu söylüyor. | doğru |
 | 74ca53d2 | cümle | İkinci gereklilik anahtarların eşitliğidir. | [unord.req.general]/3-5: Hash'in yanında eşitlik karşılaştırıcısı Pred gerekir. | doğru |
 | 785b65a4 | cümle | Kap, iki anahtarın eşdeğer olup olmadığına eşitlik karşılaştırıcısıyla karar verir; varsayılanı `std::equal_to`, yani `operator==`. | [unord.req.general]/5, [unord.map.overview] Pred = equal_to<Key>, [comparisons.equal.to]/1: x == y. | doğru |
 | 3e4a5ab9 | cümle | Eşdeğer anahtarların karma değerleri de eşit olmalıdır. | [unord.req.general]/5: eşdeğer anahtarlarda Hash aynı değeri vermeli; [unord.hash]/5.2. | doğru |
 | c751f56c | cümle | Örnekteki `= default` yazımı (bkz. Kısım 16.4) `operator==`'ı tek satırda sağlar. | [class.compare.default]/1 ve [class.eq]: varsayılan operator== elemanları karşılaştırır. Test edildi. Kısım 16.4'te var. | doğru |
 | 22519048 | atıf | Cilt I, Kısım 23.4 | Hedef başlık açıldı: std::unordered_map orada anılıyor. | uygun |
+| 1a3ae066 | atıf | Cilt II, Kısım 8.4 | Cilt II 8.4 std::ranges::enable_view ile görünüm olarak işaretlemeyi anlatıyor. | uygun |
 | cf53224f | atıf | Cilt II, Kısım 14.4 | Hedef başlık açıldı: nitelenmemiş swap çağrısı orada. | uygun |
 | 1629932c | atıf | Cilt II, Kısım 16.4 | Hedef başlık açıldı: = default karşılaştırma orada. | uygun |
 | db04e8d0 | başlık | 14.7 Karma fonksiyonunu özelleştirme | Terimler sözlükle uyumlu; program tanımlı tür tanıtılmış ve sözlükte. | uygun |
@@ -246,41 +253,41 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | 7bab5c62 | cümle | **Mixin**, bir sınıfa bağımsız bir davranış parçası eklemek için yazılan, tek başına kullanılması amaçlanmayan sınıftır. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| 049215ce | cümle | Tekniğin kilit noktası, mixin'in **kendi taban sınıfını şablon parametresi olarak almasıdır.** | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 8ad9bf9f | cümle | Tekniğin kilit noktası, *mixin*'in **kendi taban sınıfını şablon parametresi olarak almasıdır.** | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 6da628a6 | kod | 9 satır, ilki: `template<typename Taban>` | İki derleyiciyle derlendi; using Taban::Taban kurucuları alıyor, parametreli tabanla da denendi. | uygun |
 | 88297244 | cümle | Sıradan kalıtımda türemiş sınıf hangi tabandan türeyeceğini bilir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| c594f34c | cümle | Mixin'de tersidir: **taban, kullanım anında belirlenir.** | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 1f05990d | cümle | *Mixin*'de tersidir: **taban, kullanım anında belirlenir.** | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 51914ce5 | kod | 4 satır, ilki: `class Cekirdek { public: void islem(); };` | İki derleyiciyle derlenip çalıştırıldı. | uygun |
-| 8c2bb630 | cümle | Asıl kazanç, birden fazla mixin'in üst üste bindirilebilmesidir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 881c7b18 | cümle | Asıl kazanç, birden fazla *mixin*'in üst üste bindirilebilmesidir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | eecedd5b | cümle | Her biri bir öncekinin üzerine bir katman ekler. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | d6bec6ff | kod | 4 satır, ilki: `template<typename Taban> class Gunlukleyen  : public Taban { /* ... */ };` | İki derleyiciyle derlendi. | uygun |
 | f269cf97 | cümle | Üç davranış birbirinden bağımsız yazılmıştır ve istediğiniz sırayla, istediğiniz bileşimde kullanılabilir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 109ef509 | cümle | Aynı şeyi sıradan kalıtımla yapmak, her bileşim için ayrı bir sınıf yazmayı gerektirirdi. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| 9c59d62b | cümle | Sıra önemlidir: dıştaki mixin, içtekinin üzerine kurulur. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 89d519fc | cümle | Sıra önemlidir: dıştaki *mixin*, içtekinin üzerine kurulur. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 4edb1833 | cümle | `Kilitleyen<Gunlukleyen<...>>` ile `Gunlukleyen<Kilitleyen<...>>` farklı davranır; birinde günlükleme kilit altında, diğerinde değildir. | Dıştaki katman işi alıp içtekini çağırır. Test: Kilitleyen<Gunlukleyen<>>'de günlük kilit altında, Gunlukleyen<Kilitleyen<>>'de değil. | doğru |
 | 3fda0956 | cümle | İkisi de şablon ve kalıtımı birleştirir ama yönleri terstir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 3b5b09ce | tablo | **CRTP**; Bilgi yönü: Taban, türemiş sınıfı bilir; Yazım: `class Somut : public Taban<Somut>` | Tablo satırı doğru: CRTP'de taban, türemiş sınıfı şablon argümanı olarak alır (Kısım 6.13). | uygun |
-| 3cf08aa9 | tablo | **Mixin**; Bilgi yönü: Türemiş sınıf, tabanı bilir; Yazım: `class Mixin : public Taban` (Taban parametre) | Hafif: 'Türemiş sınıf, tabanı bilir' aynı bölümün girişiyle çelişiyor: orada sıradan kalıtımda türemiş sınıfın tabanını bildiği, mixin'de bunun tersi olduğu söyleniyor. Mixin tabanını ancak şablon parametresi olarak bilir; tablo bu farkı göstermiyor. | eksik |
+| 57797299 | tablo | **Mixin**; Bilgi yönü: Türemiş sınıf, tabanını yalnızca şablon parametresi olarak bilir; Yazım: `class Mixin : public Taban` (Taban parametre) | Karşılaştırma tablosu; class Mixin : public Taban yazımında taban şablon parametresidir, 14.8’deki kodla uyuşuyor. | uygun |
 | a584e750 | cümle | CRTP'de amaç, taban sınıfın türemiş sınıfın fonksiyonlarını çağırabilmesidir; statik çok biçimlilik kurulur (bkz. Kısım 6.13). | Kısım 6.13'teki CRTP anlatımıyla uyumlu. | uygun |
-| f9bf44bd | cümle | Mixin'de amaç, davranışı katman katman eklemektir; çok biçimlilik hedeflenmez. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| aa7155b6 | cümle | İkisi birlikte de kullanılır: bir mixin, aynı zamanda CRTP tabanı olabilir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| 4359e093 | cümle | Mixin'lerin çoğu **durumsuzdur**; yalnızca fonksiyon ekler, veri elemanı eklemez. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 685ee9fc | cümle | *Mixin*'de amaç, davranışı katman katman eklemektir; çok biçimlilik hedeflenmez. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| c4c240af | cümle | İkisi birlikte de kullanılır: bir *mixin*, aynı zamanda CRTP tabanı olabilir. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 442e181d | cümle | *Mixin*'lerin çoğu **durumsuzdur**; yalnızca fonksiyon ekler, veri elemanı eklemez. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | f25972d0 | cümle | Böyle bir katman nesneye kendi verisini katmaz. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 464ff7f6 | cümle | Zincirdeki bütün katmanlar böyleyse ve `Cekirdek` de boşsa, en dıştaki katman dışında zincirdeki her sınıf boş bir taban sınıf olur; boş ve standart düzenli bir taban sınıfın alt nesnesi sıfır boyutludur, en dıştaki katmandan oluşturulan tam nesnenin boyutu ise sıfırdan büyüktür (bkz. Kısım 6.8). | [intro.object]/8: standart düzenli, veri elemansız taban alt nesnesi sıfır boyutlu; tam nesne potentially-overlapping değildir, boyutu sıfırdan büyüktür. Test: zincir standart düzenli ve boş, sizeof 1. | doğru |
 | 0d3cd2df | cümle | Boş ama standart düzenli olmayan bir katmanın alt nesnesinin sıfır boyutlu olup olmadığı gerçeklemeye bağlıdır (Kısım 6.8); sanal fonksiyonlu ya da sanal taban sınıflı bir katmanın boyutu ise sıfırdan büyüktür. | [intro.object]/8: sanal fonksiyonlu ya da sanal tabanlı türün boyutu sıfırdan büyük; geri kalan durumlar gerçeklemeye bağlı. | doğru |
 | 470e0b92 | cümle | `Cekirdek` veri taşıyorsa katmanlar boş taban sınıf değildir; boyutun artmayacağını standart güvence altına almaz. | [intro.object]/8: sıfır boyut güvencesi boş taban alt nesnesi içindir; veri taşıyan tabandan türeyen katman için boyut güvencesi yok. Test: is_empty_v yanlış. | doğru |
-| 3fcf0840 | cümle | Aynı davranışları composition ile eklemek — her katmanı veri elemanı yapmak — her katman için en az bir bayt getirir. | [intro.object]/8.1 ve /9: potentially-overlapping olmayan elemanın boyutu sıfırdan büyüktür, en az bir bayt kaplar. İstisna sonraki cümlede. | doğru |
+| c330fdea | cümle | Aynı davranışları *composition* ile eklemek — her katmanı veri elemanı yapmak — her katman için en az bir bayt getirir. | [intro.object]/8.1 ve /9: potentially-overlapping olmayan elemanın boyutu sıfırdan büyüktür, en az bir bayt kaplar. İstisna sonraki cümlede. | doğru |
 | 22d7ef3d | cümle | C++20'den itibaren `[[no_unique_address]]` ile veri elemanı da sıfır boyutlu olabilir, ama bu gerçeklemeye bağlıdır (Kısım 6.8). | [dcl.attr.nouniqueaddr]/1 (N4861'de var, N4659'da yok); [intro.object]/8 son cümle: sıfır boyut gerçeklemeye bağlı. | doğru |
 | a979e601 | cümle | **İlke sınıfı** *(policy class)* yaklaşımında, değiştirilebilir davranışlar şablon parametresi olarak verilir ama kalıtım zorunlu değildir: | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | bb18e590 | kod | 5 satır, ilki: `template<typename Kilit, typename Gunluk>` | İki derleyiciyle derlendi. | uygun |
 | 0808e684 | cümle | Aradaki fark, davranışın **arayüze çıkıp çıkmadığıdır.** | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| 0287d68b | cümle | Mixin'de eklenen fonksiyonlar nesnenin `public` arayüzünde görünür; yukarıdaki gibi veri elemanı olarak tutulan ilke sınıflarının fonksiyonları görünmez, sınıf onları içeride kullanır. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| d6e3e3d5 | cümle | Seçim kuralı şudur: eklenen davranışı kullanıcının **doğrudan çağırması** gerekiyorsa mixin, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
-| 6fe11d8a | cümle | Standart kütüphanede ilke yaklaşımı yaygındır; `std::vector`'ün ayırıcı parametresi (bkz. Kısım 17.7) ve birleşik kapların karşılaştırıcı parametresi ilke sınıflarıdır. | [vector.overview] ve [associative.reqmts.general]: ayırıcı ve karşılaştırıcı şablon parametresidir; 'ilke sınıfı' nitelemesi tasarım adlandırması. | uygun |
+| 2e2aa099 | cümle | *Mixin*'de eklenen fonksiyonlar nesnenin `public` arayüzünde görünür; yukarıdaki gibi veri elemanı olarak tutulan ilke sınıflarının fonksiyonları görünmez, sınıf onları içeride kullanır. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| fe5e7c51 | cümle | Seçim kuralı şudur: eklenen davranışı kullanıcının **doğrudan çağırması** gerekiyorsa *mixin*, yalnızca sınıfın iç işleyişini değiştiriyorsa ilke sınıfı. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
+| 49273e90 | cümle | Standart kütüphanede ilke yaklaşımı yaygındır; `std::vector`'ün bellek ayırıcı parametresi (bkz. Kısım 17.7) ve birleşik kapların karşılaştırıcı parametresi ilke sınıflarıdır. | [vector.overview] Allocator ve [associative.reqmts.general]/2 Compare şablon parametreleri; 14.8’deki ilke sınıfı tanımına uyuyor, 17.7 bellek ayırıcıyı anlatıyor. | doğru |
 | 91346942 | atıf | Cilt II, Kısım 6.13 | Hedef başlık açıldı: CRTP ve statik çok biçimlilik orada. | uygun |
 | 6fe02281 | atıf | Cilt II, Kısım 6.8 | Hedef başlık açıldı: boş taban sınıf ve [[no_unique_address]] orada. | uygun |
 | 83dd4949 | atıf | Cilt II, Kısım 17.7 | Hedef başlık açıldı: ayırıcılar orada. | uygun |
-| 6bcc8177 | başlık | 14.8 Mixin sınıflar; Zincirleme; CRTP'den farkı; tablo:  / Bilgi yönü / Yazım; Boş taban sınıf optimizasyonu; İlke sınıflarıyla karşılaştırma | mixin ve ilke sınıfı sözlükte; ilke sınıfı İngilizcesiyle tanıtılmış. | uygun |
+| b0599a8f | başlık | 14.8 Mixin sınıflar; Zincirleme; CRTP'den farkı; tablo:  / Bilgi yönü / Yazım; *Empty base optimization*; İlke sınıflarıyla karşılaştırma | mixin, policy class, CRTP ve empty base optimization sözlükte ve metindeki kullanım sözlüğe uyuyor; ilke sınıfı ilk geçtiği yerde İngilizcesiyle tanıtılmış. | uygun |
 
 ## 14.9 *Named constructor*, fabrika fonksiyonları ve *Singleton*
 
@@ -294,7 +301,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | e95b7903 | cümle | *Named constructor* deyiminde kurucu işlevler `private` yapılır, nesneyi adı ne yaptığını söyleyen `static` üye fonksiyonlar oluşturur: | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 950a1d01 | kod | 20 satır, ilki: `class Karmasik {` | İki derleyiciyle derlenip çalıştırıldı; değerler ve hata satırı (private kurucu) yorumlarla uyuşuyor. | uygun |
 | 730bb908 | cümle | `static` üye fonksiyon sınıfın üyesi olduğu için `private` kurucu işlevi çağırabilir. | [class.access.general]/1-2: üye fonksiyon, static olsa da, private üyelere erişir. Test edildi. | doğru |
-| e766b050 | cümle | `return` ifadesi PR-Value olduğundan nesne ayrıca kopyalanmaz ya da taşınmaz (Kısım 3.3). | Hafif: Karmasik'in kopyalayan/taşıyan kurucuları ve sonlandırıcısı trivial (test: is_trivially_copyable_v doğru); [class.temporary]/3 böyle türlerde gerçeklemenin dönüş için ek geçici nesne kurup ondan kopyalamasına izin verir. 'Ayrıca kopyalanmaz ya da taşınmaz' bu sınıf için kesin değil; istisnayı atıf verilen Kısım 3.3 söylüyor. | eksik |
+| 8a49fcfe | cümle | `return` ifadesi PR-Value olduğundan kopyalayan ya da taşıyan kurucu işlev gerekmez (Kısım 3.3). | [expr.type.conv]/2 Karmasik{...} PR-Value’dur; [stmt.return]/2 ve [dcl.init.general]/16.6.1 uyarınca sonuç nesnesini doğrudan kurar. Kısım 3.3 aynı kuralı return için anlatıyor. | doğru |
 | 0b39fef3 | cümle | **Nesnenin nerede oluşturulacağı da böyle sınırlanabilir.** Aşağıdaki sınıfın nesneleri yalnızca dinamik ömürlü olabilir: | Örneğin betimi: private kurucu ve silinmiş kopyalama ile nesne yalnızca olustur()'daki new ile kurulabiliyor (test edildi). | uygun |
 | 470b3d6e | kod | 15 satır, ilki: `class Oturum {` | İki derleyiciyle derlenip çalıştırıldı; hata satırı doğru, new'in sonucu hemen unique_ptr'a veriliyor. | uygun |
 | 4e5312b7 | cümle | Kopyalayan kurucu işlev silinmeseydi `Oturum k = *p;` ile yine dinamik ömürlü olmayan bir nesne oluşturulabilirdi. | [class.copy.ctor]/6 ve /10: bildirilmeseydi örtülü public kopyalayan kurucu olurdu. | doğru |
@@ -314,7 +321,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 443beae0 | kod | 15 satır, ilki: `class Gunluk {` | İki kusuru göstermek için verilen eski biçim; kod geçerli. | uygun |
 | 0297f86a | cümle | Bu biçimin iki kusuru vardır. | Deyimin betimi ya da tasarım önerisi; normatif iddia yok. | uygun |
 | 0bcc665d | cümle | Nesne hiç yok edilmez, sonlandırıcı işlevi çalışmaz. | [basic.stc.dynamic.general]/1: new ile kurulan nesne delete edilmedikçe yok edilmez; örnekte delete yok. | doğru |
-| 375f771c | cümle | İki iş parçacığı `ornek`'i aynı anda ilk kez çağırırsa `p_` üzerinde data race oluşur (Cilt I, Kısım 27.2). | [intro.races]/21: p_ üzerinde eşzamansız okuma ve yazma data race, tanımsız davranış. Cilt I 27.2'de var. | doğru |
+| da8cfdf3 | cümle | İki iş parçacığı `ornek`'i aynı anda ilk kez çağırırsa `p_` üzerinde *data race* oluşur (Cilt I, Kısım 27.2). | [intro.races]/21: p_ üzerinde eşzamansız okuma ve yazma data race, tanımsız davranış. Cilt I 27.2'de var. | doğru |
 | e31c6cfe | cümle | Kısım 17.5'teki *Meyers singleton*, tek nesneyi yerel `static` nesne yaparak ikisini de giderir: | [stmt.dcl]/3: eşzamanlı ilk giriş bekler, bir kez ilk değer verilir (N3337'den beri); [basic.start.term]/1-3 program sonunda yok edilir. | doğru |
 | d8dee29b | kod | 20 satır, ilki: `class Gunluk {` | İki derleyiciyle derlenip çalıştırıldı; hata satırı doğru. | uygun |
 | 731ee724 | cümle | Kopyalayan fonksiyonlar silinmeseydi son `auto` satırı ikinci bir `Gunluk` nesnesi oluştururdu. | [class.copy.ctor]/6 ve /10: silinmeseydi örtülü public kopyalayan kurucu seçilirdi. | doğru |
@@ -343,8 +350,8 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c90cc03c | cümle | `double` türünden bir değer kilogram mı, metre mi olduğunu söylemez. |  | uygun |
 | 4e0ec8bf | cümle | İki `double` alan bir fonksiyona argümanları ters sırayla geçirirseniz program derlenir. | [over.match.viable], [expr.call]/7: argümanlar parametrelere sırayla eşlenir; iki parametre de double olduğundan ikisi de uyar | doğru |
 | 54a24cad | cümle | `double` için `Kilogram` adında bir tür eş ismi bildirmek de bir şey değiştirmez; tür eş ismi yeni bir tür oluşturmaz. | [dcl.typedef]/1-2: typedef-name yeni bir tür tanıtmaz, var olan türün eş adıdır; alias-declaration da öyle | doğru |
-| 74607ce5 | cümle | *Strong type*, başka bir türden (çoğu zaman temel türden) bir değeri yalnızca tek bir kavram için kullanılan ayrı bir sınıfla sarmalar. | Hafif: "temel türden" burada fundamental type (yerleşik tür) anlamında. Sözlükte ve kitabın geri kalanında "temel tür" yalnızca underlying type'ın karşılığıdır (Cilt I 1.8, 5.2, 5.3; Cilt II 11.7); fundamental type için kitap "yerleşik tür" der. İddianın kendisi sorunsuz. | biçim |
-| 45874328 | cümle | Standart kütüphanedeki örneği `std::chrono` süreleridir (Cilt I, Kısım 28.1). | [time.duration.cons]/1: Rep'ten kuran kurucu işlev explicit; duration ayrı bir sınıf türüdür. (Cümledeki atıf yanlış yeri gösteriyor; 28fa1e88'de yazıldı.) | doğru |
+| 21d204fe | cümle | **Strong type**, başka bir türden (çoğu zaman yerleşik türden) bir değeri yalnızca tek bir kavram için kullanılan ayrı bir sınıfla sarmalar. | Deyimin tanımı; koddaki StrongType ile uyuşuyor, terim sözlükte. | uygun |
+| 57fedacb | cümle | Standart kütüphanedeki örneği `std::chrono` süreleridir (Cilt I, Kısım 28.2). | [time.duration.general]: duration, Rep türünden değeri saklayan ayrı sınıftır, Rep’ten kurucusu explicit’tir ([time.duration.cons]). | doğru |
 | 5b0edc4f | cümle | Her kavram için ayrı sınıf yazmak yerine tek bir sınıf şablonu yeter: |  | uygun |
 | d9d0fb1f | kod | 15 satır, ilki: `template<typename T, typename Etiket>` | Test: iki derleyiciyle C++23; a == 20, işaretli iki satır hata verir | uygun |
 | d1589c7c | cümle | `Etiket` parametresi sınıfın içinde kullanılmaz; görevi, `Kilogram` ile `Metre`'yi ayrı özelleştirmeler, yani ayrı türler yapmaktır. | [temp.type]/1: tür argümanları farklıysa template-id'ler aynı değildir; parametre gövdede kullanılmıyor | doğru |
@@ -361,13 +368,13 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 662ac84c | cümle | Her *strong type* yalnızca kendisi için anlamlı işlemleri taşımalıdır. |  | uygun |
 | 1b3fd044 | cümle | Bunun için her işlem ayrı bir CRTP tabanına (Kısım 6.13) konur, hangilerinin ekleneceği şablon argümanı olarak verilir: |  | uygun |
 | dbe9f843 | kod | 27 satır, ilki: `template<typename Der>` | Test: iki derleyiciyle; k 3.5, MusteriNo toplamı hata, MusteriNo yazdırılabiliyor | uygun |
-| 12dd79b5 | cümle | `Islem`, şablon alan bir şablon parametresi paketidir (Kısım 4.1, 4.5); her eleman `StrongType`'ın kendisiyle özelleştirilip taban sınıf yapılır. | Hafif: "şablon alan bir şablon parametresi" yerine kitabın terimi "şablon şablon parametresi"dir (sözlük; Cilt I 22.3, atıf verilen 4.1). Okur 4.1'de bu adı aradığında bulamaz. İddia doğru: [temp.param]/17, [temp.variadic]/5 (base-specifier-list'te açma). | biçim |
+| dfaddb0f | cümle | `Islem`, bir şablon şablon parametresi paketidir (Kısım 4.1, 4.5); her eleman `StrongType`'ın kendisiyle özelleştirilip taban sınıf yapılır. | [temp.variadic]/5.5: taban listesinde Islem<StrongType<...>>... açılır; [temp.param]/17 şablon şablon parametresi paketi. 4.1 üçüncü biçimi ve paketini, 4.5 taban listesinde açmayı anlatıyor. | doğru |
 | 8e853c60 | cümle | Operatörler *hidden friend* olarak yazıldığından (Kısım 14.2) yalnızca ilgili tür için aday olur. | [basic.lookup.argdep]/3.2 ve /4.2: friend fonksiyon, sınıfı ilişkili varlıklar arasında olan argümanlarla bulunur; ilişkili varlıklara taban sınıflar dahil. Test: Kilogram+double, double+Kilogram, Kilogram+MusteriNo geçersiz | doğru |
 | 7e10138d | cümle | Kullanımı kısaltmak için literal operatörü (Kısım 16.5) eklenebilir. |  | uygun |
 | cbe8e5c3 | cümle | Birim dönüşümü de tek bir yerde yapılmış olur: |  | uygun |
 | 202a4fa9 | kod | 9 satır, ilki: `constexpr Kilogram operator""_kg(long double d)` | Test: bölümdeki StrongType tabanlı Kilogram ile de derleniyor; toplam 3. Son ekler _ ile başlıyor, "" ile ad arasında boşluk yok ([over.literal]/1, CWG 2521) | uygun |
 | bbae917f | cümle | `_mg` gibi öteki birimlerin literal operatörleri de aynı biçimde yazılır. |  | uygun |
-| 28fa1e88 | atıf | Cilt I, Kısım 28.1 | Yanlış başlık: Cilt I 28.1 std::ratio'yu anlatır ve std::chrono'ya yalnızca son paragrafında değinir. Süreler (std::chrono::duration) Cilt I 28.2'dedir. | sorun |
+| dae890a8 | atıf | Cilt I, Kısım 28.2 | Cilt I 28.2 std::chrono::duration başlığıdır. | uygun |
 | e74cc574 | atıf | Cilt II, Kısım 12.8 | 12.8, "decltype içinde lambda" alt başlığı | uygun |
 | 619589e5 | atıf | Cilt II, Kısım 4.15 | 4.15, auto parametre ve lambda argüman | uygun |
 | bc23fd42 | atıf | Cilt II, Kısım 6.13 | 6.13'te CRTP anlatılıyor | uygun |
@@ -453,13 +460,14 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | 7d3e7170 | cümle | `std::istreambuf_iterator` (`<iterator>`), akımın karakterlerini biçimsiz (Cilt I, Kısım 26.9) olarak tek tek veren bir girdi iteratörüdür; boşluklar ve satır sonları atlanmaz. | [istreambuf.iterator.general]/1 ve iterator_category = input_iterator_tag; okuma streambuf üzerinden, skipws uygulanmaz | doğru |
 | d38e5433 | cümle | Varsayılan kurucu işleviyle oluşturulanı akımın sonunu temsil eder. | [istreambuf.iterator.general]/1, [istreambuf.iterator.cons]/1-2 | doğru |
 | 9d8c532c | cümle | `std::string`'in iki iteratör alan kurucu işlevi aradaki bütün karakterleri kopyalar. | [string.cons]/20-21 | doğru |
+| 229b9e76 | cümle | Yazma yönündeki karşılığı, karakterleri çıktı akımına art arda yazan `std::ostreambuf_iterator`'dır. | [ostreambuf.iterator.general]/1: writes successive characters onto the output stream. Boşluk ve satır sonu içeren yazıyla sınandı. | doğru |
 | c2376a31 | atıf | Cilt I, Kısım 23.7 |  | uygun |
 | 6e38011f | atıf | Cilt I, Kısım 23.19 |  | uygun |
 | 98e6690e | atıf | Cilt I, Kısım 23.21 |  | uygun |
 | 088124a7 | atıf | Cilt II, Kısım 2.5 | 2.5, self-move assignment alt başlığı | uygun |
 | 7a1f24e6 | atıf | Cilt I, Kısım 23.13 | Cilt I 23.13'te lower_bound, upper_bound ve erase(ilk, son) var | uygun |
 | 8e68b1ca | atıf | Cilt I, Kısım 26.9 |  | uygun |
-| 5ce911c4 | başlık | 14.12 Kap deyimleri; tablo: Deyim / Yeri; Son elemanla değiştirip silmek; Sıralı bir kaptan aralık silmek; Dosyanın tamamını yazıya okumak | Hafif: "Sıralı bir kaptan aralık silmek" başlığında "sıralı kap", sıralı birleşik kap (std::set gibi) anlamında. Sözlükte ve Cilt I 23.4'te "sıralı kap" sequence container'ın karşılığıdır (vector, deque, list); başlık tek başına okununca yanlış kap grubunu söyler. | sorun |
+| a8626424 | başlık | 14.12 Kap deyimleri; tablo: Deyim / Yeri; Son elemanla değiştirip silmek; Sıralı birleşik kaptan aralık silmek; Dosyanın tamamını yazıya okumak | Tablodaki üç atıf (Cilt I 23.7, 23.19, 23.21) söylenen deyimleri anlatıyor; kap deyimi sözlükte. | uygun |
 
 ## 14.13 *Gather*
 
@@ -497,15 +505,16 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | c661de09 | kod | 23 satır, ilki: `class PencereAyari {` | Test: iki derleyiciyle | uygun |
 | bdef7b4e | cümle | Zorunlu parametre kurucu işlevde istenir, ötekiler istenen sırayla yazılır ya da varsayılan değerinde bırakılır. |  | uygun |
 | 4417609a | cümle | Zincirin sonunda elde edilen referans geçici nesneyi gösterir; ifade bitince geçici yok olduğundan bu referansı saklamayın. | [class.temporary]/4: geçici, tam ifadenin sonunda yok edilir; üye fonksiyonun döndürdüğü referans /6'daki uzatma listesinde yok. /7'deki (C++23) aralık tabanlı for istisnası bu türe uygulanamaz | doğru |
-| 3e9a59e0 | cümle | C++20'den itibaren parametreleri bir bileşik türde toplamak yeter (Kısım 16.6): | Belirteçli ilk değer verme N4861 [dcl.init.aggr]/3.1'de var, N4659'da yok | doğru |
+| 93411e4d | cümle | C++20'den itibaren parametreleri bir bileşik türde toplamak yeter. | Belirteçli ilk değer verme C++20 ile geldi: n4861 [dcl.init.list]/3.1, n4659’da yok; bileşik tür ister. | doğru |
+| e281d008 | cümle | **Belirteçli ilk değer vermede** *(designated initialization)* küme parantezinin içine elemanların adları başlarında noktayla yazılır (Kısım 16.6): | [dcl.init.general]/1 designator: . identifier; adlar static olmayan doğrudan veri elemanlarıdır ([dcl.init.list]/3.1). Terim ilk geçişte İngilizcesiyle tanıtılmış, sözlükte var. | doğru |
 | e9823829 | kod | 12 satır, ilki: `struct PencereAyari {` | Test: ilk çağrı derlenip çalışıyor, sırası ters olan iki derleyicide de hata | uygun |
 | b9f20cf4 | cümle | Yazılmayan eleman, varsa sınıf içindeki ilk değerini alır, yoksa boş `{}` ile ilk değer alır; sınıf içinde ilk değeri olmayan referans türünden bir eleman ise yazılmak zorundadır, yoksa kod derlenmez. | [dcl.init.aggr]/5.1-5.3; test: referans elemanı yazılmayınca hata | doğru |
-| 3f5b7d0d | cümle | Bu yol daha kısadır, ama belirteçler bildirim sırasına uymalıdır ve `baslik` yazılmasa da kod derlenir, başlık boş kalır. | [dcl.init.list]/3.1: belirteçler bildirim sırasının alt dizisi olmalı; [dcl.init.aggr]/5.2: baslik {} ile ilk değer alır. Test: .baslik yazılmayınca başlık boş | doğru |
+| 93e6098f | cümle | Bu yol daha kısadır, ama adlar bildirim sırasıyla yazılmalıdır ve `baslik` yazılmasa da kod derlenir, başlık boş kalır. | [dcl.init.list]/3.1 bildirim sırası zorunlu; [dcl.init.aggr]/5 yazılmayan eleman boş listeyle ilk değer alır. Sınandı: baslik yazılmadan derlendi ve boş kaldı. | doğru |
 | 691cd07c | cümle | Zorunlu parametre, sıra serbestliği ya da değerlerin denetlenmesi gerekiyorsa ilk yol seçilir. |  | uygun |
 | 66bf0cff | cümle | Yalnızca aynı türden argümanların karışması önlenmek isteniyorsa *strong type* kullanmak yeterli olabilir (Kısım 14.10). |  | uygun |
 | 1ac2fa28 | atıf | Cilt II, Kısım 16.6 | 16.6'da belirteçli ilk değer verme var | uygun |
 | 64d5b75e | atıf | Cilt II, Kısım 14.10 |  | uygun |
-| 6a4f8484 | başlık | 14.14 *Named parameter*; Zincirleme çağrıyla; Belirteçli ilk değer vermeyle | Hafif: "Belirteçli ilk değer verme" (designated initialization) kitapta ilk burada geçiyor, ama İngilizcesi verilmiyor; terim ancak 16.6'da tanıtılıyor ve sözlükte satırı yok. Metindeki "belirteçler"in ne olduğu da (.ad kısmı) söylenmiyor; kitap "belirteç"i başka yerde noexcept, constexpr gibi belirleyiciler için kullanıyor (Cilt I 11.3; Cilt II 13.1, 13.2). 16.6'ya ileri atıf var. | sorun |
+| 6a4f8484 | başlık | 14.14 *Named parameter*; Zincirleme çağrıyla; Belirteçli ilk değer vermeyle | Giderildi: terim 14.14’te kalın ve İngilizcesiyle tanıtılıyor, 16.6’ya atıf var, belirteçler yerine adlar yazılmış; sözlükte designated initialization satırı var. | uygun |
 
 ## 14.15 Vekil nesne *(proxy)*
 
@@ -514,7 +523,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | Özet | Tür | Madde | Dayanak | Sonuç |
 |---|---|---|---|---|
 | cbd8bbf1 | cümle | **Vekil nesne**, başka bir nesnenin yerine geçer ve ona erişimi kendi üzerinden geçirir. |  | uygun |
-| 5a1a9d55 | cümle | Standart kütüphanedeki örnekleri `std::vector<bool>` ve `std::bitset`'in `operator[]` fonksiyonlarının döndürdüğü nesnelerdir (Cilt I, Kısım 23.3 ve 23.28). | Hafif: operator[]'in yalnızca const olmayan biçimi vekil nesne döndürür. const biçimi iki sınıfta da bool döndürür: std::bitset için [template.bitset.general], std::vector<bool> için [vector.bool.pspc] (const_reference = bool). Cümle ayrım yapmadan "operator[] fonksiyonlarının döndürdüğü nesneler" diyor; atıf verilen Cilt I 23.28 ayrımı yapıyor. | eksik |
+| 72c5a6fd | cümle | Standart kütüphanedeki örnekleri `std::vector<bool>` ve `std::bitset`'in `operator[]` fonksiyonlarının, `const` olmayan nesnelerde döndürdüğü nesnelerdir (Cilt I, Kısım 23.3 ve 23.28). | [vector.bool] ve [template.bitset]: const olmayan operator[] reference sınıfı döndürür, const olanı bool (const_reference). Cilt I 23.3 ve 23.28 bunları vekil nesne olarak anlatıyor. | doğru |
 | 8f3e2504 | cümle | Kendi sınıfınızda en sık gereken yer de `operator[]`'dir: `int&` döndüren bir `operator[]`, çağıranın elemanı okuyacağını mı değiştireceğini mi bilemez. |  | uygun |
 | b80fb982 | cümle | Vekil nesne ikisini ayırır: |  | uygun |
 | 9b6170c4 | kod | 27 satır, ilki: `class Tablo {` | Test: iki derleyiciyle; içsel sınıf Tablo'nun private üyelerine erişebilir ([class.access.nest]) | uygun |
@@ -544,7 +553,7 @@ sütunları doldurulur. Sonuçların anlamı betiğin başında yazılıdır.
 | a4b7ea8c | cümle | *Virtual friend* deyiminde global fonksiyon bir kez, taban sınıf için yazılır ve işi sanal bir üye fonksiyona bırakır: |  | uygun |
 | a781341e | kod | 17 satır, ilki: `class Arac {` | Test: iki derleyiciyle | uygun |
 | de0b8fba | cümle | `goster(Tesla{})` "Tesla", `goster(Volvo{})` "Volvo" yazar. | Test: Tesla, Volvo | doğru |
-| e2260392 | cümle | Türemiş sınıflar için ayrı bir `operator<<` gerekmez; `std::cout << Tesla{}` de çalışır: `operator<<` bir Hidden Friend olarak yazılmıştır (Kısım 14.2), ADL taban sınıfların `friend` fonksiyonlarını da bulur ve `Tesla`, `const Arac&` parametresine bağlanır. | Hafif: "Hidden Friend" düz ve büyük harfle yazılmış; 14.10 ve 4.16'da aynı terim italik ve küçük harfle (*hidden friend*). İddialar doğru: [basic.lookup.argdep]/3.2 (taban sınıflar ilişkili varlıktır) ve /4.2 (onların friend fonksiyonları bulunur), [dcl.init.ref]/5.3; test: std::cout << Tesla{} çalışıyor. | biçim |
+| 9ccdbb27 | cümle | Türemiş sınıflar için ayrı bir `operator<<` gerekmez; `std::cout << Tesla{}` de çalışır: `operator<<` bir *hidden friend* olarak yazılmıştır (Kısım 14.2), ADL taban sınıfların `friend` fonksiyonlarını da bulur ve `Tesla`, `const Arac&` parametresine bağlanır. | [basic.lookup.argdep]/3.2 ilişkili varlıklara taban sınıflar girer, /4.2 friend bildirimleri bulunur; türemişten taban referansına bağlanma [dcl.init.ref]. Sınandı: Tesla ve ondan türeyen sınıf yazdırıldı. | doğru |
 | e3a3aa15 | cümle | Sanal fonksiyonun `private` olması NVI'dakiyle (Kısım 6.6) aynı düşüncedir: dışarıya yalnızca `operator<<` açılır. |  | uygun |
 | f9bd0b43 | cümle | Aynı yol, üye olamayan ya da global olması istenen öteki fonksiyonlar için de kullanılır. |  | uygun |
 | 41b67a99 | atıf | Cilt I, Kısım 14.3 |  | uygun |

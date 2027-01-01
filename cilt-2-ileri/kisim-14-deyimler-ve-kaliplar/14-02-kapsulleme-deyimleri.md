@@ -4,15 +4,15 @@ kisim: "14 — Deyimler ve Kalıplar"
 baslik: "14.2 Kapsülleme deyimleri"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 14.2 Kapsülleme deyimleri
 
 ### Pimpl
 
-Sınıfın gerçeklemesini, başlık dosyasında görünmeyen bir içsel sınıfa taşır. Başlıkta
-yalnızca bir gösterici kalır.
+**Pimpl** *(pointer to implementation)*, sınıfın gerçeklemesini, başlık dosyasında
+görünmeyen bir içsel sınıfa taşır. Başlıkta yalnızca bir gösterici kalır.
 
 ```cpp
 // myclass.h
@@ -59,7 +59,7 @@ public:
 };
 ```
 
-Pimpl'in bedeli, her erişimde bir dolaylılık ve her nesne için bir dinamik bellek
+*Pimpl*'in bedeli, her erişimde bir dolaylılık ve her nesne için bir dinamik bellek
 ayırmadır.
 
 ### Fast Pimpl
@@ -133,7 +133,7 @@ void Gunlukcu::yaz(const std::string& s) { impl().yaz(s); }
 ### Attorney-Client
 
 `friend` bildirimi, Cilt I Kısım 12.16'da belirtildiği gibi sınıfın **bütün** `private` ve
-`protected` üyelerini açar. Attorney-Client, bu erişimi daraltır.
+`protected` üyelerini açar. *Attorney-Client*, bu erişimi daraltır.
 
 Araya bir vekil sınıf konur; asıl sınıf yalnızca ona `friend` verir, vekil sınıf da
 yalnızca gerekli üyeleri kendi `private` bölümünden seçilmiş taraflara açar.
