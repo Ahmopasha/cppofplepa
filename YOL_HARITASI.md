@@ -205,6 +205,10 @@ olan ama yanlış bir başlığa gitmesini önler (BAKIM.md, "Numaralandırma").
 
 ## Aşama 5 — Tam denetim ve düzenli bakım
 
+**Kapandı** (kullanıcı kararı, 2027-01-02). Kitap içerik olarak tamamlandı, Sürüm 1.4 ile
+yayımlandı. "Kitap tamamlandıktan sonra" kuralı ve bakım takvimi yürürlükte kalır. Akıcılık ayrı
+bir aşamadır; kapsamı kullanıcıyla konuşulmadan başlamaz.
+
 ### Bitirme planı
 
 **Durum: tamamlandı (2027-01-02).** Sürüm 1.4 yayımlandı, aşağıdaki altı ölçüt sağlandı. Plan
@@ -400,7 +404,7 @@ kapsarsa (kullanıcı kararıyla). Akıcılık aşaması bundan bağımsızdır.
 
 ## Akıcılık gözlemi
 
-Tarama, doğru ama akıcı olmayan anlatıma dokunmaz. Kitabın akıcılığı Aşama 4'ten sonra ayrı bir
+Tarama, doğru ama akıcı olmayan anlatıma dokunmaz. Kitabın akıcılığı Aşama 5'ten sonra ayrı bir
 aşama olarak yeniden gözlenir; adı ve kapsamı başlarken kararlaştırılır.
 
 ---

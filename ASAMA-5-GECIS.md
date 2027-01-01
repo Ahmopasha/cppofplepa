@@ -1,5 +1,8 @@
 # Aşama 5'e geçiş
 
+**Aşama 5 2027-01-02'de kapandı** (kullanıcı kararı). Bu belge aşamanın kaydı olarak durur;
+bakım takvimi `YOL_HARITASI.md`, "Aşama 5"tedir.
+
 cppofplepa kitap bakımı, Aşama 5 (Tam denetim ve düzenli bakım) başlangıcı. Önce `CLAUDE.md`,
 `BAKIM.md`, `YOL_HARITASI.md` ("Aşama 2", "Aşama 5" ve "Akıcılık gözlemi") ve proje
 belleğini oku (`MEMORY.md`; özellikle cppofplepa-panel-akisi, cppofplepa-tarama-kapsami,
