@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.1 Meta fonksiyon kavramı"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 5.1 Meta fonksiyon kavramı
@@ -24,8 +24,8 @@ struct KaldirConst<const T> { using type = T; };     // kısmi özelleştirme
 KaldirConst<const int>::type x;      // int
 ```
 
-Bütün mekanizma Kısım 4.4'teki kısmi özelleştirmeye dayanır: derleyici, türe uyan
-özelleştirmeyi seçer ve o özelleştirmedeki `type` okunur.
+Bu örnek Kısım 4.4'teki kısmi özelleştirmeye dayanır: `const` bir türde özelleştirme,
+ötekilerde asıl şablon seçilir ve seçilenin `type` üyesi okunur.
 
 Tür döndüren meta fonksiyonlarda sonuç `type`, değer döndürenlerde `value` adıyla sunulur.
 Bu bir dil kuralı değil, standart kütüphanenin yerleştirdiği bir sözleşmedir.

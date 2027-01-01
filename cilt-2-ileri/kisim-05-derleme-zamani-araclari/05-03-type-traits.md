@@ -3,14 +3,15 @@ cilt: "II — İleri"
 kisim: "5 — Derleme Zamanı Araçları"
 baslik: "5.3 `type_traits`"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 5.3 `type_traits`
 
 Standart kütüphanenin hazır meta fonksiyon koleksiyonudur. Üç gruba ayrılır.
 
-**Tür sorgulayanlar** — `value` üzerinden `bool` döndürür.
+**Tür sorgulayanlar** — sonucu `value` üzerinden verir. Çoğunda sonuç `bool`'dur;
+`std::rank` ve `std::extent` gibi birkaçında `std::size_t`'dir.
 
 <!-- kod: satir-satir -->
 <!-- kod-baglam
