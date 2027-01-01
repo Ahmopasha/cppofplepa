@@ -3,15 +3,17 @@ cilt: "II — İleri"
 kisim: "18 — Derleme Zamanı Hesaplamanın Evrimi"
 baslik: "18.5 Sabit ifadede tanımsız davranış"
 kaynak: "ders notları"
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 18.5 Sabit ifadede tanımsız davranış
 
 Tanımsız davranışta standart, gerçeklemenin sizi uyarmasını istemez (Cilt I, Kısım 2.5).
 Sabit ifadelerde durum değişir: değerlendirilmesi sırasında dilin tanımsız bıraktığı bir
-işlem yapılan ifade **sabit ifade değildir.** Böyle bir ifadeyi sabit ifade gereken bir
-yerde kullanmak sentaks hatasıdır:
+işlem yapılan ifade **sabit ifade değildir.** Bunun `[[noreturn]]` ve `[[assume]]` ile
+ilgili iki istisnası vardır; onlarda ifadenin sabit ifade olup olmadığı belirtilmemiştir
+(bu alt başlığın sonundaki üçüncü sınır). Sabit ifade olmayan bir ifadeyi sabit ifade
+gereken bir yerde kullanmak sentaks hatasıdır:
 
 ```cpp
 constexpr int eleman(int i)
@@ -29,7 +31,7 @@ static_assert(arttir(INT_MAX) > 0);    // sentaks hatası: işaretli tamsayı ta
 static_assert(kaydir(1, -1) == 0);     // sentaks hatası: negatif kaydırma miktarı
 ```
 
-Sıfıra bölme, null gösterici üzerinden erişim, ömrü bitmiş bir nesneye erişim ve ilk değer
+Sıfıra bölme, boş gösterici üzerinden erişim, ömrü bitmiş bir nesneye erişim ve ilk değer
 almamış bir değişkeni okuma da böyledir.
 
 **Aynı çağrı, sabit ifade gerekmeyen yerde yine tanımsız davranıştır.** `constexpr`
@@ -98,8 +100,8 @@ static_assert(toplam(4) == 10);
 ```
 
 Bu özellik `static_assert`'i bir sınama aracı yapar. Derlenen bir `static_assert` hem
-sonucu hem de o çağrıda yürütülen kodda dilin tanımsız bıraktığı bir işlem yapılmadığını
-doğrular:
+sonucu hem de o çağrıda yürütülen kodda dilin tanımsız bıraktığı bir işlem yapılmadığını,
+aşağıdaki sınırlarla doğrular:
 
 ```cpp
 constexpr int ortanca(std::vector<int> v)
@@ -111,9 +113,12 @@ constexpr int ortanca(std::vector<int> v)
 static_assert(ortanca({5, 1, 4, 2, 3}) == 3);
 ```
 
-İki sınırı vardır. Birincisi, yalnızca verilen argümanlarla yürütülen yol denetlenir;
+Üç sınırı vardır. Birincisi, yalnızca verilen argümanlarla yürütülen yol denetlenir;
 `static_assert(eleman(4) == 11);` satırının derlenmesi, `eleman(5)` çağrısı hakkında bir
 şey söylemez. İkincisi, güvence dilin kurallarıyla sınırlıdır: standart kütüphanenin
-tanımsız bıraktığı bir işlem (ör. `ortanca` boş bir `std::vector` ile çağrıldığında
-`v[0]` erişiminin ön koşulunun çiğnenmesi) yapılırsa ifadenin sabit ifade olup olmadığı
-belirtilmemiştir.
+tanımsız bıraktığı bir işlem (ör. `ortanca` boş bir `std::vector` ile çağrıldığında `v[0]`
+erişiminin ön koşulunun çiğnenmesi) yapılırsa ifadenin sabit ifade olup olmadığı
+belirtilmemiştir. Üçüncüsü, dilin iki tanımsız davranışında da bu belirtilmemiştir:
+`[[noreturn]]` ile bildirilmiş bir fonksiyonun geri dönmesi (Cilt I, Kısım 31.2; bu
+istisna sonradan bir kusur raporuyla geldi) ve C++23'ün `[[assume(koşul)]]`
+*attribute*'unda yazılan koşulun sağlanmaması.

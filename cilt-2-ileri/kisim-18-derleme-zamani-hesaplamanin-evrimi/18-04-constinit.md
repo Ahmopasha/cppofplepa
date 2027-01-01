@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "18 — Derleme Zamanı Hesaplamanın Evrimi"
 baslik: "18.4 `constinit`"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 18.4 `constinit`
@@ -15,7 +15,9 @@ Dinamik ilk değer verme iki sorun doğurabilir. Farklı çeviri birimlerindeki 
 nesnelerin hangi sırayla hayata geleceği genel olarak **belirtilmemiştir** (Kısım 17.5).
 Ayrıca program akışına gizli bir maliyet ekleyebilir.
 
-`constinit`, bir nesnenin **statik ilk değer verme ile** hayata geleceğini garantiler:
+`constinit`, statik ya da iş parçacığı ömürlü bir değişkenin **statik ilk değer verme
+ile** hayata geleceğini garantiler; otomatik ömürlü bir yerel değişkene yazılırsa sentaks
+hatasıdır:
 
 ```cpp
 constinit int genel = 42;              // statik ilk değer alır

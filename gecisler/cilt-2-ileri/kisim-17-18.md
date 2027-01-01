@@ -9,6 +9,7 @@ son_kontrol: "2026-10 (C++23)"
 ---
 
 Kısım 17.5'te, statik ömürlü nesnelerin hayata gelme sırasından doğan sorunun bir
-çözümünün ilk değeri derleme zamanına taşımak olduğu söylendi. Bu bölüm, derleme
-zamanında yapılabilecek hesabın C++11'den bu yana nasıl genişlediğini ve bu süreçte dile
-eklenen üç anahtar sözcüğü ele alıyor.
+çözümünün, nesneyi statik ilk değer verme aşamasına taşımak olduğu söylendi; bunun için
+ilk değer sabit ifade olmalıdır. Bu bölüm, derleme zamanında yapılabilecek hesabın
+C++11'den bu yana nasıl genişlediğini ve bu süreçte dile eklenen üç anahtar sözcüğü ele
+alıyor.

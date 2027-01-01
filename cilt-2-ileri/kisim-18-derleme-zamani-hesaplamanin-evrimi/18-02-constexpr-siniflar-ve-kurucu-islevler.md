@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "18 — Derleme Zamanı Hesaplamanın Evrimi"
 baslik: "18.2 `constexpr` sınıflar ve kurucu işlevler"
 kaynak: "ders notları"
-son_kontrol: "2026-10 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 18.2 `constexpr` sınıflar ve kurucu işlevler
@@ -29,10 +29,10 @@ static_assert(n.getX() == 3);
 `constexpr` bir nesnenin türü literal tür olmalıdır. Bunun için başka şartların yanı sıra
 sınıfın statik olmayan veri elemanları (`union` elemanları hariç) ve taban sınıfları da
 `volatile` olmayan literal türden, sonlandırıcı işlevi de `constexpr` olmalıdır. Bu
-sonlandırıcı şartı C++20'den itibaren geçerlidir; öncesinde sonlandırıcının trivial olması
-gerekirdi. Artık sonlandırıcı işlev de `constexpr` olabilir; bu, derleme zamanında bellek
-ayıran türlerin çalışabilmesinin ön koşuludur. Örtülü tanımlanan sonlandırıcı da şartı
-kendiliğinden karşılayabilir. Kurucu ve sonlandırıcı dışındaki üye fonksiyonların
+sonlandırıcı şartı C++20'den itibaren geçerlidir; öncesinde sonlandırıcının *trivial*
+olması gerekirdi. Artık sonlandırıcı işlev de `constexpr` olabilir; bu, derleme zamanında
+bellek ayıran türlerin çalışabilmesinin ön koşuludur. Örtülü tanımlanan sonlandırıcı da
+şartı kendiliğinden karşılayabilir. Kurucu ve sonlandırıcı dışındaki üye fonksiyonların
 `constexpr` olması literal tür şartını karşılamaz; onlar sabit ifadede çağrılabilmek için
 `constexpr` yazılır.
 

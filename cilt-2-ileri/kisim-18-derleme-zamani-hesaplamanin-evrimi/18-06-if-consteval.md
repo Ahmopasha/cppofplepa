@@ -4,7 +4,7 @@ kisim: "18 — Derleme Zamanı Hesaplamanın Evrimi"
 baslik: "18.6 `if consteval`"
 kaynak: "derleyen (ders notlarında yok)"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-12 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 18.6 `if consteval`
@@ -73,9 +73,9 @@ Derleyici `d`'nin değerini optimizasyonla önceden hesaplayabilir; bu sonucu de
 
 ### İvedi fonksiyon çağırmak
 
-İvedi fonksiyon bağlamı dışında, `consteval` bir fonksiyonun çağrısı sabit ifade
-olmalıdır (Kısım 18.3). `if consteval`'in ilk dalı ise ivedi fonksiyon bağlamıdır; orada
-bu koşul aranmaz:
+İvedi fonksiyon bağlamı dışında, `consteval` bir fonksiyonun çağrısı kural olarak sabit
+ifade olmalıdır (istisnaları Kısım 18.3'te). `if consteval`'in ilk dalı ise ivedi
+fonksiyon bağlamıdır; orada bu koşul aranmaz:
 
 ```cpp
 consteval int kare(int x) { return x * x; }
