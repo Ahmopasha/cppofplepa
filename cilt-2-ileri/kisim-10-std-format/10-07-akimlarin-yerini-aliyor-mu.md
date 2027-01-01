@@ -4,13 +4,13 @@ kisim: "10 — `std::format`"
 baslik: "10.7 Akımların yerini alıyor mu"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++20"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 10.7 Akımların yerini alıyor mu
 
 Tamamen değil. `std::format` **çıktı biçimlendirmesini** devralır; akımların diğer iki
-fonksiyonu yerinde kalır.
+görevi yerinde kalır.
 
 | İş | Araç |
 |---|---|
@@ -19,9 +19,9 @@ fonksiyonu yerinde kalır.
 | Dosya ve bellek üzerinde akım soyutlaması | Akımlar |
 
 Cilt I Kısım 26.1'deki hiyerarşi hâlâ geçerli ve `std::ostream&` parametreli fonksiyon
-yazma alışkanlığı da öyle. `std::print` ve `std::println`'in, çıktının gideceği yeri ilk
-argüman olarak alan biçimleri de vardır: C akımı için `std::FILE*` alanlar `<print>`'te,
-`std::ostream&` alanlar `<ostream>`'dadır:
+yazma alışkanlığı da öyle. `std::print` ve `std::println`'in (Kısım 10.6), çıktının
+gideceği yeri ilk argüman olarak alan biçimleri de vardır: C akımı için `std::FILE*`
+alanlar `<print>`'te, `std::ostream&` alanlar `<ostream>`'dadır:
 
 <!-- kod-baglam
 std::ofstream dosya_akimi;

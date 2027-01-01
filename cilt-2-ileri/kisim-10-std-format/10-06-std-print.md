@@ -4,7 +4,7 @@ kisim: "10 — `std::format`"
 baslik: "10.6 `std::print`"
 kaynak: "ders notları"
 kutular: ["Standart Notu — C++23"]
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2026-12 (C++23)"
 ---
 
 ## 10.6 `std::print`

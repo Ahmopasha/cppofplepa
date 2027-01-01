@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.2 Temel kullanım"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 10.2 Temel kullanım
@@ -14,8 +14,8 @@ son_kontrol: "2026-11 (C++23)"
 std::string s = std::format("{} yaşında {}", 30, "Ahmet");
 ```
 
-Yer tutucular `{}` ile yazılır ve sırayla argümanlara karşılık gelir. Sırayı
-değiştirmek için indis verilir:
+**Format specifier**'lar `{}` ile yazılır (standarttaki adı *replacement field*) ve
+sırayla argümanlara karşılık gelir. Sırayı değiştirmek için indis verilir:
 
 ```cpp
 std::format("{1} {0}", "dünya", "merhaba");      // "merhaba dünya"
@@ -28,10 +28,10 @@ std::format("{{}}");      // "{}"
 ```
 
 **Biçim dizgisi derleme zamanında denetlenir.** Biçim dizgisi geçersizse (ör. otomatik ve
-elle indisleme karıştırılmışsa), bir yer tutucunun karşılığı olan argüman yoksa ya da
-biçim belirteci argümanın türüne uymuyorsa sentaks hatası alırsınız; bu, `std::printf`'e
-göre en belirgin kazançtır. Fazla argüman ise sentaks hatası değildir; kod geçerlidir ve
-kullanılmayan argüman biçimlendirilmez. Ama kullanılmayan argümanın türü de
+elle indisleme karıştırılmışsa), bir *format specifier*'ın karşılığı olan argüman yoksa ya
+da içinde belirtilen biçim argümanın türüne uymuyorsa sentaks hatası alırsınız; bu,
+`std::printf`'e göre en belirgin kazançtır. Fazla argüman ise sentaks hatası değildir; kod
+geçerlidir ve kullanılmayan argüman biçimlendirilmez. Ama kullanılmayan argümanın türü de
 biçimlendirilebilir bir tür olmalıdır.
 
 ```cpp

@@ -3,7 +3,7 @@ cilt: "II — İleri"
 kisim: "10 — `std::format`"
 baslik: "10.1 Çözdüğü problem"
 kaynak: "ders notları"
-son_kontrol: "2026-11 (C++23)"
+son_kontrol: "2027-01 (C++23)"
 ---
 
 ## 10.1 Çözdüğü problem
@@ -13,8 +13,9 @@ olmasının hata kaynağı olduğu söylenmişti. C++ biçimlendirme için iki m
 ikisinin de kendine göre sorunları vardır.
 
 **C'den gelen `std::printf` ailesi.** Kısa ve okunaklıdır, ama **tür güvenli değildir.**
-Biçim dizgisiyle argümanların türleri arasındaki uyum denetlenmez; uyumsuzluk tanımsız
-davranıştır; tanı gerekmez. Kullanıcı tanımlı türler için de genişletilemez.
+**Biçim dizgisi** *(format string)* ile argümanların türleri arasındaki uyum denetlenmez;
+uyumsuzluk tanımsız davranıştır; tanı gerekmez. Kullanıcı tanımlı türler için de
+genişletilemez.
 
 ```cpp
 std::printf("%d\n", 3.14);      // tanımsız davranış; tanı gerekmez
